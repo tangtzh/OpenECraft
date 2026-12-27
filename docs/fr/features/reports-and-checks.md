@@ -53,7 +53,10 @@ et trous oblongs avec leurs tailles, cotés depuis le début de la barre et depu
 inférieur, la forme pliée avec la longueur extérieure de chaque segment, et les pliages avec leur angle, leur sens (vers le haut ou le
 bas, sur chant vers le bord supérieur ou inférieur), leur rayon et leur position dans
 l'ordre où ils sont faits ; un formulaire de rapport sans *graphic* montre la liste à la
-place. La page figure dans les exports PDF et DXF comme toute page de rapport.
+place. La page figure dans les exports PDF et DXF comme toute page de rapport. L'export
+`copper_bar_dxf` écrit le développé d'une barre à l'échelle 1:1 pour l'atelier qui la coupe
+et la plie (calques `OUTLINE`, `HOLE_D…`, `SLOT_D…` et `BEND` avec le numéro, l'angle et le
+rayon de chaque pliage), `copper_bar_dxf_zip` ceux de toutes les barres.
 
 Un câble vendu au mètre a besoin d'une longueur positive pour sa quantité de matériel.
 Une longueur manquante est montrée par `?` ; si d'autres câbles de cet article ont des

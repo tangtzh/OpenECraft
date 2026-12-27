@@ -10,8 +10,8 @@ use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
-use crate::{Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use crate::{Export, Info, Plugin, Text};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production;
 use openecraft_core::panel::{self, Face};
@@ -60,6 +60,12 @@ impl Plugin for PanelManufacturing {
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
+            })
+            .exporter_with("copper_bar_dxf", tr_const!("Copper bar, flat pattern (DXF)"), "dxf", false, vec![optional("bar", Kind::Str, tr_const!("Name or id of the copper bar (default: the only one of the project)"))], |prj, _, a| {
+                Ok(Export::Text(bar_dxf::dxf(prj, bar_dxf::find(prj, a.str("bar"))?)))
+            })
+            .exporter_with("copper_bar_dxf_zip", tr_const!("All copper bars, flat patterns (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, ENCLOSURE)], |prj, _, a| {
+                Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
             });
         Ok(())
     }

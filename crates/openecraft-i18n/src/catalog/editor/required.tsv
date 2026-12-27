@@ -2863,8 +2863,8 @@ Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on th
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nichts im Projekt verweist auf diese Elemente, aber sie werden von Hand verwendet oder ersetzen ein eingebautes Element.	Rien dans le projet ne fait référence à ces éléments, mais ils sont utilisés à la main ou remplacent un élément intégré.	Nada en el proyecto hace referencia a estos elementos, pero se usan a mano o sustituyen a un elemento integrado.
 Nothing is measured here	Hier wird nichts gemessen	Rien n'est mesuré ici	Aquí no se mide nada
 Nothing left in this list.	Nichts mehr in dieser Liste.	Plus rien dans cette liste.	No queda nada en esta lista.
-Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nichts zu bearbeiten: kein Element des Gehäuses braucht eine Bohrung oder einen Ausschnitt.	Rien à usiner : aucun élément de l'enveloppe n'a besoin d'un perçage ou d'une découpe.	Nada que mecanizar: ningún elemento de la envolvente necesita un taladro o un recorte.
 Nothing to generate	Nichts zu erzeugen	Rien à générer	Nada que generar
+Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nichts zu bearbeiten: kein Element des Gehäuses braucht eine Bohrung oder einen Ausschnitt.	Rien à usiner : aucun élément de l'enveloppe n'a besoin d'un perçage ou d'une découpe.	Nada que mecanizar: ningún elemento de la envolvente necesita un taladro o un recorte.
 Nothing to pull: the branch has all commits of its upstream branch	Kein Pull nötig: Der Zweig hat alle Commits seines Upstream-Branches	Aucun pull nécessaire : la branche a tous les commits de sa branche amont	No hace falta pull: la rama tiene todos los commits de su rama upstream
 Nothing to show	Nichts anzuzeigen	Rien à afficher	Nada que mostrar
 Nothing to show.	Nichts anzuzeigen.	Rien à afficher.	Nada que mostrar.
@@ -2890,10 +2890,10 @@ Numbering	Nummerierung	Numérotation	Numeración
 Numbers for	Nummern für	Numéros pour	Números para
 Numbers removed from {} connections	Nummern von {} Verbindungen entfernt	Numéros retirés de {} liaisons	Números eliminados de {} conexiones
 Numbers removed from {} wires	Nummern von {} Leitungen entfernt	Numéros retirés de {} fils	Números eliminados de {} hilos
-Numbers the devices, rails, cable ducts and busbars anew; the panel legend and the mounting layout pages show the numbers	Nummeriert Geräte, Schienen, Kabelkanäle und Sammelschienen neu; die Schaltschranklegende und die Montageplanseiten zeigen die Nummern	Renumérote les appareils, rails, goulottes et jeux de barres ; la légende de l'armoire et les pages d'implantation montrent les numéros	Numera de nuevo los aparatos, carriles, canaletas y barras; la leyenda del armario y las páginas de distribución de montaje muestran los números
 Numbers set by hand	Von Hand gesetzte Nummern	Numéros fixés à la main	Números definidos a mano
 Numbers that change: {}	Geänderte Nummern: {}	Numéros qui changent : {}	Números que cambian: {}
 Numbers the cables per structure and identifying letters in the order of the drawing.	Nummeriert die Kabel je Struktur und Kennbuchstaben in der Reihenfolge der Zeichnung.	Numérote les câbles par structure et lettres repères dans l'ordre du dessin.	Numera los cables por estructura y letras identificativas en el orden del dibujo.
+Numbers the devices, rails, cable ducts and busbars anew; the panel legend and the mounting layout pages show the numbers	Nummeriert Geräte, Schienen, Kabelkanäle und Sammelschienen neu; die Schaltschranklegende und die Montageplanseiten zeigen die Nummern	Renumérote les appareils, rails, goulottes et jeux de barres ; la légende de l'armoire et les pages d'implantation montrent les numéros	Numera de nuevo los aparatos, carriles, canaletas y barras; la leyenda del armario y las páginas de distribución de montaje muestran los números
 Numeric	Zahl	Numérique	Numérico
 Object snap	Objektfang	Accrochage aux objets	Referencia a objetos
 Object {}	Objekt {}	Objet {}	Objeto {}
@@ -3250,8 +3250,8 @@ Place text	Text platzieren	Placer un texte	Colocar texto
 Place the georeferenced point everything is measured from	Den georeferenzierten Punkt setzen, von dem aus alles gemessen wird	Placer le point géoréférencé à partir duquel tout est mesuré	Colocar el punto georreferenciado desde el que se mide todo
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Den georeferenzierten Punkt der Anlage im Lageplan setzen; seine Koordinaten kommen in den Bereich Gebäude, jeder Punkt wird dann von ihm aus gemessen	Placer le point géoréférencé de l'installation sur le plan de masse ; ses coordonnées se saisissent dans le volet Bâtiments, chaque point est alors mesuré depuis lui	Colocar el punto georreferenciado de la instalación en el plano de situación; sus coordenadas se introducen en el panel Edificios y cada punto se mide desde él
 Place the part	Artikel platzieren	Placer l'article	Colocar el artículo
-Place {} devices in a row	{} Geräte in einer Reihe platzieren	Placer {} appareils en rangée	Colocar {} aparatos en fila
 Place this device	Dieses Betriebsmittel platzieren	Placer cet appareil	Colocar este dispositivo
+Place {} devices in a row	{} Geräte in einer Reihe platzieren	Placer {} appareils en rangée	Colocar {} aparatos en fila
 Placed	Platziert	Placé	Colocado
 Placed by hand	Von Hand platziert	Placé à la main	Colocado a mano
 Placed by hand; choosing a side places them anew.	Von Hand platziert; die Wahl einer Lage platziert sie neu.	Placés manuellement ; choisir un côté les replace.	Colocados a mano; elegir un lado los vuelve a colocar.
@@ -4280,8 +4280,8 @@ Start of the branch {}	Beginn des Zweigs {}	Début de la branche {}	Inicio de la
 Start point	Startpunkt	Point de départ	Punto inicial
 Start revision {}	Revision {} starten	Démarrer la révision {}	Iniciar la revisión {}
 Start the program	Programm starten	Lancer le programme	Iniciar el programa
-Start value	Startwert	Valeur de départ	Valor inicial
 Start this run at	Diesen Lauf beginnen bei	Commencer cette numérotation à	Empezar esta numeración en
+Start value	Startwert	Valeur de départ	Valor inicial
 Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder	Beginnt eine neue leere Artikeldatenbank in einem eigenen Artikelordner, z. B. nach dem Import einer riesigen Datenbank; die bisherige bleibt in ihrem Ordner	Commence une nouvelle base d'articles vide dans un dossier d'articles à elle, p. ex. après l'import d'une base énorme ; la base actuelle reste dans son dossier	Empieza una base de datos de artículos nueva y vacía en una carpeta de artículos propia, p. ej. tras importar una base enorme; la actual se queda en su carpeta
 Starts a project in a window of its own beside the open ones; the panes follow the window in front	Beginnt ein Projekt in einem eigenen Fenster neben den offenen; die Bereiche folgen dem vorderen Fenster	Démarre un projet dans sa propre fenêtre à côté de ceux qui sont ouverts ; les volets suivent la fenêtre au premier plan	Inicia un proyecto en una ventana propia junto a los abiertos; los paneles siguen a la ventana en primer plano
 Starts the program to see that it is installed	Startet das Programm, um zu prüfen, ob es installiert ist	Lance le programme pour vérifier qu'il est installé	Inicia el programa para comprobar que está instalado

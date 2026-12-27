@@ -54,7 +54,10 @@ Langlöchern mit ihren Größen, bemaßt vom Anfang der Schiene und von ihrer un
 die gebogene Form mit der Außenlänge jedes Abschnitts und die Biegungen mit Winkel, Richtung (nach oben oder unten, hochkant
 zur oberen oder unteren Kante), Radius und Lage in der Reihenfolge, in der sie gebogen
 werden; ein Auswertungsformular ohne *graphic* zeigt stattdessen die Liste. Die Seite
-steht wie jede Auswertungsseite im PDF- und DXF-Export.
+steht wie jede Auswertungsseite im PDF- und DXF-Export. Der Export `copper_bar_dxf`
+schreibt die Abwicklung einer Schiene im Maßstab 1:1 für den Betrieb, der sie schneidet und
+biegt (Layer `OUTLINE`, `HOLE_D…`, `SLOT_D…` und `BEND` mit Nummer, Winkel und Radius jeder
+Biegung), `copper_bar_dxf_zip` die aller Schienen.
 
 Kabel, das als Meterware verkauft wird, braucht für seine Materialmenge eine positive
 Länge. Eine fehlende

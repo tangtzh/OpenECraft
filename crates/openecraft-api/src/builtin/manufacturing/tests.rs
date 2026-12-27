@@ -347,3 +347,26 @@ fn the_cutting_list_is_kept_by_an_unrelated_edit_and_made_again_after_an_edit_of
     assert!(thicker.rows.iter().any(|r| r[0] == "30x10") && !thicker.rows.iter().any(|r| r[0] == "25x5"), "{:?}", thicker.rows);
     assert_eq!(again, ran + 2);
 }
+
+#[test]
+fn copper_bars_are_exported_flat() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let export = |prj: &Project, name: &str, args: Value| {
+        let args = args.as_object().cloned().unwrap_or_default();
+        (p.exporter(name).unwrap().run)(prj, &Analysis::build(prj), &Args(&args))
+    };
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({})).err().as_deref(), Some("The project has no copper bars"));
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1 -Q1", "segments": "100, 200", "bends": "90", "end_holes": 9 })).unwrap();
+    let one = export(&prj, "copper_bar_dxf", json!({})).unwrap().text().unwrap();
+    assert!(one.contains("\nHOLE_D9.0\n") && one.contains("\nBEND\n"));
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L2", "segments": "300" })).unwrap();
+    assert!(export(&prj, "copper_bar_dxf", json!({})).err().unwrap().contains("several"));
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({ "bar": "L1 -Q1" })).unwrap().text().unwrap(), one);
+    assert!(export(&prj, "copper_bar_dxf", json!({ "bar": "L9" })).is_err());
+    let Export::Binary(zip) = export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB1" })).unwrap().content else { panic!("a ZIP file") };
+    let files = openecraft_core::zip::read_zip(&zip).unwrap();
+    assert_eq!(files.iter().map(|f| f.0.as_str()).collect::<Vec<_>>(), ["CAB1_L1_-Q1.dxf", "CAB1_L2.dxf"]);
+    assert_eq!(files[0].1, one.as_bytes());
+    assert!(export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB9" })).is_err());
+}

@@ -55,7 +55,9 @@ desde su borde inferior, la forma doblada con la longitud exterior de cada tramo
 (hacia arriba o abajo, de canto hacia el borde superior o inferior), su radio y su
 posición en el orden en que se hacen; un formulario de informe sin *graphic* muestra la
 lista en su lugar. La página figura en las exportaciones PDF y DXF como toda página de
-informe.
+informe. La exportación `copper_bar_dxf` escribe el desarrollo de una pletina a escala 1:1
+para el taller que la corta y la dobla (capas `OUTLINE`, `HOLE_D…`, `SLOT_D…` y `BEND` con
+el número, el ángulo y el radio de cada pliegue), `copper_bar_dxf_zip` los de todas.
 
 El cable vendido por metros necesita una longitud positiva para su cantidad de material.
 Una longitud que falta se muestra como `?`; si otros cables de ese artículo tienen
