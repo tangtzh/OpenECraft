@@ -552,6 +552,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid form: {}	Neplatný formulář: {}
+Invalid labeling file: {}	Neplatný soubor popisků: {}
 Invalid page numbering: {}	Neplatné číslování stránek: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
@@ -1628,7 +1629,6 @@ Unknown potential kind: {}	Neznámý druh potenciálu: {}
 Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
-Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}

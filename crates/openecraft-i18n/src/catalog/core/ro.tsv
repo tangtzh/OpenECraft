@@ -58,6 +58,7 @@ A reflectance lies between 0 and 1	Un factor de reflexie se află între 0 și 1
 A region cannot belong to a model option	O regiune nu poate aparține unei opțiuni de model
 A region has at most {} corners	O regiune are cel mult {} colțuri
 A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
+A report scheme needs a report	O schemă de raport are nevoie de un raport
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
 A save of the project was stopped: open the project once, which finishes it	O salvare a proiectului a fost întreruptă: deschideți proiectul o dată, ceea ce o finalizează
@@ -695,6 +696,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Cale de evacuare {}: {} lx în cel mai întunecat punct al benzii sale centrale în funcționare de siguranță, se cer {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Cale de evacuare {}: {} m din ea se află în afara încăperilor nivelului ei sau în mobilier și nu sunt calculați
 Estimated	Estimat
+Every label this often (default: as the scheme says)	Fiecare etichetă de atâtea ori (implicit: conform schemei)
 Every page and all data of the project	Toate paginile și toate datele proiectului
 Every page but the report pages; the report blocks stay to generate them again	Toate paginile, cu excepția paginilor de raport; blocurile de raport rămân pentru a le genera din nou
 Excel workbook	Registru de lucru Excel
@@ -1069,6 +1071,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatt-oră
 Kitchen	Bucătărie
 LED	LED
+Labeling file of a scheme (text or XML)	Fișier de etichetare al unei scheme (text sau XML)
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}
 Labeling schemes	Scheme de etichetare
@@ -2279,6 +2282,7 @@ The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul E
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
+The character set {} does not have: {}	Setul de caractere {} nu are: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de verificare aleasă nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie

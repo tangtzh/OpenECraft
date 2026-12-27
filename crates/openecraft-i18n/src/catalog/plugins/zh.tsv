@@ -547,6 +547,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
 Invalid form: {}	无效表单：{}
+Invalid labeling file: {}	无效的标签文件：{}
 Invalid page numbering: {}	无效的页面编号：{}
 Invalid region type: {}	无效的区域类型：{}
 Invalid report definition: {}	无效的报表定义：{}
@@ -1606,7 +1607,6 @@ Unknown potential kind: {}	未知电位类型：{}
 Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
-Unknown report scheme: {}	未知报表方案：{}
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shield ends: {}	未知屏蔽端：{}

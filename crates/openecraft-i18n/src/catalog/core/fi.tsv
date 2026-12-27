@@ -92,6 +92,7 @@ A reflectance lies between 0 and 1	Heijastuskerroin on 0–1
 A region cannot belong to a model option	Alue ei voi kuulua malliasetukseen
 A region has at most {} corners	Alueella on enintään {} kulmaa
 A region needs at least 3 corners	Alue tarvitsee vähintään 3 kulmaa
+A report scheme needs a report	Raporttikaavio tarvitsee raportin
 A revision or checkpoint {} exists already	Revisio tai tarkistuspiste {} on jo olemassa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
@@ -868,6 +869,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Poistumisreitti {}: {} m siitä on kerroksensa tilojen ulkopuolella tai kalusteissa, eikä sitä lasketa
 Estimated	Arvioitu
 Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.	Jokaisella KNX-laitteella on oltava oma yksilöllinen osoite (alue.linja.laite) ja jokaisella linjalla KNX-teholähde, joka tuottaa vähintään sen laitteiden kuluttaman väylävirran (10 mA, jos osatiedoissa ei ole ilmoitettu arvoa). Linjasegmenttiin mahtuu 64 laitetta. Korjaus: aseta laitteen väyläosoite (komento number_knx_addresses numeroi linjan), lisää teholähde tai linjavahvistin.
+Every label this often (default: as the scheme says)	Jokainen etiketti näin monta kertaa (oletus: kaavion mukaan)
 Every page and all data of the project	Projektin kaikki sivut ja kaikki tiedot
 Every page but the report pages; the report blocks stay to generate them again	Kaikki sivut paitsi raporttisivut; raporttilohkot säilyvät, jotta ne voidaan luoda uudelleen
 Excel workbook	Excel-työkirja
@@ -1328,6 +1330,7 @@ Kilowatt-hour	Kilowattitunti
 Kitchen	Keittiö
 L = {} mm	L = {} mm
 LED	LED
+Labeling file of a scheme (text or XML)	Kaavion merkintätiedosto (teksti tai XML)
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Merkintäskeema {} tulee standardista {}, listassa alempana kuin {}
 Labeling schemes	Merkintäkaaviot
@@ -2791,6 +2794,7 @@ The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintää
 The cable tag {} cannot be built from its structure and name; it is kept as written	Kaapelitunnusta {} ei voi muodostaa sen rakenteesta ja nimestä; se säilytetään kirjoitetussa muodossa
 The calculation has no finite result	Laskennalla ei ole äärellistä tulosta
 The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
+The character set {} does not have: {}	Merkistöstä {} puuttuu: {}
 The characters of a counter can only be letters and digits, each once	Laskurin merkkeinä voi olla vain kirjaimia ja numeroita, kutakin kerran
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Valittua tarkistuskaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The client table is full	Asiakastaulukko on täynnä

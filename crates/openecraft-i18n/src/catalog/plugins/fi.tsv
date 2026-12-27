@@ -887,6 +887,7 @@ Invalid answer of the PLC gateway: {}	Virheellinen vastaus PLC-yhdyskäytävält
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid form: {}	Virheellinen lomake: {}
 Invalid frame artwork: {}	Virheellinen piirustuskehyksen grafiikka: {}
+Invalid labeling file: {}	Virheellinen merkintätiedosto: {}
 Invalid local wire route query	Virheellinen paikallisen johdinreitin kysely
 Invalid page numbering: {}	Virheellinen sivunumerointi: {}
 Invalid path area: {}	Virheellinen virtatiealue: {}
@@ -2602,7 +2603,6 @@ Unknown projection: {} (segment or continuous)	Tuntematon projektio: {} (segment
 Unknown prompt: {}	Tuntematon kehote: {}
 Unknown protection {} (use none, read_only or locked)	Tuntematon suojaus {} (käytä arvoa none, read_only tai locked)
 Unknown protection: {}	Tuntematon suojaus: {}
-Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown roof shape: {}	Tuntematon kattomuoto: {}
 Unknown segment kind: {}	Tuntematon osuuden laji: {}
 Unknown separator: {}	Tuntematon erotin: {}

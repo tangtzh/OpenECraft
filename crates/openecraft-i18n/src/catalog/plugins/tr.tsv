@@ -555,6 +555,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid form: {}	Geçersiz form: {}
+Invalid labeling file: {}	Geçersiz etiketleme dosyası: {}
 Invalid page numbering: {}	Geçersiz sayfa numaralandırması: {}
 Invalid region type: {}	Geçersiz bölge türü: {}
 Invalid report definition: {}	Geçersiz rapor tanımı: {}
@@ -1641,7 +1642,6 @@ Unknown potential kind: {}	Bilinmeyen potansiyel türü: {}
 Unknown preset: {}	Bilinmeyen ön ayar: {}
 Unknown program format {}	Bilinmeyen program formatı {}
 Unknown prompt: {}	Bilinmeyen istem: {}
-Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown segment kind: {}	Bilinmeyen segment türü: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}

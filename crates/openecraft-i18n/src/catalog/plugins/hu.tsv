@@ -551,6 +551,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid form: {}	Érvénytelen űrlap: {}
+Invalid labeling file: {}	Érvénytelen feliratfájl: {}
 Invalid page numbering: {}	Érvénytelen oldalszámozás: {}
 Invalid region type: {}	Érvénytelen tartománytípus: {}
 Invalid report definition: {}	Érvénytelen jelentésdefiníció: {}
@@ -1627,7 +1628,6 @@ Unknown potential kind: {}	Ismeretlen potenciálfajta: {}
 Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
 Unknown prompt: {}	Ismeretlen prompt: {}
-Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown shield ends: {}	Ismeretlen árnyékolásvégek: {}

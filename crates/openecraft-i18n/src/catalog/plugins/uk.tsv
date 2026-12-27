@@ -551,6 +551,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
 Invalid form: {}	Недійсна форма: {}
+Invalid labeling file: {}	Недійсний файл маркування: {}
 Invalid page numbering: {}	Недійсна нумерація сторінок: {}
 Invalid region type: {}	Неприпустимий тип області: {}
 Invalid report definition: {}	Неприпустиме визначення звіту: {}
@@ -1627,7 +1628,6 @@ Unknown potential kind: {}	Невідомий вид потенціалу: {}
 Unknown preset: {}	Невідомий шаблон: {}
 Unknown program format {}	Невідомий формат програми {}
 Unknown prompt: {}	Невідомий промпт: {}
-Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown segment kind: {}	Невідомий тип ділянки: {}
 Unknown separator: {}	Невідомий роздільник: {}
 Unknown shield ends: {}	Невідомі кінці екрана: {}

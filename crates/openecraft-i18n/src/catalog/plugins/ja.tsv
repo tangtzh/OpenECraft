@@ -547,6 +547,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid form: {}	無効なフォーム: {}
+Invalid labeling file: {}	無効なラベルファイル: {}
 Invalid page numbering: {}	無効なページ番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
 Invalid report definition: {}	無効なレポート定義: {}
@@ -1606,7 +1607,6 @@ Unknown potential kind: {}	不明な電位の種類: {}
 Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
 Unknown prompt: {}	不明なプロンプト: {}
-Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown segment kind: {}	不明な区間の種類: {}
 Unknown separator: {}	不明な区切り文字: {}
 Unknown shield ends: {}	不明なシールド端: {}

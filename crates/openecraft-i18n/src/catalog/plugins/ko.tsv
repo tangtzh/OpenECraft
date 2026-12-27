@@ -547,6 +547,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid form: {}	잘못된 양식: {}
+Invalid labeling file: {}	잘못된 라벨 파일: {}
 Invalid page numbering: {}	잘못된 페이지 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
@@ -1606,7 +1607,6 @@ Unknown potential kind: {}	알 수 없는 전위 종류: {}
 Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
-Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}

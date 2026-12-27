@@ -553,6 +553,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Punkty przerwania odsyłają do: all (domyślnie), star, pairs lub chain
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
 Invalid form: {}	Nieprawidłowy formularz: {}
+Invalid labeling file: {}	Nieprawidłowy plik oznaczeń: {}
 Invalid page numbering: {}	Nieprawidłowa numeracja stron: {}
 Invalid region type: {}	Nieprawidłowy typ obszaru: {}
 Invalid report definition: {}	Nieprawidłowa definicja raportu: {}
@@ -1631,7 +1632,6 @@ Unknown potential kind: {}	Nieznany rodzaj potencjału: {}
 Unknown preset: {}	Nieznane ustawienie wstępne: {}
 Unknown program format {}	Nieznany format programu {}
 Unknown prompt: {}	Nieznany prompt: {}
-Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
 Unknown separator: {}	Nieznany separator: {}
 Unknown shield ends: {}	Nieznane końce ekranu: {}
