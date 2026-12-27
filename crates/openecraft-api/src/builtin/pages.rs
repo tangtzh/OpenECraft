@@ -75,6 +75,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
             optional_values("contact_image_place", tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)"), &ContactImagePlace::PROJECT_KEYS),
             optional_values("contact_image_form", tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default), cross (the cross references below a normally open and a normally closed contact) or table (a ruled table with a column per kind of contact)"), &ContactImageForm::KEYS),
+            optional("parentheses", Kind::Bool, tr_const!("Cross references in parentheses: (/3.4) (default false)")),
+            optional("row_first", Kind::Bool, tr_const!("The row before the column where both are shown: /3.B.4 (default false)")),
+            optional("omit_same_page", Kind::Bool, tr_const!("A target on the same page is named by its place alone: .4 (default false)")),
+            optional("differing_aspects", Kind::Bool, tr_const!("Of the structure of another page only the aspects that differ: +CAB2/3.4 (default false)")),
+            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix")),
             optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
         ],
@@ -721,6 +726,17 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("first_only").and_then(Value::as_bool) {
             x.first_only = v;
         }
+        for (name, field) in ReferenceFormat::FLAGS {
+            if let Some(on) = a.value(name).and_then(Value::as_bool) {
+                *field(&mut x.format) = on;
+            }
+        }
+        if let Some(prefixes) = a.value("prefixes").and_then(Value::as_object) {
+            if let Some(unknown) = prefixes.keys().find(|k| !ReferenceFormat::CLASSES.contains(&k.as_str())) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", unknown)));
+            }
+            x.format.prefixes = prefixes.iter().filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string()))).collect();
+        }
         if let Some(v) = a.str("no_references") {
             let known = |key: &str| {
                 let key = key.trim();
@@ -787,7 +803,8 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             InterruptionMode::Pairs => "pairs",
             InterruptionMode::Chain => "chain",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "module_text": x.module_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only }))
+        let f = &x.format;
+        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "module_text": x.module_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only }))
     })
 }
 

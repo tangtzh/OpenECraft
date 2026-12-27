@@ -2914,8 +2914,13 @@ pub fn position_from(prj: &Project, page: usize, pos: crate::geom::P, from: usiz
     let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, from))
         .then(|| crate::sections::local_name(prj, page))
         .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
-    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos);
-    if full { format!("{}{reference}", prj.page_designation(there)) } else { reference }
+    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos, page == from);
+    let text = match (full, prj.xref.format.differing_aspects) {
+        (false, _) => reference,
+        (true, false) => format!("{}{reference}", prj.page_designation(there)),
+        (true, true) => format!("{}{reference}", prj.differing_designation(there, here)),
+    };
+    if prj.xref.format.parentheses { format!("({text})") } else { text }
 }
 
 /// The position of a function as a cross reference on the page it is shown on; in full where there is none, as in a report.

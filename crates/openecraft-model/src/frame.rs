@@ -611,26 +611,43 @@ pub fn reference(prj: &Project, page_i: usize, pos: P) -> String {
 
 /// [`reference`] with `page` in place of the page name.
 pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
+    let (names_page, place) = place_behind(prj, page_i, page, pos);
+    format!("{}{}{place}", prj.xref.prefix, if names_page { "" } else { page })
+}
+
+/// What a reference has behind the page: column and row with their separators, or a rung; whether that names the page
+/// itself (a rung numbered after its page).
+fn place_behind(prj: &Project, page_i: usize, page: &str, pos: P) -> (bool, String) {
     let x = &prj.xref;
     let frame = page_frame(prj, page_i);
     // A rung names its place alone (and the page, if numbered after it): no row.
     match (frame.rung(page, pos), frame.ladder) {
-        (Some(rung), Some(l)) if l.page_prefix => return format!("{}{rung}", x.prefix),
-        (Some(rung), _) => return format!("{}{page}{}{rung}", x.prefix, x.separator),
+        (Some(rung), Some(l)) if l.page_prefix => return (true, rung),
+        (Some(rung), _) => return (false, format!("{}{rung}", x.separator)),
         _ => {}
     }
-    let row = if x.row { format!("{}{}", x.effective_row_separator(), frame.row_of(pos)) } else { String::new() };
     let column = frame.column_label(frame.column_index(pos), column_offset(prj, page_i, frame.column_numbering));
-    format!("{}{page}{}{column}{row}", x.prefix, x.separator)
+    let place = match (x.row, x.format.row_first) {
+        (false, _) => column,
+        (true, false) => format!("{column}{}{}", x.effective_row_separator(), frame.row_of(pos)),
+        (true, true) => format!("{}{}{column}", frame.row_of(pos), x.effective_row_separator()),
+    };
+    (false, format!("{}{place}", x.separator))
 }
 
-/// [`reference_named`] as a cross reference shows it: a position outside the plot frame
-/// has no column (nor row), `/3`. Lists of locations keep the column of the nearest one.
-pub fn cross_reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
+/// [`reference_named`] as a cross reference shows it: a position outside the plot frame has no column (nor row), `/3`,
+/// lists of locations keep the column of the nearest one; the prefix is that of the class of the page. `same_page`: the
+/// reference stands on the page itself, which it can leave out ([`crate::model::ReferenceFormat::omit_same_page`]).
+pub fn cross_reference_named(prj: &Project, page_i: usize, page: &str, pos: P, same_page: bool) -> String {
+    let prefix = prj.xref.prefix_to(prj.pages[page_i].kind);
     if !page_frame(prj, page_i).inside(pos) {
-        return format!("{}{page}", prj.xref.prefix);
+        return format!("{prefix}{page}");
     }
-    reference_named(prj, page_i, page, pos)
+    match place_behind(prj, page_i, page, pos) {
+        (true, rung) => format!("{prefix}{rung}"),
+        (false, place) if same_page && prj.xref.format.omit_same_page => place,
+        (false, place) => format!("{prefix}{page}{place}"),
+    }
 }
 
 #[cfg(test)]

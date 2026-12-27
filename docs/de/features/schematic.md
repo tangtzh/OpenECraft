@@ -270,6 +270,12 @@ leeres Kästchen schaltet die Querverweise von Funktionen in der Art seiner Zeil
 Art seiner Spalte (mehrpolig) ab, nur in dieser Richtung. Befehl:
 `set_cross_references --no_references single_line>multi_line`.
 
+Weitere Schalter schreiben Querverweise *In Klammern* (`(/3.4)`), mit der *Zeile vor der Spalte* (`/3.B.4`),
+*Ohne die Seite auf derselben Seite* (`.4`) oder mit *Nur die abweichenden Aspekte einer anderen Seite*: Auf einer
+Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach der Art der Zielseite* gibt
+Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Alle ändern jeden
+Querverweis des Projekts auf einmal.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit

@@ -74,6 +74,47 @@ pub fn display_field(ui: &mut egui::Ui, id: &str, own: &str, inherit: &'static s
     (chosen != own).then_some(chosen)
 }
 
+/// Further settings of how a reference is written, with an example.
+pub fn reference_format(ui: &mut egui::Ui, x: &mut CrossRefs) {
+    use openecraft_core::model::ReferenceFormat;
+    let title = |name: &str| match name {
+        "parentheses" => (tr("In parentheses"), "(/3.4)"),
+        "row_first" => (tr("Row before the column"), "/3.B.4"),
+        "omit_same_page" => (tr("Without the page on the same page"), ".4"),
+        _ => (tr("Only the differing aspects of another page"), "+CAB2/3.4"),
+    };
+    for (name, field) in ReferenceFormat::FLAGS {
+        let (text, example) = title(name);
+        ui.add_enabled(name != "row_first" || x.row, egui::Checkbox::new(field(&mut x.format), text)).on_hover_text(tr_fmt!("Example: {}", example));
+    }
+    egui::CollapsingHeader::new(tr("Prefix by the kind of the target page")).id_salt("reference_prefixes").default_open(!x.format.prefixes.is_empty()).show(ui, |ui| {
+        egui::Grid::new("reference_prefixes").num_columns(2).spacing([14.0, 6.0]).show(ui, |ui| {
+            for class in ReferenceFormat::CLASSES {
+                let mut own = x.format.prefixes.contains_key(class);
+                let name = match class {
+                    "schematic" => tr("Schematic"),
+                    "overview" => tr("Overview"),
+                    "graphic" => tr("Graphics"),
+                    "report" => tr("Report"),
+                    _ => tr("Panel layout"),
+                };
+                if ui.checkbox(&mut own, name).changed() {
+                    if own {
+                        x.format.prefixes.insert(class.into(), x.prefix.clone());
+                    } else {
+                        x.format.prefixes.remove(class);
+                    }
+                }
+                match x.format.prefixes.get_mut(class) {
+                    Some(prefix) => drop(ui.add(egui::TextEdit::singleline(prefix).desired_width(60.0))),
+                    None => drop(ui.weak(x.prefix.as_str())),
+                }
+                ui.end_row();
+            }
+        });
+    });
+}
+
 /// The name of a representation type that takes part in cross references.
 pub fn representation_title(key: &str) -> &'static str {
     match key {

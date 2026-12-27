@@ -102,11 +102,13 @@ pub mod lighting;
 pub mod props;
 pub mod arrangement;
 pub mod contact_image;
+pub mod reference_format;
 pub mod standards;
 pub mod ref_drawing;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub use contact_image::*;
+pub use reference_format::*;
 pub mod extra;
 pub mod page_graphics;
 pub mod file_format;
@@ -3029,6 +3031,9 @@ pub struct CrossRefs {
     /// cross references (roadmap F07.1); empty: all that count for cross references do.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub unreferred: Vec<(String, String)>,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
 }
 
 impl Default for CrossRefs {
@@ -3050,6 +3055,7 @@ impl Default for CrossRefs {
             contact_image_options: ContactImageOptions::default(),
             first_only: false,
             unreferred: Vec::new(),
+            format: ReferenceFormat::default(),
         }
     }
 }

@@ -80,7 +80,7 @@ fn functions_beside_the_plot_frame_are_reported() {
     let out = put(&mut prj, 0, "coil", "-K2", 1.0, area.center().y);
     let found = beside_the_frame(&prj);
     assert_eq!(found.iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, out))]);
-    assert!(!openecraft_core::frame::cross_reference_named(&prj, 0, "1", p(1.0, area.center().y)).contains('.'), "the reference has no column");
+    assert!(!openecraft_core::frame::cross_reference_named(&prj, 0, "1", p(1.0, area.center().y), false).contains('.'), "the reference has no column");
 }
 
 #[test]

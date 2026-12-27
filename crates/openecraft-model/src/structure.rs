@@ -592,6 +592,28 @@ impl Project {
         format!("{}{codes}", dt.structure())
     }
 
+    /// The aspects of the designation of `there` that differ from those of `here`; the whole one where `here` has an
+    /// aspect `there` lacks, which the rest alone would not tell.
+    pub fn differing_designation(&self, there: &Page, here: &Page) -> String {
+        let names = |key: &str| !self.structures.describes(key);
+        let (own, other) = (Dt::of_page(there), Dt::of_page(here));
+        let mut dt = Dt::default();
+        for a in Aspect::ALL.into_iter().filter(|a| names(a.key()) && own.get(*a) != other.get(*a)) {
+            if own.get(a).is_empty() {
+                return self.page_designation(there);
+            }
+            *dt.get_mut(a) = own.get(a).to_string();
+        }
+        let mut codes = String::new();
+        for k in PAGE_ASPECTS.iter().filter(|k| names(k.key) && k.of(there) != k.of(here)) {
+            if k.of(there).is_empty() {
+                return self.page_designation(there);
+            }
+            codes += &k.format(k.of(there));
+        }
+        format!("{}{codes}", dt.structure())
+    }
+
     /// The full name of a page: its name with [`Project::page_designation`] in front.
     pub fn page_full_name(&self, page: &Page) -> String {
         let s = self.page_designation(page);
