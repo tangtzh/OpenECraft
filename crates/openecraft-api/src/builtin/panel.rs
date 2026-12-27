@@ -371,6 +371,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: surfaces::exchange,
     },
     CtxSpec {
+        name: "exchange_enclosure_part",
+        help: tr_const!("Gives an enclosure another part with its size, system, door and mounting plate; everything in it stays at its place on its surface, and what does not fit any more is listed"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("part", Kind::Str, tr_const!("Number of an enclosure part of the project or the built-in catalogs")),
+        ],
+        run: surfaces::exchange_part,
+    },
+    CtxSpec {
         name: "set_panel_item",
         help: tr_const!("Changes position, face, fastening or anchors of a panel item"),
         params: &[

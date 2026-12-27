@@ -1256,6 +1256,20 @@ the reason: outside the surface, in collision, in a restricted area, too close t
 neighbours, or an accessory whose part is not made for that surface. A click selects the
 items, and what was put right leaves the list. Command: `exchange_mounting_surfaces`.
 
+## Exchange the part of an enclosure
+
+*Exchange…* beside the part in the properties of an enclosure opens the search of the
+enclosure parts. The part chosen gives the enclosure its size, system and mounting plate,
+and its plinth, hinge and door leaves where it states them. Everything in the enclosure
+stays: each item keeps its distance from the left top corner of its surface, or from the
+edges it is anchored to. It is one undo step, and the device of the enclosure gets the new
+part too.
+
+What does not fit any more is listed with the reason, also a mounting plane that reaches
+outside and an accessory made for the part before but not for this one. What did not fit
+before the exchange either is not repeated there. A part without a width, height and depth
+is refused. Command: `exchange_enclosure_part`.
+
 ## Internal separation (IEC 61439-2)
 
 The partitions and barriers of a cabinet divide its inside into **compartments**: the

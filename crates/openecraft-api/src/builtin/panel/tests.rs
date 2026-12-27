@@ -489,6 +489,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let profile = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.last().unwrap().id;
     c.step("delete_panel_items", json!({ "enclosure": "+CAB1", "ids": [profile] }));
     c.step("rename_enclosure", json!({ "enclosure": "+CAB2", "new_name": "+CAB9" }));
+    c.step("exchange_enclosure_part", json!({ "enclosure": "+CAB9", "part": other_part("") }));
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
@@ -908,4 +909,27 @@ fn surfaces_are_listed_with_keys_and_exchange_their_equipment() {
     assert_eq!(done["misfits"][0]["items"], json!([901]));
     assert_eq!(run(&mut s, "list_enclosures", json!({})).unwrap()[0]["faces"][0]["face"], "left");
     assert!(run(&mut s, "exchange_mounting_surfaces", json!({ "enclosure": "+C1", "face": "plate", "other": "lid" })).is_err());
+}
+
+/// A small enclosure of the built-in catalog that is not `part`.
+fn other_part(part: &str) -> String {
+    let small = |p: &&openecraft_core::parts::Part| openecraft_core::parts::is_enclosure(p) && p.depth > 100.0 && p.width < 450.0 && p.number != part;
+    openecraft_core::parts::catalog().iter().find(small).unwrap().number.clone()
+}
+
+#[test]
+fn an_enclosure_takes_another_part_and_what_does_not_fit_is_given() {
+    let mut prj = Project::default();
+    let device = PanelItem { id: 901, kind: panel::ItemKind::Accessory, x: 460.0, y: 100.0, w: 60.0, h: 40.0, d: 20.0, ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 600.0, height: 800.0, depth: 300.0, items: vec![device], ..Default::default() });
+    let mut s = with_project(prj);
+    let part = other_part("");
+    let done = run(&mut s, "exchange_enclosure_part", json!({ "enclosure": "+C1", "part": part })).unwrap();
+    assert_eq!((&done["part"], &done["misfits"][0]["items"]), (&json!(part), &json!([901])), "{done}");
+    let e = &s.project().unwrap().layout.enclosures[0];
+    assert!(e.width < 450.0 && e.items[0].x == 460.0);
+    assert!(s.project().unwrap().parts.iter().any(|p| p.number == part));
+    for bad in [part.as_str(), "NO.SUCH", "GEN.GLAND-M25"] {
+        assert!(run(&mut s, "exchange_enclosure_part", json!({ "enclosure": "+C1", "part": bad })).is_err(), "{bad}");
+    }
 }

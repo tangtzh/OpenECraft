@@ -1422,6 +1422,20 @@ sus vecinos, o un accesorio cuyo artículo no está hecho para esa superficie. U
 selecciona los elementos, y lo que se corrigió sale de la lista. Comando:
 `exchange_mounting_surfaces`.
 
+## Intercambiar el artículo de una envolvente
+
+*Intercambiar…* junto al artículo en las propiedades de una envolvente abre la búsqueda de
+artículos de envolvente. El artículo elegido da a la envolvente su tamaño, su sistema y su
+placa de montaje, y su zócalo, bisagra y hojas de puerta cuando los indica. Todo lo que hay
+en la envolvente se queda: cada elemento conserva su distancia a la esquina superior
+izquierda de su superficie, o a los bordes a los que está anclado. Es un solo paso de
+deshacer, y el aparato de la envolvente recibe también el artículo nuevo.
+
+Lo que ya no cabe se enumera con el motivo, también un plano de montaje que sobresale y un
+accesorio hecho para el artículo anterior pero no para este. Lo que ya no cabía antes del
+intercambio no se repite allí. Un artículo sin anchura, altura y profundidad se rechaza.
+Comando: `exchange_enclosure_part`.
+
 ## Separación interna (IEC 61439-2)
 
 Las paredes de separación y las barreras de un armario dividen su interior en

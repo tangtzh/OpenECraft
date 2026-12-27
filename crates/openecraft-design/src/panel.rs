@@ -24,6 +24,7 @@ pub mod buildings;
 pub mod copper;
 pub mod busbars;
 pub mod doors;
+pub mod enclosure_part;
 pub mod clipboard;
 pub mod checks;
 pub mod drives;
@@ -256,44 +257,49 @@ pub fn free_name(layout: &Layout, prefix: &str) -> String {
 pub fn new_enclosure(prj: &mut Project, part: &str, name: &str) -> Enclosure {
     let mut e = Enclosure { id: prj.new_id(), name: name.into(), part: part.into(), ..Default::default() };
     if let Some(pd) = part_by_number(prj, part) {
-        if pd.width > 0.0 && pd.height > 0.0 {
-            e.width = pd.width;
-            e.height = pd.height;
-            e.depth = if pd.depth > 0.0 { pd.depth } else { e.depth };
-        }
-        if let Some(s) = system_of_part(&pd) {
-            apply_system(&mut e, s.id(), None);
-        }
-        // An enclosure delivered with its plinth (part data `Plinth: 200`).
-        if let Some(h) = pd.tech_value("Plinth").and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok()).filter(|h| *h > 0.0) {
-            e.build.plinth = h;
-            e.build.plinth_included = true;
-        }
-        // The mounting plate of the maker's enclosure (part data `Mounting origin:
-        // 25/12.5/20`: its top left front corner from the left, top and rear, mm).
-        // The door of the maker's enclosure hinged on the right (`Door hinge: right`).
-        if let Some(hinge) = pd.tech_value("Door hinge").and_then(DoorHinge::from_key) {
-            e.door_hinge = hinge;
-        }
-        // A double door (`Door leaves: 275 + 525`: the widths of its leaves from the left).
-        if let Some(leaves) = pd.tech_value("Door leaves").and_then(|v| doors::parse(v, e.width)) {
-            e.door_leaves = leaves;
-        }
-        // A terminal box without a mounting plate (`Mounting plate: no`).
-        if pd.tech_value("Mounting plate").is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "no" | "false" | "0")) {
-            e.no_implicit_plate = true;
-        }
-        // Its size (`Mounting size: 550 x 575`); without its place it is centred.
-        let size = pd.tech_value("Mounting size").and_then(mounting_size);
-        if let Some(origin) = pd.tech_value("Mounting origin").and_then(mounting_origin) {
-            e.mounting_origin = Some(origin);
-            e.mounting_size = size;
-        } else if let Some([w, h]) = size.filter(|[w, h]| *w <= e.width && *h <= e.height) {
-            e.mounting_origin = Some([(e.width - w) / 2.0, (e.height - h) / 2.0, PLATE_Z]);
-            e.mounting_size = Some([w, h]);
-        }
+        take_part(&mut e, &pd);
     }
     e
+}
+
+/// Gives an enclosure what its part states: size, system, plinth, door and mounting plate.
+fn take_part(e: &mut Enclosure, pd: &crate::parts::Part) {
+    if pd.width > 0.0 && pd.height > 0.0 {
+        e.width = pd.width;
+        e.height = pd.height;
+        e.depth = if pd.depth > 0.0 { pd.depth } else { e.depth };
+    }
+    if let Some(s) = system_of_part(pd) {
+        apply_system(e, s.id(), None);
+    }
+    // An enclosure delivered with its plinth (part data `Plinth: 200`).
+    if let Some(h) = pd.tech_value("Plinth").and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok()).filter(|h| *h > 0.0) {
+        e.build.plinth = h;
+        e.build.plinth_included = true;
+    }
+    // The mounting plate of the maker's enclosure (part data `Mounting origin:
+    // 25/12.5/20`: its top left front corner from the left, top and rear, mm).
+    // The door of the maker's enclosure hinged on the right (`Door hinge: right`).
+    if let Some(hinge) = pd.tech_value("Door hinge").and_then(DoorHinge::from_key) {
+        e.door_hinge = hinge;
+    }
+    // A double door (`Door leaves: 275 + 525`: the widths of its leaves from the left).
+    if let Some(leaves) = pd.tech_value("Door leaves").and_then(|v| doors::parse(v, e.width)) {
+        e.door_leaves = leaves;
+    }
+    // A terminal box without a mounting plate (`Mounting plate: no`).
+    if pd.tech_value("Mounting plate").is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "no" | "false" | "0")) {
+        e.no_implicit_plate = true;
+    }
+    // Its size (`Mounting size: 550 x 575`); without its place it is centred.
+    let size = pd.tech_value("Mounting size").and_then(mounting_size);
+    if let Some(origin) = pd.tech_value("Mounting origin").and_then(mounting_origin) {
+        e.mounting_origin = Some(origin);
+        e.mounting_size = size;
+    } else if let Some([w, h]) = size.filter(|[w, h]| *w <= e.width && *h <= e.height) {
+        e.mounting_origin = Some([(e.width - w) / 2.0, (e.height - h) / 2.0, PLATE_Z]);
+        e.mounting_size = Some([w, h]);
+    }
 }
 
 /// The restricted areas of `kind` of the enclosure's part on a face (its maker's

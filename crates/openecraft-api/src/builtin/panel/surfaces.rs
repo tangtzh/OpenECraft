@@ -4,8 +4,9 @@ use crate::builtin::common::enclosure_index;
 use crate::params::Args;
 use crate::Ctx;
 use openecraft_core::model::Project;
-use openecraft_core::panel::surfaces::{self, Of, Surface, SurfaceRef};
-use openecraft_core::panel::{types, Enclosure, EnclosureExt};
+use openecraft_core::panel::surfaces::{self, Misfit, Of, Surface, SurfaceRef};
+use openecraft_core::panel::{enclosure_part, types, Enclosure, EnclosureExt};
+use openecraft_core::parts::{self, PartsDb};
 use openecraft_i18n::tr_fmt;
 use serde_json::{json, Value};
 
@@ -39,6 +40,10 @@ pub(super) fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     Ok(chosen.flat_map(|(_, e)| surfaces::surfaces(prj, e).into_iter().filter(shown).map(|s| surface_json(e, &s)).collect::<Vec<_>>()).collect())
 }
 
+fn misfits_json(list: &[Misfit]) -> Value {
+    list.iter().map(|m| json!({ "items": m.items, "reason": m.reason })).collect()
+}
+
 pub(super) fn exchange(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
@@ -49,7 +54,28 @@ pub(super) fn exchange(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Ok(json!({
                 "moved": done.moved,
                 "copper_bars_moved": done.bars.len(),
-                "misfits": done.misfits.iter().map(|m| json!({ "items": m.items, "reason": m.reason })).collect::<Vec<_>>(),
+                "misfits": misfits_json(&done.misfits),
+            }))
+        })
+    })
+}
+
+pub(super) fn exchange_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let number = a.req("part").trim();
+        if !prj.parts.iter().any(|p| p.number == number) {
+            parts::ensure_in_project(prj, &PartsDb::new(parts::bundled::default_parts()), number);
+        }
+        super::moving(prj, ei, |prj| {
+            let before = enclosure_part::exchange(prj, ei, number)?;
+            let e = &prj.layout.enclosures[ei];
+            Ok(json!({
+                "enclosure": e.name,
+                "part": e.part,
+                "part_before": before.part,
+                "size": [e.width, e.height, e.depth],
+                "misfits": misfits_json(&enclosure_part::misfits(prj, ei, &before)),
             }))
         })
     })

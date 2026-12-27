@@ -1417,6 +1417,20 @@ zu nah an den Nachbarn oder ein Zubehör, dessen Artikel nicht für diese Fläch
 ist. Ein Klick wählt die Elemente aus, und was in Ordnung gebracht wurde, verschwindet
 aus der Liste. Befehl: `exchange_mounting_surfaces`.
 
+## Artikel eines Gehäuses tauschen
+
+*Tauschen…* neben dem Artikel in den Eigenschaften eines Gehäuses öffnet die Suche der
+Gehäuseartikel. Der gewählte Artikel gibt dem Gehäuse seine Größe, sein System und seine
+Montageplatte sowie Sockel, Türanschlag und Türflügel, wo er sie angibt. Alles im Gehäuse
+bleibt: Jedes Element behält seinen Abstand von der linken oberen Ecke seiner Fläche oder
+von den Kanten, an denen es verankert ist. Das ist ein Rückgängig-Schritt, und das
+Betriebsmittel des Gehäuses bekommt den neuen Artikel ebenfalls.
+
+Was nicht mehr passt, wird mit dem Grund aufgeführt, auch eine Montageebene, die
+hinausragt, und ein Zubehör, das für den bisherigen Artikel gemacht ist, aber nicht für
+diesen. Was schon vor dem Tausch nicht passte, wird dort nicht wiederholt. Ein Artikel
+ohne Breite, Höhe und Tiefe wird abgelehnt. Befehl: `exchange_enclosure_part`.
+
 ## Innere Unterteilung (IEC 61439-2)
 
 Die Trennwände und Abdeckungen eines Schaltschranks unterteilen sein Inneres in

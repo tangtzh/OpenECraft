@@ -2590,6 +2590,7 @@ impl PanelUi {
         };
         let e = &mut prj.layout.enclosures[ei];
         let size_before = (e.width, e.height, e.depth);
+        let mut exchange_part = false;
         ui.label(RichText::new(tr("Enclosure")).strong());
         egui::Grid::new("penc").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("Location"));
@@ -2632,7 +2633,11 @@ impl PanelUi {
                 ui.end_row();
             }
             ui.label(tr("Part"));
-            ui.label(RichText::new(if e.part.is_empty() { "–" } else { &e.part }).monospace());
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(if e.part.is_empty() { "–" } else { &e.part }).monospace());
+                let hint = tr("Another part with its size, door and mounting plate; everything in the enclosure stays at its place, and what does not fit any more is listed");
+                exchange_part = !e.is_assembly() && ui.button(tr("Exchange…")).on_hover_text(hint).clicked();
+            });
             ui.end_row();
             ui.label(tr("Width × height"));
             let old_width = e.width;
@@ -2725,9 +2730,13 @@ impl PanelUi {
                 }
             });
         });
+        if exchange_part {
+            self.exchange_part_dialog(prj, ei);
+        }
         self.legend_section(ui, prj, ei);
         self.planes_section(ui, prj, ei);
         self.surfaces_section(ui, prj, ei);
+        self.misfits_list(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         self.rules_section(ui, prj, an, ei);

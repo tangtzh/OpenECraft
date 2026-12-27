@@ -9,10 +9,13 @@ fn cabinet() -> Project {
     prj
 }
 
-/// The texts of the section with their places, after `events`.
+/// The texts of the section and of the list under it with their places, after `events`.
 fn texts(ctx: &egui::Context, ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>) -> Vec<(String, egui::Pos2)> {
     let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(500.0, 600.0))), events, ..Default::default() };
-    let mut out = ctx.run_ui(input, |x| ui.surfaces_section(x, prj, 0));
+    let mut out = ctx.run_ui(input, |x| {
+        ui.surfaces_section(x, prj, 0);
+        ui.misfits_list(x, prj, 0);
+    });
     out.textures_delta.clear();
     out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.pos + egui::vec2(4.0, 4.0))) } else { None }).collect()
 }

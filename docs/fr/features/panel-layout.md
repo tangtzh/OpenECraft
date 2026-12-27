@@ -1448,6 +1448,20 @@ près des voisins, ou un accessoire dont l'article n'est pas prévu pour cette s
 clic sélectionne les éléments, et ce qui a été corrigé quitte la liste. Commande :
 `exchange_mounting_surfaces`.
 
+## Échanger l'article d'une enveloppe
+
+*Échanger…* à côté de l'article dans les propriétés d'une enveloppe ouvre la recherche des
+articles d'enveloppe. L'article choisi donne à l'enveloppe sa taille, son système et sa
+platine de montage, ainsi que son socle, sa charnière et ses vantaux là où il les indique.
+Tout ce qui est dans l'enveloppe reste : chaque élément garde sa distance au coin
+supérieur gauche de sa surface, ou aux bords auxquels il est ancré. C'est une seule étape
+d'annulation, et l'appareil de l'enveloppe reçoit aussi le nouvel article.
+
+Ce qui ne convient plus est énuméré avec la raison, y compris un plan de montage qui
+dépasse et un accessoire prévu pour l'article précédent mais pas pour celui-ci. Ce qui ne
+convenait déjà pas avant l'échange n'y est pas répété. Un article sans largeur, hauteur et
+profondeur est refusé. Commande : `exchange_enclosure_part`.
+
 ## Séparation interne (IEC 61439-2)
 
 Les séparations et les barrières d'une armoire divisent son intérieur en
