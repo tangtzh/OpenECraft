@@ -152,6 +152,7 @@ Add filter	Lägg till filter
 Add folder…	Lägg till mapp…
 Add furniture	Lägg till möbel
 Add group	Lägg till grupp
+Add heading	Lägg till rubrik
 Add missing parts of the example catalog	Lägg till saknade artiklar från exempelkatalogen
 Add observer	Lägg till observatör
 Add pane	Lägg till panel
@@ -419,6 +420,7 @@ Calling {}…	Anropar {}…
 Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Card	Kort
 Cards without station: {}	Kort utan station: {}
+Carry the sums over to the next page	Överför summorna till nästa sida
 Cell temperatures of the strings	Celltemperaturer för strängarna
 Centre	Mitten
 Centre on horizontal axis	Centrera på den horisontella axeln
@@ -1030,6 +1032,7 @@ Every command of the editor and of the plugins by name	Alla kommandon i redigera
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every library item that can be judged is used.	Alla biblioteksobjekt som kan bedömas används.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Varje nytt värde i kolumnen står i en rubrik ovanför sina rader, första kolumnen ytterst; raderna sorteras efter dem
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
@@ -1257,6 +1260,7 @@ Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg 
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
 Header row	Rubrikrad
+Headings	Rubriker
 Heat map	Värmekarta
 Heated to {} % of what trips it	Uppvärmd till {} % av utlösningsgränsen
 Heating elements, heating circuit manifolds and control boxes	Värmeelement, golvvärmefördelare och reglerboxar
@@ -2941,6 +2945,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Delprojektet s
 Subproject {} inserted: {} pages replaced by {}	Delprojekt {} infogat: {} sidor ersatta av {}
 Subprojects	Delprojekt
 Subsystem {}	Delsystem {}
+Subtotals	Delsummor
 Suggested texts	Föreslagna texter
 Sum of the prices	Summa av priserna
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
@@ -3266,6 +3271,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statusfältet räknar koordinaterna i rutnätssteg i stället för mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen eller tangentbordsmarkören: rutnätets storlek eller ett eget steg
+The sums of the total row below the rows of every heading	Summaraden för raderna under varje rubrik
+The sums so far below the last row of a page that continues and above the first row of the next one	Summorna hittills under sista raden på en sida som fortsätter och ovanför första raden på nästa
 The sun does not rise or set on this day	Solen går varken upp eller ner den här dagen
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen syns från en sittplats

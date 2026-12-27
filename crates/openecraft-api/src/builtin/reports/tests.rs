@@ -881,3 +881,18 @@ fn detaching_the_pages_of_a_frozen_block_is_one_step() {
     assert!(pages_of(&free, "List").is_empty());
     assert_eq!(free.pages.len(), frozen.pages.len());
 }
+
+#[test]
+fn the_standard_form_of_a_report_is_set_and_reset_in_typed_steps() {
+    let (p, prj) = setup();
+    let kind = openecraft_core::model::ReportId::from(openecraft_core::model::ReportKind::DeviceList);
+    let form = json!({ "title": "Devices", "headings": [device_list_headers(&prj)[1]] });
+    let set = step(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": form }), true, &[]);
+    assert_eq!((set.forms.reports[&kind].title.as_str(), set.forms.reports[&kind].headings.len()), ("Devices", 1));
+    let reset = step(&p, &set, "set_report_form", json!({ "kind": "device_list" }), true, &[]);
+    assert!(!reset.forms.reports.contains_key(&kind));
+    let command = p.command("set_report_form").unwrap();
+    let mut copy = prj.clone();
+    assert!(p.run(command, &mut copy, json!({ "kind": "rockets" }).as_object().unwrap()).is_err());
+    assert!(p.run(command, &mut copy, json!({ "kind": "device_list", "form": { "headings": 3 } }).as_object().unwrap()).is_err());
+}

@@ -152,6 +152,7 @@ Add filter	Добавить фильтр
 Add folder…	Добавить папку…
 Add furniture	Добавить мебель
 Add group	Добавить группу
+Add heading	Добавить заголовок
 Add missing parts of the example catalog	Добавить недостающие изделия из примера каталога
 Add observer	Добавить наблюдателя
 Add pane	Добавить панель
@@ -419,6 +420,7 @@ Calling {}…	Вызов {}…
 Cancel / select tool / clear selection	Отмена / выбрать инструмент / снять выделение
 Card	Плата
 Cards without station: {}	Платы без станции: {}
+Carry the sums over to the next page	Переносить суммы на следующую страницу
 Cell temperatures of the strings	Температуры элементов цепочек
 Centre	По центру
 Centre on horizontal axis	Центрировать на горизонтальной оси
@@ -1029,6 +1031,7 @@ Every command of the editor and of the plugins by name	Любая команда
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every library item that can be judged is used.	Все элементы библиотеки, которые можно оценить, используются.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Каждое новое значение столбца стоит в заголовке над своими строками, первый столбец внешний; строки сортируются по ним
 Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Каждый запуск начинается без проекта: последние проекты, демонстрационный проект и примеры и учебник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
@@ -1256,6 +1259,7 @@ Harness {} has blanks around its tag: remove them	Вокруг обозначе�
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
 Header row	Строка заголовка
+Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
 Heating elements, heating circuit manifolds and control boxes	Нагревательные элементы, распределители отопления и регулирующие коробки
@@ -2940,6 +2944,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Подпрое
 Subproject {} inserted: {} pages replaced by {}	Подпроект {0} вставлен: листы ({1}) заменены на {2}
 Subprojects	Подпроекты
 Subsystem {}	Подсистема {}
+Subtotals	Промежуточные суммы
 Suggested texts	Предлагаемые тексты
 Sum of the prices	Сумма цен
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
@@ -3265,6 +3270,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
 The status bar counts the coordinates in steps of the grid instead of mm	Строка состояния считает координаты в шагах сетки вместо мм
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Шаг клавиш со стрелками, перемещающих выделение или клавиатурный курсор: шаг сетки или собственный шаг
+The sums of the total row below the rows of every heading	Суммы итоговой строки под строками каждого заголовка
+The sums so far below the last row of a page that continues and above the first row of the next one	Суммы к этому месту под последней строкой страницы с продолжением и над первой строкой следующей
 The sun does not rise or set on this day	Солнце в этот день не восходит и не заходит
 The sun is below the horizon	Солнце ниже горизонта
 The sun is seen from a seat	Солнце видно с места

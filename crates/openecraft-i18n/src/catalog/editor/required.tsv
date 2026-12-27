@@ -249,6 +249,7 @@ Add filter	Filter hinzufügen	Ajouter un filtre	Añadir filtro
 Add folder…	Ordner hinzufügen…	Ajouter un dossier…	Añadir carpeta…
 Add furniture	Möbel hinzufügen	Ajouter du mobilier	Añadir mobiliario
 Add group	Gruppe hinzufügen	Ajouter un groupe	Añadir grupo
+Add heading	Überschrift hinzufügen	Ajouter un titre	Añadir encabezado
 Add input	Eingabe hinzufügen	Ajouter une entrée	Añadir entrada
 Add letter	Buchstaben hinzufügen	Ajouter une lettre	Añadir letra
 Add line	Zeile hinzufügen	Ajouter une ligne	Añadir línea
@@ -635,6 +636,7 @@ Cancelling	Wird abgebrochen	Annulation en cours	Cancelando
 Cannot keep the backup {}: {}	Die Sicherung {} kann nicht angelegt werden: {}	Impossible de conserver la sauvegarde {} : {}	No se puede conservar la copia de seguridad {}: {}
 Card	Karte	Carte	Tarjeta
 Cards without station: {}	Karten ohne Station: {}	Cartes sans station : {}	Tarjetas sin estación: {}
+Carry the sums over to the next page	Summen auf die nächste Seite übertragen	Reporter les sommes sur la page suivante	Llevar las sumas a la página siguiente
 Case	Fall	Cas	Caso
 Cavity plug	Blindstopfen	Bouchon d'alvéole	Tapón de cavidad
 Ceiling lights, downlights and wall lights	Deckenleuchten, Einbaustrahler und Wandleuchten	Plafonniers, spots encastrés et appliques	Luminarias de techo, downlights y apliques
@@ -1570,6 +1572,7 @@ Every group on pages of its own	Jede Gruppe auf eigenen Seiten	Chaque groupe sur
 Every hit whose text can be replaced	Jeder Treffer, dessen Text ersetzt werden kann	Chaque résultat dont le texte peut être remplacé	Cada resultado cuyo texto se puede reemplazar
 Every item of the scope that meets the conditions must meet the requirement.	Jedes Element des Bereichs, das die Bedingungen erfüllt, muss die Anforderung erfüllen.	Chaque élément de la portée qui remplit les conditions doit remplir l'exigence.	Cada elemento del ámbito que cumple las condiciones debe cumplir el requisito.
 Every library item that can be judged is used.	Jedes Bibliothekselement, das sich beurteilen lässt, wird verwendet.	Chaque élément de bibliothèque qui peut être jugé est utilisé.	Todos los elementos de biblioteca que se pueden juzgar se usan.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Jeder neue Wert der Spalte steht in einer Überschrift über seinen Zeilen, die erste Spalte ganz außen; die Zeilen werden danach sortiert	Chaque nouvelle valeur de la colonne figure dans un titre au-dessus de ses lignes, la première colonne à l'extérieur ; les lignes sont triées d'après elles	Cada valor nuevo de la columna figura en un encabezado sobre sus filas, la primera columna como la exterior; las filas se ordenan por ellas
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Jeder Artikel des Projekts mit Menge und Betriebsmitteln, nach Hersteller, Produktgruppe oder Struktur: Mengen ändern, Artikel ersetzen	Chaque article du projet avec sa quantité et ses appareils, par fabricant, groupe de produits ou structure : changer les quantités, remplacer les articles	Cada artículo del proyecto con su cantidad y sus dispositivos, por fabricante, grupo de productos o estructura: cambiar cantidades, reemplazar artículos
 Every project without a value of its own takes this one	Jedes Projekt ohne eigenen Wert übernimmt diesen	Chaque projet sans valeur propre prend celle-ci	Cada proyecto sin valor propio toma este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jeder Start beginnt ohne Projekt: zuletzt verwendete Projekte, die Demo- und die Beispielprojekte und das Tutorial	Chaque démarrage commence sans projet : projets récents, le projet de démonstration et les exemples, et le tutoriel	Cada inicio comienza sin proyecto: proyectos recientes, el proyecto de demostración y los de ejemplo, y el tutorial
@@ -1908,6 +1911,7 @@ Hash	Hash	Hash	Hash
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header	Überschrift	En-tête	Encabezado
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
+Headings	Überschriften	Titres	Encabezados
 Heat map	Wärmebild	Carte thermique	Mapa térmico
 Heated to {} % of what trips it	Zu {} % bis zur Auslösung erwärmt	Échauffé à {} % du déclenchement	Calentado al {} % del disparo
 Heating elements, heating circuit manifolds and control boxes	Heizelemente, Heizkreisverteiler und Regelboxen	Éléments chauffants, collecteurs de chauffage et boîtiers de régulation	Elementos calefactores, colectores de calefacción y cajas de regulación
@@ -4297,6 +4301,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Teilprojekt al
 Subproject {} inserted: {} pages replaced by {}	Teilprojekt {} eingefügt: {} Seiten durch {} ersetzt	Sous-projet {} inséré : {} pages remplacées par {}	Subproyecto {} insertado: {} páginas sustituidas por {}
 Subprojects	Teilprojekte	Sous-projets	Subproyectos
 Subsystem {}	Teilsystem {}	Sous-système {}	Subsistema {}
+Subtotals	Zwischensummen	Sous-totaux	Subtotales
 Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
 Suggestions ({})	Vorschläge ({})	Propositions ({})	Propuestas ({})
 Sum of the prices	Summe der Preise	Somme des prix	Suma de los precios
@@ -4862,6 +4867,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Die Zustände der Betriebsmittel und die Werte an den Messpunkten über die Zeit der Simulation	Les états des appareils et les valeurs aux points de mesure au cours du temps de la simulation	Los estados de los dispositivos y los valores en los puntos de medida a lo largo del tiempo de la simulación
 The status bar counts the coordinates in steps of the grid instead of mm	Die Statusleiste zählt die Koordinaten in Rasterschritten statt in mm	La barre d'état compte les coordonnées en pas de grille au lieu de mm	La barra de estado cuenta las coordenadas en pasos de rejilla en lugar de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Der Schritt der Pfeiltasten, die die Auswahl oder den Tastaturcursor verschieben: die Rastergröße oder ein eigener	Le pas des touches fléchées qui déplacent la sélection ou le curseur clavier : la taille de la grille ou un pas propre	El paso de las teclas de flecha que mueven la selección o el cursor de teclado: el tamaño de la rejilla o un paso propio
+The sums of the total row below the rows of every heading	Die Summen der Summenzeile unter den Zeilen jeder Überschrift	Les sommes de la ligne de total sous les lignes de chaque titre	Las sumas de la fila de total debajo de las filas de cada encabezado
+The sums so far below the last row of a page that continues and above the first row of the next one	Die bisherigen Summen unter der letzten Zeile einer Seite, die weitergeht, und über der ersten Zeile der nächsten	Les sommes jusque-là sous la dernière ligne d'une page qui continue et au-dessus de la première ligne de la suivante	Las sumas hasta ahí debajo de la última fila de una página que continúa y encima de la primera fila de la siguiente
 The sun does not rise or set on this day	Die Sonne geht an diesem Tag nicht auf oder unter	Le soleil ne se lève ni ne se couche ce jour-là	El sol no sale ni se pone este día
 The sun is below the horizon	Die Sonne steht unter dem Horizont	Le soleil est sous l'horizon	El sol está bajo el horizonte
 The sun is seen from a seat	Von einem Sitzplatz aus ist die Sonne zu sehen	Le soleil est vu depuis une place	El sol se ve desde un puesto
