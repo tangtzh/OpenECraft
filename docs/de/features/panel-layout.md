@@ -68,6 +68,13 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   platziert (Schütz + Hilfsschalterblock addieren sich in der Tiefe, Klemmenleisten
   sind so lang wie ihre Klemmen und Reserven) und rasten auf Schienen ein; drehen,
   löschen.
+- Mehrere Geräte auf einmal: Strg+Klick oder Umschalt+Klick wählt sie in der Liste, *…
+  Geräte in einer Reihe platzieren* nimmt alle, die sie zeigt (der Filter grenzt sie ein).
+  Ein Klick setzt das erste ab und jedes weitere neben das vorige: in der Richtung und mit
+  dem *Abstand*, die über der Ansicht eingestellt sind (`R` dreht die Richtung), auf der
+  Schiene, auf der das erste liegt, oder auf der Fläche, an schon platzierten Geräten
+  vorbei. Was auf Schiene oder Fläche keinen Platz findet, bleibt für den nächsten Klick.
+  Befehl: `place_devices_in_row`.
 - Ausschneiden, Kopieren und Einfügen in der Frontansicht: Rechtsklick auf ein Element
   für *Ausschneiden*, *Kopieren*, *Einfügen*, *Eigenschaften* und *Entfernen*
   (Betriebsmittel kommen zurück zu den zu platzierenden Betriebsmitteln), oder

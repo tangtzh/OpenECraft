@@ -835,6 +835,8 @@ Devices in the box: {}	Přístroje v rámečku: {}
 Devices of a channel	Přístroje kanálu
 Devices of {}	Zařízení {}
 Devices placed on the page get its structure; their tags are shown without it.	Přístroje umístěné na stránce převezmou její strukturu; jejich označení se zobrazují bez ní.
+Devices placed: {}	Umístěné přístroje: {}
+Devices placed: {}, no room here for {}	Umístěné přístroje: {}, není zde místo pro {}
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
@@ -2200,6 +2202,7 @@ Place in the site plan	Umístit v situačním plánu
 Place text	Umístit text
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
+Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed	Umístěno
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
@@ -2217,8 +2220,10 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	Z
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Umístí najednou všechny přístroje v seznamu, každý vedle předchozího. Ctrl+klik nebo Shift+klik v seznamu vybere některé z nich.
 Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
+Placing {} devices in a row	Umísťování {} přístrojů v řadě
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Plánovat přístroje v jednopólovém schématu, generovat schéma zapojení a udržovat obě synchronizovaná
 Plant layout	Dispozice zařízení
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Dispozice zařízení, síť tras, plánování polních kabelů, ochranné pospojování a kabelové příslušenství

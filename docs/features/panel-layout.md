@@ -60,6 +60,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and at the *Distance*
+  set above the view (`R` turns the direction), on the rail the first one lies on or on the
+  face, past devices already there. Those that find no room on the rail or face stay to be
+  placed with the next click. Command: `place_devices_in_row`.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes of its part. `A` takes the next

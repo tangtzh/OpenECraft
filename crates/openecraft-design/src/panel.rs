@@ -54,6 +54,7 @@ pub mod separation;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
 pub mod system;
 pub mod thermal;

@@ -68,6 +68,12 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et à la *Distance*
+  réglées au-dessus de la vue (`R` tourne la direction), sur le rail où se trouve le premier
+  ou sur la face, au-delà des appareils déjà là. Ceux qui ne trouvent pas de place sur le
+  rail ou la face restent à placer au clic suivant. Commande : `place_devices_in_row`.
 - Couper, copier et coller dans la vue de face : cliquez du bouton droit sur un élément
   pour *Couper*, *Copier*, *Coller*, *Propriétés* et *Retirer* (les appareils
   retournent dans les appareils à placer), ou `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Les

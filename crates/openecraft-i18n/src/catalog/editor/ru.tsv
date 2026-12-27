@@ -834,6 +834,8 @@ Devices in the box: {}	Устройства в рамке: {}
 Devices of a channel	Устройства канала
 Devices of {}	Устройства {}
 Devices placed on the page get its structure; their tags are shown without it.	Устройства, размещённые на листе, получают его структуру; их обозначения показываются без неё.
+Devices placed: {}	Размещено устройств: {}
+Devices placed: {}, no room here for {}	Размещено устройств: {}, здесь нет места для {}
 Devices to place	Устройства для размещения
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Устройства, главная функция которых находится в рамке, получают заданные здесь идентификаторы; пустые аспекты наследуются от листа или охватывающей рамки.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Устройства, соединения и клеммы: фильтр, заполнение, поиск и замена, CSV
@@ -2199,6 +2201,7 @@ Place in the site plan	Разместить на генплане
 Place text	Разместить текст
 Place the georeferenced point everything is measured from	Разместить геопривязанную точку, от которой всё измеряется
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Разместить геопривязанную точку установки на генплане; её координаты вводятся на панели Здания, каждая точка измеряется от неё
+Place {} devices in a row	Разместить {} устройств в ряд
 Placed	Размещено
 Placed by hand	Размещено вручную
 Placed by hand; choosing a side places them anew.	Размещены вручную; выбор стороны размещает их заново.
@@ -2216,8 +2219,10 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	�
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Размещает сразу все устройства списка, каждое рядом с предыдущим. Ctrl+щелчок или Shift+щелчок в списке выбирает некоторые из них.
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
+Placing {} devices in a row	Размещение {} устройств в ряд
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планирование устройств на однолинейной схеме, создание схемы и их синхронизация
 Plant layout	План установки
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	План установки, сеть трасс, планирование полевых кабелей, уравнивание потенциалов и кабельные принадлежности

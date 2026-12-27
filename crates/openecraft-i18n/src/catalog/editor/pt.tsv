@@ -835,6 +835,8 @@ Devices in the box: {}	Dispositivos na caixa: {}
 Devices of a channel	Dispositivos de um canal
 Devices of {}	Dispositivos de {}
 Devices placed on the page get its structure; their tags are shown without it.	Os dispositivos posicionados na página recebem sua estrutura; seus identificadores são exibidos sem ela.
+Devices placed: {}	Aparelhos posicionados: {}
+Devices placed: {}, no room here for {}	Aparelhos posicionados: {}, sem espaço aqui para {}
 Devices to place	Dispositivos a posicionar
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Os dispositivos cuja função principal está na caixa recebem os identificadores definidos aqui; aspectos vazios são herdados da página ou de uma caixa envolvente.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispositivos, conexões e bornes: filtrar, preencher, localizar e substituir, CSV
@@ -2200,6 +2202,7 @@ Place in the site plan	Colocar na planta de situação
 Place text	Posicionar texto
 Place the georeferenced point everything is measured from	Colocar o ponto georreferenciado a partir do qual tudo é medido
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Colocar o ponto georreferenciado da instalação na planta de situação; suas coordenadas vão para o painel Edifícios e cada ponto é medido a partir dele
+Place {} devices in a row	Posicionar {} aparelhos em fila
 Placed	Posicionado
 Placed by hand	Posicionado manualmente
 Placed by hand; choosing a side places them anew.	Posicionados manualmente; escolher um lado os posiciona de novo.
@@ -2217,8 +2220,10 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	E
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiciona de uma vez todos os aparelhos da lista, cada um ao lado do anterior. Ctrl+clique ou Shift+clique na lista escolhe alguns deles.
 Placing symbols	Posicionar símbolos
 Placing {}	Posicionando {}
+Placing {} devices in a row	Posicionando {} aparelhos em fila
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planeje dispositivos no diagrama unifilar, gere o esquema elétrico e mantenha ambos sincronizados
 Plant layout	Layout da planta
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Layout da planta, rede de rotas, planejamento de cabos de campo, equipotencialização e acessórios de cabo

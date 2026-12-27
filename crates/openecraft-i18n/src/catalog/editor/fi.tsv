@@ -1126,6 +1126,8 @@ Devices of a channel	Kanavan laitteet
 Devices of {}	Laitteet: {}
 Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part).	Seinällä olevat laitteet sijaitsevat asennuskiskolla; seinäasennukseen merkityt osat asennetaan suoraan seinälle (Asennustila › Lisää › Seinäasenteinen osa).
 Devices placed on the page get its structure; their tags are shown without it.	Sivulle sijoitetut laitteet saavat sen rakenteen; niiden tunnukset näytetään ilman sitä.
+Devices placed: {}	Sijoitettuja laitteita: {}
+Devices placed: {}, no room here for {}	Sijoitettuja laitteita: {}, tässä ei ole tilaa: {}
 Devices to place	Sijoitettavat laitteet
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Laitteet, joiden päätoiminto on laatikossa, saavat tässä asetetut tunnukset; tyhjät aspektit peritään sivulta tai ympäröivästä laatikosta.
 Devices whose main function lies in the region take the identifiers set here; empty aspects are inherited from the page or an enclosing region or box.	Laitteet, joiden päätoiminto on alueella, saavat tässä asetetut tunnisteet; tyhjät osat peritään sivulta tai ympäröivältä alueelta tai laatikolta.
@@ -2832,6 +2834,7 @@ Place text	Sijoita teksti
 Place the georeferenced point everything is measured from	Sijoita georeferoitu piste, josta kaikki mitataan
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Sijoita laitoksen georeferoitu piste asemapiirrokseen; sen koordinaatit annetaan Rakennukset-paneelissa, ja jokainen piste mitataan siitä
 Place the part	Sijoita osa
+Place {} devices in a row	Sijoita {} laitetta riviin
 Placed	Sijoitettu
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
@@ -2849,9 +2852,11 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	P
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Sijoittaa kaikki luettelon laitteet kerralla, kunkin edellisen viereen. Ctrl+napsautus tai Vaihto+napsautus luettelossa valitsee osan niistä.
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
 Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
+Placing {} devices in a row	Sijoitetaan {} laitetta riviin
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Suunnittele laitteet yksinapaisessa kaaviossa, luo piirikaavio ja pidä molemmat synkronoituina
 Planning object	Suunnitteluobjekti
 Plant layout	Laitoksen sijoituskuva

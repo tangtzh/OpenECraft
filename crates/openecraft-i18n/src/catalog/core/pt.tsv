@@ -591,6 +591,7 @@ Door leaf {} (front view)	Folha da porta {} (vista frontal)
 Double socket outlet with PE	Tomada dupla com PE
 Downstream	A jusante
 Downward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para baixo
+Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
 Drill	Broca
@@ -2473,6 +2474,8 @@ Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energizaçã
 Title block {} comes from standard {}, further down the list than {}	O selo {} vem da norma {}, mais abaixo na lista que {}
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
+To the left	Para a esquerda
+To the right	Para a direita
 Tonne	Tonelada
 Total length (m)	Comprimento total (m)
 Total length (mm)	Comprimento total (mm)
@@ -2562,6 +2565,7 @@ Unknown variable {}	Variável desconhecida {}
 Unused connection points	Pontos de conexão não utilizados
 Upper limit of the setting range	Limite superior da faixa de ajuste
 Upstream	A montante
+Upwards	Para cima
 User defined	Definido pelo usuário
 User symbols	Símbolos do usuário
 Utilisation (%)	Utilização (%)

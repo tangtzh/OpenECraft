@@ -115,6 +115,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run:place_cabinet_device,
     },
     CtxSpec {
+        name: "place_devices_in_row",
+        help: tr_const!("Places several devices of the schematic in one go, each beside the one before it, on the rail the first one lies on or on the face; places taken by other devices are passed over, devices that find no room are listed (left)"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("tags", Kind::List, tr_const!("Device tags in their order")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("Left edge of the first device on the face in mm")),
+            optional("y", Kind::Num, tr_const!("Top edge of the first device on the face in mm")),
+            optional("direction", Kind::Str, tr_const!("right (default), left, down or up")),
+            optional("distance", Kind::Num, tr_const!("Free space between two devices in mm (0 by default)")),
+        ],
+        run: place_devices_in_row,
+    },
+    CtxSpec {
         name: "set_auto_glands",
         help: tr_const!("Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)"),
         params: &[param("on", Kind::Bool, tr_const!("Add cable glands for new cables"))],
@@ -1169,6 +1183,37 @@ fn place_panel_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             mounting_explicit:true,single_part:a.flag("single_part"),..Default::default()};
         prj.layout.enclosures[ei].items.push(item);
         Ok(item_json(prj,prj.layout.enclosures[ei].items.last().unwrap()))
+    })
+}
+
+fn place_devices_in_row(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::row::{place_row, RowDirection, RowOptions};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
+        if !prj.layout.enclosures[ei].faces().contains(&face) {
+            return Err(tr("Open assemblies support only the mounting face").into());
+        }
+        let mut tags: Vec<String> = Vec::new();
+        for tag in a.value("tags").and_then(Value::as_array).into_iter().flatten() {
+            let tag = tag.as_str().unwrap_or_default().trim();
+            let known = prj.devices.contains_key(tag) || prj.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.tag == tag));
+            if tag.is_empty() || !known {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}", tag)));
+            }
+            if !tags.iter().any(|t| t == tag) {
+                tags.push(tag.to_string());
+            }
+        }
+        let direction = match a.str("direction").filter(|d| !d.trim().is_empty()) {
+            Some(d) => RowDirection::from_key(d).ok_or_else(|| tr_fmt!("Unknown direction: {}", d))?,
+            None => RowDirection::default(),
+        };
+        let distance = num_in(a, "distance", 0.0, NO_MAX)?.unwrap_or(0.0);
+        let at = p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0));
+        let (ids, left) = place_row(prj, ei, &tags, at, face, RowOptions { direction, distance });
+        let e = &prj.layout.enclosures[ei];
+        Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>(), "left": left }))
     })
 }
 
