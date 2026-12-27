@@ -70,14 +70,14 @@ pub enum Move {
 }
 
 /// The members of a strip or plug in units that stay together, in order.
-struct Members {
+pub(crate) struct Members {
     /// Page, symbol and id of each member.
     all: Vec<(usize, usize, u64)>,
-    units: Vec<Vec<usize>>,
+    pub units: Vec<Vec<usize>>,
 }
 
 impl Members {
-    fn terminals(prj: &Project, list: &[strips::Terminal]) -> Members {
+    pub fn terminals(prj: &Project, list: &[strips::Terminal]) -> Members {
         let bases = strips::block_bases(prj, list);
         let units = (0..list.len()).filter(|&i| bases[i] == i).map(|b| (0..list.len()).filter(|&i| bases[i] == b).collect()).collect();
         Members { all: list.iter().map(|t| (t.page, t.sym, t.id)).collect(), units }

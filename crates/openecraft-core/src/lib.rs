@@ -10,6 +10,7 @@ pub use openecraft_base::{
 pub use openecraft_design::{beyond, bill, cable_numbering, cable_selection, cabledef, cablegen, climate, conductors, conndef, core_rules, device_boxes, dxf_header, electrical, electrofluid, fluid, harness, index, installation, interchange, knx, letter_codes, lighting, line, loads, macro_boxes, macro_class, macros, manufacturing, netlist, ops, panel, placement_ops, plc, plc_hw, plugs, potentials, production, protection, ratings, references, routing, routing3d, rules, section_cut, shortcircuit, shortest, sizing, strips, structure_boxes, structure_edit, symbol_inputs, tracking, wirenum};
 pub use openecraft_design::member_numbers;
 pub use openecraft_design::member_order;
+pub use openecraft_design::terminal_join;
 pub use openecraft_model::{allocation, block_format, changes, checks, devdesc, document, draw, engine, frame, functions, graphics, history, id_use, identity, item_schemes, maintenance, model, mounting, names, objectid, options, parts, placements, points, properties, property_gallery, props, representation, schema, sections, settings, settings_scheme, snap_lines, solidcraft, structure, subpages, symbols, symlib, text, text_sizes, translation, us, working_copy};
 
 pub mod archive;

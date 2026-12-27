@@ -43,6 +43,8 @@ pub struct EngineeringUi {
     pub strip: String,
     /// The marked terminals and the numbering of the strip.
     pub numbering: super::member_numbers_ui::NumberingUi,
+    /// Joined terminals take falling levels: the first one is on the top level.
+    pub falling: bool,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
     pub show_plc: bool,
@@ -745,6 +747,27 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 });
                 if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, commands) {
                     out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });
+                }
+                if !st.numbering.marked.is_empty() {
+                    ui.add_enabled_ui(commands, |ui| {
+                        ui.menu_button(tr("Levels"), |ui| {
+                            ui.checkbox(&mut st.falling, tr("First terminal on the top level"));
+                            let mut join = |ui: &mut egui::Ui, levels: Option<u8>, text: &str| {
+                                if ui.button(text).clicked() {
+                                    out.steps.push(Step::Join { strip: strip.clone(), ids: st.numbering.ids(), levels, falling: st.falling });
+                                    ui.close();
+                                }
+                            };
+                            join(ui, None, tr("Join the marked rows into one terminal"));
+                            for n in 2..=4 {
+                                join(ui, Some(n), &tr_fmt!("Join the marked rows in groups of {}", n));
+                            }
+                            if ui.button(tr("Split into single terminals")).clicked() {
+                                out.steps.push(Step::Split { strip: strip.clone(), ids: st.numbering.ids() });
+                                ui.close();
+                            }
+                        });
+                    });
                 }
                 ui.separator();
                 let mut auto = !data.manual_accessories;
