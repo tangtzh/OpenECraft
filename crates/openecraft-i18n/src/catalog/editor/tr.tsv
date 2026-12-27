@@ -1015,6 +1015,7 @@ Embeds the file in the project (replaces the current one)	Dosyayı projeye göme
 Emergency	Acil durum
 Emergency lighting	Acil aydınlatma
 Emergency unit	Acil durum ünitesi
+Empty: the title of the report	Boş: raporun başlığı
 Enclosure system	Pano sistemi
 Enclosure {} added	Pano {} eklendi
 Enclosure {} added in room {}	Pano {} {} odasına eklendi
@@ -1992,6 +1993,7 @@ Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
 Only informs	Yalnızca bilgi
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
+Only of this page	Yalnızca bu sayfadan
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
@@ -2245,6 +2247,7 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	Y
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
+Places the table of a report on the page; it follows the project	Bir raporun tablosunu sayfaya yerleştirir; projeyi izler
 Placing symbols	Sembolleri yerleştirme
 Placing {}	{} yerleştiriliyor
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Cihazları tek hat şemasında planlayın, şemayı oluşturun ve ikisini senkronize tutun
@@ -2513,6 +2516,7 @@ Report blocks updated: {} pages	Rapor blokları güncellendi: {} sayfa
 Report blocks…	Rapor blokları…
 Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
+Report table	Rapor tablosu
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
 Representation {} added to macro {}	{} gösterimi {} makrosuna eklendi
@@ -3061,6 +3065,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Bağlantıyı test et
 Test joints	Ölçü klemensleri
 Text contrast	Metin kontrastı
+Text height of the rows	Satırların metin yüksekliği
 Text of a line	Bir satırın metni
 Text of the heading or of the sums	Başlığın veya toplamların metni
 Text offset	Metin kaydırması

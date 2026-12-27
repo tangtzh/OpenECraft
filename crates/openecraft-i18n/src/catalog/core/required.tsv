@@ -3756,7 +3756,6 @@ Where {} wires that end on a reference continue: no reference of the other sheet
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welcher Verweis eine Leitung auf dem anderen Blatt fortsetzt: {} Paare von Verweisen wurden in ihrer Reihenfolge verbunden	Quel renvoi continue un fil sur l'autre feuille : {} paires de renvois ont été reliées dans leur ordre	Qué referencia continúa un cable en la otra hoja: {} pares de referencias se unieron en su orden
 While the motor turns one way, the button of the other way does nothing	Solange der Motor in eine Richtung dreht, bewirkt der Taster der anderen Richtung nichts	Tant que le moteur tourne dans un sens, le bouton de l'autre sens est sans effet	Mientras el motor gira en un sentido, el pulsador del otro sentido no hace nada
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wer die letzte Revision freigegeben hat (Prüfung); {rev.2.approved_by}: die davor	Qui a approuvé la dernière révision (revue) ; {rev.2.approved_by} : la précédente	Quién aprobó la última revisión (revisión); {rev.2.approved_by}: la anterior
-Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
 Window or door contact	Fenster- oder Türkontakt	Contact de fenêtre ou de porte	Contacto de ventana o puerta
@@ -4722,4 +4721,5 @@ yellow	gelb	jaune	amarillo
 ~ length assumed: no wire of the connector has a length	~ Länge angenommen: keine Ader des Steckers hat eine Länge	~ longueur supposée : aucun fil du connecteur n'a de longueur	~ longitud supuesta: ningún cable del conector tiene longitud
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
+… {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes

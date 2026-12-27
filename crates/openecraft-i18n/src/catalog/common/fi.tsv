@@ -630,6 +630,8 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Vain rivit, jotka sisältävät tämän tekstin tai joiden ominaisuus toteuttaa vertailun, kuten power > 2 kW
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Vain näitä malleja vastaavat ryhmät, esim. -X* (pilkuilla erotettuina); tyhjä: kaikki
+Only the rows that lead to an item of this page	Vain rivit, jotka johtavat tämän sivun kohteeseen
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
@@ -841,6 +843,7 @@ Role	Rooli
 Roof	Katto
 Room	Tila
 Room (location, e.g. +ROOM1); without: every room	Tila (sijainti, esim. +ROOM1); ilman: jokainen tila
+Room for so many rows; more of them are counted below the table	Tila näin monelle riville; loput lasketaan taulukon alla
 Rooms	Tilat
 Rotation	Kierto
 Round	Pyöreä
@@ -1104,6 +1107,7 @@ Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
+Width (mm)	Leveys (mm)
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
 Window	Ikkuna
 Wire	Johto

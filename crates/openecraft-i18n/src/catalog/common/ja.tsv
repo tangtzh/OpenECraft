@@ -554,6 +554,8 @@ Off	オフ
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	これらのパターンに一致するグループのみ、例: -X*（コンマ区切り）。空: すべて
+Only the rows that lead to an item of this page	このページの項目につながる行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
@@ -757,6 +759,7 @@ Role	ロール
 Roof	天板
 Room	部屋
 Room (location, e.g. +ROOM1); without: every room	部屋(ロケーション、例: +ROOM1)。省略時: すべての部屋
+Room for so many rows; more of them are counted below the table	この行数分の領域。残りは表の下に件数を表示
 Rooms	部屋
 Rotation	回転
 Round	円形
@@ -994,6 +997,7 @@ Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
 Why the message is accepted	メッセージを承認する理由
 Width	幅
+Width (mm)	幅 (mm)
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)

@@ -3373,6 +3373,10 @@ pub struct TextItem {
     /// have none of their own.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub path_function: bool,
+    /// A report table drawn live in place of the text, which is its title; `width` is that of the table (0:
+    /// [`report_blocks::PlacedReport::WIDTH`]) and `size` the text height of its rows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub table: Option<Box<report_blocks::PlacedReport>>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3399,6 +3403,7 @@ impl Default for TextItem {
             background: false,
             link: String::new(),
             path_function: false,
+            table: None,
             extra: Default::default(),
         }
     }

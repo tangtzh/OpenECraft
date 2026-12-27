@@ -364,6 +364,63 @@ pub fn valign_title(v: VAnchor) -> &'static str {
     }
 }
 
+/// Properties of a report table on the page: the report and its scheme, the rows it shows, title, width, text height
+/// and layer.
+pub fn placed_report_properties(ui: &mut egui::Ui, prj: &Project, t: &mut TextItem, names: &[String], reports: &[(openecraft_core::model::ReportId, String)]) {
+    ui.label(RichText::new(tr("Report table")).strong());
+    egui::Grid::new("rtprops").num_columns(2).show(ui, |ui| {
+        if let Some(table) = &mut t.table {
+            ui.label(tr("Report"));
+            let report = table.report;
+            let title = reports.iter().find(|(k, _)| *k == report).map_or_else(|| report.title(), |(_, title)| title.clone());
+            egui::ComboBox::from_id_salt("rtreport").selected_text(title).width(200.0).show_ui(ui, |ui| {
+                for (k, title) in reports {
+                    ui.selectable_value(&mut table.report, *k, title);
+                }
+            });
+            if table.report != report {
+                table.scheme.clear();
+            }
+            ui.end_row();
+            ui.label(tr("Scheme"));
+            let standard = tr("Standard form of the report");
+            let current = if table.scheme.is_empty() { standard.to_string() } else { table.scheme.clone() };
+            egui::ComboBox::from_id_salt("rtscheme").selected_text(current).width(200.0).show_ui(ui, |ui| {
+                ui.selectable_value(&mut table.scheme, String::new(), standard);
+                for s in forms::scheme_names(prj, table.report) {
+                    ui.selectable_value(&mut table.scheme, s.clone(), s);
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Groups"));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut table.groups, 150.0)).on_hover_text(tr("Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all"));
+            ui.end_row();
+            ui.label(tr("Rows"));
+            ui.add(egui::DragValue::new(&mut table.rows).range(1..=openecraft_core::report_blocks::PlacedReport::MAX_ROWS).clamp_existing_to_range(false)).on_hover_text(tr("Room for so many rows; more of them are counted below the table"));
+            ui.end_row();
+            ui.label("");
+            ui.checkbox(&mut table.this_page, tr("Only of this page")).on_hover_text(tr("Only the rows that lead to an item of this page"));
+            ui.end_row();
+        }
+        ui.label(tr("Title"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.text, 150.0)).on_hover_text(tr("Empty: the title of the report"));
+        ui.end_row();
+        ui.label(tr("Width (mm)"));
+        let mut width = if t.width > 0.0 { t.width } else { openecraft_core::report_blocks::PlacedReport::WIDTH };
+        if ui.add(egui::DragValue::new(&mut width).range(20.0..=1000.0).clamp_existing_to_range(false).speed(1.0)).changed() {
+            t.width = width;
+        }
+        ui.end_row();
+        ui.label(tr("Height (mm)"));
+        ui.add(egui::DragValue::new(&mut t.size).range(1.0..=10.0).clamp_existing_to_range(false).speed(0.1)).on_hover_text(tr("Text height of the rows"));
+        ui.end_row();
+        ui.label(tr("Layer"));
+        layer_combo(ui, "rtlayer", &mut t.layer, names);
+        ui.end_row();
+    });
+    ui.checkbox(&mut t.background, tr("Background")).on_hover_text(tr("Covers what is behind the text"));
+}
+
 /// Properties of a free text: content with placeholders, height, rotation,
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
@@ -1036,7 +1093,10 @@ impl PropertiesState<'_> {
         let pg = &self.session.prj.pages[pi];
         if let Some(before) = pg.texts.iter().find(|t| t.id == id).cloned() {
             let mut t = before.clone();
-            let chosen = text_properties(ui, &self.session.prj, &mut t, &names);
+            let chosen = if t.table.is_some() {
+                placed_report_properties(ui, &self.session.prj, &mut t, &names, &super::windows::report_list(self.session, ""));
+                None
+            } else { text_properties(ui, &self.session.prj, &mut t, &names) };
             self.text_object(pi, before, t, chosen);
             return true;
         }

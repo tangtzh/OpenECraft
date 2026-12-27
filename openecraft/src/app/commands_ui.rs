@@ -1402,6 +1402,19 @@ impl App {
                     }
                 }
             }
+            Cmd::ReportTable => {
+                ui.label(RichText::new(tr("Places the table of a report on the page; it follows the project")).weak());
+                egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
+                    for (report, title) in super::windows::report_list(&self.session, "") {
+                        if ui.button(title).clicked() {
+                            self.set_tool(Tool::Text);
+                            let table = openecraft_core::report_blocks::PlacedReport { report, ..Default::default() };
+                            self.editor.text_proto = Some(TextItem { size: 2.2, table: Some(Box::new(table)), ..Default::default() });
+                            ui.close();
+                        }
+                    }
+                });
+            }
             Cmd::Markup => {
                 let tool = self.editor.tool.clone();
                 for pen in [Pen::Red, Pen::Green] {

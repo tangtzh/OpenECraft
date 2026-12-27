@@ -1008,6 +1008,7 @@ Embeds the file in the project (replaces the current one)	Osadza plik w projekci
 Emergency	Praca awaryjna
 Emergency lighting	Oświetlenie awaryjne
 Emergency unit	Moduł awaryjny
+Empty: the title of the report	Puste: tytuł raportu
 Enclosure system	System obudów
 Enclosure {} added	Dodano obudowę {}
 Enclosure {} added in room {}	Dodano obudowę {} w pomieszczeniu {}
@@ -1984,6 +1985,7 @@ Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
 Only informs	Tylko informacyjna
 Only messages of the current page	Tylko komunikaty bieżącej strony
+Only of this page	Tylko z tej strony
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
@@ -2237,6 +2239,7 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	S
 Placement schemes	Schematy rozmieszczenia
 Placements: {} of {} checked	Umieszczenia: zaznaczono {} z {}
 Places	Miejsca
+Places the table of a report on the page; it follows the project	Umieszcza tabelę raportu na stronie; podąża za projektem
 Placing symbols	Umieszczanie symboli
 Placing {}	Umieszczanie {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planuj urządzenia na schemacie jednokreskowym, generuj schemat elektryczny i utrzymuj ich synchronizację
@@ -2504,6 +2507,7 @@ Report blocks updated: {} pages	Zaktualizowano bloki raportów: strony: {}
 Report blocks…	Bloki raportów…
 Report designer	Projektant raportów
 Report name (page heading)	Nazwa raportu (nagłówek strony)
+Report table	Tabela raportu
 Report with all harness wires	Raport ze wszystkimi przewodami wiązki
 Representation	Przedstawienie
 Representation {} added to macro {}	Dodano reprezentację {} do makra {}
@@ -3051,6 +3055,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
+Text height of the rows	Wysokość tekstu wierszy
 Text of a line	Tekst wiersza
 Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu

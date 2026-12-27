@@ -77,8 +77,9 @@ fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<
         PageKind::Report(kind) => Some(kind),
         _ => None,
     });
+    let placed = prj.pages.get(page).into_iter().flat_map(|p| &p.texts).filter_map(|t| Some(t.table.as_ref()?.report));
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(shown).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
+    following.chain(shown).chain(placed).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
 }
 
 /// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`

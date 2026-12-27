@@ -1007,6 +1007,7 @@ Embeds the file in the project (replaces the current one)	Встраивает �
 Emergency	Аварийное
 Emergency lighting	Аварийное освещение
 Emergency unit	Аварийный блок
+Empty: the title of the report	Пусто: заголовок отчёта
 Enclosure system	Система корпусов
 Enclosure {} added	Корпус {} добавлен
 Enclosure {} added in room {}	Корпус {} добавлен в помещение {}
@@ -1982,6 +1983,7 @@ Only devices on the current page	Только устройства на теку
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only informs	Только для сведения
 Only messages of the current page	Только сообщения текущего листа
+Only of this page	Только с этой страницы
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
@@ -2235,6 +2237,7 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	�
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
+Places the table of a report on the page; it follows the project	Размещает таблицу отчёта на странице; она следует за проектом
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планирование устройств на однолинейной схеме, создание схемы и их синхронизация
@@ -2502,6 +2505,7 @@ Report blocks updated: {} pages	Блоки отчётов обновлены: л
 Report blocks…	Блоки отчётов…
 Report designer	Конструктор отчётов
 Report name (page heading)	Имя отчёта (заголовок листа)
+Report table	Таблица отчёта
 Report with all harness wires	Отчёт со всеми проводами жгута
 Representation	Изображение
 Representation {} added to macro {}	Представление {} добавлено в макрос {}
@@ -3049,6 +3053,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Проверить подключение
 Test joints	Контрольные соединения
 Text contrast	Контраст текста
+Text height of the rows	Высота текста строк
 Text of a line	Текст строки
 Text of the heading or of the sums	Текст заголовка или сумм
 Text offset	Смещение текста

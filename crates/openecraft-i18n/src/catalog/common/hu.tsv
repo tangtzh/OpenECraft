@@ -562,6 +562,8 @@ Off	Ki
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Csak az ezekre a mintákra illeszkedő csoportok, pl. -X* (vesszővel elválasztva); üres: mind
+Only the rows that lead to an item of this page	Csak azok a sorok, amelyek ezen oldal egy elemére vezetnek
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
@@ -766,6 +768,7 @@ Role	Szerepkör
 Roof	Tető
 Room	Helyiség
 Room (location, e.g. +ROOM1); without: every room	Helyiség (hely, pl. +ROOM1); megadás nélkül: minden helyiség
+Room for so many rows; more of them are counted below the table	Ennyi sornak van hely; a többit a táblázat alatt számolja
 Rooms	Helyiségek
 Rotation	Elforgatás
 Round	Kerek
@@ -1008,6 +1011,7 @@ Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
+Width (mm)	Szélesség (mm)
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
 Window	Ablak
 Wire	Vezeték

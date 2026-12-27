@@ -1011,6 +1011,7 @@ Embeds the file in the project (replaces the current one)	Beágyazza a fájlt a 
 Emergency	Biztonsági üzem
 Emergency lighting	Biztonsági világítás
 Emergency unit	Biztonsági egység
+Empty: the title of the report	Üres: a kimutatás címe
 Enclosure system	Szekrényrendszer
 Enclosure {} added	{} szekrény hozzáadva
 Enclosure {} added in room {}	{} szekrény hozzáadva a(z) {} helyiségben
@@ -1988,6 +1989,7 @@ Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
 Only informs	Csak tájékoztató
 Only messages of the current page	Csak az aktuális oldal üzenetei
+Only of this page	Csak erről az oldalról
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
@@ -2241,6 +2243,7 @@ Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	H
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
+Places the table of a report on the page; it follows the project	Egy kimutatás táblázatát helyezi az oldalra; követi a projektet
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Készülékek tervezése az egyvonalas rajzon, a kapcsolási rajz generálása és a kettő szinkronban tartása
@@ -2508,6 +2511,7 @@ Report blocks updated: {} pages	Kimutatásblokkok frissítve: {} oldal
 Report blocks…	Kimutatásblokkok…
 Report designer	Kimutatástervező
 Report name (page heading)	A kimutatás neve (oldalcímsor)
+Report table	Kimutatástáblázat
 Report with all harness wires	Kimutatás a kábelköteg összes vezetékével
 Representation	Ábrázolás
 Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makróhoz
@@ -3055,6 +3059,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
+Text height of the rows	A sorok szövegmagassága
 Text of a line	Egy sor szövege
 Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása

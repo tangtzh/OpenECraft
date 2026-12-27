@@ -1342,6 +1342,7 @@ Embeds the file in the project (replaces the current one)	Upottaa tiedoston proj
 Emergency	Hätä
 Emergency lighting	Turvavalaistus
 Emergency unit	Turvayksikkö
+Empty: the title of the report	Tyhjä: raportin otsikko
 Enabled	Käytössä
 Enclosure system	Kotelojärjestelmä
 Enclosure {} added	Kotelo {} lisätty
@@ -2566,6 +2567,7 @@ Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only informs	Vain tiedoksi
 Only messages of the current page	Vain nykyisen sivun ilmoitukset
+Only of this page	Vain tältä sivulta
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
@@ -2869,6 +2871,7 @@ Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
+Places the table of a report on the page; it follows the project	Sijoittaa raportin taulukon sivulle; se seuraa projektia
 Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Suunnittele laitteet yksinapaisessa kaaviossa, luo piirikaavio ja pidä molemmat synkronoituina
@@ -3224,6 +3227,7 @@ Report blocks…	Raporttilohkot…
 Report designer	Raporttisuunnittelija
 Report name (page heading)	Raportin nimi (sivun otsikko)
 Report page	Raporttisivu
+Report table	Raporttitaulukko
 Report with all harness wires	Raportti kaikista johtosarjan johdoista
 Representation	Esitystapa
 Representation {} added to macro {}	Esitystapa {} lisätty makroon {}
@@ -3903,6 +3907,7 @@ Test joints	Mittausliitokset
 Test program	Testaa ohjelma
 Text box	Tekstikehys
 Text contrast	Tekstin kontrasti
+Text height of the rows	Rivien tekstin korkeus
 Text mode	Tekstitila
 Text mode works in the front view of an enclosure and in the floor plan of a room	Tekstitila toimii kotelon etunäkymässä ja tilan pohjapiirroksessa
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Tekstitila: napsauta symbolia tai johdinta kehystääksesi sen tekstit, napsauta tekstiä vetääksesi, kääntääksesi tai muotoillaksesi sitä · Ctrl+napsautus lisää · Tab käy tekstit läpi · Esc tai {} lopettaa tekstitilan

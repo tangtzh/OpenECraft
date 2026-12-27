@@ -1081,7 +1081,7 @@ fn mm(v: f64) -> String {
 }
 
 /// The position `x` / `y` as given (mm) on the paper of the page, snapped to the grid.
-fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
+pub(super) fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
     on_paper(prj, page, x, y).map(|q| q.snap(GRID))
 }
 
@@ -1097,7 +1097,7 @@ fn on_paper(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
 }
 
 /// A number parameter as sent (not rounded to `f32`).
-fn num(a: &Args, name: &str) -> Option<f64> {
+pub(super) fn num(a: &Args, name: &str) -> Option<f64> {
     a.value(name).and_then(Value::as_f64)
 }
 
