@@ -41,6 +41,7 @@ Advanced	Erweitert	Avancé	Avanzado
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle Wörter müssen vorkommen; AND, OR und NOT in Großbuchstaben, Texte in Anführungszeichen, * und ? als Platzhalter	Tous les mots doivent être trouvés ; AND, OR et NOT en majuscules, textes entre guillemets, * et ? comme jokers	Deben encontrarse todas las palabras; AND, OR y NOT en mayúsculas, textos entre comillas, * y ? como comodines
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
+An export profile needs a name	Ein Exportprofil braucht einen Namen	Un profil d'exportation a besoin d'un nom	Un perfil de exportación necesita un nombre
 Angle	Winkel	Angle	Ángulo
 Applies to	Gilt für	S'applique à	Se aplica a
 Apply	Übernehmen	Appliquer	Aplicar
@@ -650,6 +651,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Ein	Activé	Activado
 Only cables with a question mark in their tag get a number	Nur Kabel mit einem Fragezeichen im Kennzeichen erhalten eine Nummer	Seuls les câbles dont le repère contient un point d'interrogation reçoivent un numéro	Solo reciben número los cables con un signo de interrogación en su identificador
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
+Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Nur Zeilen mit diesem Text oder Zeilen, deren Eigenschaft einen Vergleich wie power > 2 kW erfüllt	Seulement les lignes contenant ce texte ou dont la propriété satisfait une comparaison comme power > 2 kW	Solo filas que contienen este texto o cuya propiedad cumple una comparación como power > 2 kW
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Open the dialogs again that were open at exit in the reopened project	Im wieder geöffneten Projekt die beim Beenden offenen Dialoge wieder öffnen	Rouvrir dans le projet rouvert les boîtes de dialogue ouvertes à la fermeture	Volver a abrir en el proyecto reabierto los diálogos abiertos al salir
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
@@ -1009,6 +1011,7 @@ The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, 
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
 The changes could not be written to the files of the project	Die Änderungen konnten nicht in die Dateien des Projekts geschrieben werden	Les modifications n'ont pas pu être écrites dans les fichiers du projet	Los cambios no se pudieron escribir en los archivos del proyecto
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
+The export profile {} is no scheme of a table	Das Exportprofil {} ist kein Schema einer Tabelle	Le profil d'exportation {} n'est pas un schéma de tableau	El perfil de exportación {} no es un esquema de una tabla
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala
@@ -1110,6 +1113,7 @@ Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo descon
 Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
+Unknown table: {}	Unbekannte Tabelle: {}	Tableau inconnu : {}	Tabla desconocida: {}
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados

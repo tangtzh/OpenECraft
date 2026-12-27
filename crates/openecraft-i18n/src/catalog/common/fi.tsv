@@ -36,6 +36,7 @@ Address	Osoite
 Administrator	Järjestelmänvalvoja
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
+An export profile needs a name	Vientiprofiililla on oltava nimi
 Angle	Kulma
 Applies to	Koskee kohdetta
 Apply	Käytä
@@ -628,6 +629,7 @@ Off	Pois
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia.
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Vain rivit, jotka sisältävät tämän tekstin tai joiden ominaisuus toteuttaa vertailun, kuten power > 2 kW
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
@@ -977,6 +979,7 @@ The change could not be made an undo step and was not made	Muutoksesta ei voitu 
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
 The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
+The export profile {} is no scheme of a table	Vientiprofiili {} ei ole taulukon kaavio
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
@@ -1067,6 +1070,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown table: {}	Tuntematon taulukko: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat

@@ -892,6 +892,7 @@ The PLC plugin is switched off	O plug-in CLP está desativado
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The changes are listed as files only: {}	As alterações são listadas apenas como arquivos: {}
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
+The export profile {} is no scheme of a table	O perfil de exportação {} não é um esquema de tabela
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala
@@ -974,6 +975,7 @@ Unknown segment: {}	Trecho desconhecido: {}
 Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
+Unknown table: {}	Tabela desconhecida: {}
 Unknown view: {}	Vista desconhecida: {}
 Unplaced	Não posicionados
 Update	Atualizar

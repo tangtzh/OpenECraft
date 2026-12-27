@@ -72,6 +72,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Bir panodan çıkan ve onu alacak boş rakor bulamayan her kablo için bir kablo rakoru
 A cable of the bus type for every connection without cable	Kablosu olmayan her bağlantı için bus tipinde bir kablo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan kablo kendi boyutunda bir rakor alır: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
+A change of this column in the file is not applied	Bu sütunun dosyadaki değişikliği uygulanmaz
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Değiştirilen bir kod, düzeni projenin kendi düzeni yapar; bir proje şablonu onu aktarır. Cihazlar yeniden adlandırılana kadar etiketlerini korur.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Kontrol noktası, bir revizyon yayımlamadan tüm projeyi (sayfalar, cihazlar, parçalar, ayarlar) saklar. Bir revizyonun yayımlanması da onu saklar.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Kaynak veya hedef olarak ayarlanan bir bağlantı noktası, proje seçeneği ne derse desin, bağlantılarının her birinin o ucudur
@@ -88,6 +89,7 @@ A format that gives true for the objects listed; empty: all of them	Listelenen n
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
 A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
+A heading cannot contain {}: {}	Başlık {} içeremez: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
@@ -1274,6 +1276,7 @@ Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header	Başlık
 Header area	Üst bilgi alanı
 Header row	Başlık satırı
+Heading in the file	Dosyadaki başlık
 Heading {}	Başlık {}
 Headings	Başlıklar
 Heat map	Isı haritası
@@ -1987,6 +1990,7 @@ Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
+Only informs	Yalnızca bilgi
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
@@ -3084,6 +3088,7 @@ The check warns about cable ducts filled above this level	Kontrol, bu düzeyin �
 The checkpoints changed meanwhile	Kontrol noktaları bu arada değişti
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
 The column holds device tags	Sütun cihaz etiketlerini içerir
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Gösterilen ve dosyaya yazılan sütunlar, sıraları ve dosyanın dili; dosya yazıldığı şemayla geri okunur
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Tüm eklentilerin komutları eklentiye göre, aramayla; yıldız bir komutu Eklentiler sekmesine sabitler
 The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
 The connection runs from {} to {} now	Bağlantı artık {} noktasından {} noktasına gidiyor
@@ -3268,6 +3273,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak; tavandaki armatürler burada taşınır
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
+The scheme needs a column	Şemanın bir sütuna ihtiyacı var
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana

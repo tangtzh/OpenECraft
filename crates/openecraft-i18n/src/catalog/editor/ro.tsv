@@ -72,6 +72,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
+A change of this column in the file is not applied	O modificare a acestei coloane în fișier nu se aplică
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punct de control păstrează întregul proiect (pagini, dispozitive, articole, setări) fără a aproba o revizie. Aprobarea unei revizii îl păstrează și ea.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Un punct de conexiune setat ca sursă sau destinație este acel capăt al fiecăreia dintre conexiunile sale, indiferent de opțiunea proiectului
@@ -88,6 +89,7 @@ A format that gives true for the objects listed; empty: all of them	Un format ca
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Cadru în spatele ușii care se rabatează pe balamale: faceți clic pe dulap în vederea 3D (sau pe fața afișată) pentru a-l monta, apoi glisați mânerele pentru a-l muta
 A further view of the model beside the others, at the same scale	O altă vedere a modelului lângă celelalte, la aceeași scară
 A grid size the page keeps as its own; (your grid size): the page uses yours	O dimensiune a grilei pe care pagina o păstrează ca proprie; (dimensiunea grilei dumneavoastră): pagina o folosește pe a dumneavoastră
+A heading cannot contain {}: {}	Un titlu nu poate conține {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un text mare peste fiecare pagină, de ex. CIORNĂ cât timp se pregătește o revizie; textele acceptă substituenți, gol: fără ștampilă.
 A level on top of the highest one	Un nivel deasupra celui mai înalt
 A local file opens locally, a server project is opened on the project server again	Un fișier local se deschide local, un proiect de pe server este redeschis pe serverul de proiecte
@@ -1266,6 +1268,7 @@ Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header area	Zonă antet
 Header row	Rând de antet
+Heading in the file	Titlu în fișier
 Heading {}	Titlu {}
 Headings	Titluri
 Heat map	Hartă termică
@@ -1978,6 +1981,7 @@ Only a join has separators	Doar un join are separatori
 Only a project folder (.oecproj) has a project ID	Doar un dosar de proiect (.oecproj) are un ID de proiect
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
+Only informs	Doar informativ
 Only messages of the current page	Numai mesajele paginii curente
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
@@ -3073,6 +3077,7 @@ The check warns about cable ducts filled above this level	Verificarea avertizeaz
 The checkpoints changed meanwhile	Punctele de control s-au schimbat între timp
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The column holds device tags	Coloana conține identificatori de dispozitiv
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Coloanele afișate și scrise într-un fișier, ordinea lor și limba fișierului; un fișier se recitește cu schema cu care a fost scris
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
@@ -3256,6 +3261,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă; corpurile de iluminat de pe tavan se mută aici
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
+The scheme needs a column	Schema are nevoie de o coloană
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng

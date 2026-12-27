@@ -6,7 +6,8 @@ pub(crate) use openecraft_panes::app::tables_ui::*;
 impl App {
     /// Applies a CSV or Excel file to the table it was exported from.
     pub(super) fn import_table(&mut self, ctx: &egui::Context, kind: TableKind, bytes: &[u8]) {
-        match import_csv(&mut self.session, &self.plugins, kind, bytes) {
+        let scheme = std::mem::take(&mut self.tables_ui.importing);
+        match import_csv(&mut self.session, &self.plugins, kind, &scheme, bytes) {
             Ok(done) => {
                 let n = done.changed;
                 let text = match (done.created.is_empty(), done.problems.is_empty()) {

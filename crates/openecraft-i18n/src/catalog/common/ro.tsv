@@ -892,6 +892,7 @@ The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The export profile {} is no scheme of a table	Profilul de export {} nu este o schemă de tabel
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
@@ -974,6 +975,7 @@ Unknown segment: {}	Segment necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
+Unknown table: {}	Tabel necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
 Unplaced	Neplasate
 Update	Actualizare

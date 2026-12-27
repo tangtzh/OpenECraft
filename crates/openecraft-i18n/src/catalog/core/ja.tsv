@@ -331,6 +331,8 @@ Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
 Column of the main function	主機能の列
 Column {} cannot be changed	列 {} は変更できません
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	順序どおりの列。; で区切り、名前またはプロパティキーで指定、= の後に独自の見出し（既定: すべての列）
+Columns that only inform, separated by ;: a change of them in the file is not applied	情報のみの列。; で区切り、ファイルでの変更は適用されません
 Commercial kitchen	業務用厨房
 Commissioning date	試運転日
 Communication	通信
@@ -1281,6 +1283,7 @@ Neutral and protective conductors identified	中性線と保護導体に表示�
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性線は水色である必要があります (IEC 60204-1、13.2.3)
 New own item of the visual inspection	目視点検の新しい独自項目
 No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
+No column of the file belongs to the table: read a file written with a scheme with that scheme	ファイルに表の列がありません。スキームで書き出したファイルは同じスキームで読み込んでください
 No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
@@ -2148,6 +2151,8 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	記号を、機器記号と接続点を属性として持つブロックではなく、個別の線とテキストとして出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
+Table to edit in a spreadsheet (CSV), columns by a scheme	表計算で編集する表（CSV）、列はスキームに従う
+Table to edit in a spreadsheet (Excel), columns by a scheme	表計算で編集する表（Excel）、列はスキームに従う
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
 Tank	タンク
@@ -2325,6 +2330,7 @@ The revision is not in review	このリビジョンはレビュー中ではあ�
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたリビジョンスタイルはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The scale must be greater than 0	尺度は 0 より大きくしてください
+The scheme has the column {} twice	スキームに列 {} が 2 回あります
 The scheme needs a name	スキームには名前が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
@@ -2442,6 +2448,7 @@ Twin ferrule with (from)	ツインフェルールの相手（始点）
 Twin ferrule with (to)	ツインフェルールの相手（終点）
 Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
+Two columns of the scheme have the heading {}	スキームの 2 つの列の見出しが {} です
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
 Two pages would get the same name	2 つのページが同じ名前になります
@@ -2605,6 +2612,7 @@ coding key	コーディングキー
 contains	を含む
 cooling unit {} W	クーラー {} W
 cut from {} to {} poles	{} 極から {} 極にカット
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (既定), connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
 direct (no ducts)	直接 (ダクトなし)
 disturbing	気になる
 does not contain	を含まない
@@ -2865,6 +2873,7 @@ yellow	黄
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: 列 {} は翻訳です。プロジェクトの辞書で変更してください
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})

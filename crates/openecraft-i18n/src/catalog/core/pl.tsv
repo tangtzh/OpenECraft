@@ -357,6 +357,8 @@ Colour of selected objects	Kolor zaznaczonych obiektów
 Column Segment is missing	Brak kolumny Segment
 Column of the main function	Kolumna funkcji głównej
 Column {} cannot be changed	Nie można zmienić kolumny {}
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolumny w kolejności, rozdzielone ;, według nazwy lub klucza właściwości, każda z własnym nagłówkiem po = (domyślnie: wszystkie kolumny)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolumny tylko informacyjne, rozdzielone ;: ich zmiana w pliku nie jest stosowana
 Commercial kitchen	Kuchnia gastronomiczna
 Commissioning date	Data uruchomienia
 Communication	Komunikacja
@@ -1345,6 +1347,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Przewody neutralne m
 New own item of the visual inspection	Nowy własny punkt oględzin
 No blind is \"{}\": {}	Żadna osłona nie jest \"{}\": {}
 No client number is left for this working copy	Nie pozostał żaden numer klienta dla tej kopii roboczej
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Żadna kolumna pliku nie należy do tabeli: plik zapisany ze schematem wczytaj z tym schematem
 No connection between {} and {}	Brak połączenia między {} a {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
@@ -2235,6 +2238,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	Symbole {} i {} mają ten sam numer elementu {}
 Syntax error in the formula at {}	Błąd składni w formule w miejscu {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabela do edycji w arkuszu (CSV), kolumny według schematu
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabela do edycji w arkuszu (Excel), kolumny według schematu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
 Tank	Zbiornik
@@ -2438,6 +2443,7 @@ The revision is not in review	Rewizja nie jest w przeglądzie
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego stylu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The scale must be greater than 0	Skala musi być większa od 0
+The scheme has the column {} twice	Schemat zawiera kolumnę {} dwa razy
 The scheme needs a name	Schemat wymaga nazwy
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
@@ -2560,6 +2566,7 @@ Twin ferrule with (from)	Tulejka podwójna z (od)
 Twin ferrule with (to)	Tulejka podwójna z (do)
 Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
+Two columns of the scheme have the heading {}	Dwie kolumny schematu mają nagłówek {}
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
 Two pages would get the same name	Dwie strony miałyby tę samą nazwę
@@ -2724,6 +2731,7 @@ coding key	klucz kodujący
 contains	zawiera
 cooling unit {} W	klimatyzator {} W
 cut from {} to {} poles	skrócony z {} do {} biegunów
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (domyślnie), connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
 direct (no ducts)	bezpośrednio (bez kanałów)
 disturbing	przeszkadzające
 does not contain	nie zawiera
@@ -2999,6 +3007,7 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolumna {} jest tłumaczeniem: zmień je w słowniku projektu
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
 {}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})

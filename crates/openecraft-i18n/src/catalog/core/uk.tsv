@@ -353,6 +353,8 @@ Colour of selected objects	Колір вибраних об'єктів
 Column Segment is missing	Відсутній стовпець Segment
 Column of the main function	Стовпець головної функції
 Column {} cannot be changed	Стовпець {} не можна змінити
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Стовпці за порядком, через ;, за назвою або ключем властивості, кожен зі своїм заголовком після = (типово: усі стовпці)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Стовпці лише для відомості, через ;: їхня зміна у файлі не застосовується
 Commercial kitchen	Професійна кухня
 Commissioning date	Дата введення в експлуатацію
 Communication	Зв’язок
@@ -1334,6 +1336,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральні
 New own item of the visual inspection	Новий власний пункт огляду
 No blind is \"{}\": {}	Немає сонцезахисту \"{}\": {}
 No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Жоден стовпець файлу не належить до таблиці: файл, записаний за схемою, читайте з цією схемою
 No connection between {} and {}	Немає з'єднання між {} і {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
@@ -2217,6 +2220,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	Символи {} і {} мають однаковий номер елемента {}
 Syntax error in the formula at {}	Синтаксична помилка у формулі в місці {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-подібний вузол на сторінці {} не відповідає своїм проводам: потрібен один провід у його напрямку, два впоперек і жодної точки підключення там
+Table to edit in a spreadsheet (CSV), columns by a scheme	Таблиця для редагування в електронній таблиці (CSV), стовпці за схемою
+Table to edit in a spreadsheet (Excel), columns by a scheme	Таблиця для редагування в електронній таблиці (Excel), стовпці за схемою
 Tabloid landscape	Tabloid альбомна
 Tachometer	Тахометр
 Tank	Бак
@@ -2418,6 +2423,7 @@ The revision is not in review	Ревізія не на рецензуванні
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраного стилю ревізій більше немає в жодному стандарті проєкту, і він не діє: виберіть інший або відновіть його файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The scale must be greater than 0	Масштаб має бути більшим за 0
+The scheme has the column {} twice	Схема містить стовпець {} двічі
 The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
@@ -2539,6 +2545,7 @@ Twin ferrule with (from)	Подвійний наконечник з (від)
 Twin ferrule with (to)	Подвійний наконечник з (до)
 Twin ferrule {} mm² {}	Подвійний наконечник-гільза {} мм² {}
 Twin ferrules	Подвійні наконечники-гільзи
+Two columns of the scheme have the heading {}	Два стовпці схеми мають заголовок {}
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
@@ -2703,6 +2710,7 @@ coding key	кодувальний ключ
 contains	містить
 cooling unit {} W	холодильний агрегат {} W
 cut from {} to {} poles	вкорочено з {} до {} полюсів
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (типово), connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
 direct (no ducts)	напряму (без каналів)
 disturbing	заважаюче
 does not contain	не містить
@@ -2976,6 +2984,7 @@ yellow	жовтий
 {}: category {} needs a DCavg of at least 60 %	{}: категорія {} потребує DCavg щонайменше 60 %
 {}: category {} needs measures against common cause failure	{}: категорія {} потребує заходів проти відмов зі спільної причини
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: стовпець {} — переклад: змініть його у словнику проєкту
 {}: compression method not supported	{}: метод стиснення не підтримується
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})

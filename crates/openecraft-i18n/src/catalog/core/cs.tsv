@@ -354,6 +354,8 @@ Colour of selected objects	Barva vybraných objektů
 Column Segment is missing	Chybí sloupec Segment
 Column of the main function	Sloupec hlavní funkce
 Column {} cannot be changed	Sloupec {} nelze změnit
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Sloupce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každý s vlastním nadpisem za = (výchozí: všechny sloupce)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Sloupce pouze pro informaci, oddělené ;: jejich změna v souboru se nepoužije
 Commercial kitchen	Profesionální kuchyně
 Commissioning date	Datum uvedení do provozu
 Communication	Komunikace
@@ -1335,6 +1337,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče mu
 New own item of the visual inspection	Nový vlastní bod prohlídky
 No blind is \"{}\": {}	Žádné stínění není \"{}\": {}
 No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Žádný sloupec souboru nepatří k tabulce: soubor zapsaný se schématem načtěte s tímto schématem
 No connection between {} and {}	Žádné spojení mezi {} a {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
@@ -2219,6 +2222,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné číslo položky {}
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (CSV), sloupce podle schématu
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (Excel), sloupce podle schématu
 Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
 Tank	Nádrž
@@ -2420,6 +2425,7 @@ The revision is not in review	Revize není v kontrole
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolený styl revizí už není v žádné normě projektu a neplatí: zvolte jiný, nebo obnovte jeho soubor
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The scale must be greater than 0	Měřítko musí být větší než 0
+The scheme has the column {} twice	Schéma má sloupec {} dvakrát
 The scheme needs a name	Schéma potřebuje název
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
@@ -2541,6 +2547,7 @@ Twin ferrule with (from)	Dvojitá dutinka s (od)
 Twin ferrule with (to)	Dvojitá dutinka s (do)
 Twin ferrule {} mm² {}	Dvojitá dutinka {} mm² {}
 Twin ferrules	Dvojité dutinky
+Two columns of the scheme have the heading {}	Dva sloupce schématu mají nadpis {}
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
 Two pages would get the same name	Dvě stránky by dostaly stejný název
@@ -2705,6 +2712,7 @@ coding key	kódovací klíč
 contains	obsahuje
 cooling unit {} W	chladicí jednotka {} W
 cut from {} to {} poles	zkráceno z {} na {} pólů
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (výchozí), connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 direct (no ducts)	přímo (bez kanálů)
 disturbing	rušivé
 does not contain	neobsahuje
@@ -2979,6 +2987,7 @@ yellow	žlutá
 {}: category {} needs a DCavg of at least 60 %	{}: kategorie {} vyžaduje DCavg alespoň 60 %
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: sloupec {} je překlad: změňte jej ve slovníku projektu
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
 {}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})

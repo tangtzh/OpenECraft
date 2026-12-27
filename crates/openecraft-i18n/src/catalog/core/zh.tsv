@@ -328,6 +328,8 @@ Colour of selected objects	所选对象的颜色
 Column Segment is missing	缺少 Segment 列
 Column of the main function	主功能的列
 Column {} cannot be changed	列 {} 无法更改
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	按顺序排列的列，以 ; 分隔，按名称或属性键，每列可在 = 后给出自己的标题（默认：所有列）
+Columns that only inform, separated by ;: a change of them in the file is not applied	仅供参考的列，以 ; 分隔：文件中的更改不会应用
 Commercial kitchen	商用厨房
 Commissioning date	调试日期
 Communication	通信
@@ -1259,6 +1261,7 @@ Neutral and protective conductors identified	中性线和保护导体已标识
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须为浅蓝色 (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	目视检查的新自定义项目
 No blind is \"{}\": {}	没有名为 \"{}\" 的遮阳帘：{}
+No column of the file belongs to the table: read a file written with a scheme with that scheme	文件中没有属于该表的列：用方案写出的文件请用同一方案读取
 No connection between {} and {}	{} 和 {} 之间没有连接
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
@@ -2122,6 +2125,8 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	符号作为单独的线条和文字，而不是以设备标识和连接点为属性的块
 Syntax error in the formula at {}	公式在 {} 处有语法错误
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
+Table to edit in a spreadsheet (CSV), columns by a scheme	在电子表格中编辑的表（CSV），列按方案
+Table to edit in a spreadsheet (Excel), columns by a scheme	在电子表格中编辑的表（Excel），列按方案
 Tabloid landscape	Tabloid 横向
 Tachometer	转速表
 Tank	油箱
@@ -2299,6 +2304,7 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
+The scheme has the column {} twice	方案中列 {} 出现两次
 The scheme needs a name	方案需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
@@ -2415,6 +2421,7 @@ Twin ferrule with (from)	共用双线管型端子（起点）
 Twin ferrule with (to)	共用双线管型端子（终点）
 Twin ferrule {} mm² {}	双线管型端子 {} mm² {}
 Twin ferrules	双线管型端子
+Two columns of the scheme have the heading {}	方案的两列标题均为 {}
 Two connection points are named {}.	有两个连接点名为 {}。
 Two connection symbols on page {} lie on the same point	第 {} 页上有两个连接符号位于同一点
 Two pages would get the same name	两页将得到相同的名称
@@ -2576,6 +2583,7 @@ coding key	编码键
 contains	包含
 cooling unit {} W	冷却装置 {} W
 cut from {} to {} poles	从 {} 极截短为 {} 极
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 direct (no ducts)	直接（无线槽）
 disturbing	干扰
 does not contain	不包含
@@ -2836,6 +2844,7 @@ yellow	黄色
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
 {}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
+{}: column {} is a translation: change it in the dictionary of the project	{}：列 {} 是译文：请在项目词典中修改
 {}: compression method not supported	{}：不支持该压缩方法
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）

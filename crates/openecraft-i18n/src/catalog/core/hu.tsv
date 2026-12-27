@@ -353,6 +353,8 @@ Colour of selected objects	A kijelölt objektumok színe
 Column Segment is missing	Hiányzik a Segment oszlop
 Column of the main function	A fő funkció oszlopa
 Column {} cannot be changed	A(z) {} oszlop nem módosítható
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Oszlopok sorrendben, ; jellel elválasztva, név vagy tulajdonságkulcs szerint, mindegyik saját fejléccel az = után (alapértelmezés: minden oszlop)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Csak tájékoztató oszlopok, ; jellel elválasztva: a fájlbeli módosításuk nem érvényesül
 Commercial kitchen	Közületi konyha
 Commissioning date	Üzembe helyezés dátuma
 Communication	Kommunikáció
@@ -1334,6 +1336,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek v
 New own item of the visual inspection	A szemrevételezés új saját pontja
 No blind is \"{}\": {}	Nincs ilyen árnyékoló: \"{}\": {}
 No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
+No column of the file belongs to the table: read a file written with a scheme with that scheme	A fájl egyik oszlopa sem tartozik a táblázathoz: a sémával írt fájlt azzal a sémával olvassa be
 No connection between {} and {}	Nincs kapcsolat {} és {} között
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
@@ -2217,6 +2220,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
+Table to edit in a spreadsheet (CSV), columns by a scheme	Táblázatkezelőben szerkeszthető táblázat (CSV), oszlopok séma szerint
+Table to edit in a spreadsheet (Excel), columns by a scheme	Táblázatkezelőben szerkeszthető táblázat (Excel), oszlopok séma szerint
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
 Tank	Tartály
@@ -2418,6 +2423,7 @@ The revision is not in review	A revízió nincs véleményezés alatt
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The scheme has the column {} twice	A sémában a(z) {} oszlop kétszer szerepel
 The scheme needs a name	A sémához név szükséges
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
@@ -2539,6 +2545,7 @@ Twin ferrule with (from)	Iker érvéghüvely ezzel (honnan)
 Twin ferrule with (to)	Iker érvéghüvely ezzel (hová)
 Twin ferrule {} mm² {}	Iker érvéghüvely {} mm² {}
 Twin ferrules	Iker érvéghüvelyek
+Two columns of the scheme have the heading {}	A séma két oszlopának fejléce {}
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
 Two pages would get the same name	Két oldal ugyanazt a nevet kapná
@@ -2703,6 +2710,7 @@ coding key	kódoló kulcs
 contains	tartalmazza
 cooling unit {} W	hűtőegység {} W
 cut from {} to {} poles	rövidítve {} pólusról {} pólusra
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (alapértelmezés), connections, terminals, cables, plugs, plc, pages, parts, inspection vagy inspection_data
 direct (no ducts)	közvetlen (csatornák nélkül)
 disturbing	zavaró
 does not contain	nem tartalmazza
@@ -2976,6 +2984,7 @@ yellow	sárga
 {}: category {} needs a DCavg of at least 60 %	{}: a(z) {} kategóriához legalább 60 %-os DCavg szükséges
 {}: category {} needs measures against common cause failure	{}: a(z) {} kategóriához közös okú meghibásodás elleni intézkedések szükségesek
 {}: column {} holds a formula without a value: {}	{}: a(z) {} oszlop érték nélküli képletet tartalmaz: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: a(z) {} oszlop fordítás: a projekt szótárában módosítsa
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
 {}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
