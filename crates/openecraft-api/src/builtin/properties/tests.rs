@@ -704,6 +704,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
         ("check_format", json!({ "text": "user.label" })),
         ("query_property", json!({ "path": "device.rated_power" })),
         ("get_properties", json!({ "object": "device:-M1" })),
+        ("list_property_table", json!({ "objects": "device:-M1", "keys": "device.description" })),
         ("list_function_definitions", json!({ "filter": "motor" })),
         ("list_property_schemes", json!({})),
         ("list_unused_property_schemes", json!({})),
@@ -1089,4 +1090,15 @@ fn set_properties_writes_several_objects_or_none() {
     assert_eq!(get(&s, "-K1"), before);
     assert!(run(&mut s, "set_properties", json!({ "values": {} })).unwrap_err().contains("object"));
     assert!(run(&mut s, "set_properties", json!({ "object": "device:-K1", "objects": "device:-Q1", "values": {} })).is_err());
+}
+
+#[test]
+fn a_property_table_tells_a_missing_property_from_an_empty_value() {
+    let mut s = demo_session();
+    let id = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-K1").unwrap().id;
+    let rows = run(&mut s, "list_property_table", json!({ "objects": format!("device:-K1, function:{id}"), "keys": "device.description,function.function_text" })).unwrap();
+    assert_eq!((rows[0]["object"].as_str(), rows[0]["values"]["function.function_text"].is_null()), (Some("device:-K1"), true));
+    assert!(rows[0]["values"]["device.description"].is_string() && rows[1]["values"]["function.function_text"].is_string());
+    assert!(run(&mut s, "list_property_table", json!({ "objects": "device:-K1", "keys": "nope.nope" })).is_err());
+    assert!(run(&mut s, "list_property_table", json!({ "objects": "device:-NOPE1", "keys": "device.description" })).is_err());
 }

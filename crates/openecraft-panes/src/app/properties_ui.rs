@@ -1092,7 +1092,7 @@ pub fn shared_grid(ui: &mut egui::Ui, prj: &Project, generation: u64, objects: &
 }
 
 /// The field of one shared property; the text once it is chosen or the field is left.
-fn shared_field(ui: &mut egui::Ui, r: &SharedRow, editing: &mut Option<(String, String)>) -> Option<String> {
+pub(super) fn shared_field(ui: &mut egui::Ui, r: &SharedRow, editing: &mut Option<(String, String)>) -> Option<String> {
     let d = &r.def;
     let own = r.value.clone().unwrap_or_default();
     if matches!(d.ty, DataType::Bool | DataType::Choice) {

@@ -510,6 +510,13 @@ ou pour aucun si l'un la refuse. *Accueil › Rechercher › Sélectionner le m�
 sélection aux mêmes symboles, fils, textes ou formes de la page. Commande : `set_properties`
 avec `objects`.
 
+*Tableau d'objets* (*Données de projet › Tableaux*) réunit des objets de plusieurs pages dans un
+tableau : *Ajouter la sélection* prend les fonctions sélectionnées avec leurs appareils et les
+câbles des fils sélectionnés, page après page. *Ajouter une colonne* choisit les propriétés ; un
+tiret indique qu'un objet n'a pas la propriété. La flèche d'une colonne écrit sa première valeur
+dans toutes les lignes qui ont la propriété, en une étape d'annulation. Commandes :
+`list_property_table`, `set_properties` avec `objects`.
+
 *Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
 *Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions
 rejoignent l'appareil du même repère, une fonction principale de plus comme fonction

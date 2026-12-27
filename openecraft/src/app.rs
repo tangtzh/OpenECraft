@@ -350,6 +350,7 @@ pub struct App {
     languages_ui: languages_ui::LanguagesUi,
     tables_ui: tables_ui::TablesUi,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
+    object_table: openecraft_panes::app::object_table_ui::ObjectTableUi,
     view_filter: Option<openecraft_panes::app::view_filter_ui::ViewFilter>,
     programs_ui: openecraft_panes::app::programs_ui::ProgramsUi,
     config_ui: config_ui::ConfigUi,
@@ -840,6 +841,7 @@ impl App {
             languages_ui: Default::default(),
             tables_ui: Default::default(),
             bill_ui: Default::default(),
+            object_table: Default::default(),
             view_filter: None,
             programs_ui: openecraft_panes::app::programs_ui::ProgramsUi::new(programs),
             config_ui: Default::default(),
@@ -1584,6 +1586,7 @@ impl App {
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
+        self.object_table.clear();
         self.find_ui.clear_results();
         self.editor.cancel();
     }

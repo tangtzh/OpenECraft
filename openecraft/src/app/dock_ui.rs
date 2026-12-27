@@ -428,6 +428,13 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::ObjectTable => {
+                let selection = self.editor.selection.iter().copied().collect();
+                let refused = openecraft_panes::app::object_table_ui::object_table_pane(&mut self.session, &self.plugins, &mut self.object_table, &selection, ui);
+                if let Some(e) = refused {
+                    self.notify_error(&ui.ctx().clone(), e);
+                }
+            }
             T::BillOfMaterials => {
                 let out = openecraft_panes::app::bill_ui::bill_pane(&mut self.session, &self.plugins, &mut self.bill_ui, ui);
                 if let Some(e) = out.error {

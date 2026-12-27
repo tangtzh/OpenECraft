@@ -453,6 +453,12 @@ differ, and an entry goes to all of them as one undo step, or to none when one r
 *Home › Find › Select same type* extends the selection to the same symbols, wires, texts or
 shapes of the page. Command: `set_properties` with `objects`.
 
+*Table of objects* (*Project data › Tables*) collects objects of several pages in one table: *Add
+the selection* adds the selected functions with their devices and the cables of the selected
+wires, page after page. *Add column* picks the properties; a dash stands where an object has no
+such property. The arrow of a column writes its first value to all rows that have the property,
+as one undo step. Commands: `list_property_table`, `set_properties` with `objects`.
+
 *Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
 (`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a
 further main function of it as an auxiliary one; cables get tags of their own either way.

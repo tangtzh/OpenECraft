@@ -53,6 +53,7 @@ pub mod fault_marks;
 pub mod files;
 pub mod find_ui;
 pub mod go_to_ui;
+pub mod object_table_ui;
 pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;

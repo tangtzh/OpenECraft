@@ -279,6 +279,7 @@ Add the facing cutout in {}	Gegenüberliegenden Ausschnitt in {} hinzufügen	Ajo
 Add the missing ones	Fehlende hinzufügen	Ajouter ceux qui manquent	Añadir los que faltan
 Add the project {}	Projekt {} hinzufügen	Ajouter le projet {}	Añadir el proyecto {}
 Add the remote	Remote hinzufügen	Ajouter le dépôt distant	Añadir el remoto
+Add the selection	Auswahl hinzufügen	Ajouter la sélection	Añadir la selección
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
 Add to project	Zum Projekt hinzufügen	Ajouter au projet	Añadir al proyecto
 Add to the device's parts	Zu den Artikeln des Betriebsmittels hinzufügen	Ajouter aux articles de l'appareil	Añadir a los artículos del dispositivo
@@ -1572,6 +1573,7 @@ Embeds the file in the project (replaces the current one)	Bettet die Datei ins P
 Emergency	Notbetrieb	Secours	Emergencia
 Emergency lighting	Notbeleuchtung	Éclairage de secours	Alumbrado de emergencia
 Emergency unit	Notlichtbaustein	Module de secours	Kit de emergencia
+Empty the table	Tabelle leeren	Vider le tableau	Vaciar la tabla
 Empty: the contact itself	Leer: der Kontakt selbst	Vide : le contact lui-même	Vacío: el propio contacto
 Empty: the title of the report	Leer: der Titel der Auswertung	Vide : le titre du rapport	Vacío: el título del informe
 Enabled	Aktiviert	Activé	Activado
@@ -1863,6 +1865,7 @@ Function texts	Funktionstexte	Textes de fonction	Textos de función
 Functional	Funktional	Fonctionnel	Funcional
 Functions of the parts	Funktionen der Artikel	Fonctions des articles	Funciones de los artículos
 Functions of the project data not placed yet	Funktionen der Projektdaten, die noch nicht platziert sind	Fonctions des données de projet pas encore placées	Funciones de los datos del proyecto aún no colocadas
+Functions, devices and cables of several selections in one table, with the properties you pick as columns	Funktionen, Betriebsmittel und Kabel mehrerer Auswahlen in einer Tabelle, mit den gewählten Eigenschaften als Spalten	Fonctions, appareils et câbles de plusieurs sélections dans un tableau, avec les propriétés choisies comme colonnes	Funciones, dispositivos y cables de varias selecciones en una tabla, con las propiedades elegidas como columnas
 Furniture	Möbel	Mobilier	Mobiliario
 Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de travail	Mobiliario y áreas de tarea
 Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobachter	Mobilier, zones de travail et observateurs	Mobiliario, áreas de tarea y observadores
@@ -2987,6 +2990,7 @@ Numeric	Zahl	Numérique	Numérico
 Object on page {}	Objekt auf Seite {}	Objet sur la page {}	Objeto en la página {}
 Object snap	Objektfang	Accrochage aux objets	Referencia a objetos
 Object {}	Objekt {}	Objet {}	Objeto {}
+Objects ({})	Objekte ({})	Objets ({})	Objetos ({})
 Observer	Beobachter	Observateur	Observador
 Of an identifier only the text of its own level is searched	Von einem Kennzeichen wird nur der Text der eigenen Ebene durchsucht	D'un identificateur, seul le texte de son propre niveau est parcouru	De un identificador solo se busca en el texto de su propio nivel
 Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum Verteiler: {} %	Dont les câbles d'alimentation jusqu'au tableau : {} %	De ello, los cables de alimentación hasta el cuadro: {} %
@@ -3715,6 +3719,7 @@ Remove resolved check messages	Erledigte Prüfmeldungen entfernen	Supprimer les 
 Remove segment	Segment entfernen	Supprimer le segment	Eliminar segmento
 Remove shield	Schirm entfernen	Supprimer le blindage	Quitar pantalla
 Remove station	Station entfernen	Supprimer la station	Eliminar estación
+Remove the column	Spalte entfernen	Supprimer la colonne	Quitar la columna
 Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again	Die Stützpunkte und die Folge-Beziehung der gewählten Leitung, des Kabels, Schlauchs oder Rohrs entfernen: Die automatische Verlegung verlegt sie neu	Supprimer les points de passage du fil, câble, flexible ou tuyau sélectionné et ce qu'il suit : le routage automatique le pose à nouveau	Eliminar los puntos de paso del hilo, cable, manguera o tubería seleccionado y lo que sigue: el enrutado automático lo tiende de nuevo
 Remove the definition (pages and devices keep the identifier)	Definition entfernen (Seiten und Betriebsmittel behalten das Kennzeichen)	Supprimer la définition (les pages et appareils gardent l'identificateur)	Eliminar la definición (páginas y dispositivos conservan el identificador)
 Remove the floor plan; the rooms stay	Grundriss entfernen; die Räume bleiben	Supprimer le plan ; les pièces restent	Eliminar el plano; las salas se mantienen
@@ -4108,6 +4113,7 @@ Select cable parts	Kabelartikel wählen	Choisir les articles de câble	Elegir ar
 Select cable parts leaves this cable alone	„Kabelartikel wählen“ fasst dieses Kabel nicht an	« Choisir les articles de câble » laisse ce câble tel quel	«Elegir artículos de cable» no toca este cable
 Select cable parts…	Kabelartikel wählen…	Choisir les articles de câble…	Elegir artículos de cable…
 Select device	Betriebsmittel wählen	Sélectionner l'appareil	Seleccionar dispositivo
+Select functions or wires on a page and add them; then go to the next page and add more.	Funktionen oder Leitungen auf einer Seite auswählen und hinzufügen; dann zur nächsten Seite gehen und weitere hinzufügen.	Sélectionnez des fonctions ou des fils sur une page et ajoutez-les ; passez ensuite à la page suivante et ajoutez-en d'autres.	Seleccione funciones o hilos en una página y añádalos; luego vaya a la página siguiente y añada más.
 Select it in the floor plan	Im Grundriss auswählen	La sélectionner dans le plan	Seleccionarla en el plano
 Select none	Nichts auswählen	Ne rien sélectionner	No seleccionar nada
 Select objects on the page first	Wählen Sie zuerst Objekte auf der Seite aus	Sélectionnez d'abord des objets sur la page	Seleccione primero objetos en la página
@@ -4528,6 +4534,7 @@ T-connections	T-Verbindungen	Jonctions en T	Uniones en T
 Tab	Tabulator	Tabulation	Tabulador
 Table	Tabelle	Tableau	Tabla
 Table import failed: {}	Tabellenimport fehlgeschlagen: {}	Échec de l'import du tableau : {}	Error al importar la tabla: {}
+Table of objects	Tabelle der Objekte	Tableau d'objets	Tabla de objetos
 Table with cross references	Tabelle mit Querverweisen	Tableau avec renvois	Tabla con referencias cruzadas
 Tablet mode	Tablet-Modus	Mode tablette	Modo tableta
 Tag field	Kennzeichenfeld	Champ de repère	Campo de designación
@@ -4563,6 +4570,7 @@ Take the master library away (the items stay)	Die Stammbibliothek wegnehmen (die
 Take the merge back	Merge zurücknehmen	Annuler la fusion	Deshacer la fusión
 Take the panel layout from the open mounting layout	Schaltschrankaufbau aus dem offenen Montageplan übernehmen	Reprendre l'implantation d'armoire de l'implantation ouverte	Tomar el diseño del armario de la distribución de montaje abierta
 Take the room out of the building; it stays where it stands	Raum aus dem Gebäude nehmen; er bleibt, wo er steht	Retirer la pièce du bâtiment ; elle reste où elle est	Sacar la sala del edificio; queda donde está
+Take the row out of the table	Zeile aus der Tabelle nehmen	Retirer la ligne du tableau	Quitar la fila de la tabla
 Take the selection	Auswahl übernehmen	Prendre la sélection	Tomar la selección
 Take what the project changed since into the branch as one undo step; the branch then goes on from the project as it is	Übernimmt als ein Rückgängig-Schritt in den Zweig, was das Projekt seitdem geändert hat; der Zweig geht dann vom Projekt aus, wie es jetzt ist	Reprend dans la branche, en une seule étape d'annulation, ce que le projet a modifié depuis ; la branche repart alors du projet tel qu'il est	Lleva a la rama, como un solo paso de deshacer, lo que el proyecto cambió desde entonces; la rama parte luego del proyecto tal como está
 Take with these sides	Mit diesen Seiten übernehmen	Reprendre avec ces côtés	Tomar con estos lados
@@ -5022,6 +5030,7 @@ The selected device in the 3D view of its cabinet or room, seen from close by	Da
 The selected device in the layout of its cabinet or room	Das gewählte Betriebsmittel im Aufbau seines Schaltschranks oder Raums	L'appareil sélectionné dans l'implantation de son armoire ou de sa salle	El equipo seleccionado en el diseño de su armario o sala
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Das ausgewählte Betriebsmittel wird auf allen Seiten hervorgehoben: eine Spule mit allen ihren Kontakten, die anderen Funktionen des Betriebsmittels	L'appareil sélectionné est mis en évidence sur toutes les pages : une bobine avec tous ses contacts, les autres fonctions de l'appareil	El dispositivo seleccionado se resalta en todas las páginas: una bobina con todos sus contactos, las demás funciones del dispositivo
 The selected devices side by side on the selected rail, from its left end	Die ausgewählten Geräte nebeneinander auf der ausgewählten Schiene, ab ihrem linken Ende	Les appareils sélectionnés côte à côte sur le rail sélectionné, depuis son extrémité gauche	Los aparatos seleccionados uno junto a otro en el carril seleccionado, desde su extremo izquierdo
+The selected functions with their devices, and the cables of the selected wires; selections of further pages are added to them	Die ausgewählten Funktionen mit ihren Betriebsmitteln und die Kabel der ausgewählten Leitungen; Auswahlen weiterer Seiten kommen dazu	Les fonctions sélectionnées avec leurs appareils, et les câbles des fils sélectionnés ; les sélections d'autres pages s'y ajoutent	Las funciones seleccionadas con sus dispositivos y los cables de los hilos seleccionados; las selecciones de otras páginas se añaden
 The selected objects have no such property in common.	Die ausgewählten Objekte haben keine solche Eigenschaft gemeinsam.	Les objets sélectionnés n'ont aucune propriété de ce genre en commun.	Los objetos seleccionados no tienen ninguna propiedad así en común.
 The selected symbol as DXF drawing	Das ausgewählte Symbol als DXF-Zeichnung	Le symbole sélectionné en dessin DXF	El símbolo seleccionado como dibujo DXF
 The selected symbols are drawn with {} now, a symbol of the project	Die ausgewählten Symbole sind jetzt mit {} gezeichnet, einem Symbol des Projekts	Les symboles sélectionnés sont maintenant dessinés avec {}, un symbole du projet	Los símbolos seleccionados se dibujan ahora con {}, un símbolo del proyecto
@@ -5513,6 +5522,7 @@ Write JavaScript programs that call the commands of the project, preview what th
 Write a GitHub workflow that checks the project on every pull request	Einen GitHub-Workflow schreiben, der das Projekt bei jedem Pull Request prüft	Écrire un workflow GitHub qui vérifie le projet à chaque pull request	Escribir un workflow de GitHub que comprueba el proyecto en cada pull request
 Write cable lengths	Kabellängen schreiben	Écrire les longueurs de câble	Escribir longitudes de cable
 Write the file for the other system; later imports detect conflicts against this export	Datei für das andere System schreiben; spätere Importe erkennen Konflikte gegenüber diesem Export	Écrire le fichier pour l'autre système ; les importations ultérieures détectent les conflits par rapport à cet export	Escribir el archivo para el otro sistema; las importaciones posteriores detectan conflictos respecto a esta exportación
+Write the first value of the column to all rows that have the property	Den ersten Wert der Spalte in alle Zeilen schreiben, die die Eigenschaft haben	Écrire la première valeur de la colonne dans toutes les lignes qui ont la propriété	Escribir el primer valor de la columna en todas las filas que tienen la propiedad
 Writes the lengths of the cables of the circuits (of their 3D routes, estimated where not routed yet) into the cable list	Schreibt die Längen der Kabel der Stromkreise (ihrer 3D-Wege, geschätzt, wo noch nicht verlegt) in die Kabelliste	Écrit les longueurs des câbles des circuits (de leurs tracés 3D, estimées là où ils ne sont pas encore tracés) dans la liste des câbles	Escribe las longitudes de los cables de los circuitos (de sus recorridos 3D, estimadas donde aún no están trazados) en la lista de cables
 Writes the merged files, checks the project and commits the merge. Nothing is sent	Schreibt die zusammengeführten Dateien, prüft das Projekt und macht den Commit des Merge. Nichts wird gesendet	Écrit les fichiers fusionnés, vérifie le projet et fait le commit de la fusion. Rien n'est envoyé	Escribe los archivos fusionados, comprueba el proyecto y hace el commit de la fusión. No se envía nada
 Writes the program into the project; a running simulation starts at rest with it	Schreibt das Programm ins Projekt; eine laufende Simulation beginnt damit wieder im Ruhezustand	Écrit le programme dans le projet ; une simulation en cours repart du repos avec lui	Escribe el programa en el proyecto; una simulación en curso vuelve a empezar en reposo con él

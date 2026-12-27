@@ -192,6 +192,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| get_properties(c.project(), a),
     },
     CtxSpec {
+        name: "list_property_table",
+        help: tr_const!("Lists chosen properties of several objects as a table, a row per object; null where an object has no such property"),
+        params: &[
+            param("objects", Kind::Str, tr_const!("The objects, comma-separated: device:<tag>, function:<symbol id>, cable:<tag>, page:<name>")),
+            param("keys", Kind::Str, tr_const!("Property keys separated by commas")),
+        ],
+        run: |c, a| list_property_table(c.project(), a),
+    },
+    CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
         params: &[
@@ -630,6 +639,21 @@ fn origin_key(o: Origin) -> &'static str {
         Origin::Company => "company",
         Origin::Default => "default",
     }
+}
+
+fn list_property_table(prj: &Project, a: &Args) -> Result<Value, String> {
+    let words = |name| a.req(name).split(',').map(str::trim).filter(|w| !w.is_empty()).collect::<Vec<_>>();
+    let keys: Vec<String> = words("keys").into_iter().map(String::from).collect();
+    if let Some(k) = keys.iter().find(|k| properties::valid_key(prj, k).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", k)));
+    }
+    let names = words("objects");
+    let objects = names.iter().map(|o| Object::parse(prj, o)).collect::<Result<Vec<_>, _>>()?;
+    let rows = names.iter().zip(properties::table(prj, &objects, &keys)).map(|(name, cells)| {
+        let values: Map<String, Value> = keys.iter().zip(cells).map(|(k, c)| (k.clone(), c.map_or(Value::Null, |c| c.value.into()))).collect();
+        json!({ "object": name, "values": values })
+    });
+    Ok(rows.collect())
 }
 
 fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {

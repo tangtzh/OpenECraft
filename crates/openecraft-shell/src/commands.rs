@@ -265,6 +265,7 @@ pub enum Cmd {
     ReportsPane,
     BillOfMaterials,
     TablesPane,
+    ObjectTable,
     FindPane,
     CableEditor,
     Potentials,
@@ -1046,6 +1047,9 @@ pub static ALL: &[Def] = &[
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
+    d(C::ObjectTable, "object_table", tr_const!("Table of objects"), I::Table)
+        .tool(ToolPane::ObjectTable)
+        .tip(tr_const!("Functions, devices and cables of several selections in one table, with the properties you pick as columns")),
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),

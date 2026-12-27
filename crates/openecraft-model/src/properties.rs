@@ -2416,6 +2416,27 @@ pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
         .collect()
 }
 
+/// A cell of [`table`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct TableCell {
+    pub value: String,
+    /// A value can be entered at the object.
+    pub editable: bool,
+}
+
+/// The values of the properties `keys` at each of `objects`, a row per object; none where the object has no such
+/// property.
+pub fn table(prj: &Project, objects: &[Object], keys: &[String]) -> Vec<Vec<Option<TableCell>>> {
+    let _kept = keep_device_symbols(prj);
+    let of = |obj: &Object| {
+        let has: HashMap<String, &PropDef> = keys_of(prj, obj, true, false).into_iter().filter(|(k, _)| keys.contains(k)).collect();
+        keys.iter()
+            .map(|k| has.get(k).map(|d| TableCell { value: get(prj, obj, k), editable: d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) }))
+            .collect()
+    };
+    objects.iter().map(of).collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
