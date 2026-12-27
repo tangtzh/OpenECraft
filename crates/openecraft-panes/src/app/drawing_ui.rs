@@ -1818,14 +1818,25 @@ impl PropertiesState<'_> {
         let all = idx.interruption_points(prj, &s.interruption_key());
         let keyed = |l: &Loc| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && !s.sort_key.is_empty());
         let sorted = all.iter().any(keyed);
-        let decides = prj.xref.interruptions != InterruptionMode::All;
+        let sources = openecraft_core::references::star_sources(prj, &all);
+        let is_source = |id: u64| sources.iter().any(|s| s.sym_id == id);
+        let decides = prj.xref.interruptions != InterruptionMode::All || !sources.is_empty();
+        let mut star = is_source(id);
+        let locked = prj.pages[pi].locked;
         let can = self.plugins.command("sort_interruption_points").is_some();
         let (mut jump, mut order) = (None, None);
+        let starred = ui
+            .add_enabled(!locked, egui::Checkbox::new(&mut star, tr("Source of the star")))
+            .on_hover_text(tr("This point refers to all others of its name and they refer to it, whatever the project sets for interruption points"))
+            .changed();
         ui.collapsing(tr_fmt!("Points with this name: {}", all.len()), |ui| {
             for (i, l) in all.iter().enumerate() {
                 ui.horizontal(|ui| {
                     if ui.selectable_label(l.sym_id == id, l.reference(prj)).on_hover_text(tr("Show")).clicked() {
                         jump = Some((l.page, l.sym_id));
+                    }
+                    if is_source(l.sym_id) {
+                        ui.weak(tr("Source of the star"));
                     }
                     if !decides {
                         return;
@@ -1847,6 +1858,9 @@ impl PropertiesState<'_> {
         });
         if jump.is_some() {
             self.asked.jump = jump;
+        }
+        if starred {
+            self.drawing_steps(vec![Step::InterruptionStar(id, star)]);
         }
         if let Some((ids, schematic)) = order {
             self.drawing_steps(vec![Step::InterruptionOrder(ids, schematic)]);

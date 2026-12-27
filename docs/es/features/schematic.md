@@ -331,6 +331,10 @@ orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colo
 ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
 `list_interruption_points`, `sort_interruption_points`.
 
+*Origen de la estrella* en el mismo lugar (propiedad `function.interruption_star`, comando `set_properties`) convierte un nombre en
+estrella en cualquier modo: su origen remite a todos los demás puntos del nombre y estos a él; los demás nombres siguen el
+ajuste del proyecto. Con varios orígenes, cada uno de los demás puntos remite a todos ellos.
+
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`
 y `{column}` de la contraparte, `{label}` su nombre, `{device}` la designación del

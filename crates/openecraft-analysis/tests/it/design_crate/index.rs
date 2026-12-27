@@ -339,3 +339,35 @@ fn interruption_points_pair_in_the_order_set_by_hand() {
     assert_eq!(partner(&prj, v[0]), [v[3]]);
     assert_eq!(partner(&prj, v[3]), [new, v[0], v[1], v[2]]);
 }
+
+/// F06.11: a source of a star makes its name a star in every mode, the other names keep the mode of the project.
+#[test]
+fn a_star_source_of_its_own_wins_over_the_mode_of_the_project() {
+    use openecraft_core::references::STAR_PROPERTY;
+    let mut prj = Project::default();
+    let mut add = |x: f32, label: &str| {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "intr".into(), pos: openecraft_core::geom::p(x, 40.0), label: label.into(), ..Default::default() });
+        id
+    };
+    let (a, b): (Vec<u64>, Vec<u64>) = ([20.0, 60.0, 100.0, 140.0].map(|x| add(x, "A")).into(), [20.0, 60.0, 100.0, 140.0].map(|x| add(x, "B")).into());
+    let targets = |prj: &Project, name: &str, id: u64| Index::build(prj).interruption_targets(prj, name, id).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    let star = |prj: &mut Project, id: u64, on: &str| openecraft_core::tables::set_property(prj, &openecraft_core::properties::Object::Function(id), STAR_PROPERTY, on).unwrap();
+    prj.xref.interruptions = InterruptionMode::Pairs;
+    star(&mut prj, a[2], "true");
+    for mode in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
+        prj.xref.interruptions = mode;
+        assert_eq!(targets(&prj, "A", a[2]), [a[0], a[1], a[3]], "{mode:?}");
+        assert_eq!(targets(&prj, "A", a[0]), [a[2]], "{mode:?}");
+    }
+    prj.xref.interruptions = InterruptionMode::Pairs;
+    assert_eq!(targets(&prj, "B", b[2]), [b[3]], "the other name goes on in pairs");
+    let reloaded = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(targets(&reloaded, "A", a[3]), [a[2]]);
+    star(&mut prj, a[0], "true");
+    assert_eq!(targets(&prj, "A", a[1]), [a[0], a[2]], "two sources");
+    assert_eq!(targets(&prj, "A", a[0]), [a[1], a[3]]);
+    star(&mut prj, a[0], "");
+    star(&mut prj, a[2], "false");
+    assert_eq!(targets(&prj, "A", a[2]), [a[3]], "pairs again");
+}

@@ -368,6 +368,21 @@ fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
     refused(&mut session, Step::InterruptionDirection(page, vec![(rows[0].0, rows[0].1 + 1)], "Incoming".into()));
 }
 
+#[test]
+fn an_interruption_point_is_made_the_source_of_the_star_in_one_step() {
+    let (mut session, _, rows) = interruption_points();
+    let id = rows[0].1;
+    let star = |s: &Session| {
+        let of = openecraft_core::index::Loc { page: 0, sym_id: id, pos: Default::default() };
+        !references::star_sources(&s.prj, &[of]).is_empty()
+    };
+    one_step(&mut session, "set_interruption_star", |s| run(s, Step::InterruptionStar(id, true)));
+    assert!(star(&session));
+    one_step(&mut session, "set_interruption_star", |s| run(s, Step::InterruptionStar(id, false)));
+    assert!(!star(&session));
+    refused(&mut session, Step::InterruptionStar(u64::MAX, true));
+}
+
 /// An example with interruption points: the session, the page row and up to two of its points (rows and ids).
 fn interruption_points() -> (Session, usize, Vec<(usize, u64)>) {
     let session = Session::new(sample::EXAMPLES.iter().map(|e| (e.build)()).find(|p| p.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.sym == "intr"))).expect("an example with interruption points"), None);

@@ -252,7 +252,8 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
     for name in idx.interruptions.keys() {
         let all = idx.interruption_points(prj, name);
         let (first, last) = (all[0].page, all[all.len() - 1].page);
-        if first == last {
+        // A name with a star of its own does not run from page to page.
+        if first == last || !openecraft_core::references::star_sources(prj, &all).is_empty() {
             continue;
         }
         for (at, l) in all.iter().enumerate() {

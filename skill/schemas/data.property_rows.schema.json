@@ -8527,6 +8527,27 @@
           "description": "The motors behind a protective device run together",
           "title": "project.motors_together"
         },
+        "0.542": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Source of the star",
+          "title": "function.interruption_star"
+        },
         "0.76": {
           "anyOf": [
             {

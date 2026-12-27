@@ -258,8 +258,16 @@ impl Index {
     }
 
     /// The counterparts an interruption point refers to (see [`InterruptionMode`]), in
-    /// their order ([`Self::interruption_points`]).
+    /// their order ([`Self::interruption_points`]). A name with a source of a star of its own
+    /// ([`crate::references::STAR_PROPERTY`]) is a star in every mode; a second source is one more
+    /// the others refer to.
     pub fn interruption_targets(&self, prj: &Project, name: &str, me: u64) -> Vec<Loc> {
+        let sources = self.interruptions.get(name).map(|locs| crate::references::star_sources(prj, locs)).unwrap_or_default();
+        if !sources.is_empty() {
+            let source = |l: &Loc| sources.iter().any(|s| s.sym_id == l.sym_id);
+            let mine = sources.iter().any(|s| s.sym_id == me);
+            return self.interruption_points(prj, name).into_iter().filter(|l| source(l) != mine).collect();
+        }
         let all = if self.by_hand.contains_key(name) { self.interruption_points(prj, name) } else { self.near_points(prj, name, me) };
         let Some(at) = all.iter().position(|l| l.sym_id == me) else { return Vec::new() };
         match prj.xref.interruptions {

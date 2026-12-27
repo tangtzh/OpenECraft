@@ -332,6 +332,10 @@ manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point plac�
 triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
 `list_interruption_points`, `sort_interruption_points`.
 
+*Source de l'étoile* au même endroit (propriété `function.interruption_star`, commande `set_properties`) fait d'un nom une étoile
+dans tous les modes : sa source renvoie à tous les autres points du nom et ceux-ci renvoient à elle ; les autres noms suivent
+toujours le réglage du projet. Avec plusieurs sources, chacun des autres points renvoie à toutes.
+
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
 `{column}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que

@@ -19,6 +19,19 @@ pub const TEXT_PROPERTY: &str = "function.cross_reference_text";
 /// the direction of its arrow.
 pub const DIRECTION_PROPERTY: &str = "function.interruption_direction";
 
+/// An interruption point that is the source of a star for its name, whatever
+/// [`crate::model::InterruptionMode`] the project has: it refers to all other points of the
+/// name and they refer to it.
+pub const STAR_PROPERTY: &str = "function.interruption_star";
+
+/// The points of `all` that [`STAR_PROPERTY`] makes the source of a star, in the same order.
+/// Read from the rows of the property alone: a name can have a point on every page.
+pub fn star_sources(prj: &Project, all: &[Loc]) -> Vec<Loc> {
+    let Some(d) = crate::properties::def(prj, STAR_PROPERTY) else { return Vec::new() };
+    let star = |l: &&Loc| prj.property_rows.get(l.sym_id, d.id, 0) == Some(&crate::model::prop_value::PropValue::Bool(true));
+    all.iter().filter(star).copied().collect()
+}
+
 /// The direction an interruption point is given by [`DIRECTION_PROPERTY`]: `Some(true)`
 /// outgoing, `Some(false)` incoming, `None` from its arrow.
 pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {

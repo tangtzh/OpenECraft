@@ -330,6 +330,10 @@ den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltpl
 gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
 `list_interruption_points`, `sort_interruption_points`.
 
+*Quelle des Sterns* an derselben Stelle (Eigenschaft `function.interruption_star`, Befehl `set_properties`) macht einen Namen in
+jeder Einstellung zum Stern: Seine Quelle verweist auf alle anderen Punkte des Namens und diese auf sie; die übrigen Namen folgen
+weiter der Einstellung des Projekts. Bei mehreren Quellen verweist jeder andere Punkt auf alle.
+
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}` und `{column}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das

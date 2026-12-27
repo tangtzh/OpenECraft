@@ -539,3 +539,4 @@
 539	plc.channel_designation
 540	device.motors_together
 541	project.motors_together
+542	function.interruption_star

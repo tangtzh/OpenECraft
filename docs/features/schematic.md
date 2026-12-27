@@ -295,6 +295,10 @@ order by hand it is the schematic order (*Schematic order* returns to it); a poi
 ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
 `list_interruption_points`, `sort_interruption_points`.
 
+*Source of the star* in the same place (property `function.interruption_star`, command `set_properties`) makes one name a
+star in every mode: its source refers to all other points of the name and they refer to it, and the other names go on as
+the project sets. With several sources each of the other points refers to all of them.
+
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}` and
 `{column}` of the counterpart, `{label}` its name, `{device}` the tag of the device the

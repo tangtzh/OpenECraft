@@ -59,6 +59,8 @@ pub enum Step {
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
     /// The interruption points of a name in the order given, or with `true` in schematic order again.
     InterruptionOrder(Vec<u64>, bool),
+    /// The interruption point with the id made the source of the star of its name, or no longer.
+    InterruptionStar(u64, bool),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -335,6 +337,16 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         }
         Step::InterruptionOrder(ids, schematic) => {
             run_named(session, plugins, "sort_interruption_points", json!({ "ids": ids, "schematic": schematic }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionStar(id, star) => {
+            edit_copy(session, "set_interruption_star", |prj| {
+                if !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == id) {
+                    return Err(EngineError::Missing(id).to_string());
+                }
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), references::STAR_PROPERTY, if star { "true" } else { "" });
+                Ok(())
+            })?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {
