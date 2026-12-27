@@ -245,6 +245,20 @@ los muestran.
   y bajo cada aparato su placa de rotulación con el texto de la propiedad *Texto de la
   placa* (`device.legend`, líneas separadas por `|`), para imprimir una
   puerta con sus pilotos y conmutadores y rótulos legibles.
+- Una página de distribución de montaje toma un **esquema de etiquetas** (*Propiedades de
+  la página › Esquema de etiquetas*, `set_page --label_scheme`): qué muestran las
+  etiquetas de aparatos, carriles de montaje, conductos, embarrados y accesorios y cómo
+  se dibujan, una regla para cada uno. El texto es un formato, leído en el elemento y en
+  su aparato o artículo (`item.short_tag & " " & device.function_text` en los aparatos,
+  `"L = " & item.length` en los conductos). Una regla fija también la altura del texto o
+  la menor, el color, el fondo, la dirección, la esquina, el borde o el centro donde está la etiqueta, con su
+  distancia y desplazamiento, o ninguna etiqueta. *Vertical donde solo así cabe* imprime
+  las marcas de los relés estrechos en vertical sobre los aparatos; una marca que no cabe
+  de ningún modo recibe su número y la leyenda, salvo que el esquema diga otra cosa. Lo
+  que se fija a mano en una etiqueta va antes que el esquema, y sin esquema la página se
+  dibuja como antes. Los esquemas son elementos de biblioteca: del proyecto o de una
+  norma de la empresa, que va antes. Órdenes: `list_panel_label_schemes`,
+  `set_panel_label_scheme`.
 - Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una

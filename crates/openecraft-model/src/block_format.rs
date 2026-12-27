@@ -410,6 +410,11 @@ pub fn check_report_format(prj: &Project, root: &ReportRoot, text: &str) -> Chec
     check_names(prj, &root_classes(root), root.derived(), text, &SetSizes::default())
 }
 
+/// [`check_def`] for a text evaluated at a row of an analysis beside an object of `class` ([`evaluate_beside`]).
+pub fn check_beside(prj: &Project, class: ObjectClass, row: DerivedKind, text: &str) -> Checked {
+    check_names(prj, &classes_of(&PropDef { class, ..Default::default() }), Some(row), text, &SetSizes::default())
+}
+
 fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKind>, text: &str, sizes: &SetSizes) -> Checked {
     let parsed = match Parsed::new(text) {
         Ok(p) => p,
@@ -442,9 +447,10 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
         if derived.is_some_and(|k| k.property(&names).is_some()) {
             continue;
         }
-        // A row of the analysis has no other relation than the project.
+        // A row of the analysis has no other relation than the project, unless it is read beside an object.
+        let alone = derived.is_some() && classes.is_empty();
         let found = match derived {
-            Some(_) if names[0] != "project" => Ok(None),
+            Some(_) if alone && names[0] != "project" => Ok(None),
             _ => path::naming(prj, classes, &names),
         };
         match found {
@@ -455,7 +461,7 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
             }
             Ok(None) if matches!(names.as_slice(), [n] if n == "pi" || n == "e") => {}
             // A set, a relation or a property of a connection point: no property of the schema.
-            Ok(None) if path::navigates(&names) && (derived.is_none() || names[0] == "project") => {}
+            Ok(None) if path::navigates(&names) && (!alone || names[0] == "project") => {}
             Ok(None) => {
                 let m = tr_fmt!("Unknown property {} in the format", names.join("."));
                 if !errors.contains(&m) {
@@ -855,6 +861,13 @@ pub fn evaluate_text_in(prj: &Project, derived: Option<&dyn Derived>, obj: &Obje
 pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> Result<Computed, FormatError> {
     let program = program(text, &[])?;
     Ok(run(prj, None, obj, Some(element), None, &program, &[]))
+}
+
+/// [`evaluate_text`] at a row of an analysis beside an object: the names are read at the row first ([`DerivedKind::names`]),
+/// then at the object.
+pub fn evaluate_beside(prj: &Project, derived: &dyn Derived, row: (DerivedKind, u32), obj: &Object, text: &str) -> Result<Computed, FormatError> {
+    let program = program(text, &[])?;
+    Ok(run(prj, Some(derived), obj, Some(&Node::Object(Object::Derived(row.0, row.1))), None, &program, &[]))
 }
 
 /// The elements of a set of an object (`connection_points[kind = "PE"]`); a text that gives no set is refused.

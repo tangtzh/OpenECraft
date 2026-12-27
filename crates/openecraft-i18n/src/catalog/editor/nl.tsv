@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potentiaal {}
   (built-in)	  (ingebouwd)
 (as the room)	(als de ruimte)
+(automatic)	(automatisch)
 (choose a part)	(kies een artikel)
 (choose)	(kiezen)
 (custom size)	(aangepast formaat)
@@ -310,6 +311,7 @@ Assign to harness	Aan kabelboom toewijzen
 Assign wires: select them in the schematic › Assign to cable.	Draden toewijzen: selecteer ze in het schema › Aan kabel toewijzen.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchrone motoren aan het net verhogen de hoogste kortsluitstroom (IEC 60909-0)
 At a moment	Op een moment
+At least	Minstens
 At least, mm (0: any)	Minstens, mm (0: willekeurig)
 At most, mm (0: any)	Hoogstens, mm (0: willekeurig)
 At the bottom of the page	Onder aan de pagina
@@ -395,6 +397,7 @@ Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
+Busbars	Stroomrails
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
 By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
 Byte order mark	Bytevolgordemarkering (BOM)
@@ -408,6 +411,7 @@ Cable accessories	Kabeltoebehoren
 Cable definition	Kabeldefinitie
 Cable definition on page {}	Kabeldefinitie op pagina {}
 Cable definition: draw a line across the wires that are cores of a cable	Kabeldefinitie: trek een lijn over de draden die aders van een kabel zijn
+Cable ducts	Kabelgoten
 Cable end reserve	Reserve per kabeleinde
 Cable ends	Kabeleinden
 Cable from	Kabel van
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Uitschakeling van verdeelstroomkringen
 Disconnection of final circuits	Uitschakeling van eindgroepen
 Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
+Distance from the edge	Afstand tot de rand
 Distance from the last page before the block; 1: the next number	Afstand tot de laatste pagina vóór het blok; 1: het volgende nummer
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
@@ -1137,6 +1142,7 @@ Fit page	Pagina passend maken
 Fits {}	Past op {}
 Fitted	Aangebracht
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In de rechthoek ingepast met behoud van de beeldverhouding (PNG, JPEG)
+Fixed	Vast
 Float	Losmaken
 Floor	Bodem
 Floor above ground	Vloer boven maaiveld
@@ -1503,6 +1509,7 @@ KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
 Label (grey)	Label (grijs)
 Label field	Labelveld
+Label scheme	Labelschema
 Labeling file	Labelbestand
 Labeling scheme	Markeringsschema
 Labels side by side	Labels naast elkaar
@@ -1709,6 +1716,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Montagevlakken
 Mounting plate: {} holes, {} cutouts	Montageplaat: {} boringen, {} uitsparingen
 Mounting point	Montagepunt
+Mounting rails	Montagerails
 Mounting system	Montagesysteem
 Mouse	Muis
 Move	Verplaatsen
@@ -1804,6 +1812,7 @@ New project ID	Nieuwe project-ID
 New project from template	Nieuw project uit sjabloon
 New project from {}	Nieuw project uit {}
 New project in new window	Nieuw project in nieuw venster
+New project scheme	Nieuw projectschema
 New project scheme from the selected one	Nieuw projectschema op basis van het geselecteerde
 New project, not saved yet	Nieuw project, nog niet opgeslagen
 New report definition	Nieuwe rapportdefinitie
@@ -1875,6 +1884,7 @@ No harnesses defined.	Geen kabelbomen gedefinieerd.
 No importer reads {}	Geen importeerder leest {}
 No inverter	Geen omvormer
 No jump: plain crossing, connections have dots	Geen sprong: gewone kruising, verbindingen hebben punten
+No labels	Geen labels
 No local recovery copy of these changes has been written yet	Er is nog geen lokale herstelkopie van deze wijzigingen geschreven
 No longer reported	Wordt niet meer gemeld
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Er is geen armatuur voor het plafond met een lichtverdeling of een lichtstroom bekend
@@ -3068,6 +3078,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Verbinding testen
 Test joints	Meetverbindingen
 Text contrast	Tekstcontrast
+Text height	Teksthoogte
 Text height of the rows	Teksthoogte van de rijen
 Text of a line	Tekst van een regel
 Text of the heading or of the sums	Tekst van de kop of van de sommen

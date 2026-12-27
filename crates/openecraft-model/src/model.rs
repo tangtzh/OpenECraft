@@ -91,6 +91,7 @@ pub mod report_blocks;
 pub mod document;
 pub mod routing3d;
 pub mod panel;
+pub mod panel_labels;
 pub mod ops;
 pub mod functions;
 pub mod safety;
@@ -338,6 +339,9 @@ pub struct Project {
     /// (`openecraft_core::compare::matching::scheme`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comparison_schemes: Vec<comparison::ComparisonScheme>,
+    /// The labelling schemes of the mounting layout pages (roadmap F16.9), named by [`Page::label_scheme`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub panel_label_schemes: Vec<panel_labels::PanelLabelScheme>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -467,7 +471,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, collected_files, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -511,6 +515,7 @@ impl Project {
             scripts: scripts.clone(),
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
+            panel_label_schemes: panel_label_schemes.clone(),
             collected_files: collected_files.clone(),
             bill_numbers: bill_numbers.clone(),
             record_kinds: record_kinds.clone(),
@@ -597,6 +602,7 @@ impl Default for Project {
             scripts: Vec::new(),
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
+            panel_label_schemes: Vec::new(),
             collected_files: Vec::new(),
             bill_numbers: Default::default(),
             record_kinds: Default::default(),
@@ -1219,6 +1225,9 @@ pub struct Page {
     /// all faces that carry items side by side.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mounting_face: Option<panel::Face>,
+    /// The labelling scheme of a mounting layout page (roadmap F16.9); empty: the drawing chooses the labels.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub label_scheme: String,
     /// Report pages: what part of the report the page shows (report blocks, pages
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1742,6 +1751,7 @@ impl Page {
             plan: PlanView::default(),
             model: ModelView::default(),
             mounting_face: None,
+            label_scheme: String::new(),
             report: None,
             symbols: Vec::new(),
             wires: Vec::new(),

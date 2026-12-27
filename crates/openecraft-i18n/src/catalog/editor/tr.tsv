@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potansiyel {}
   (built-in)	  (yerleşik)
 (as the room)	(oda gibi)
+(automatic)	(otomatik)
 (choose a part)	(bir parça seçin)
 (choose)	(seçin)
 (custom size)	(özel boyut)
@@ -312,6 +313,7 @@ Assign to harness	Kablo demetine ata
 Assign wires: select them in the schematic › Assign to cable.	Telleri ata: bunları şemada seçin › Kabloya ata.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Şebekedeki asenkron motorlar en yüksek kısa devre akımını artırır (IEC 60909-0)
 At a moment	Bir anda
+At least	En az
 At least, mm (0: any)	En az, mm (0: herhangi)
 At most, mm (0: any)	En çok, mm (0: herhangi)
 At the bottom of the page	Sayfanın altında
@@ -400,6 +402,7 @@ Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
 Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
+Busbars	Baralar
 By placement: the end placed first	Yerleşime göre: ilk yerleştirilen uç
 By tag order: the end whose device tag comes first	Etiket sırasına göre: cihaz etiketi önce gelen uç
 Byte order mark	Bayt sırası işareti
@@ -413,6 +416,7 @@ Cable accessories	Kablo aksesuarları
 Cable definition	Kablo tanımı
 Cable definition on page {}	{} sayfasında kablo tanımı
 Cable definition: draw a line across the wires that are cores of a cable	Kablo tanımı: bir kablonun damarları olan tellerin üzerinden bir çizgi çizin
+Cable ducts	Kablo kanalları
 Cable end reserve	Kablo ucu payı
 Cable ends	Kablo uçları
 Cable from	Kablo kaynağı
@@ -871,6 +875,7 @@ Disconnection of distribution circuits	Dağıtım devrelerinin açması
 Disconnection of final circuits	Son devrelerin açması
 Distance	Mesafe
 Distance from devices, rails and busbars	Cihazlara, raylara ve baralara olan mesafe
+Distance from the edge	Kenardan uzaklık
 Distance from the last page before the block; 1: the next number	Bloktan önceki son sayfaya uzaklık; 1: sonraki numara
 Distance of signals and fluids from power	Sinyallerin ve akışkanların güç hatlarına olan mesafesi
 Distance of the opening from the left end of the wall, seen from inside the room	Açıklığın, odanın içinden bakıldığında duvarın sol ucuna uzaklığı
@@ -1145,6 +1150,7 @@ Fit page	Sayfaya sığdır
 Fits {}	{} ile uyumlu
 Fitted	Takılı
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	En boy oranı korunarak dikdörtgene sığdırılır (PNG, JPEG)
+Fixed	Sabit
 Float	Ayır
 Floor	Taban
 Floor above ground	Zeminden yükseklik
@@ -1511,6 +1517,7 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
+Label scheme	Etiket şeması
 Labeling file	Etiketleme dosyası
 Labeling scheme	Etiketleme şeması
 Labels side by side	Yan yana etiketler
@@ -1718,6 +1725,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Montaj düzlemleri
 Mounting plate: {} holes, {} cutouts	Montaj plakası: {} delik, {} kesim
 Mounting point	Montaj noktası
+Mounting rails	Montaj rayları
 Mounting system	Montaj sistemi
 Mouse	Fare
 Move	Taşı
@@ -1813,6 +1821,7 @@ New project ID	Yeni proje kimliği
 New project from template	Şablondan yeni proje
 New project from {}	{} şablonundan yeni proje
 New project in new window	Yeni pencerede yeni proje
+New project scheme	Yeni proje şeması
 New project scheme from the selected one	Seçili şemadan yeni proje şeması
 New project, not saved yet	Yeni proje, henüz kaydedilmedi
 New report definition	Yeni rapor tanımı
@@ -1884,6 +1893,7 @@ No harnesses defined.	Tanımlı kablo demeti yok.
 No importer reads {}	Hiçbir içe aktarıcı {} dosyasını okumuyor
 No inverter	İnvertör yok
 No jump: plain crossing, connections have dots	Atlama yok: düz kesişim, bağlantılarda nokta var
+No labels	Etiket yok
 No local recovery copy of these changes has been written yet	Bu değişikliklerin yerel kurtarma kopyası henüz yazılmadı
 No longer reported	Artık bildirilmiyor
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Işık dağılımı veya ışık akısı bilinen bir tavan armatürü yok
@@ -3079,6 +3089,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Bağlantıyı test et
 Test joints	Ölçü klemensleri
 Text contrast	Metin kontrastı
+Text height	Metin yüksekliği
 Text height of the rows	Satırların metin yüksekliği
 Text of a line	Bir satırın metni
 Text of the heading or of the sums	Başlığın veya toplamların metni

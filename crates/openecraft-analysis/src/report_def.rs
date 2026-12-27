@@ -43,6 +43,8 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
     match root.derived() {
         // The bonding reads the field and the layout, which are in the rest of the project.
         None | Some(DerivedKind::Bonding) => &[],
+        // The labels of the panel pages alone read it, no report.
+        Some(DerivedKind::Item) => &[],
         Some(DerivedKind::Route | DerivedKind::Bundle) => &[Area::Routing],
         Some(DerivedKind::FieldCable) => &[Area::Field],
         Some(DerivedKind::Net | DerivedKind::PlcChannel | DerivedKind::Load | DerivedKind::PowerSupplyLoad) => &[Area::Netlist],
@@ -521,6 +523,7 @@ impl DerivedRows {
             DerivedKind::Bundle => routes::bundles(rd.routing()),
             DerivedKind::FieldCable => routes::field_cables(prj, rd.field()),
             DerivedKind::Bonding => routes::bonding(prj),
+            DerivedKind::Item => return None,
         })
     }
 

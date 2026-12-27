@@ -907,6 +907,7 @@ impl Page {
             plan,
             model,
             mounting_face,
+            label_scheme,
             report,
             symbols,
             wires,
@@ -950,6 +951,7 @@ impl Page {
             && *plan == other.plan
             && *model == other.model
             && *mounting_face == other.mounting_face
+            && *label_scheme == other.label_scheme
             && *report == other.report
             && *symbols == other.symbols
             && *wires == other.wires

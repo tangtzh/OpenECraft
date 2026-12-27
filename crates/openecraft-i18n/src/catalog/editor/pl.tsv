@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potencjał {}
   (built-in)	  (wbudowany)
 (as the room)	(jak pomieszczenie)
+(automatic)	(automatycznie)
 (choose a part)	(wybierz artykuł)
 (choose)	(wybierz)
 (custom size)	(rozmiar niestandardowy)
@@ -310,6 +311,7 @@ Assign to harness	Przypisz do wiązki
 Assign wires: select them in the schematic › Assign to cable.	Przypisz przewody: zaznacz je na schemacie › Przypisz do kabla.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Silniki asynchroniczne w sieci zwiększają największy prąd zwarciowy (IEC 60909-0)
 At a moment	W danym momencie
+At least	Co najmniej
 At least, mm (0: any)	Co najmniej, mm (0: dowolnie)
 At most, mm (0: any)	Co najwyżej, mm (0: dowolnie)
 At the bottom of the page	Na dole strony
@@ -395,6 +397,7 @@ Bus system	System magistrali
 Bus systems	Systemy magistral
 Bus topology	Topologia magistrali
 Busbar systems in the duct and rail totals	Systemy szyn zbiorczych w sumach kanałów i szyn
+Busbars	Szyny zbiorcze
 By placement: the end placed first	Według rozmieszczenia: koniec umieszczony jako pierwszy
 By tag order: the end whose device tag comes first	Według kolejności oznaczeń: koniec, którego oznaczenie urządzenia jest pierwsze
 Byte order mark	Znacznik kolejności bajtów (BOM)
@@ -408,6 +411,7 @@ Cable accessories	Akcesoria kablowe
 Cable definition	Definicja kabla
 Cable definition on page {}	Definicja kabla na stronie {}
 Cable definition: draw a line across the wires that are cores of a cable	Definicja kabla: narysuj linię przez przewody, które są żyłami kabla
+Cable ducts	Kanały kablowe
 Cable end reserve	Zapas na koniec kabla
 Cable ends	Końce kabla
 Cable from	Kabel od
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
+Distance from the edge	Odległość od krawędzi
 Distance from the last page before the block; 1: the next number	Odstęp od ostatniej strony przed blokiem; 1: następny numer
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
 Distance of the opening from the left end of the wall, seen from inside the room	Odległość otworu od lewego końca ściany, patrząc z wnętrza pomieszczenia
@@ -1137,6 +1142,7 @@ Fit page	Dopasuj stronę
 Fits {}	Pasuje do {}
 Fitted	Założona
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Dopasowany do prostokąta z zachowaniem proporcji (PNG, JPEG)
+Fixed	Stała
 Float	Odepnij
 Floor	Podłoga
 Floor above ground	Podłoga nad terenem
@@ -1504,6 +1510,7 @@ KiCad netlist	Lista połączeń KiCad
 LM Studio (on this computer)	LM Studio (na tym komputerze)
 Label (grey)	Etykieta (szara)
 Label field	Pole etykiety
+Label scheme	Schemat etykiet
 Labeling file	Plik oznaczeń
 Labeling scheme	Schemat oznaczania
 Labels side by side	Etykiety obok siebie
@@ -1710,6 +1717,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Płaszczyzny montażowe
 Mounting plate: {} holes, {} cutouts	Płyta montażowa: otwory: {}, wycięcia: {}
 Mounting point	Punkt montażowy
+Mounting rails	Szyny montażowe
 Mounting system	System montażowy
 Mouse	Mysz
 Move	Przesuń
@@ -1805,6 +1813,7 @@ New project ID	Nowy identyfikator projektu
 New project from template	Nowy projekt z szablonu
 New project from {}	Nowy projekt z {}
 New project in new window	Nowy projekt w nowym oknie
+New project scheme	Nowy schemat projektu
 New project scheme from the selected one	Nowy schemat projektu z wybranego
 New project, not saved yet	Nowy projekt, jeszcze niezapisany
 New report definition	Nowa definicja raportu
@@ -1876,6 +1885,7 @@ No harnesses defined.	Nie zdefiniowano wiązek.
 No importer reads {}	Żaden importer nie czyta {}
 No inverter	Brak falownika
 No jump: plain crossing, connections have dots	Bez przeskoku: zwykłe skrzyżowanie, połączenia mają kropki
+No labels	Bez etykiet
 No local recovery copy of these changes has been written yet	Nie zapisano jeszcze lokalnej kopii odzyskiwania tych zmian
 No longer reported	Już niezgłaszany
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nie jest znana żadna oprawa sufitowa z rozsyłem światła lub strumieniem świetlnym
@@ -3069,6 +3079,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
+Text height	Wysokość tekstu
 Text height of the rows	Wysokość tekstu wierszy
 Text of a line	Tekst wiersza
 Text of the heading or of the sums	Tekst nagłówka lub sum

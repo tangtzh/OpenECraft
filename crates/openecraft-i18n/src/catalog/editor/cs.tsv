@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potenciál {}
   (built-in)	  (vestavěné)
 (as the room)	(jako místnost)
+(automatic)	(automaticky)
 (choose a part)	(vyberte artikl)
 (choose)	(vyberte)
 (custom size)	(vlastní velikost)
@@ -310,6 +311,7 @@ Assign to harness	Přiřadit ke svazku
 Assign wires: select them in the schematic › Assign to cable.	Přiřazení vodičů: vyberte je ve schématu › Přiřadit ke kabelu.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronní motory na síti zvyšují nejvyšší zkratový proud (IEC 60909-0)
 At a moment	V určitém okamžiku
+At least	Nejméně
 At least, mm (0: any)	Nejméně, mm (0: libovolně)
 At most, mm (0: any)	Nejvýše, mm (0: libovolně)
 At the bottom of the page	Dole na stránce
@@ -395,6 +397,7 @@ Bus system	Sběrnicový systém
 Bus systems	Sběrnicové systémy
 Bus topology	Topologie sběrnice
 Busbar systems in the duct and rail totals	Přípojnicové systémy v součtech kanálů a lišt
+Busbars	Přípojnice
 By placement: the end placed first	Podle umístění: konec umístěný jako první
 By tag order: the end whose device tag comes first	Podle pořadí označení: konec, jehož označení zařízení je první
 Byte order mark	Značka pořadí bajtů (BOM)
@@ -408,6 +411,7 @@ Cable accessories	Kabelové příslušenství
 Cable definition	Definice kabelu
 Cable definition on page {}	Definice kabelu na stránce {}
 Cable definition: draw a line across the wires that are cores of a cable	Definice kabelu: nakreslete čáru přes vodiče, které jsou žílami kabelu
+Cable ducts	Kabelové kanály
 Cable end reserve	Rezerva na konec kabelu
 Cable ends	Konce kabelu
 Cable from	Kabel od
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Odpojení distribučních obvodů
 Disconnection of final circuits	Odpojení koncových obvodů
 Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
+Distance from the edge	Vzdálenost od okraje
 Distance from the last page before the block; 1: the next number	Odstup od poslední stránky před blokem; 1: další číslo
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
@@ -1137,6 +1142,7 @@ Fit page	Přizpůsobit stránku
 Fits {}	Hodí se k {}
 Fitted	Nasazen
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Vepsáno do obdélníku se zachováním poměru stran (PNG, JPEG)
+Fixed	Pevná
 Float	Uvolnit
 Floor	Dno
 Floor above ground	Podlaha nad terénem
@@ -1503,6 +1509,7 @@ KiCad netlist	Seznam sítí KiCad
 LM Studio (on this computer)	LM Studio (na tomto počítači)
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
+Label scheme	Schéma popisků
 Labeling file	Soubor popisků
 Labeling scheme	Schéma popisování
 Labels side by side	Štítky vedle sebe
@@ -1709,6 +1716,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Montážní roviny
 Mounting plate: {} holes, {} cutouts	Montážní deska: {} otvorů, {} výřezů
 Mounting point	Montážní bod
+Mounting rails	Montážní lišty
 Mounting system	Montážní systém
 Mouse	Myš
 Move	Posunout
@@ -1804,6 +1812,7 @@ New project ID	Nové ID projektu
 New project from template	Nový projekt ze šablony
 New project from {}	Nový projekt z {}
 New project in new window	Nový projekt v novém okně
+New project scheme	Nové schéma projektu
 New project scheme from the selected one	Nové projektové schéma z vybraného
 New project, not saved yet	Nový projekt, zatím neuložený
 New report definition	Nová definice výkazu
@@ -1875,6 +1884,7 @@ No harnesses defined.	Nejsou definovány žádné kabelové svazky.
 No importer reads {}	Žádný importér nečte {}
 No inverter	Žádný střídač
 No jump: plain crossing, connections have dots	Bez přeskoku: prosté křížení, spojení mají tečky
+No labels	Bez popisků
 No local recovery copy of these changes has been written yet	Místní obnovovací kopie těchto změn ještě nebyla zapsána
 No longer reported	Již se nehlásí
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Není znám žádné stropní svítidlo s rozložením svítivosti nebo světelným tokem
@@ -3068,6 +3078,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Otestovat připojení
 Test joints	Zkušební svorky
 Text contrast	Kontrast textu
+Text height	Výška textu
 Text height of the rows	Výška textu řádků
 Text of a line	Text řádku
 Text of the heading or of the sums	Text nadpisu nebo součtů

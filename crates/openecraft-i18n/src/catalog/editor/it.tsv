@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potenziale {}
   (built-in)	  (integrato)
 (as the room)	(come il locale)
+(automatic)	(automatico)
 (choose a part)	(scegli un articolo)
 (choose)	(scegli)
 (custom size)	(dimensione personalizzata)
@@ -310,6 +311,7 @@ Assign to harness	Assegna a cablaggio
 Assign wires: select them in the schematic › Assign to cable.	Assegna conduttori: selezionali nello schema › Assegna a cavo.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	I motori asincroni sulla rete aumentano la corrente di cortocircuito massima (IEC 60909-0)
 At a moment	In un momento
+At least	Almeno
 At least, mm (0: any)	Almeno, mm (0: qualsiasi)
 At most, mm (0: any)	Al massimo, mm (0: qualsiasi)
 At the bottom of the page	In fondo alla pagina
@@ -395,6 +397,7 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+Busbars	Sbarre
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
 By tag order: the end whose device tag comes first	Per ordine delle sigle: l'estremità la cui sigla viene prima
 Byte order mark	Byte order mark
@@ -408,6 +411,7 @@ Cable accessories	Accessori per cavi
 Cable definition	Definizione cavo
 Cable definition on page {}	Definizione cavo a pagina {}
 Cable definition: draw a line across the wires that are cores of a cable	Definizione cavo: traccia una linea attraverso i conduttori che sono anime di un cavo
+Cable ducts	Canaline
 Cable end reserve	Riserva per estremità cavo
 Cable ends	Estremità del cavo
 Cable from	Cavo da
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Interruzione dei circuiti di distribuzion
 Disconnection of final circuits	Interruzione dei circuiti terminali
 Distance	Distanza
 Distance from devices, rails and busbars	Distanza da dispositivi, guide e sbarre
+Distance from the edge	Distanza dal bordo
 Distance from the last page before the block; 1: the next number	Distanza dall'ultima pagina prima del blocco; 1: il numero successivo
 Distance of signals and fluids from power	Distanza di segnali e fluidi dalla potenza
 Distance of the opening from the left end of the wall, seen from inside the room	Distanza dell'apertura dall'estremità sinistra della parete, vista dall'interno del locale
@@ -1137,6 +1142,7 @@ Fit page	Adatta pagina
 Fits {}	Compatibile con {}
 Fitted	Montata
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Adattata al rettangolo mantenendo le proporzioni (PNG, JPEG)
+Fixed	Fissa
 Float	Sgancia
 Floor	Fondo
 Floor above ground	Pavimento sopra il terreno
@@ -1503,6 +1509,7 @@ KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
+Label scheme	Schema etichette
 Labeling file	File di etichettatura
 Labeling scheme	Schema di marcatura
 Labels side by side	Etichette affiancate
@@ -1709,6 +1716,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Piani di montaggio
 Mounting plate: {} holes, {} cutouts	Piastra di montaggio: {} fori, {} aperture
 Mounting point	Punto di montaggio
+Mounting rails	Guide di montaggio
 Mounting system	Sistema di montaggio
 Mouse	Mouse
 Move	Sposta
@@ -1804,6 +1812,7 @@ New project ID	Nuovo ID progetto
 New project from template	Nuovo progetto da modello
 New project from {}	Nuovo progetto da {}
 New project in new window	Nuovo progetto in una nuova finestra
+New project scheme	Nuovo schema del progetto
 New project scheme from the selected one	Nuovo schema di progetto da quello selezionato
 New project, not saved yet	Nuovo progetto, non ancora salvato
 New report definition	Nuova definizione di report
@@ -1875,6 +1884,7 @@ No harnesses defined.	Nessun cablaggio definito.
 No importer reads {}	Nessun importatore legge {}
 No inverter	Nessun inverter
 No jump: plain crossing, connections have dots	Nessun salto: incrocio semplice, le giunzioni hanno punti
+No labels	Nessuna etichetta
 No local recovery copy of these changes has been written yet	Non è ancora stata scritta alcuna copia di ripristino locale di queste modifiche
 No longer reported	Non più segnalato
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Non è noto alcun apparecchio di illuminazione per soffitto con una distribuzione luminosa o un flusso luminoso
@@ -3068,6 +3078,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Verifica connessione
 Test joints	Giunti di misura
 Text contrast	Contrasto del testo
+Text height	Altezza del testo
 Text height of the rows	Altezza del testo delle righe
 Text of a line	Testo di una riga
 Text of the heading or of the sums	Testo dell'intestazione o delle somme

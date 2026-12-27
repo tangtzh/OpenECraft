@@ -483,6 +483,8 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("add_mounting_plane", json!({ "enclosure": "+CAB2", "name": "Chain plane", "width": 200, "height": 200, "distance": 50 }));
     c.step("set_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane", "distance": 80 }));
     c.step("remove_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane" }));
+    // Labels of the pages.
+    c.step("set_panel_label_scheme", json!({ "name": "Workshop", "rules": [{ "item": "duct", "hidden": true }] }));
     // Profiles, deleting and renaming.
     c.step("place_profile", json!({ "enclosure": "+CAB1", "part": "GEN.RAIL-TS35-1M", "x": 40, "y": 640, "length": 120 }));
     let profile = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.last().unwrap().id;
@@ -498,6 +500,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_mounting_planes", json!({})),
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("list_constraints", json!({ "enclosure": "+CAB1" })),
+        ("list_panel_label_schemes", json!({})),
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
@@ -884,4 +887,32 @@ fn a_renamed_enclosure_takes_what_names_it_along() {
     let prj = s.project().unwrap();
     assert_eq!((prj.layout.manufacturing.bars[0].enclosure.as_str(), prj.layout.manufacturing.jobs[0].enclosure.as_str()), ("+CAB7", "+CAB7"));
     assert_eq!(prj.pages[0].plan.rooms, ["+CAB8", "+CAB7"]);
+}
+
+#[test]
+fn a_label_scheme_is_defined_chosen_by_a_page_and_removed() {
+    let mut s = demo();
+    let page = s.project().unwrap().pages.iter().find(|p| matches!(p.kind, openecraft_core::model::PageKind::Mounting(_))).unwrap().name.clone();
+    assert_eq!(run(&mut s, "list_panel_label_schemes", json!({})).unwrap()["schemes"], json!([]));
+    let rules = json!([{ "item": "duct", "format": "\"L = \" & item.length", "color": [200, 0, 0] }, { "item": "device", "turn": "fit", "min_size": 1.8, "anchor": "top", "offset": { "x": 0, "y": 1 }, "ground": { "color": [255, 255, 255] } }]);
+    let made = run(&mut s, "set_panel_label_scheme", json!({ "name": "Workshop", "rules": rules })).unwrap();
+    assert_eq!((&made["schemes"][0]["name"], &made["schemes"][0]["standard"]), (&json!("Workshop"), &json!("general")));
+    let shown = run(&mut s, "set_page", json!({ "page": page, "label_scheme": "Workshop" })).unwrap();
+    assert_eq!(shown["label_scheme"], "Workshop", "{shown}");
+    assert_eq!(run(&mut s, "list_panel_label_schemes", json!({})).unwrap()["schemes"][0]["pages"], json!([page]));
+    let before = s.project().unwrap().to_json();
+    for (args, why) in [
+        (json!({ "name": "Workshop", "remove": true }), "a page uses it"),
+        (json!({ "name": "None", "remove": true }), "there is none"),
+        (json!({ "name": "Workshop", "rules": [{ "item": "duct", "format": "item.nothing" }] }), "an unknown property"),
+        (json!({ "name": "Workshop", "rules": [{ "item": "cutout" }] }), "a kind without labels"),
+        (json!({ "name": " " }), "no name"),
+    ] {
+        assert!(run(&mut s, "set_panel_label_scheme", args).is_err(), "{why}");
+    }
+    assert!(run(&mut s, "set_page", json!({ "page": page, "label_scheme": "Other" })).is_err());
+    assert_eq!(s.project().unwrap().to_json(), before);
+    run(&mut s, "set_page", json!({ "page": page, "label_scheme": "none" })).unwrap();
+    run(&mut s, "set_panel_label_scheme", json!({ "name": "Workshop", "remove": true })).unwrap();
+    assert!(s.project().unwrap().panel_label_schemes.is_empty());
 }

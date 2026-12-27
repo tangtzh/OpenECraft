@@ -1077,6 +1077,7 @@ Kilowatt	Kilovat
 Kilowatt-hour	Kilovatsaat
 Kitchen	Mutfak
 LED	LED
+Label schemes of the mounting layouts	Montaj yerleşimlerinin etiket şemaları
 Labeling file of a scheme (text or XML)	Bir şemanın etiketleme dosyası (metin veya XML)
 Labeling scheme (default: the scheme selected in the project)	Etiketleme şeması (varsayılan: projede seçili şema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Etiketleme şeması {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor

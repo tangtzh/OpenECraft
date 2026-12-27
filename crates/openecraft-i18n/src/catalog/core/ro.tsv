@@ -1076,6 +1076,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatt-oră
 Kitchen	Bucătărie
 LED	LED
+Label schemes of the mounting layouts	Scheme de etichete ale planurilor de montaj
 Labeling file of a scheme (text or XML)	Fișier de etichetare al unei scheme (text sau XML)
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}

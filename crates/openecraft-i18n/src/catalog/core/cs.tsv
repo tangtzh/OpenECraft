@@ -1076,6 +1076,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatthodina
 Kitchen	Kuchyně
 LED	LED
+Label schemes of the mounting layouts	Schémata popisků montážních plánů
 Labeling file of a scheme (text or XML)	Soubor popisků schématu (text nebo XML)
 Labeling scheme (default: the scheme selected in the project)	Schéma popisování (výchozí: schéma vybrané v projektu)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schéma popisování {} pochází z normy {}, níže v seznamu než {}

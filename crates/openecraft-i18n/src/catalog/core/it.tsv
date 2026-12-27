@@ -1076,6 +1076,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowattora
 Kitchen	Cucina
 LED	LED
+Label schemes of the mounting layouts	Schemi etichette dei layout di montaggio
 Labeling file of a scheme (text or XML)	File di etichettatura di uno schema (testo o XML)
 Labeling scheme (default: the scheme selected in the project)	Schema di marcatura (predefinito: lo schema selezionato nel progetto)
 Labeling scheme {} comes from standard {}, further down the list than {}	Lo schema di marcatura {} viene dalla norma {}, più in basso nell'elenco di {}

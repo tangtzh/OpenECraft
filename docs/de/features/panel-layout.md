@@ -251,6 +251,20 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   jedem Betriebsmittel sein Beschriftungsschild mit dem Text der Eigenschaft
   *Schildtext* (`device.legend`, Zeilen durch `|` getrennt), damit eine
   Tür mit Leuchtmeldern und Schaltern mit lesbaren Schildern gedruckt werden kann.
+- Eine Aufbauplanseite übernimmt ein **Beschriftungsschema** (*Seiteneigenschaften ›
+  Beschriftungsschema*, `set_page --label_scheme`): was die Beschriftungen von
+  Betriebsmitteln, Tragschienen, Kabelkanälen, Sammelschienen und Zubehör zeigen und wie
+  sie gezeichnet werden, je eine Regel. Der Text ist ein Format, gelesen am Element und an
+  seinem Betriebsmittel oder Artikel (`item.short_tag & " " & device.function_text` auf
+  Betriebsmitteln, `"L = " & item.length` auf Kanälen). Eine Regel legt auch die
+  Texthöhe fest oder die kleinste, die Farbe, den Hintergrund, die Richtung, die Ecke, Kante oder Mitte, an
+  der die Beschriftung steht, mit Abstand und Versatz, oder gar keine Beschriftungen.
+  *Senkrecht, wo es nur so passt* druckt die Kennzeichen schmaler Relais senkrecht auf
+  die Geräte; ein Kennzeichen, das gar nicht passt, bekommt seine Nummer und die Legende,
+  wenn das Schema nichts anderes sagt. Was an einer einzelnen Beschriftung von Hand
+  gesetzt ist, geht vor, und ohne Schema wird die Seite wie bisher gezeichnet. Die
+  Schemata sind Bibliothekselemente: des Projekts oder einer Firmennorm, die vorgeht.
+  Befehle: `list_panel_label_schemes`, `set_panel_label_scheme`.
 - Seiten mit Modellansicht (*Neue Seite mit Modellansicht*): das Gehäuse, oder mit *Ganze
   Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
   gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite

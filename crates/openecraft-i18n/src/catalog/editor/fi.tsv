@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
 (as the room)	(kuten tila)
+(automatic)	(automaattinen)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
 (custom size)	(mukautettu koko)
@@ -423,6 +424,7 @@ Assignment order from line start	Kohdistusjärjestys viivan alusta
 Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel.	Oleta Windows-kosketuslevy (oletus) vierittää tuntemattomat piste- tai osarivivieritykset panoroimalla; kokonaiset rivi- ja sivuvieritykset zoomaavat. Tiukka käsittelee jokaisen tuntemattoman lähteen hiiren rullana.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Verkkoon liitetyt epätahtimoottorit lisäävät suurinta oikosulkuvirtaa (IEC 60909-0)
 At a moment	Hetkellä
+At least	Vähintään
 At least 1.1 times the inlet	Vähintään 1,1 kertaa sisääntulo
 At least, mm (0: any)	Vähintään, mm (0: mikä tahansa)
 At most, mm (0: any)	Enintään, mm (0: mikä tahansa)
@@ -530,6 +532,7 @@ Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
+Busbars	Kokoojakiskot
 By placement: the end placed first	Sijoituksen mukaan: ensin sijoitettu pää
 By tag order: the end whose device tag comes first	Tunnusjärjestyksen mukaan: pää, jonka laitetunnus tulee ensin
 Byte order mark	Tavujärjestysmerkki
@@ -545,6 +548,7 @@ Cable accessories	Kaapelitarvikkeet
 Cable definition	Kaapelimääritys
 Cable definition on page {}	Kaapelimääritys sivulla {}
 Cable definition: draw a line across the wires that are cores of a cable	Kaapelimääritys: piirrä viiva niiden johtojen poikki, jotka ovat kaapelin johtimia
+Cable ducts	Johtokourut
 Cable end reserve	Kaapelin päävara
 Cable ends	Kaapelin päät
 Cable from	Kaapeli kohteesta
@@ -1160,6 +1164,7 @@ Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
 Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance from the edge	Etäisyys reunasta
 Distance from the last page before the block; 1: the next number	Etäisyys lohkoa edeltävästä sivusta; 1: seuraava numero
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
@@ -1501,6 +1506,7 @@ Fits {}	Sopii osaan {}
 Fitted	Asennettu
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Sovitetaan suorakulmioon kuvasuhde säilyttäen (PNG, JPEG)
 Fitted to the text	Sovitettu tekstiin
+Fixed	Kiinteä
 Fixed page output from another project	Kiinteä sivutuloste toisesta projektista
 Fixing	Kiinnitys
 Float	Irrota
@@ -1958,6 +1964,7 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (tällä tietokoneella)
 Label (grey)	Merkintä (harmaa)
 Label field	Merkintäkenttä
+Label scheme	Nimilappukaavio
 Labeling file	Merkintätiedosto
 Labeling scheme	Merkintäskeema
 Labels	Merkinnät
@@ -2212,6 +2219,7 @@ Mounting panel	Asennuslevy
 Mounting planes	Asennustasot
 Mounting plate: {} holes, {} cutouts	Asennuslevy: {} reikää, {} aukkoa
 Mounting point	Asennuspiste
+Mounting rails	Asennuskiskot
 Mounting system	Kiinnitysjärjestelmä
 Mouse	Hiiri
 Move	Siirrä
@@ -2330,6 +2338,7 @@ New project ID	Uusi projektitunnus
 New project from template	Uusi projekti mallista
 New project from {}	Uusi projekti mallista {}
 New project in new window	Uusi projekti uudessa ikkunassa
+New project scheme	Uusi projektin kaavio
 New project scheme from the selected one	Uusi projektiskeema valitusta
 New project, not saved yet	Uusi projekti, ei vielä tallennettu
 New report definition	Uusi raporttimääritys
@@ -2420,6 +2429,7 @@ No import reads {}	Mikään tuonti ei lue kohdetta {}
 No importer reads {}	Mikään tuoja ei lue kohdetta {}
 No inverter	Ei vaihtosuuntaajaa
 No jump: plain crossing, connections have dots	Ei hyppyä: tavallinen risteys, liitoksissa on pisteet
+No labels	Ei nimilappuja
 No library file was changed by another program	Mikään muu ohjelma ei muuttanut yhtään kirjastotiedostoa
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
 No longer reported	Ei enää ilmoiteta
@@ -3921,6 +3931,7 @@ Test joints	Mittausliitokset
 Test program	Testaa ohjelma
 Text box	Tekstikehys
 Text contrast	Tekstin kontrasti
+Text height	Tekstin korkeus
 Text height of the rows	Rivien tekstin korkeus
 Text mode	Tekstitila
 Text mode works in the front view of an enclosure and in the floor plan of a room	Tekstitila toimii kotelon etunäkymässä ja tilan pohjapiirroksessa

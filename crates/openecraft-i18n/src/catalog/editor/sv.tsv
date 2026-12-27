@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potential {}
   (built-in)	  (inbyggd)
 (as the room)	(som rummet)
+(automatic)	(automatisk)
 (choose a part)	(välj en artikel)
 (choose)	(välj)
 (custom size)	(anpassad storlek)
@@ -310,6 +311,7 @@ Assign to harness	Tilldela kabelstam
 Assign wires: select them in the schematic › Assign to cable.	Tilldela ledningar: välj dem i schemat › Tilldela kabel.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nätet ökar den högsta kortslutningsströmmen (IEC 60909-0)
 At a moment	Vid en tidpunkt
+At least	Minst
 At least, mm (0: any)	Minst, mm (0: valfritt)
 At most, mm (0: any)	Högst, mm (0: valfritt)
 At the bottom of the page	Längst ned på sidan
@@ -395,6 +397,7 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+Busbars	Samlingsskenor
 By placement: the end placed first	Efter placering: änden som placerades först
 By tag order: the end whose device tag comes first	Efter beteckningsordning: änden vars apparatbeteckning kommer först
 Byte order mark	Byteordningsmarkering (BOM)
@@ -408,6 +411,7 @@ Cable accessories	Kabeltillbehör
 Cable definition	Kabeldefinition
 Cable definition on page {}	Kabeldefinition på sida {}
 Cable definition: draw a line across the wires that are cores of a cable	Kabeldefinition: rita en linje tvärs över de ledningar som är ledare i en kabel
+Cable ducts	Kabelkanaler
 Cable end reserve	Reserv per kabelände
 Cable ends	Kabeländar
 Cable from	Kabel från
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Frånkoppling av fördelningsledningar
 Disconnection of final circuits	Frånkoppling av gruppledningar
 Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
+Distance from the edge	Avstånd från kanten
 Distance from the last page before the block; 1: the next number	Avstånd från sista sidan före blocket; 1: nästa nummer
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
@@ -1137,6 +1142,7 @@ Fit page	Anpassa sida
 Fits {}	Passar till {}
 Fitted	Monterad
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Anpassas till rektangeln med bibehållet bildförhållande (PNG, JPEG)
+Fixed	Fast
 Float	Lossa
 Floor	Golv
 Floor above ground	Golv över mark
@@ -1503,6 +1509,7 @@ KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
+Label scheme	Etikettschema
 Labeling file	Märkfil
 Labeling scheme	Märkningsschema
 Labels side by side	Etiketter sida vid sida
@@ -1709,6 +1716,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Monteringsplan
 Mounting plate: {} holes, {} cutouts	Monteringsplåt: {} hål, {} urtag
 Mounting point	Monteringspunkt
+Mounting rails	Monteringsskenor
 Mounting system	Monteringssystem
 Mouse	Mus
 Move	Flytta
@@ -1804,6 +1812,7 @@ New project ID	Nytt projekt-ID
 New project from template	Nytt projekt från mall
 New project from {}	Nytt projekt från {}
 New project in new window	Nytt projekt i nytt fönster
+New project scheme	Nytt projektschema
 New project scheme from the selected one	Nytt projektschema från det markerade
 New project, not saved yet	Nytt projekt, inte sparat än
 New report definition	Ny rapportdefinition
@@ -1875,6 +1884,7 @@ No harnesses defined.	Inga kabelstammar definierade.
 No importer reads {}	Ingen importör läser {}
 No inverter	Ingen växelriktare
 No jump: plain crossing, connections have dots	Inget hopp: enkel korsning, förbindelser har punkter
+No labels	Inga etiketter
 No local recovery copy of these changes has been written yet	Ingen lokal återställningskopia av dessa ändringar har skrivits ännu
 No longer reported	Rapporteras inte längre
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Ingen takarmatur med ljusfördelning eller ljusflöde är känd
@@ -3068,6 +3078,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testa anslutning
 Test joints	Provklämmor
 Text contrast	Textkontrast
+Text height	Texthöjd
 Text height of the rows	Radernas texthöjd
 Text of a line	Text för en rad
 Text of the heading or of the sums	Text för rubriken eller summorna

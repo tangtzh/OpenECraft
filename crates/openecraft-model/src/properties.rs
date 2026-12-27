@@ -1289,6 +1289,8 @@ pub enum DerivedKind {
     FieldCable,
     /// A bonding conductor or a bonding point.
     Bonding,
+    /// An item of a panel layout whose label a scheme writes (`model::panel_labels`).
+    Item,
 }
 
 impl DerivedKind {
@@ -1320,6 +1322,7 @@ impl DerivedKind {
             DerivedKind::Bundle => "bundle",
             DerivedKind::FieldCable => "field_cable",
             DerivedKind::Bonding => "bonding",
+            DerivedKind::Item => "item",
         }
     }
 
@@ -1380,6 +1383,7 @@ impl DerivedKind {
                 "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
             ],
             DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
+            DerivedKind::Item => &["label", "kind", "tag", "short_tag", "part", "enclosure", "cross_section", "length", "width", "height", "depth"],
         }
     }
 
@@ -1439,6 +1443,7 @@ impl Object {
             Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
             Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
             Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
+            Object::Derived(DerivedKind::Item, i) => tr_fmt!("Item {}", i + 1),
         }
     }
 

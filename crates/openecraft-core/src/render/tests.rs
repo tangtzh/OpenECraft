@@ -946,7 +946,7 @@ fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
     ];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 600.0, items, ..Default::default() });
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
     let (c, text, style) = d.styled.iter().find(|t| t.1.contains("500 mm")).expect("the label of the duct");
     assert_eq!(style.angle, 90.0);
     let half = p(0.0, text_width(text, style.size) / 2.0);
@@ -973,7 +973,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     assert!(end > 260.0 + m.y + 40.0, "the label reaches further than the margin: {end}");
     assert!(face_window(&prj, e, Face::Plate).max.y >= end);
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
     assert!(d.styled.iter().any(|t| t.1 == label && t.2.angle == 90.0), "{:?}", d.styled);
 }
 
@@ -982,18 +982,18 @@ fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
     let prj = Project::default();
     let mut e = rail_of_modules(9);
     e.items.reverse();
-    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1, &PageTags::page(None));
     assert_eq!(list, (1..=9).map(|i| (i, format!("-ADI{i}"))).collect::<Vec<_>>());
     assert_eq!(numbers.len(), 9);
     for i in 0..9u64 {
         assert_eq!(numbers[&(10 + i)], TagNumber { number: i as usize + 1, rank: i as usize });
     }
     // At 1:1 every tag fits its device.
-    assert!(numbered_tags(&prj, &e, &[Face::Plate], 1.0).1.is_empty());
+    assert!(numbered_tags(&prj, &e, &[Face::Plate], 1.0, &PageTags::page(None)).1.is_empty());
     // Modules with the same tag share a number; a terminal of a strip is not numbered.
     e.items[0].tag = e.items[1].tag.clone();
     e.items[2].terminal = "3".into();
-    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1, &PageTags::page(None));
     assert_eq!((list.len(), numbers.len()), (7, 8));
     assert_eq!(numbers[&e.items[0].id].number, numbers[&e.items[1].id].number);
 }
@@ -1002,7 +1002,7 @@ fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
 fn numbers_of_narrow_devices_take_turns_on_three_heights_and_stay_readable() {
     let prj = Project::default();
     let e = rail_of_modules(9);
-    let (numbers, _) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let (numbers, _) = numbered_tags(&prj, &e, &[Face::Plate], 0.1, &PageTags::page(None));
     let mut d = Rec::default();
     let tags = PageTags::page(Some(&numbers));
     draw_enclosure_tagged(&mut d, &e, Face::Plate, false, p(0.0, 0.0), 0.1, &BTreeSet::new(), &BTreeSet::new(), &prj, &tags);
@@ -1026,7 +1026,7 @@ fn devices_of_different_heights_on_one_rail_share_a_row() {
     let order: Vec<u64> = reading_order(items.iter().collect()).iter().map(|i| i.id).collect();
     assert_eq!(order, [5, 2, 3, 1, 4]);
     let e = Enclosure { name: "+1E62".into(), width: 600.0, height: 400.0, items, ..Default::default() };
-    let (numbers, list) = numbered_tags(&Project::default(), &e, &[Face::Plate], 0.1);
+    let (numbers, list) = numbered_tags(&Project::default(), &e, &[Face::Plate], 0.1, &PageTags::page(None));
     assert_eq!(list, ["-K5", "-K2", "-K3", "-K1", "-K4"].into_iter().enumerate().map(|(i, t)| (i + 1, t.to_string())).collect::<Vec<_>>());
     assert_eq!(numbers[&4], TagNumber { number: 5, rank: 4 });
 }
@@ -1038,7 +1038,7 @@ fn neighbours_with_the_same_tag_still_take_turns() {
     for (it, tag) in e.items.iter_mut().zip(["-K1", "-K2", "-K3", "-K1", "-K4"]) {
         it.tag = tag.into();
     }
-    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1, &PageTags::page(None));
     assert_eq!(list.len(), 4);
     assert_eq!(numbers.values().map(|n| n.number).collect::<Vec<_>>(), [1, 2, 3, 1, 4]);
     let mut d = Rec::default();
@@ -1146,7 +1146,7 @@ fn a_mounting_page_names_the_devices_by_the_numbers_of_the_legend() {
     // Two of them share a number; the third has none yet and gets the next one.
     e.items[0].legend_number = 40;
     e.items[1].legend_number = 40;
-    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1, &PageTags::page(None));
     assert_eq!(list, [(40, "-ADI1".to_string()), (40, "-ADI2".to_string()), (41, "-ADI3".to_string())]);
     assert_eq!(numbers.values().map(|n| (n.number, n.rank)).collect::<Vec<_>>(), [(40, 0), (40, 1), (41, 2)]);
 }

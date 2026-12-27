@@ -1027,6 +1027,7 @@ Kilowatt	キロワット
 Kilowatt-hour	キロワット時
 Kitchen	キッチン
 LED	LED
+Label schemes of the mounting layouts	取付レイアウトのラベルスキーム
 Labeling file of a scheme (text or XML)	スキームのラベルファイル (テキストまたは XML)
 Labeling scheme (default: the scheme selected in the project)	ラベリングスキーム (既定: プロジェクトで選択されているスキーム)
 Labeling scheme {} comes from standard {}, further down the list than {}	ラベリングスキーム {} は規格 {} からのもので、リストで {} より下にあります

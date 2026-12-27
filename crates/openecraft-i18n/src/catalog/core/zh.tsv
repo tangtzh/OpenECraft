@@ -1010,6 +1010,7 @@ Key switch NO, latching	钥匙开关，常开，自锁
 Keywords	关键字
 Kitchen	厨房
 LED	LED
+Label schemes of the mounting layouts	安装布局的标签方案
 Labeling file of a scheme (text or XML)	方案的标签文件（文本或 XML）
 Labeling scheme (default: the scheme selected in the project)	标记方案（默认：项目中所选的方案）
 Labeling scheme {} comes from standard {}, further down the list than {}	标记方案 {} 来自标准 {}，在列表中位于 {} 之后

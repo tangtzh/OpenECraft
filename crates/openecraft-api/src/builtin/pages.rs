@@ -176,6 +176,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dimension", Kind::Str, tr_const!("Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions")),
             optional("lineup", Kind::Bool, tr_const!("Model view: the whole line-up the enclosure is bayed in instead of the enclosure alone")),
             optional("mounting_face", Kind::Str, tr_const!("Mounting layout: the one face shown alone, larger and with the legend plates of its devices (plate, door, left, right, rear, roof or bottom); all: every face that carries items")),
+            optional("label_scheme", Kind::Str, tr_const!("Mounting layout: the label scheme its labels follow (list_panel_label_schemes); none: the drawing chooses the labels")),
         ],
         run: set_page,
     },
@@ -682,6 +683,17 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             },
         };
         ctx.set(id, PropRef::PageMountingFace, Prop::Text(key))?;
+    }
+    if let Some(name) = a.str("label_scheme").map(str::trim) {
+        if !matches!(ctx.project().pages[i].kind, PageKind::Mounting(_)) {
+            return Err(tr_fmt!("Page {} is no mounting layout", ctx.project().pages[i].name));
+        }
+        // A scheme can have the name none.
+        let known = ctx.project().library_panel_label_scheme(name).is_some();
+        if !known && !name.is_empty() && !name.eq_ignore_ascii_case("none") {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no label scheme {}", name)));
+        }
+        ctx.set(id, PropRef::PageLabelScheme, Prop::Text(if known { name.into() } else { String::new() }))?;
     }
     if let Some(plan) = plan_of(ctx.project(), i, a)? {
         ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;

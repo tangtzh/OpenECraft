@@ -1086,6 +1086,7 @@ Kilowatt	Kilowat
 Kilowatt-hour	Kilowatogodzina
 Kitchen	Kuchnia
 LED	LED
+Label schemes of the mounting layouts	Schematy etykiet planów montażu
 Labeling file of a scheme (text or XML)	Plik oznaczeń schematu (tekst lub XML)
 Labeling scheme (default: the scheme selected in the project)	Schemat oznaczania (domyślnie: schemat wybrany w projekcie)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schemat oznaczania {} pochodzi z normy {}, niżej na liście niż {}

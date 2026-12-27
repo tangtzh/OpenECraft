@@ -196,6 +196,13 @@ fn set_formats(prj: &mut Project, renamed: Vec<(usize, crate::model::properties:
                 };
                 schemes.map(|all| &mut all[s].kinds[rule].keys[i].format)
             }
+            Defined::Label(shelf, s, rule) => {
+                let schemes = match shelf {
+                    0 => Some(&mut prj.panel_label_schemes),
+                    _ => prj.standards.libraries.values_mut().nth(shelf - 1).map(|l| &mut l.panel_label_scheme),
+                };
+                schemes.map(|all| &mut all[s].rules[rule].format)
+            }
         };
         if let Some(f) = format {
             *f = text;
@@ -402,7 +409,7 @@ fn with_placeholders(text: &str, named: &dyn Fn(&str) -> Option<String>) -> Opti
 }
 
 /// A report definition of the project or of one of its standards, a view definition of the project, or a rule of a
-/// comparison scheme of the project or of one of its standards, by its index.
+/// comparison or labelling scheme of the project or of one of its standards, by its index.
 #[derive(Clone, Copy)]
 enum Defined {
     /// Of which of [`Project::shelves`] (0: General), and which of its definitions.
@@ -410,6 +417,8 @@ enum Defined {
     View(usize),
     /// Of which shelf, which of its comparison schemes and which rule of it.
     Scheme(usize, usize, usize),
+    /// Of which shelf, which of its labelling schemes of the panel pages and which rule of it.
+    Label(usize, usize, usize),
 }
 
 impl Defined {
@@ -420,6 +429,7 @@ impl Defined {
         match self {
             Defined::Report(n, r) => root_classes(&shelf(n).report_definition[r].root),
             Defined::View(v) => root_classes(&prj.forms.view_defs[v].root),
+            Defined::Label(n, s, rule) => classes_of(&PropDef { class: shelf(n).panel_label_scheme[s].rules[rule].item.class(), ..Default::default() }),
             Defined::Scheme(n, s, rule) => classes_of(&PropDef { class: shelf(n).comparison_scheme[s].kinds[rule].kind.class(), ..Default::default() }),
         }
     }
@@ -439,8 +449,13 @@ fn report_formats(prj: &Project, id: PropId) -> Vec<(Defined, usize, usize, Prop
         let rules = scheme.kinds.iter().enumerate();
         rules.map(move |(r, rule)| (Defined::Scheme(shelf, i, r), &scheme.name, rule.keys.iter().map(|k| (k.format.clone(), 0)).collect::<Vec<_>>()))
     });
+    let labels = prj.shelves().enumerate().flat_map(|(shelf, s)| s.panel_label_scheme.iter().enumerate().map(move |(i, scheme)| (shelf, i, scheme)));
+    let labels = labels.flat_map(|(shelf, i, scheme)| {
+        let rules = scheme.rules.iter().enumerate();
+        rules.map(move |(r, rule)| (Defined::Label(shelf, i, r), &scheme.name, vec![(rule.format.clone(), 0)]))
+    });
     let mut out = Vec::new();
-    for (r, name, formats) in reports.chain(views).chain(keys) {
+    for (r, name, formats) in reports.chain(views).chain(keys).chain(labels) {
         let classes = r.classes(prj);
         for (i, (text, start)) in formats.into_iter().enumerate() {
             let d = PropDef { key: name.clone(), ..Default::default() };

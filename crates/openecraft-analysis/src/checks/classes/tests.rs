@@ -90,6 +90,11 @@ fn frames_title_blocks_and_schemes_the_project_does_not_have_are_reported() {
     assert!(missing_forms(&prj).is_empty());
     (prj.pages[0].frame, prj.pages[0].title_block) = ("ZZ frame".into(), "ZZ block".into());
     assert_eq!(messages(&missing_forms(&prj)), ["Page 1: the project has no plot frame ZZ frame", "Page 1: the project has no title block ZZ block"]);
+    let mut prj = Project::new_default();
+    prj.pages[0].label_scheme = "ZZ labels".into();
+    assert!(missing_forms(&prj).is_empty(), "only a mounting layout takes one");
+    prj.pages[0].kind = PageKind::Mounting(1);
+    assert_eq!(messages(&missing_forms(&prj)), ["Page 1: the project has no label scheme ZZ labels"]);
 }
 
 #[test]

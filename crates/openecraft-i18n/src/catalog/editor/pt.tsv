@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potencial {}
   (built-in)	  (integrado)
 (as the room)	(como a sala)
+(automatic)	(automático)
 (choose a part)	(escolha uma peça)
 (choose)	(escolher)
 (custom size)	(tamanho personalizado)
@@ -310,6 +311,7 @@ Assign to harness	Atribuir ao chicote
 Assign wires: select them in the schematic › Assign to cable.	Atribuir fios: selecione-os no esquema elétrico › Atribuir ao cabo.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Motores assíncronos na rede aumentam a maior corrente de curto-circuito (IEC 60909-0)
 At a moment	Em um momento
+At least	No mínimo
 At least, mm (0: any)	No mínimo, mm (0: qualquer)
 At most, mm (0: any)	No máximo, mm (0: qualquer)
 At the bottom of the page	Na parte inferior da página
@@ -395,6 +397,7 @@ Bus system	Sistema de barramento
 Bus systems	Sistemas de barramento
 Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
+Busbars	Barramentos
 By placement: the end placed first	Por posicionamento: a extremidade posicionada primeiro
 By tag order: the end whose device tag comes first	Por ordem de identificação: a extremidade cuja identificação vem primeiro
 Byte order mark	Marca de ordem de bytes
@@ -408,6 +411,7 @@ Cable accessories	Acessórios de cabo
 Cable definition	Definição de cabo
 Cable definition on page {}	Definição de cabo na página {}
 Cable definition: draw a line across the wires that are cores of a cable	Definição de cabo: desenhe uma linha atravessando os fios que são veias de um cabo
+Cable ducts	Canaletas
 Cable end reserve	Reserva por extremidade de cabo
 Cable ends	Pontas do cabo
 Cable from	Cabo de
@@ -864,6 +868,7 @@ Disconnection of distribution circuits	Seccionamento de circuitos de distribuiç
 Disconnection of final circuits	Seccionamento de circuitos terminais
 Distance	Distância
 Distance from devices, rails and busbars	Distância de dispositivos, trilhos e barramentos
+Distance from the edge	Distância da borda
 Distance from the last page before the block; 1: the next number	Distância da última página antes do bloco; 1: o número seguinte
 Distance of signals and fluids from power	Distância dos sinais e fluidos em relação à potência
 Distance of the opening from the left end of the wall, seen from inside the room	Distância da abertura a partir da extremidade esquerda da parede, vista de dentro da sala
@@ -1137,6 +1142,7 @@ Fit page	Ajustar página
 Fits {}	Compatível com {}
 Fitted	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Ajustada ao retângulo mantendo a proporção (PNG, JPEG)
+Fixed	Fixa
 Float	Desacoplar
 Floor	Piso
 Floor above ground	Piso acima do terreno
@@ -1503,6 +1509,7 @@ KiCad netlist	Netlist do KiCad
 LM Studio (on this computer)	LM Studio (neste computador)
 Label (grey)	Rótulo (cinza)
 Label field	Campo de rótulo
+Label scheme	Esquema de etiquetas
 Labeling file	Arquivo de etiquetagem
 Labeling scheme	Esquema de etiquetagem
 Labels side by side	Etiquetas lado a lado
@@ -1709,6 +1716,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Planos de montagem
 Mounting plate: {} holes, {} cutouts	Placa de montagem: {} furos, {} recortes
 Mounting point	Ponto de montagem
+Mounting rails	Trilhos de montagem
 Mounting system	Sistema de montagem
 Mouse	Mouse
 Move	Mover
@@ -1804,6 +1812,7 @@ New project ID	Novo ID de projeto
 New project from template	Novo projeto a partir de modelo
 New project from {}	Novo projeto a partir de {}
 New project in new window	Novo projeto em nova janela
+New project scheme	Novo esquema do projeto
 New project scheme from the selected one	Novo esquema de projeto a partir do selecionado
 New project, not saved yet	Projeto novo, ainda não salvo
 New report definition	Nova definição de relatório
@@ -1875,6 +1884,7 @@ No harnesses defined.	Nenhum chicote definido.
 No importer reads {}	Nenhum importador lê {}
 No inverter	Sem inversor
 No jump: plain crossing, connections have dots	Sem salto: cruzamento simples, as junções têm pontos
+No labels	Sem etiquetas
 No local recovery copy of these changes has been written yet	Ainda não foi gravada nenhuma cópia de recuperação local destas alterações
 No longer reported	Não é mais relatada
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nenhuma luminária para o teto com distribuição luminosa ou fluxo luminoso é conhecida
@@ -3068,6 +3078,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testar conexão
 Test joints	Conexões de medição
 Text contrast	Contraste do texto
+Text height	Altura do texto
 Text height of the rows	Altura do texto das linhas
 Text of a line	Texto de uma linha
 Text of the heading or of the sums	Texto do cabeçalho ou das somas

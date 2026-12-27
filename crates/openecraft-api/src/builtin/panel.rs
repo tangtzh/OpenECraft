@@ -473,6 +473,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: arrange_panel_items,
     },
     CtxSpec {
+        name: "list_panel_label_schemes",
+        help: tr_const!("Lists the label schemes of the mounting layout pages, those of the project and of its standards: the rules of each, the standard it comes from (general: the project's own) and the pages that use it"),
+        params: &[],
+        run: |c, _| Ok(label_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_panel_label_scheme",
+        help: tr_const!("Adds or replaces a label scheme of the mounting layout pages, a library item: what the labels of devices, rails, ducts, busbars and accessories show and how they are drawn; with remove it removes the scheme of the name. A page takes it with set_page --label_scheme"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("rules", Kind::List, LABEL_RULES),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_label_scheme(p, a)),
+    },
+    CtxSpec {
         name: "number_panel_legend",
         help: tr_const!("Numbers the items of the legend of an enclosure (devices, rails, cable ducts and busbars) anew and stores the numbers: the panel legend and the mounting layout pages show them"),
         params: &[
@@ -535,6 +551,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
+const LABEL_RULES: &str = tr_const!("The rules, one object per kind of item: item (device, rail, duct, busbar or accessory) and what it changes: hidden (no labels), format (the text in the format language: item.label, item.tag, item.short_tag, item.part, item.enclosure, item.cross_section, item.length, item.width, item.height and item.depth in mm, for devices also device.… and part.…, for the others part.…), size (text height in mm on the page), min_size (the smallest where the drawing chooses the height), color ([red, green, blue]), ground (as_drawn, none or {color: [red, green, blue]}), turn (as_drawn, horizontal, vertical or fit: vertical where the text fits only so), anchor (top_left, top, top_right, left, centre, right, bottom_left, bottom, bottom_right), padding (mm from the edges there), offset ({x, y} in mm on the page) and no_numbers (print a tag that does not fit too, instead of a number and the legend); a kind left out is drawn as without a scheme. Left out: the rules stay as they are");
 pub(super) const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 
 const IDS: &str = tr_const!("Item ids");
@@ -1686,6 +1703,31 @@ fn insert_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let e = &prj.layout.enclosures[ei];
         Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
     })
+}
+
+fn label_schemes(prj: &Project) -> Value {
+    let list = openecraft_core::panel_labels::schemes(prj).into_iter().map(|s| {
+        let mut out = json!(s);
+        out["standard"] = json!(prj.resolve(openecraft_core::model::panel_labels::KIND, &s.name).map(|r| r.standard));
+        out["pages"] = json!(openecraft_core::panel_labels::pages_with(prj, &s.name));
+        out
+    });
+    json!({ "schemes": list.collect::<Vec<_>>() })
+}
+
+fn set_label_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::panel_labels::PanelLabelScheme;
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        openecraft_core::panel_labels::remove(prj, name)?;
+    } else {
+        let mut scheme = prj.library_panel_label_scheme(name).cloned().unwrap_or_else(|| PanelLabelScheme { name: name.into(), ..Default::default() });
+        if let Some(rules) = a.value("rules").filter(|v| !v.is_null()) {
+            scheme.rules = serde_json::from_value(rules.clone()).map_err(|e| tr_fmt!("Rules of the label scheme: {}", e))?;
+        }
+        openecraft_core::panel_labels::set(prj, scheme)?;
+    }
+    Ok(label_schemes(prj))
 }
 
 #[cfg(test)]

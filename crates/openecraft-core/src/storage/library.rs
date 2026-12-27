@@ -135,7 +135,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 29] = [
+const KINDS: [Kind; 30] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -165,6 +165,7 @@ const KINDS: [Kind; 29] = [
     Kind { name: "script", source: Source::Whole { file: INDEX, field: "scripts", key: "name" }, read: Some(read::<crate::model::scripts::Script> as Read), traced: false },
     Kind { name: "numbering_scheme", source: Source::Whole { file: INDEX, field: "numbering_schemes", key: "kind" }, read: Some(read::<crate::model::numbering_schemes::ItemScheme> as Read), traced: false },
     Kind { name: "comparison_scheme", source: Source::Whole { file: INDEX, field: "comparison_schemes", key: "name" }, read: Some(read::<crate::model::comparison::ComparisonScheme> as Read), traced: false },
+    Kind { name: "panel_label_scheme", source: Source::Whole { file: INDEX, field: "panel_label_schemes", key: "name" }, read: Some(read::<crate::model::panel_labels::PanelLabelScheme> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -1194,6 +1195,7 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "script" => out.scripts = from.scripts.clone(),
         "numbering_scheme" => out.numbering_schemes = from.numbering_schemes.clone(),
         "comparison_scheme" => out.comparison_schemes = from.comparison_schemes.clone(),
+        "panel_label_scheme" => out.panel_label_schemes = from.panel_label_schemes.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;

@@ -18,7 +18,7 @@ use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
 /// The kinds whose use the project records: a page, an object, a format or a setting names the item.
-pub const JUDGED: [&str; 15] = [
+pub const JUDGED: [&str; 16] = [
     "symbol",
     "title_block",
     "plot_frame",
@@ -29,6 +29,7 @@ pub const JUDGED: [&str; 15] = [
     "layer",
     "rule_set",
     "labeling_scheme",
+    "panel_label_scheme",
     "page_type",
     "check_scheme",
     "revision_style",
@@ -96,6 +97,7 @@ pub fn title(kind: &str) -> &'static str {
         "layer" => tr("Layers"),
         "rule_set" => tr("Rule sets"),
         "labeling_scheme" => tr("Labeling schemes"),
+        "panel_label_scheme" => tr("Label schemes of the mounting layouts"),
         "page_type" => tr("Page types"),
         "check_scheme" => tr("Check schemes"),
         "revision_style" => tr("Revision styles"),
@@ -172,6 +174,7 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
         }
     }
     prj.marking.schemes.iter().try_for_each(|x| l.add("labeling_scheme", &x.name, &[], marking::is_builtin(&x.name), x))?;
+    prj.panel_label_schemes.iter().try_for_each(|x| l.add("panel_label_scheme", &x.name, &[], false, x))?;
     prj.page_types.iter().try_for_each(|x| l.add("page_type", &x.key, &[], page_types::builtin(&x.key).is_some(), x))?;
     prj.check_settings.schemes.iter().try_for_each(|x| l.add("check_scheme", &x.name, &[&x.id], false, x))?;
     prj.revision_marking.styles.iter().try_for_each(|x| l.add("revision_style", &x.name, &[], false, x))?;
@@ -218,6 +221,7 @@ fn without_items(prj: &mut Project) {
     prj.integration.export_profiles.clear();
     prj.scripts.clear();
     prj.comparison_schemes.clear();
+    prj.panel_label_schemes.clear();
 }
 
 /// Texts of a project, in lower case, that may name items.
@@ -386,6 +390,7 @@ pub fn remove(prj: &mut Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, 
             "layer" => prj.layers.retain(|x| !gone(&x.name)),
             "rule_set" => prj.electrical.rule_sets.retain(|x| !gone(&x.name)),
             "labeling_scheme" => prj.marking.schemes.retain(|x| !gone(&x.name)),
+            "panel_label_scheme" => prj.panel_label_schemes.retain(|x| !gone(&x.name)),
             "page_type" => prj.page_types.retain(|x| !gone(&x.key)),
             "check_scheme" => prj.check_settings.schemes.retain(|x| !gone(&x.name)),
             "revision_style" => prj.revision_marking.styles.retain(|x| !gone(&x.name)),

@@ -2,6 +2,7 @@
    |  Potential {}	   |  전위 {}
   (built-in)	  (기본 제공)
 (as the room)	(방과 같음)
+(automatic)	(자동)
 (choose a part)	(부품 선택)
 (choose)	(선택)
 (custom size)	(사용자 지정 크기)
@@ -303,6 +304,7 @@ Assign to harness	하네스에 지정
 Assign wires: select them in the schematic › Assign to cable.	전선 지정: 회로도에서 전선을 선택 › 케이블에 지정.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	전원에 연결된 비동기 모터가 최대 단락 전류를 증가시킵니다(IEC 60909-0)
 At a moment	특정 시점
+At least	최소
 At least, mm (0: any)	최소, mm (0: 제한 없음)
 At most, mm (0: any)	최대, mm (0: 제한 없음)
 At the bottom of the page	페이지 아래쪽
@@ -386,6 +388,7 @@ Bus system	버스 시스템
 Bus systems	버스 시스템
 Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
+Busbars	부스바
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
 By tag order: the end whose device tag comes first	태그 순서 기준: 장치 태그가 먼저 오는 끝
 Byte order mark	바이트 순서 표시
@@ -398,6 +401,7 @@ Cable accessories	케이블 부속품
 Cable definition	케이블 정의
 Cable definition on page {}	페이지 {}의 케이블 정의
 Cable definition: draw a line across the wires that are cores of a cable	케이블 정의: 케이블의 심선인 전선을 가로질러 선을 그립니다
+Cable ducts	케이블 덕트
 Cable end reserve	케이블 끝 여유 길이
 Cable ends	케이블 끝단
 Cable from	케이블 시작점
@@ -840,6 +844,7 @@ Disconnection of distribution circuits	배전 회로의 차단
 Disconnection of final circuits	최종 회로의 차단
 Distance	거리
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
+Distance from the edge	가장자리에서의 거리
 Distance from the last page before the block; 1: the next number	블록 앞 마지막 페이지와의 간격. 1: 다음 번호
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the opening from the left end of the wall, seen from inside the room	방 안에서 볼 때 벽 왼쪽 끝에서 개구부까지의 거리
@@ -1106,6 +1111,7 @@ Fit page	페이지 맞춤
 Fits {}	{}에 호환
 Fitted	장착됨
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	가로세로 비율을 유지하며 사각형에 맞춤(PNG, JPEG)
+Fixed	고정
 Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
@@ -1461,6 +1467,7 @@ Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
 Label (grey)	레이블(회색)
 Label field	레이블 필드
+Label scheme	라벨 구성표
 Labeling file	라벨 파일
 Labeling scheme	라벨링 스키마
 Labels side by side	나란히 놓인 라벨
@@ -1663,6 +1670,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	장착면
 Mounting plate: {} holes, {} cutouts	장착 플레이트: 구멍 {}개, 컷아웃 {}개
 Mounting point	장착점
+Mounting rails	장착 레일
 Mounting system	설치 시스템
 Mouse	마우스
 Move	이동
@@ -1756,6 +1764,7 @@ New project ID	새 프로젝트 ID
 New project from template	템플릿에서 새 프로젝트
 New project from {}	{}에서 새 프로젝트
 New project in new window	새 창에서 새 프로젝트
+New project scheme	새 프로젝트 구성표
 New project scheme from the selected one	선택한 스키마에서 새 프로젝트 스키마
 New project, not saved yet	새 프로젝트, 아직 저장되지 않음
 New report definition	새 보고서 정의
@@ -1825,6 +1834,7 @@ No harnesses defined.	정의된 하네스가 없습니다.
 No importer reads {}	{}을(를) 읽는 가져오기 도구가 없습니다
 No inverter	인버터 없음
 No jump: plain crossing, connections have dots	점프 없음: 단순 교차, 연결에 점 표시
+No labels	라벨 없음
 No local recovery copy of these changes has been written yet	이 변경 내용의 로컬 복구 사본이 아직 기록되지 않았습니다
 No longer reported	더 이상 보고되지 않음
 No luminaire for the ceiling with a light distribution or a luminous flux is known	배광이나 광속을 아는 천장용 조명기구가 없습니다
@@ -2977,6 +2987,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	연결 테스트
 Test joints	시험 단자
 Text contrast	텍스트 대비
+Text height	문자 높이
 Text height of the rows	행의 글자 높이
 Text of a line	한 줄의 텍스트
 Text of the heading or of the sums	제목 또는 합계의 텍스트

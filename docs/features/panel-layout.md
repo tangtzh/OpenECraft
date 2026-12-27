@@ -215,6 +215,19 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   its legend plate with the text of the device property *Legend plate text*
   (`device.legend`, lines separated by `|`), so a door with its lamps and switches can
   be printed with readable labels.
+- A mounting layout page takes a **label scheme** (*Page properties › Label scheme*,
+  `set_page --label_scheme`): what the labels of devices, mounting rails, cable ducts,
+  busbars and accessories show and how they are drawn, a rule for each. The text is a
+  format, read at the item and at its device or part (`item.short_tag & " " &
+  device.function_text` on devices, `"L = " & item.length` on ducts). A rule also sets
+  the text height, fixed or the least one, the colour, the background, the direction, the corner, edge or middle
+  the label stands at with its distance and offset, or no labels at all. *Vertical where
+  it fits only so* prints the tags of narrow relays upright on the devices; a tag that
+  fits no way gets its number and the legend, unless the scheme says otherwise. What is
+  set at a single label by hand goes before the scheme, and without a scheme the page is
+  drawn as before. The schemes are library items: of the project or of a company
+  standard, which goes before it. Commands: `list_panel_label_schemes`,
+  `set_panel_label_scheme`.
 - Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
   enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
   show the built panel. A page holds several views side by side at one scale (that of

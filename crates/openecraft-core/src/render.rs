@@ -80,6 +80,7 @@ pub use cable_labels::{cable_wires, core_labels, core_labels_with_index, core_te
 mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
 mod item_labels;
+mod label_schemes;
 pub use item_labels::{item_labels, ItemLabelKind, PlacedItemLabel};
 
 mod contact_cross;
@@ -207,7 +208,7 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
             }
             None => draw_missing_report(d, kind, &frame, an.behind && an.reports().iter().any(|r| r.name == kind.as_str())),
         },
-        PageKind::Mounting(id) => mounting_page::draw(d, prj, id, page.mounting_face, &frame),
+        PageKind::Mounting(id) => mounting_page::draw(d, prj, id, page.mounting_face, &page.label_scheme, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
@@ -2901,6 +2902,8 @@ struct PageTags<'a> {
     short: bool,
     min_size: f32,
     numbers: Option<&'a BTreeMap<u64, TagNumber>>,
+    /// The labelling scheme of the page (roadmap F16.9).
+    scheme: Option<&'a label_schemes::SchemeLabels<'a>>,
 }
 
 /// The number of a tag that does not fit its device, and the place of the device among
@@ -2911,9 +2914,19 @@ struct TagNumber {
     rank: usize,
 }
 
-impl PageTags<'_> {
-    fn page(numbers: Option<&BTreeMap<u64, TagNumber>>) -> PageTags<'_> {
-        PageTags { short: true, min_size: PAGE_TAG_MIN, numbers }
+impl<'a> PageTags<'a> {
+    fn page(numbers: Option<&'a BTreeMap<u64, TagNumber>>) -> PageTags<'a> {
+        PageTags { short: true, min_size: PAGE_TAG_MIN, numbers, scheme: None }
+    }
+
+    /// The rule of the scheme for the items of a kind; none: the drawing chooses.
+    fn rule(&self, kind: ItemKind) -> Option<&'a crate::model::panel_labels::LabelRule> {
+        self.scheme.and_then(|s| s.rule(kind))
+    }
+
+    /// What the label of a device shows: the text of the scheme, else its tag.
+    fn label(&self, prj: &Project, e: &Enclosure, it: &PanelItem) -> String {
+        self.scheme.and_then(|s| s.text(it.id)).cloned().unwrap_or_else(|| self.text(prj, e, it))
     }
 
     /// The tag of a device as printed, in the notation of the project.
@@ -2974,25 +2987,29 @@ fn reading_order(mut items: Vec<&PanelItem>) -> Vec<&PanelItem> {
 
 /// Whether a tag of height `size` fits the width of its device.
 fn tag_fits(it: &PanelItem, text: &str, size: f32, k: f32) -> bool {
-    text_width(text, size) + size * 0.4 <= it.w * k
+    label_schemes::widest(text, size) + size * 0.4 <= it.w * k
 }
 
 /// The devices of `faces` whose tag does not fit them at the smallest text height of a
-/// page: each tag gets a number, in reading order face by face ([`reading_order`]); a
+/// page, or the texts a labelling scheme of `tags` has for them: each tag gets a number, in reading order face by face ([`reading_order`]); a
 /// device without a place of its own on its strip is left out. Once the legend of the
 /// enclosure has numbers they are the ones used. The map gives the number of each device,
 /// the list the tags with their numbers.
-fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, TagNumber>, Vec<(usize, String)>) {
-    let tags = PageTags::page(None);
+fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32, tags: &PageTags) -> (BTreeMap<u64, TagNumber>, Vec<(usize, String)>) {
+    let rule = tags.rule(ItemKind::Device);
+    if rule.is_some_and(|r| r.hidden || r.no_numbers) {
+        return Default::default();
+    }
     let given = panel::legend::given(e);
     let (mut numbers, mut list) = (BTreeMap::new(), Vec::<(usize, String)>::new());
     for face in faces {
         let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
         for it in reading_order(items) {
-            let text = tags.text(prj, e, it);
-            if tag_fits(it, &text, tags.size(tag_size(it, k, tag_labelled(prj, it))), k) {
+            let text = tags.label(prj, e, it);
+            if text.is_empty() || label_schemes::on_device(it, &text, rule, tag_size(it, k, tag_labelled(prj, it)), k).2 {
                 continue;
             }
+            let text = text.lines().collect::<Vec<_>>().join(" ");
             let own = given.get(&it.id).map(|n| *n as usize);
             let same = list.iter().find(|(n, t)| *t == text && own.is_none_or(|own| own == *n)).map(|r| r.0);
             let number = same.unwrap_or_else(|| {
@@ -3488,8 +3505,18 @@ fn draw_enclosure_tagged(
 /// text and text size at `k`. It takes the longest stretch no device covers; on a full
 /// item it stands beside its end, in line with it; none where neither has room.
 fn profile_label_place(e: &Enclosure, it: &PanelItem, k: f32) -> Option<(f32, String, f32)> {
+    profile_label_place_by(e, it, k, &profile_texts(it), None)
+}
+
+/// The texts of the label of a rail, duct or busbar: the first that fits is drawn.
+fn profile_texts(it: &PanelItem) -> Vec<String> {
+    vec![it.profile_label(), tr_fmt!("L = {} mm", panel::mm_text(it.length()))]
+}
+
+/// [`profile_label_place`] of the first of `texts` that fits, with the text height of a labelling scheme.
+fn profile_label_place_by(e: &Enclosure, it: &PanelItem, k: f32, texts: &[String], rule: Option<&crate::model::panel_labels::LabelRule>) -> Option<(f32, String, f32)> {
     let (from, to) = panel::free_stretch(e, it);
-    if let Some((label, size)) = profile_label_fit(it, to - from, k) {
+    if let Some((label, size)) = profile_label_fit(it, to - from, k, texts, rule) {
         return Some(((from + to) / 2.0, label, size));
     }
     let bounds = if it.face == Face::Plate {
@@ -3504,24 +3531,35 @@ fn profile_label_place(e: &Enclosure, it: &PanelItem, k: f32) -> Option<(f32, St
     let [(end, after), (before, start)] = panel::end_room(e, it, bounds);
     let beside = [(after - end, 1.0, end), (start - before, -1.0, start)];
     beside.into_iter().find_map(|(room, dir, edge)| {
-        let (label, size) = profile_label_fit(it, room - across, k)?;
-        let half = (text_width(&label, size) / 2.0 + size * 0.9) / k;
+        let (label, size) = profile_label_fit(it, room - across, k, texts, rule)?;
+        let half = (label_schemes::widest(&label, size) / 2.0 + size * 0.9) / k;
         Some((edge + dir * half, label, size))
     })
 }
 
 /// Label of a rail, duct or busbar on a free stretch `free` mm long, and its text size:
 /// cross-section and cut length, only the cut length where that does not fit, none
-/// where even that would become unreadable.
-fn profile_label_fit(it: &PanelItem, free: f32, k: f32) -> Option<(String, f32)> {
+/// where even that would become unreadable. A scheme can give the height, or the smallest one.
+fn profile_label_fit(it: &PanelItem, free: f32, k: f32, texts: &[String], rule: Option<&crate::model::panel_labels::LabelRule>) -> Option<(String, f32)> {
     let across = it.w.min(it.h) * k;
     let room = free * k * 0.9;
-    let fit = |label: String| {
-        let size = (across * 0.5).min(30.0 * k);
-        let size = size.min(size * room / text_width(&label, size));
-        (size >= across * 0.3).then_some((label, size))
+    let (fixed, smallest) = rule.map_or((None, None), |r| (r.size, r.min_size));
+    let fit = |label: &String| {
+        let width = |size: f32| label_schemes::widest(label, size);
+        let size = if let Some(size) = fixed {
+            (width(size) <= room).then_some(size)
+        } else {
+            let size = (across * 0.5).min(30.0 * k);
+            let size = size.min(size * room / width(size).max(f32::MIN_POSITIVE));
+            match smallest {
+                Some(least) if size < least => (width(least) <= room).then_some(least),
+                Some(_) => Some(size),
+                None => (size >= across * 0.3).then_some(size),
+            }
+        };
+        size.map(|size| (label.clone(), size))
     };
-    fit(it.profile_label()).or_else(|| fit(tr_fmt!("L = {} mm", panel::mm_text(it.length()))))
+    texts.iter().find_map(fit)
 }
 
 /// Draws the label of a rail, duct or busbar centred at `c`, along it, on a small

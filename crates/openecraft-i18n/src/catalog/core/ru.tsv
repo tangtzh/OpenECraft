@@ -1075,6 +1075,7 @@ Kilowatt	Киловатт
 Kilowatt-hour	Киловатт-час
 Kitchen	Кухня
 LED	Светодиод
+Label schemes of the mounting layouts	Схемы надписей монтажных планов
 Labeling file of a scheme (text or XML)	Файл маркировки схемы (текст или XML)
 Labeling scheme (default: the scheme selected in the project)	Схема маркировки (по умолчанию: схема, выбранная в проекте)
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркировки {} взята из стандарта {}, ниже по списку, чем {}

@@ -285,6 +285,7 @@ fn a_stale_page_is_refused_and_changes_nothing() {
             PageStep::Scale(2.0),
             PageStep::Grid(8.0),
             PageStep::Generated(false),
+            PageStep::Labels(openecraft_panes::app::label_schemes_ui::LabelStep::Choose(String::new())),
             PageStep::Structure(openecraft_core::structure::Dt { function: "B1".into(), ..Default::default() }, true),
             PageStep::Aspect(&openecraft_core::structure::PAGE_ASPECTS[0], "EFS".into()),
             PageStep::Report { action: ReportAction::Continue(false), before: Box::new(None), after: Box::new(None) },

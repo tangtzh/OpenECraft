@@ -2,6 +2,7 @@
    |  Potential {}	   |  Potenciál: {}
   (built-in)	  (beépített)
 (as the room)	(mint a helyiség)
+(automatic)	(automatikus)
 (choose a part)	(válasszon alkatrészt)
 (choose)	(válasszon)
 (custom size)	(egyéni méret)
@@ -311,6 +312,7 @@ Assign to harness	Hozzárendelés kábelköteghez
 Assign wires: select them in the schematic › Assign to cable.	Vezetékek hozzárendelése: jelölje ki őket a kapcsolási rajzon › Hozzárendelés kábelhez.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	A hálózatra kapcsolt aszinkronmotorok növelik a legnagyobb zárlati áramot (IEC 60909-0)
 At a moment	Egy időpontban
+At least	Legalább
 At least, mm (0: any)	Legalább, mm (0: bármennyi)
 At most, mm (0: any)	Legfeljebb, mm (0: bármennyi)
 At the bottom of the page	Az oldal alján
@@ -396,6 +398,7 @@ Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
+Busbars	Gyűjtősínek
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
 By tag order: the end whose device tag comes first	Jelölési sorrend szerint: az a vég, amelynek eszközjelölése előbb következik
 Byte order mark	Bájtsorrendjel (BOM)
@@ -409,6 +412,7 @@ Cable accessories	Kábeltartozékok
 Cable definition	Kábeldefiníció
 Cable definition on page {}	Kábeldefiníció a(z) {}. oldalon
 Cable definition: draw a line across the wires that are cores of a cable	Kábeldefiníció: húzzon egy vonalat egy kábel ereit alkotó vezetékeken keresztül
+Cable ducts	Kábelcsatornák
 Cable end reserve	Kábelvégtartalék
 Cable ends	Kábelvégek
 Cable from	Kábel innen
@@ -865,6 +869,7 @@ Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
+Distance from the edge	Távolság a széltől
 Distance from the last page before the block; 1: the next number	Távolság a blokk előtti utolsó oldaltól; 1: a következő szám
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
 Distance of the opening from the left end of the wall, seen from inside the room	A nyílás távolsága a fal bal végétől, a helyiség belsejéből nézve
@@ -1140,6 +1145,7 @@ Fit page	Oldal méretre igazítása
 Fits {}	Illeszkedik ehhez: {}
 Fitted	Felszerelve
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	A téglalapba illesztve, a méretarány megtartásával (PNG, JPEG)
+Fixed	Rögzített
 Float	Leválasztás
 Floor	Fenéklemez
 Floor above ground	Padló a terep felett
@@ -1506,6 +1512,7 @@ KiCad netlist	KiCad hálózati lista
 LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
+Label scheme	Címkeséma
 Labeling file	Feliratfájl
 Labeling scheme	Feliratozási séma
 Labels side by side	Címkék egymás mellett
@@ -1712,6 +1719,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Szerelősíkok
 Mounting plate: {} holes, {} cutouts	Szerelőlap: {} furat, {} kivágás
 Mounting point	Szerelési pont
+Mounting rails	Szerelősínek
 Mounting system	Szerelőrendszer
 Mouse	Egér
 Move	Mozgatás
@@ -1807,6 +1815,7 @@ New project ID	Új projektazonosító
 New project from template	Új projekt sablonból
 New project from {}	Új projekt ebből: {}
 New project in new window	Új projekt új ablakban
+New project scheme	Új projektséma
 New project scheme from the selected one	Új projektséma a kijelöltből
 New project, not saved yet	Új projekt, még nincs mentve
 New report definition	Új kimutatásdefiníció
@@ -1879,6 +1888,7 @@ No harnesses defined.	Nincsenek definiált kábelkötegek.
 No importer reads {}	Egyik importáló sem olvassa: {}
 No inverter	Nincs inverter
 No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű kereszteződés, a csatlakozásoknak pontjuk van
+No labels	Nincsenek címkék
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
 No longer reported	Már nem jelentett
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nem ismert mennyezeti lámpatest fényeloszlással vagy fényárammal
@@ -3073,6 +3083,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
+Text height	Szövegmagasság
 Text height of the rows	A sorok szövegmagassága
 Text of a line	Egy sor szövege
 Text of the heading or of the sums	A fejléc vagy az összegek szövege

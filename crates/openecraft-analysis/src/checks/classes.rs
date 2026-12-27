@@ -107,7 +107,7 @@ pub(super) fn beside_the_frame(prj: &Project) -> Vec<Issue> {
     v
 }
 
-/// The plot frames, title blocks and report schemes pages name that neither the project nor its standards have: the
+/// The plot frames, title blocks, report schemes and label schemes pages name that neither the project nor its standards have: the
 /// page is drawn with the one of the project instead.
 pub(super) fn missing_forms(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
@@ -119,6 +119,10 @@ pub(super) fn missing_forms(prj: &Project) -> Vec<Issue> {
         }
         if !page.title_block.is_empty() && !blocks.contains(&page.title_block) {
             v.push(openecraft_core::issue!(Severity::Warning, target, "Page {}: the project has no title block {}", page.name, page.title_block).about([page.id]).discriminated(page.title_block.clone()));
+        }
+        let labels = page.label_scheme.as_str();
+        if matches!(page.kind, PageKind::Mounting(_)) && !labels.is_empty() && prj.library_panel_label_scheme(labels).is_none() {
+            v.push(openecraft_core::issue!(Severity::Warning, target, "Page {}: the project has no label scheme {}", page.name, labels).about([page.id]).discriminated(labels.to_string()));
         }
         let scheme = page.report.as_ref().filter(|r| r.frozen.is_none()).map(|r| r.scheme.as_str()).unwrap_or_default();
         if let (PageKind::Report(kind), false) = (page.kind, scheme.is_empty()) {

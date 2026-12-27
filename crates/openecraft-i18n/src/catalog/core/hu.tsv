@@ -1075,6 +1075,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowattóra
 Kitchen	Konyha
 LED	LED
+Label schemes of the mounting layouts	Szerelési rajzok címkesémái
 Labeling file of a scheme (text or XML)	Egy séma feliratfájlja (szöveg vagy XML)
 Labeling scheme (default: the scheme selected in the project)	Feliratozási séma (alapértelmezés: a projektben kiválasztott séma)
 Labeling scheme {} comes from standard {}, further down the list than {}	A(z) {} feliratozási séma a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}

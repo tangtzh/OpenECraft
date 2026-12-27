@@ -248,6 +248,20 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   sous chaque appareil son porte-étiquette avec le texte de la propriété *Texte de
   l'étiquette* (`device.legend`, lignes séparées par `|`), pour imprimer une porte
   avec ses voyants et commutateurs et des étiquettes lisibles.
+- Une page d'implantation prend un **schéma d'étiquettes** (*Propriétés de la page ›
+  Schéma d'étiquettes*, `set_page --label_scheme`) : ce que montrent les étiquettes des
+  appareils, rails de montage, goulottes, jeux de barres et accessoires et comment elles
+  sont dessinées, une règle pour chacun. Le texte est un format, lu à l'élément et à son
+  appareil ou article (`item.short_tag & " " & device.function_text` sur les appareils,
+  `"L = " & item.length` sur les goulottes). Une règle fixe aussi la hauteur du texte ou
+  la plus petite, la couleur, le fond, la direction, le coin, le bord ou le milieu où se tient l'étiquette,
+  avec sa distance et son décalage, ou aucune étiquette. *Vertical là où il ne tient
+  qu'ainsi* imprime les repères des relais étroits debout sur les appareils ; un repère
+  qui ne tient d'aucune façon reçoit son numéro et la légende, sauf si le schéma dit autre
+  chose. Ce qui est réglé à la main à une étiquette passe avant le schéma, et sans schéma
+  la page est dessinée comme avant. Les schémas sont des éléments de bibliothèque : du
+  projet ou d'une norme de l'entreprise, qui passe avant. Commandes :
+  `list_panel_label_schemes`, `set_panel_label_scheme`.
 - Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
   *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
   à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une

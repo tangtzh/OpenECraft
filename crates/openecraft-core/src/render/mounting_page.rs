@@ -5,7 +5,7 @@
 use super::*;
 
 /// How a mounting layout page is laid out.
-struct Sheet {
+struct Sheet<'a> {
     faces: Vec<Face>,
     /// The part of a face that shows, when the page shows one face alone.
     window: Option<R>,
@@ -16,6 +16,8 @@ struct Sheet {
     /// The scale: 1 : n.
     n: f32,
     numbers: BTreeMap<u64, TagNumber>,
+    /// The labelling scheme of the page.
+    scheme: Option<label_schemes::SchemeLabels<'a>>,
     /// Numbers and tags.
     legend: Vec<(usize, String)>,
     legend_rows: usize,
@@ -32,7 +34,7 @@ fn drawing_area(frame: &crate::frame::PlotFrame) -> R {
     R { min: p(a.min.x + 25.0, a.min.y + 12.0), max: p(a.max.x - 15.0, a.max.y - 22.0) }
 }
 
-fn lay_out(prj: &Project, e: &Enclosure, only: Option<Face>, frame: &crate::frame::PlotFrame) -> Sheet {
+fn lay_out<'a>(prj: &'a Project, e: &Enclosure, only: Option<Face>, labels: &str, frame: &crate::frame::PlotFrame) -> Sheet<'a> {
     let R { min: P { x: x0, y: y0 }, max: P { x: x1, y: y1 } } = drawing_area(frame);
     // The mounting plate, then every other face that carries items (door, walls, roof,
     // bottom) side by side at one scale.
@@ -41,6 +43,8 @@ fn lay_out(prj: &Project, e: &Enclosure, only: Option<Face>, frame: &crate::fram
         Some(f) => vec![f],
         None => std::iter::once(Face::Plate).chain(Face::ALL.into_iter().chain(panel::plane_faces(e)).filter(|f| *f != Face::Plate && e.items.iter().any(|i| i.face == *f))).collect(),
     };
+    let scheme = label_schemes::SchemeLabels::of(prj, e, &faces, labels);
+    let tags = PageTags { scheme: scheme.as_ref(), ..PageTags::page(None) };
     let gap = e.width * 0.25;
     // A face alone shows only the part its items take ([`face_window`]): the rest of a
     // tall door would make its devices and legend plates too small to read.
@@ -60,7 +64,7 @@ fn lay_out(prj: &Project, e: &Enclosure, only: Option<Face>, frame: &crate::fram
     let (n, numbers, legend) = loop {
         let width = (x1 - x0) - columns as f32 * TAG_LEGEND_COLUMN;
         let n = drawing_scale((total_w, total_h), (width, y1 - y0));
-        let (numbers, legend) = numbered_tags(prj, e, &faces, 1.0 / n);
+        let (numbers, legend) = numbered_tags(prj, e, &faces, 1.0 / n, &tags);
         let needed = legend.len().div_ceil(legend_rows).min(most_columns);
         if needed <= columns {
             break (n, numbers, legend);
@@ -70,10 +74,10 @@ fn lay_out(prj: &Project, e: &Enclosure, only: Option<Face>, frame: &crate::fram
     let views_x1 = x1 - columns as f32 * TAG_LEGEND_COLUMN;
     let k = 1.0 / n;
     let origin = p(x0 + ((views_x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
-    Sheet { faces, window, sizes, gap, n, numbers, legend, legend_rows, columns, views_x1, origin }
+    Sheet { faces, window, sizes, gap, n, numbers, scheme, legend, legend_rows, columns, views_x1, origin }
 }
 
-impl Sheet {
+impl Sheet<'_> {
     /// The faces with the place of their top left corner on the page.
     fn places(&self) -> impl Iterator<Item = (Face, P, (f32, f32))> + '_ {
         let k = 1.0 / self.n;
@@ -121,7 +125,7 @@ pub fn views(prj: &Project, page_i: usize) -> Option<(usize, Vec<FaceView>)> {
     let PageKind::Mounting(id) = page.kind else { return None };
     let ei = prj.layout.enclosures.iter().position(|e| e.id == id)?;
     let e = &prj.layout.enclosures[ei];
-    let s = lay_out(prj, e, page.mounting_face, &crate::frame::of_page(prj, page_i));
+    let s = lay_out(prj, e, page.mounting_face, &page.label_scheme, &crate::frame::of_page(prj, page_i));
     let k = 1.0 / s.n;
     let views = s.places().map(|(face, o, (w, h))| {
         let from = s.window.map_or(p(0.0, 0.0), |r| r.min);
@@ -130,18 +134,18 @@ pub fn views(prj: &Project, page_i: usize) -> Option<(usize, Vec<FaceView>)> {
     Some((ei, views.collect()))
 }
 
-pub(super) fn draw(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, frame: &crate::frame::PlotFrame) {
+pub(super) fn draw(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, labels: &str, frame: &crate::frame::PlotFrame) {
     let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id) else {
         let msg = tr("Enclosure not found - choose another one in the page properties");
         d.text(frame.area().min + p(15.0, 25.0), msg, 4.0, Anchor::Left, VAnchor::Middle, Ink::Error);
         return;
     };
     let P { x: x0, y: y0 } = drawing_area(frame).min;
-    let s = lay_out(prj, e, only, frame);
+    let s = lay_out(prj, e, only, labels, frame);
     let (n, window, origin) = (s.n, s.window, s.origin);
     let k = 1.0 / n;
     let (w, h) = window.map_or((e.width * k, e.height * k), |r| (r.width() * k, r.height() * k));
-    let tags = PageTags::page(Some(&s.numbers));
+    let tags = PageTags { scheme: s.scheme.as_ref(), ..PageTags::page(Some(&s.numbers)) };
     if !s.legend.is_empty() && s.columns > 0 {
         draw_tag_legend(d, &s.legend, p(s.views_x1 + 4.0, y0), s.legend_rows, s.columns);
     }

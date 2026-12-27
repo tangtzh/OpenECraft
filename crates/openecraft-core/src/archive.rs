@@ -39,8 +39,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// (folder layout 25), which version 17 would read without them; 19 the numbering schemes of the library items
 /// (folder layout 28), which version 18 would read without them; 20 the items of the standards other than General
 /// (folder layout 29), which version 19 would read without them; 21 the symbols of those standards (folder layout 30),
-/// which version 20 would read without them; 22 the comparison schemes (folder layout 31), which version 21 would read without them.
-pub const ARCHIVE_VERSION: u32 = 22;
+/// which version 20 would read without them; 22 the comparison schemes (folder layout 31), which version 21 would read without them;
+/// 23 the labelling schemes of the panel pages (folder layout 32), which version 22 would read without them.
+pub const ARCHIVE_VERSION: u32 = 23;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

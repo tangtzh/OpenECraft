@@ -245,6 +245,9 @@ pub fn page_json(prj: &Project, pg: &Page) -> Value {
     }
     if let PageKind::Mounting(_) = pg.kind {
         v["mounting_face"] = pg.mounting_face.map_or("all", |f| f.key()).into();
+        if !pg.label_scheme.is_empty() {
+            v["label_scheme"] = pg.label_scheme.clone().into();
+        }
     }
     if let PageKind::Model(_) = pg.kind {
         let m = &pg.model;

@@ -2,6 +2,7 @@
    |  Potential {}	   |  Потенціал {}
   (built-in)	  (вбудований)
 (as the room)	(як приміщення)
+(automatic)	(автоматично)
 (choose a part)	(виберіть виріб)
 (choose)	(виберіть)
 (custom size)	(власний розмір)
@@ -310,6 +311,7 @@ Assign to harness	Призначити джгуту
 Assign wires: select them in the schematic › Assign to cable.	Призначення проводів: виберіть їх на схемі › Призначити кабелю.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронні двигуни в мережі збільшують максимальний струм короткого замикання (IEC 60909-0)
 At a moment	У момент часу
+At least	Щонайменше
 At least, mm (0: any)	Не менше, мм (0: будь-яке)
 At most, mm (0: any)	Не більше, мм (0: будь-яке)
 At the bottom of the page	Унизу сторінки
@@ -395,6 +397,7 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+Busbars	Збірні шини
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
 By tag order: the end whose device tag comes first	За порядком позначень: кінець, позначення пристрою якого йде першим
 Byte order mark	Мітка порядку байтів (BOM)
@@ -408,6 +411,7 @@ Cable accessories	Кабельні аксесуари
 Cable definition	Визначення кабелю
 Cable definition on page {}	Визначення кабелю на сторінці {}
 Cable definition: draw a line across the wires that are cores of a cable	Визначення кабелю: проведіть лінію через проводи, які є жилами кабелю
+Cable ducts	Кабельні канали
 Cable end reserve	Запас на кінець кабелю
 Cable ends	Кінці кабелю
 Cable from	Кабель від
@@ -863,6 +867,7 @@ Disconnection of distribution circuits	Вимкнення розподільни
 Disconnection of final circuits	Вимкнення кінцевих кіл
 Distance	Відстань
 Distance from devices, rails and busbars	Відстань від пристроїв, рейок і збірних шин
+Distance from the edge	Відстань від краю
 Distance from the last page before the block; 1: the next number	Відстань від останньої сторінки перед блоком; 1: наступний номер
 Distance of signals and fluids from power	Відстань сигнальних ліній і гідропневматики від силових
 Distance of the opening from the left end of the wall, seen from inside the room	Відстань прорізу від лівого кінця стіни, якщо дивитися зсередини приміщення
@@ -1136,6 +1141,7 @@ Fit page	Умістити сторінку
 Fits {}	Підходить до {}
 Fitted	Встановлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписується в прямокутник зі збереженням пропорцій (PNG, JPEG)
+Fixed	Фіксована
 Float	Відкріпити
 Floor	Днище
 Floor above ground	Підлога над землею
@@ -1502,6 +1508,7 @@ KiCad netlist	Список з’єднань KiCad
 LM Studio (on this computer)	LM Studio (на цьому комп'ютері)
 Label (grey)	Мітка (сіра)
 Label field	Поле мітки
+Label scheme	Схема написів
 Labeling file	Файл маркування
 Labeling scheme	Схема маркування
 Labels side by side	Етикетки в ряд
@@ -1708,6 +1715,7 @@ Mounting layout – drag devices, rails and ducts to move them in the enclosure;
 Mounting planes	Монтажні площини
 Mounting plate: {} holes, {} cutouts	Монтажна панель: отворів – {}, вирізів – {}
 Mounting point	Точка монтажу
+Mounting rails	Монтажні рейки
 Mounting system	Монтажна система
 Mouse	Миша
 Move	Перемістити
@@ -1803,6 +1811,7 @@ New project ID	Новий ID проєкту
 New project from template	Новий проєкт із шаблону
 New project from {}	Новий проєкт із {}
 New project in new window	Новий проєкт у новому вікні
+New project scheme	Нова схема проєкту
 New project scheme from the selected one	Нова схема проєкту на основі вибраної
 New project, not saved yet	Новий проєкт, ще не збережений
 New report definition	Нове визначення звіту
@@ -1874,6 +1883,7 @@ No harnesses defined.	Джгути не визначено.
 No importer reads {}	Жоден імпортер не читає {}
 No inverter	Без інвертора
 No jump: plain crossing, connections have dots	Без перескоку: просте перетинання, з'єднання позначені крапками
+No labels	Без написів
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
@@ -3067,6 +3077,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Перевірити підключення
 Test joints	Контрольні з'єднання
 Text contrast	Контраст тексту
+Text height	Висота тексту
 Text height of the rows	Висота тексту рядків
 Text of a line	Текст рядка
 Text of the heading or of the sums	Текст заголовка або сум

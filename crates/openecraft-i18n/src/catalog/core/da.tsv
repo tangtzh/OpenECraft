@@ -1076,6 +1076,7 @@ Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatttime
 Kitchen	Køkken
 LED	LED
+Label schemes of the mounting layouts	Etiketskemaer for monteringsplaner
 Labeling file of a scheme (text or XML)	Mærkningsfil for et skema (tekst eller XML)
 Labeling scheme (default: the scheme selected in the project)	Mærkningsskema (standard: det skema, der er valgt i projektet)
 Labeling scheme {} comes from standard {}, further down the list than {}	Mærkningsskemaet {} kommer fra standarden {}, længere nede i listen end {}

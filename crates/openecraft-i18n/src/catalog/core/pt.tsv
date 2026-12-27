@@ -1076,6 +1076,7 @@ Kilowatt	Quilowatt
 Kilowatt-hour	Quilowatt-hora
 Kitchen	Cozinha
 LED	LED
+Label schemes of the mounting layouts	Esquemas de etiquetas dos layouts de montagem
 Labeling file of a scheme (text or XML)	Arquivo de etiquetagem de um esquema (texto ou XML)
 Labeling scheme (default: the scheme selected in the project)	Esquema de etiquetagem (padrão: o esquema selecionado no projeto)
 Labeling scheme {} comes from standard {}, further down the list than {}	O esquema de etiquetagem {} vem da norma {}, mais abaixo na lista que {}
