@@ -2436,3 +2436,36 @@ fn a_grouped_row_lists_its_values_with_their_links() {
     assert_eq!(cell.rich.text(), t.rows[i][1]);
     assert!(cell.targets.len() > 1);
 }
+
+/// F06.3: what joins the ends of a connection and how the project holds it, as columns and filters.
+#[test]
+fn connections_are_filtered_by_kind_and_administration() {
+    use openecraft_core::model::connection::PinKey;
+    use openecraft_core::model::{ConnDef, JumperKind};
+    use openecraft_core::netlist::Connection;
+    let mut prj = demo_project();
+    let ends: Vec<u64> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.id).take(2).collect();
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(ends[0], 0)), to: Some(PinKey(ends[1], 1)), number: "U1".into(), ..Default::default() });
+    let an = Analysis::build(&prj);
+    let list = |filter: &str| {
+        let def = ReportDef { filter: filter.into(), columns: ["number", "connection.kind", "administration"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+        run(&prj, &an, &def).unwrap().rows
+    };
+    assert_eq!(list("administration = \"unplaced\""), [["U1", "wire", "unplaced"]]);
+    let cores = list("kind = \"cable\"");
+    assert_eq!(cores.len(), an.connections.iter().filter(|c| c.joint.is_empty() && !c.cable.is_empty()).count());
+    assert!(!cores.is_empty());
+    // One of each value.
+    let c = |joint: &'static str, cable: &str, wires: &[(usize, u64)], planned: bool| {
+        let c = Connection { joint, cable: cable.into(), wires: wires.into(), planned, ..an.connections[0].clone() };
+        (c.kind(), c.administration())
+    };
+    assert_eq!(c("", "", &[(0, 1)], false), ("wire", "placed"));
+    assert_eq!(c("", "-W1", &[(0, 1)], false), ("cable", "placed"));
+    assert_eq!(c("", "", &[], false), ("wire", "direct"));
+    assert_eq!(c("", "", &[], true), ("wire", "unplaced"));
+    for (kind, name) in [(JumperKind::PlugIn, "jumper"), (JumperKind::Saddle, "saddle_jumper"), (JumperKind::Wire, "wire_jumper"), (JumperKind::Busbar, "busbar")] {
+        assert_eq!(c(kind.code(), "", &[], false), (name, "jumper"));
+    }
+    assert_eq!(c(JumperKind::RAIL, "", &[], false), ("rail", "jumper"));
+}
