@@ -1564,6 +1564,26 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
     paste_mapped(prj, page_i, clip, at).items
 }
 
+/// The tags of pasted devices the target has already.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PasteTags {
+    /// They are devices of their own with the next free tags.
+    #[default]
+    New,
+    /// They keep their tags: the functions join the device of the target, whose main function, parts
+    /// and data stay; a pasted main function of it is an auxiliary one. Cables get tags of their own
+    /// all the same, as a core is there only once.
+    Keep,
+}
+
+impl PasteTags {
+    pub const KEYS: [&'static str; 2] = ["new", "keep"];
+
+    pub fn from_key(key: &str) -> Option<PasteTags> {
+        [PasteTags::New, PasteTags::Keep].into_iter().zip(PasteTags::KEYS).find(|(_, k)| *k == key).map(|(t, _)| t)
+    }
+}
+
 /// What [`paste_mapped`] added: the new items, their ids by the ids of the clip, and the device,
 /// plug and cable tags the target used already, in the structure of the target page,
 /// with the tags the copies got.
@@ -1577,6 +1597,12 @@ pub struct Pasted {
 
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
+    paste_as(prj, page_i, clip, at, PasteTags::New)
+}
+
+/// [`paste_mapped`] with the tags of the devices the target has already as `tags` says.
+#[allow(clippy::too_many_lines)]
+pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, tags: PasteTags) -> Pasted {
     let clip = &*with_main_functions(prj, clip);
     // An older clip or macro holds the order of its strips and plugs by designation.
     let upgraded;
@@ -1642,6 +1668,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         new_ids.push((old, x.id));
         prj.pages[page_i].regions.push(x);
     }
+    // The devices that have a main function: with their tags kept, a pasted one joins them as an auxiliary one.
+    let mut led: BTreeSet<String> = match tags {
+        PasteTags::New => BTreeSet::new(),
+        PasteTags::Keep => prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.clone()).collect(),
+    };
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
     let placed: BTreeSet<String> = prj.all_tags().into_iter().collect();
@@ -1664,8 +1695,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
             if let Some(tag)=rename.get(&s.tag) {s.set_tag(tag.clone());}
         }
         if let Some(def) = prj.symbol(&s.sym) {
+            if tags == PasteTags::Keep && !s.is_placement() && s.box_role.is_device() && matches!(def.func, Func::Main { .. }) && !led.insert(s.tag.clone()) {
+                s.auxiliary = true;
+            }
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if tags == PasteTags::New && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {
@@ -1683,7 +1717,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                 }
                 Func::Plug(kind) => {
                     // A plug is one device: a plug the target has already gets a new tag.
-                    if placed.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
+                    if tags == PasteTags::New && placed.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
                         let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
@@ -2472,7 +2506,7 @@ pub fn set_page_structure(prj: &mut Project, page: usize, structure: &crate::str
 }
 
 pub mod emit;
-pub use emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
+pub use emit::{delete_ops, emit, move_ops, paste_ops, paste_ops_as, place_symbol_ops, rotate_ops};
 
 /// Inserts a document page with the file after page `after`. Returns its index.
 pub fn add_document_page(prj: &mut Project, after: usize, name: &str, bytes: &[u8]) -> usize {

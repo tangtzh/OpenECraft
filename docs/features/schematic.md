@@ -412,6 +412,11 @@ differ, and an entry goes to all of them as one undo step, or to none when one r
 *Home › Find › Select same type* extends the selection to the same symbols, wires, texts or
 shapes of the page. Command: `set_properties` with `objects`.
 
+*Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
+(`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a
+further main function of it as an auxiliary one; cables get tags of their own either way.
+Command: `copy_items` with `tags` and `to_page`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
