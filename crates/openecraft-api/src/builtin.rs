@@ -332,7 +332,7 @@ pub const TYPED: &[&str] = &[
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
-    "renumber_wires", "next_wire_number", "remove_wire_numbers", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
+    "renumber_wires", "next_wire_number", "remove_wire_numbers", "set_wire_numbering", "mark_wire", "check_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
     // drawing
     "add_break_point",
     "merge_symbol_definitions", "set_pin_connection_directions", "set_pin_designation_side", "import_ema", "set_symbol_junction_paths", "wire_settings",
@@ -347,7 +347,7 @@ pub const TYPED: &[&str] = &[
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "fill_translations", "machine_translate", "collect_texts", "add_do_not_translate", "remove_do_not_translate",
     "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter", "generate_from_specification",
-    "set_check", "set_message_level", "set_agent_check_policy", "suggest_check_change", "decide_check_suggestion", "set_message_type", "accept_message", "list_check_schemes", "define_check_scheme", "use_check_scheme", "set_check_scheme_trades", "delete_check_scheme",
+    "set_check", "set_message_level", "set_agent_check_policy", "set_wiring_check_policy", "suggest_check_change", "decide_check_suggestion", "set_message_type", "accept_message", "list_check_schemes", "define_check_scheme", "use_check_scheme", "set_check_scheme_trades", "delete_check_scheme",
     "list_settings", "get_setting", "set_setting", "reset_setting",
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "set_library_master", "set_library_follow", "resolve_library_item", "adopt_standard_keys", "adopt_us_conventions",
     "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile", "import_kicad_board", "import_kicad_symbols",

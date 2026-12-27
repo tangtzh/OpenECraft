@@ -2,14 +2,14 @@
 //! the wiring state, marking wires as wired or as a problem.
 
 use crate::builtin::common::{check_placeholders, int_in, words};
-use crate::params::{optional, optional_values, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, param_values, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
-use openecraft_core::wiring::{self, Order, Side, State, Status};
+use openecraft_core::wiring::{self, Order, Side, State, Status, Verdict};
 use openecraft_core::marking;
 use openecraft_core::wirenum::{self, Overwrite, Remove};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -40,7 +40,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)")),
             optional_values("order", tr_const!("device (default), position, cross_section or number"), &Order::KEYS),
-            optional("status", Kind::Str, tr_const!("Only wires with this state: open, one_end, locked, wired, changed or problem")),
+            optional("status", Kind::Str, tr_const!("Only wires with this state: open, one_end, locked, wired, changed, problem or wrong")),
+            optional_values("check", tr_const!("Only wires whose check is here: not_wired, to_check, correct or wrong"), &["not_wired", "to_check", "correct", "wrong"]),
         ],
         run: |c, a| wiring_list(c.project(), a),
     },
@@ -127,6 +128,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("note", Kind::Str, tr_const!("Note, e.g. what the problem is")),
         ],
         run: mark_wire,
+    },
+    CtxSpec {
+        name: "check_wire",
+        help: tr_const!("Records whether a wired wire is correct or wrong, or takes the verdict back; the wire is given by its two ends. A program is recorded under its own name; the project can leave the check to a person (set_wiring_check_policy)"),
+        params: &[
+            param("from", Kind::Str, tr_const!("One end, e.g. -K1:A1")),
+            param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
+            param_values("verdict", tr_const!("correct, wrong (to be corrected) or none (to be checked again)"), &["correct", "wrong", "none"]),
+            optional("note", Kind::Str, tr_const!("Note, e.g. what is to be corrected")),
+            optional("user", Kind::Str, tr_const!("Who checked it")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+        ],
+        run: check_wire,
     },
     CtxSpec {
         name: "set_marking_scheme",
@@ -565,6 +579,7 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
     let steps: Vec<Value> = wiring::steps(prj, &an.ends, &an.wiring, enclosure, order)
         .into_iter()
         .filter(|st| filter.as_deref().is_none_or(|f| st.status.code() == f))
+        .filter(|st| a.str("check").is_none_or(|c| wiring::check(prj, &an.wiring[st.wire]).code() == c.trim()))
         .map(|st| {
             let w = &an.wiring[st.wire];
             let ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
@@ -581,6 +596,9 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
                 "ferrule": st.ends[0].and_then(|e| e.ferrule).map(|f| f.part),
                 "ends": ends,
                 "status": st.status.code(),
+                "check": wiring::check(prj, w).code(),
+                "checked_by": wiring::verdict_of(prj, w).map(|c| c.by.as_str()),
+                "checked_on": wiring::verdict_of(prj, w).map(|c| c.date.as_str()),
                 "connected": if let Status::OneEnd(side) = st.status { Some(side.of(w)) } else { None },
                 "note": st.note,
             })
@@ -594,6 +612,8 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
             "wired": p.done - p.changed,
             "changed": p.changed,
             "problems": p.problems,
+            "wrong": p.wrong,
+            "checked": p.checked,
             "one_end": p.one_end,
             "locked": p.locked,
             "percent": (p.fraction() * 1000.0).round() / 10.0,
@@ -630,6 +650,23 @@ fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         wiring::set_state(prj, w, state, a.str("note").unwrap_or_default())?;
         let p = wiring::progress(prj, &an.wiring, None);
         Ok(json!({ "from": w.from, "to": w.to, "status": wiring::status(prj, w).code(), "wired": p.done - p.changed, "total": p.total }))
+    })
+}
+
+fn check_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let verdict = match a.req("verdict").trim() {
+            "correct" => Some(Verdict::Correct),
+            "wrong" => Some(Verdict::Wrong),
+            _ => None,
+        };
+        let an = Analysis::build(prj);
+        let (from, to) = (a.req("from").trim(), a.req("to").trim());
+        let w = an.wiring.iter().find(|w| ends_match(w, from, to)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No routed wire {} – {}", from, to)))?;
+        let text = |name: &str| a.str(name).unwrap_or_default();
+        wiring::set_check(prj, w, verdict, text("user"), text("date"), text("note"))?;
+        let p = wiring::progress(prj, &an.wiring, None);
+        Ok(json!({ "from": w.from, "to": w.to, "check": wiring::check(prj, w).code(), "checked": p.checked, "wrong": p.wrong, "total": p.total }))
     })
 }
 

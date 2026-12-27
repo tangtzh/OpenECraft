@@ -26,6 +26,14 @@ dans la note ; un fil verrouillé est sauté et seul *Réinitialiser* le rouvre.
 montre les fils modifiés depuis leur câblage et ceux qui ne sont plus dans le projet. La
 commande est `mark_wire` avec l'état `from`, `to` ou `locked`.
 
+**Contrôle :** l'onglet *Contrôle* parcourt les fils câblés : *Correct* ou *Incorrect* (avec ce
+qui est à corriger dans la note), filtrés par *À vérifier*, *Vérifiés* et *Correction
+nécessaire*. Qui a vérifié un fil et quand reste noté avec lui. Un fil incorrect est à refaire
+dans *Câblage* et devient un message de la vérification du projet ; câblé de nouveau, ou modifié
+dans le schéma, il est de nouveau à vérifier. Les programmes et agents IA peuvent aussi
+vérifier, toujours sous leur propre nom (`check_wire`), sauf si *Réglages de vérification ›
+Programmes et agents IA* le réserve à une personne.
+
 ## Assistant de montage
 
 **Assistant de montage** (dans l'esprit d'EPLAN Smart Mounting) : le commutateur

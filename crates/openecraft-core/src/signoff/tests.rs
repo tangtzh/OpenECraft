@@ -21,6 +21,7 @@ fn step(before: &Project, maker: &Maker, f: impl FnOnce(&mut Project)) -> Result
     replayed.apply_step(&ops).unwrap();
     assert_eq!(replayed.check_settings, after.check_settings);
     assert_eq!(replayed.inspection, after.inspection);
+    assert_eq!(replayed.wiring_marks, after.wiring_marks);
     Ok(after)
 }
 
@@ -514,4 +515,64 @@ fn what_the_settings_hide_of_the_safety_checks_is_counted() {
     let mut trades = prj.clone();
     trades.check_settings.active_mut().trades = vec!["fluid".into()];
     assert!(hidden(&trades, &an).iter().any(|(c, _)| *c == "safety"));
+}
+
+/// The demo with two wired wires, the first found correct by Anna; `person`: only a person checks.
+fn wired(person: bool) -> (Project, Vec<crate::panel::RoutedWire>) {
+    use crate::wiring::{set_check, set_state, State};
+    let mut prj = project();
+    let wires = crate::analysis::Analysis::build(&prj).wiring[..2].to_vec();
+    wires.iter().for_each(|w| set_state(&mut prj, w, State::Wired, "").unwrap());
+    set_check(&mut prj, &wires[0], Some(crate::wiring::Verdict::Correct), "Anna", "2026-01-01", "").unwrap();
+    prj.check_settings.person_checks_wiring = person;
+    (prj, wires)
+}
+
+#[test]
+fn a_program_checks_wires_under_its_own_name() {
+    use crate::wiring::{set_check, verdict_of, Verdict};
+    let (prj, wires) = wired(false);
+    for verdict in [Verdict::Correct, Verdict::Wrong] {
+        // Whatever name and date it writes.
+        let after = step(&prj, &agent(), |p| set_check(p, &wires[1], Some(verdict), "Anna", "1999-01-01", "").unwrap()).unwrap();
+        let c = verdict_of(&after, &wires[1]).unwrap();
+        assert_eq!((c.verdict, c.by.as_str(), c.date.as_str()), (verdict, "MCP (test)", "2026-12-26"));
+        assert_eq!(verdict_of(&after, &wires[0]).unwrap().by, "Anna", "the verdict of a person stays hers");
+    }
+    // The verdict of a person replaced, or only given another name: that of the program.
+    let after = step(&prj, &agent(), |p| set_check(p, &wires[0], Some(Verdict::Correct), "Kim", "", "").unwrap()).unwrap();
+    assert_eq!(verdict_of(&after, &wires[0]).unwrap().by, "MCP (test)");
+    let after = step(&prj, &Maker::default(), |p| set_check(p, &wires[1], Some(Verdict::Correct), "Kim", "2026-12-27", "").unwrap()).unwrap();
+    assert_eq!(verdict_of(&after, &wires[1]).unwrap().by, "Kim", "a person in the editor");
+}
+
+#[test]
+fn the_check_of_the_wiring_can_be_left_to_a_person() {
+    use crate::wiring::{set_check, set_state, verdict_of, State, Verdict};
+    let (prj, wires) = wired(true);
+    let refused = |f: &dyn Fn(&mut Project)| step(&prj, &agent(), f).unwrap_err();
+    assert!(refused(&|p| set_check(p, &wires[1], Some(Verdict::Correct), "Anna", "", "").unwrap()).contains("left to a person"));
+    refused(&|p| set_check(p, &wires[1], Some(Verdict::Wrong), "Anna", "", "").unwrap());
+    // Nor does it take one back or change who gave it.
+    refused(&|p| set_check(p, &wires[0], None, "", "", "").unwrap());
+    refused(&|p| set_state(p, &wires[0], State::Open, "").unwrap());
+    refused(&|p| p.wiring_marks.clear());
+    refused(&|p| p.wiring_marks[0].check.as_mut().unwrap().by = "Kim".into());
+    // Wiring itself is no verdict, and a renamed device keeps the one it has.
+    step(&prj, &agent(), |p| set_state(p, &wires[1], State::Problem, "").unwrap()).unwrap();
+    let tag = wires[0].from.split(':').next().unwrap().to_string();
+    let after = step(&prj, &agent(), |p| crate::ops::rename_device(p, &tag, "-K77")).unwrap();
+    assert_eq!(after.wiring_marks[0].check.as_ref().unwrap().by, "Anna");
+    let after = step(&prj, &Maker::default(), |p| set_check(p, &wires[1], Some(Verdict::Correct), "Kim", "", "").unwrap()).unwrap();
+    assert_eq!(verdict_of(&after, &wires[1]).unwrap().by, "Kim");
+}
+
+#[test]
+fn only_a_person_says_who_checks_the_wiring() {
+    for person in [false, true] {
+        let (prj, _) = wired(person);
+        let change = |p: &mut Project| p.check_settings.person_checks_wiring = !person;
+        assert!(step(&prj, &agent(), change).is_err());
+        step(&prj, &Maker::default(), change).unwrap();
+    }
 }

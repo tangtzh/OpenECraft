@@ -24,6 +24,13 @@ note; a locked wire is passed over and only *Reset* opens it again. The filter *
 shows the wires changed since they were wired and those no longer in the project. The
 command is `mark_wire` with the state `from`, `to` or `locked`.
 
+**Check:** the tab *Check* walks the wired wires: *Correct* or *Wrong* (with what is to be
+corrected in the note), filtered by *To be checked*, *Checked* and *Correction required*. Who
+checked a wire and when is kept with it. A wrong wire is to do again in *Wiring* and a finding
+of the project check; wired once more, or changed in the schematic, it is to be checked again.
+Programs and AI agents may check too, always under their own name (`check_wire`), unless
+*Check settings › Programs and AI agents* leaves it to a person.
+
 ## Mounting assistant
 
 **Mounting assistant** (in the spirit of EPLAN Smart Mounting): the *Mounting* switch

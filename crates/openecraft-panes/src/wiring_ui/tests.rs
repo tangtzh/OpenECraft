@@ -212,3 +212,36 @@ fn the_ends_are_connected_one_after_the_other_and_a_locked_wire_is_only_opened()
     let a = click(&session, &mut st, &mut panel, "Reset");
     assert_eq!(state(&a), Some(State::Open));
 }
+
+#[test]
+fn wired_wires_are_checked_under_the_name_of_the_user() {
+    let mut session = demo(openecraft_core::sample::demo_project());
+    let ctx = egui::Context::default();
+    let mut panel = PanelUi::default();
+    let mut st = WiringUi { checking: true, ..Default::default() };
+    let (w, other) = (session.analysis.wiring[0].clone(), session.analysis.wiring[1].clone());
+    for w in [&w, &other] {
+        crate::app::edit_copy(&mut session, "set_wire_mark", |prj| wiring::set_state(prj, w, State::Wired, "")).unwrap();
+    }
+    st.select(&session.prj, &mut panel, &w);
+    let verdict = |a: &[Action]| a.iter().find_map(|a| if let Action::Check { verdict, .. } = a { Some(*verdict) } else { None });
+    let click = |session: &Session, st: &mut WiringUi, panel: &mut PanelUi, text: &str| crate::test_steps::click(&ctx, text, |ui| st.workbench(ui, &session.prj, &session.analysis, panel));
+    let actions = click(&session, &mut st, &mut panel, "Correct");
+    assert_eq!(verdict(&actions), Some(Some(Verdict::Correct)));
+    let give = |verdict| Action::Check { wire: 0, key: w.key(), verdict, note: String::new(), advance: true };
+    // Nobody checks without a name.
+    let error = refused(&mut session, |se| st.apply(se, &mut panel, give(Some(Verdict::Correct))));
+    assert!(error.contains("your name"), "{error}");
+    st.user = "Anna".into();
+    let after = one_step(&mut session, "check_wire", |se| st.apply(se, &mut panel, give(Some(Verdict::Correct))));
+    let c = wiring::verdict_of(&after, &w).unwrap();
+    assert_eq!((c.verdict, c.by.as_str(), c.date.clone()), (Verdict::Correct, "Anna", openecraft_ui::io::today()));
+    assert_eq!(st.current, Some(other.key()), "on with the next wire to be checked");
+    st.select(&session.prj, &mut panel, &w);
+    assert_eq!(verdict(&click(&session, &mut st, &mut panel, "Wrong")), Some(Some(Verdict::Wrong)));
+    assert_eq!(verdict(&click(&session, &mut st, &mut panel, "Take back")), Some(None));
+    // A wire that is not wired has no verdict to give.
+    st.select(&session.prj, &mut panel, &session.analysis.wiring[2].clone());
+    assert!(crate::test_steps::texts_seen(&ctx, |ui| _ = st.workbench(ui, &session.prj, &session.analysis, &mut panel)).iter().all(|t| t != "Correct"));
+    assert!(CheckFilter::ToCheck.shows(Check::ToCheck) && !CheckFilter::All.shows(Check::NotWired) && CheckFilter::Wrong.shows(Check::Wrong) && !CheckFilter::Checked.shows(Check::ToCheck));
+}

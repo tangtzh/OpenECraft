@@ -27,6 +27,14 @@ zurück, mit dem Grund in der Notiz; ein gesperrter Draht wird übergangen, und 
 geänderten Drähte und die nicht mehr im Projekt vorhandenen. Der Befehl ist `mark_wire` mit
 dem Status `from`, `to` oder `locked`.
 
+**Prüfung:** Die Registerkarte *Prüfung* geht die verdrahteten Drähte durch: *Richtig* oder
+*Falsch* (mit dem, was zu korrigieren ist, in der Notiz), gefiltert nach *Zu prüfen*,
+*Geprüft* und *Korrektur nötig*. Wer einen Draht wann geprüft hat, wird bei ihm festgehalten.
+Ein falscher Draht ist unter *Verdrahtung* wieder zu erledigen und eine Meldung der
+Projektprüfung; erneut verdrahtet oder im Schaltplan geändert, ist er wieder zu prüfen. Auch
+Programme und KI-Agenten dürfen prüfen, immer unter ihrem eigenen Namen (`check_wire`), außer
+*Prüfeinstellungen › Programme und KI-Agenten* überlässt es einer Person.
+
 ## Montageassistent
 
 **Montageassistent** (im Sinne von EPLAN Smart Mounting): Der Schalter *Montage* des

@@ -191,7 +191,7 @@ fn wires(prj: &Project, an: &Analysis) -> Vec<Row> {
                 Status::Open | Status::OneEnd(_) | Status::Locked => "open",
                 Status::Done => "wired",
                 Status::Changed => "changed",
-                Status::Problem => "problem",
+                Status::Problem | Status::Wrong => "problem",
             };
             vec![
                 (Field::Job, (i + 1).to_string()),

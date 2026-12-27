@@ -72,7 +72,9 @@ propuesta en los *Ajustes de comprobación*.
 y los conjuntos de reglas, o solo propuestas. Cuando un programa baja ese nivel, los mensajes aceptados de esa función vuelven a contar. Un programa no
 puede cambiar este ajuste. Cada cambio de un programa queda registrado con la fecha, el programa y el valor anterior; el panel
 *Revisiones* enumera los hechos desde la última liberación junto al botón que libera y muestra siempre el ajuste vigente. Se guarda en el
-proyecto; una versión anterior de OpenECraft que guarda el proyecto lo restablece al valor predeterminado.
+proyecto; una versión anterior de OpenECraft que guarda el proyecto lo restablece al valor predeterminado. Al lado está si pueden
+decir que un hilo cableado es correcto ([revisión del cableado](workshop.md#asistente-de-cableado)); por defecto pueden, siempre
+con su propio nombre (`set_wiring_check_policy`).
 
 Una edición en el editor cuenta como de una persona, salvo que la haga un plugin o un script guardado. La pregunta en
 un terminal protege de descuidos y de agentes corrientes, no de alguien con un terminal propio. El programa tampoco puede saber

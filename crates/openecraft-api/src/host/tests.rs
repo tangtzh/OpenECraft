@@ -2303,6 +2303,7 @@ mod sign_offs {
             ("delete_revision", json!({ "revision": "A" })),
             ("set_agent_check_policy", json!({ "policy": "none" })),
             ("set_agent_check_policy", json!({ "policy": "suggest_safety" })),
+            ("set_wiring_check_policy", json!({ "agents": false })),
         ]
     }
 

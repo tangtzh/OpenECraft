@@ -74,7 +74,9 @@ vérification : tout (par défaut), seulement des propositions pour les vérific
 sécurité supprimée et les jeux de règles, ou seulement des propositions. Quand un programme abaisse un tel niveau, les messages acceptés de cette fonction comptent de nouveau. Un programme ne peut pas modifier ce réglage. Chaque modification d'un programme est enregistrée avec la date, le
 programme et la valeur précédente ; le volet *Révisions* liste celles faites depuis la dernière diffusion à côté du bouton qui diffuse
 et montre toujours le réglage en vigueur. Il est enregistré dans le projet ; une version plus ancienne d'OpenECraft qui enregistre le
-projet le remet à sa valeur par défaut.
+projet le remet à sa valeur par défaut. À côté figure s'ils peuvent dire qu'un fil câblé est correct
+([contrôle du câblage](workshop.md#assistant-de-câblage)) ; ils le peuvent par défaut, toujours sous leur propre nom
+(`set_wiring_check_policy`).
 
 Une modification dans l'éditeur compte comme celle d'une personne, sauf si un plugin ou un script enregistré l'a faite. La
 question dans un terminal protège des erreurs et des agents ordinaires, pas de quelqu'un qui a son propre terminal. Le programme ne

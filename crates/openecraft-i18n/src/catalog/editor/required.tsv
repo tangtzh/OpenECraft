@@ -734,6 +734,8 @@ Check this page	Diese Seite prüfen	Vérifier cette page	Comprobar esta página
 Check this strip	Diese Leiste prüfen	Contrôler ce bornier	Comprobar esta regleta
 Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)	Geprüft gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und die Kurzschlussströme an den Einspeiseklemmen (Prüfung Bemessungswerte der Schaltgerätekombination)	Vérifiées par rapport à l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit aux bornes d'arrivée (vérification Caractéristiques assignées de l'ensemble)	Comprobados frente a la alimentación, los circuitos de entrada y de salida y las corrientes de cortocircuito en los bornes de entrada (comprobación Valores asignados del conjunto)
 Checked against: {}	Geprüft gegen: {}	Vérifié selon : {}	Comprobado según: {}
+Checked by {}	Geprüft von {}	Vérifié par {}	Comprobado por {}
+Checked by {} on {}	Geprüft von {} am {}	Vérifié par {} le {}	Comprobado por {} el {}
 Checked in {} as version {}	{} als Version {} eingecheckt	{} archivé en version {}	{} protegido como versión {}
 Checked out	Ausgecheckt	Extrait	Desprotegido
 Checking the last merge	Der letzte Merge wird geprüft	Contrôle de la dernière fusion	Comprobando la última fusión
@@ -1099,6 +1101,7 @@ Cores needed	Benötigte Adern	Conducteurs nécessaires	Conductores necesarios
 Corner {}	Ecke {}	Coin {}	Esquina {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Ecke: zwei Verbindungslinien im rechten Winkel; bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet	Coin : deux fils à angle droit ; avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés	Esquina: dos cables en ángulo recto; con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella
 Corners	Ecken	Coins	Esquinas
+Correct	Richtig	Correct	Correcto
 Correct the element in its field, or switch to the Text tab to drop it.	Korrigieren Sie das Element in seinem Feld oder wechseln Sie zur Registerkarte Text, um es zu verwerfen.	Corrigez l'élément dans son champ ou passez à l'onglet Texte pour l'abandonner.	Corrija el elemento en su campo o cambie a la pestaña Texto para descartarlo.
 Could not acquire all locks. The cable was not renamed.	Nicht alle Sperren konnten übernommen werden. Das Kabel wurde nicht umbenannt.	Impossible d'obtenir tous les verrous. Le câble n'a pas été renommé.	No se pudieron obtener todos los bloqueos. El cable no se ha renombrado.
 Could not prepare the recovery data.	Die Wiederherstellungsdaten konnten nicht vorbereitet werden.	Impossible de préparer les données de récupération.	No se pudieron preparar los datos de recuperación.
@@ -2149,6 +2152,7 @@ In the project	Im Projekt	Dans le projet	En el proyecto
 In the replacement $1 is the first group of the match	In der Ersetzung ist $1 die erste Gruppe des Treffers	Dans le remplacement, $1 est le premier groupe du résultat	En el reemplazo, $1 es el primer grupo de la coincidencia
 In the structure	In der Struktur	Dans la structure	En la estructura
 In the structure of the current page	In der Struktur der aktuellen Seite	Dans la structure de la page actuelle	En la estructura de la página actual
+In the wiring check of the workshop. Who checked a wire is recorded: a program or AI agent under its own name	Bei der Prüfung der Verdrahtung in der Werkstatt. Wer einen Draht geprüft hat, wird festgehalten: ein Programm oder KI-Agent unter seinem eigenen Namen	Lors de la vérification du câblage à l'atelier. Qui a vérifié un fil est noté : un programme ou agent IA sous son propre nom	En la comprobación del cableado del taller. Queda registrado quién comprobó un hilo: un programa o agente de IA con su propio nombre
 Incoming point	Ankommender Punkt	Point entrant	Punto entrante
 Increment	Schrittweite	Incrément	Incremento
 Index	Index	Indice	Índice
@@ -2521,6 +2525,7 @@ Max. pressure	Max. Druck	Pression max.	Presión máx.
 Max. width	Max. Breite	Largeur max.	Ancho máx.
 Maximize	Maximieren	Agrandir	Maximizar
 Maximum fill of a carrier	Maximale Füllung eines Kabelträgers	Remplissage maximal d'un support	Llenado máximo de un soporte
+May say whether a wired wire is correct	Dürfen sagen, ob ein verdrahteter Draht richtig ist	Peuvent dire si un fil câblé est correct	Pueden decir si un hilo cableado es correcto
 Mean: typical operation	Mittlere: typischer Betrieb	Moyenne : fonctionnement typique	Media: funcionamiento típico
 Measure	Messen	Mesurer	Medir
 Measure in the site plan: click two points for the distance, how far east and north and the direction from north	Im Lageplan messen: zwei Punkte anklicken für den Abstand, wie weit nach Osten und Norden und die Richtung von Norden	Mesurer sur le plan de masse : cliquer deux points pour la distance, l'écart vers l'est et le nord et la direction depuis le nord	Medir en el plano de situación: haga clic en dos puntos para la distancia, cuánto al este y al norte y la dirección desde el norte
@@ -2946,6 +2951,7 @@ Not taken: the left button alone selects, draws and moves; hold a modifier or us
 Not the shared project: changes are saved locally until it is opened on the project server again	Nicht das gemeinsame Projekt: Änderungen werden lokal gespeichert, bis es wieder auf dem Projektserver geöffnet wird	Ce n'est pas le projet partagé : les modifications sont enregistrées en local jusqu'à sa réouverture sur le serveur de projets	No es el proyecto compartido: los cambios se guardan localmente hasta que se vuelva a abrir en el servidor de proyectos
 Not this time	Diesmal nicht	Pas cette fois	Esta vez no
 Not to be wired for now; say why in the note	Vorerst nicht verdrahten; den Grund in der Notiz nennen	À ne pas câbler pour l'instant ; en indiquer la raison dans la note	No cablear por ahora; indique el motivo en la nota
+Not wired yet: nothing to check	Noch nicht verdrahtet: nichts zu prüfen	Pas encore câblé : rien à vérifier	Aún sin cablear: nada que comprobar
 Not working	Nicht in Betrieb	Hors service	Sin funcionar
 Nothing exchanged yet.	Noch nichts ausgetauscht.	Rien n'a encore été échangé.	Todavía no se ha intercambiado nada.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Noch hat sich nichts geändert. Ein Betriebsmittel betätigen oder mit Alt+Klick auf einen Draht oder ein Symbol der Seite dessen Spannung oder Strom verfolgen.	Rien n'a encore changé. Actionnez un appareil, ou faites Alt+clic sur un fil ou un symbole de la page pour suivre sa tension ou son courant.	Todavía no ha cambiado nada. Accione un dispositivo, o haga Alt+clic en un cable o un símbolo de la página para seguir su tensión o su corriente.
@@ -4543,6 +4549,7 @@ Tags shown as	BMK anzeigen als	Repères affichés	Identificadores mostrados como
 Take	Übernehmen	Reprendre	Tomar
 Take a side for each conflict and finish the merge, or take it back. Until then your edits are kept and not written to the files	Wählen Sie für jeden Konflikt eine Seite, und schließen Sie den Merge ab, oder nehmen Sie ihn zurück. Bis dahin werden Ihre Änderungen aufbewahrt und nicht in die Dateien geschrieben	Choisissez un côté pour chaque conflit et terminez la fusion, ou annulez-la. D'ici là, vos modifications sont gardées et ne sont pas écrites dans les fichiers	Elija un lado para cada conflicto y termine la fusión, o deshágala. Hasta entonces sus cambios se conservan y no se escriben en los archivos
 Take a side for each conflict and finish the merge, or take it back. Your edits are written to the files as always: after an edit of a file of the merge neither can be done here	Wählen Sie für jeden Konflikt eine Seite, und schließen Sie den Merge ab, oder nehmen Sie ihn zurück. Ihre Änderungen werden wie immer in die Dateien geschrieben: Nach der Änderung einer Datei des Merges geht hier beides nicht mehr	Choisissez un côté pour chaque conflit et terminez la fusion, ou annulez-la. Vos modifications sont écrites dans les fichiers comme toujours : après la modification d'un fichier de la fusion, ni l'un ni l'autre n'est possible ici	Elija un lado para cada conflicto y termine la fusión, o deshágala. Sus cambios se escriben en los archivos como siempre: tras cambiar un archivo de la fusión, aquí ya no se puede hacer ninguna de las dos cosas
+Take back	Zurücknehmen	Retirer	Retirar
 Take it	Übernehmen	Le prendre	Tomarla
 Take multi-line from the open page	Mehrpolig aus der offenen Seite übernehmen	Reprendre le multifilaire de la page ouverte	Tomar multifilar de la página abierta
 Take off all plastic covers	Alle Kunststoffabdeckungen abnehmen	Retirer tous les capots plastiques	Quitar todas las cubiertas de plástico
@@ -4673,6 +4680,7 @@ The changes are written in English.	Die Änderungen sind auf Englisch geschriebe
 The changes before {} were dropped by a clean-up of the history	Die Änderungen vor {} hat eine Bereinigung des Verlaufs entfernt	Les modifications antérieures au {} ont été supprimées par un nettoyage de l'historique	Una limpieza del historial eliminó los cambios anteriores a {}
 The changes could not be saved: {}	Die Änderungen konnten nicht gespeichert werden: {}	Les modifications n'ont pas pu être enregistrées : {}	No se pudieron guardar los cambios: {}
 The check found nothing about the terminals of this strip	Die Prüfung hat nichts über die Klemmen dieser Leiste gefunden	Le contrôle n’a rien trouvé sur les bornes de ce bornier	La comprobación no encontró nada sobre los bornes de esta regleta
+The check of a wire needs your name: set it in Settings › General	Die Prüfung eines Drahts braucht Ihren Namen: unter Einstellungen › Allgemein eintragen	La vérification d'un fil demande votre nom : l'indiquer dans Paramètres › Général	La comprobación de un hilo necesita su nombre: indíquelo en Ajustes › General
 The check scheme the project uses: which checks run, the level and the category of their messages	Das Prüfschema, das das Projekt verwendet: welche Prüfungen laufen, Stufe und Kategorie ihrer Meldungen	Le schéma de vérification que le projet utilise : quelles vérifications s'exécutent, le niveau et la catégorie de leurs messages	El esquema de comprobación que usa el proyecto: qué comprobaciones se ejecutan, el nivel y la categoría de sus mensajes
 The check warns about cable ducts filled above this level	Die Prüfung warnt vor Kabelkanälen, die stärker gefüllt sind	La vérification avertit des goulottes plus remplies que ce taux	La comprobación avisa de canaletas más llenas que este nivel
 The checkpoints changed meanwhile	Die Zwischenstände wurden inzwischen geändert	Les points de contrôle ont changé entre-temps	Los puntos de control cambiaron entretanto
@@ -5095,6 +5103,7 @@ The users and computers met over a project folder on a share, with their keys, a
 The values are texts in the source language: the dictionary translates them and the missing words list them	Die Werte sind Texte in der Quellsprache: das Wörterbuch übersetzt sie und die Liste der fehlenden Wörter zeigt sie	Les valeurs sont des textes dans la langue source : le dictionnaire les traduit et la liste des mots manquants les affiche	Los valores son textos en el idioma de origen: el diccionario los traduce y la lista de palabras que faltan los muestra
 The vertical wire	Die senkrechte Leitung	Le fil vertical	El cable vertical
 The web version is updated on its server.	Die Webversion wird auf ihrem Server aktualisiert.	La version web est mise à jour sur son serveur.	La versión web se actualiza en su servidor.
+The wire is to be checked again	Der Draht ist wieder zu prüfen	Le fil est de nouveau à vérifier	El hilo queda de nuevo por comprobar
 The wire tool routes around symbols and other wires	Das Verbindungswerkzeug führt um Symbole und andere Verbindungen herum	L'outil fil contourne les symboles et les autres fils	La herramienta de cable rodea los símbolos y otros cables
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Die Leitungen hinter seinen Polen (1 zu 2, 3 zu 4, N zu N') erhalten das Potenzial davor mit dessen Farbe und Querschnitt: die Leitung hinter einem Leitungsschutzschalter ist weiterhin L1	Les fils après ses pôles (1 vers 2, 3 vers 4, N vers N') prennent le potentiel d'avant, avec sa couleur et sa section : le fil après un disjoncteur reste L1	Los hilos después de sus polos (1 a 2, 3 a 4, N a N') toman el potencial anterior, con su color y su sección: el hilo después de un interruptor automático sigue siendo L1
 The wires get the free cores of the cable in order (left to right)	Die Leitungen erhalten der Reihe nach (von links nach rechts) die freien Adern des Kabels	Les fils reçoivent dans l'ordre (de gauche à droite) les âmes libres du câble	Los hilos reciben en orden (de izquierda a derecha) los núcleos libres del cable
@@ -5184,6 +5193,7 @@ Title blocks and report schemes (JSON, DXF, DWG)	Schriftfelder und Berichtsschem
 Title blocks, plot frames and page templates	Schriftfelder, Plotrahmen und Seitenvorlagen	Cartouches, cadres et modèles de page	Cajetines, marcos y plantillas de página
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Schriftfelder, Auswertungsschemata und Zeichnungsrahmen, die alle Projekte auf dem Artikelserver teilen (Artikel › Artikelserver)	Cartouches, schémas d'évaluation et cadres de dessin partagés par tous les projets sur le serveur d'articles (Articles › Serveur d'articles)	Cajetines, esquemas de informe y marcos de dibujo compartidos por todos los proyectos en el servidor de artículos (Artículos › Servidor de artículos)
 Title or standard, e.g. VDE 0100-600	Titel oder Norm, z. B. VDE 0100-600	Titre ou norme, p. ex. VDE 0100-600	Título o norma, p. ej. VDE 0100-600
+To be corrected; describe what is wrong in the note	Zu korrigieren; in der Notiz beschreiben, was falsch ist	À corriger ; décrire dans la note ce qui est incorrect	Por corregir; describa en la nota qué está mal
 To do	Offen	À faire	Pendiente
 To the bottom	Ganz nach unten	Tout en bas	Abajo del todo
 To the element selected first	Am zuerst gewählten Element	Sur l'élément sélectionné en premier	Respecto al primer elemento seleccionado
@@ -5528,6 +5538,7 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Schreibt die gespeicherten Arbeitsbereiche in eine Datei für einen anderen Computer	Écrit les espaces de travail enregistrés dans un fichier pour un autre ordinateur	Escribe los espacios de trabajo guardados en un archivo para otro equipo
 Writing the cache of the project folder	Cache des Projektordners wird geschrieben	Écriture du cache du dossier de projet	Escribiendo la caché de la carpeta del proyecto
 Writing…	Schreibt…	Rédaction…	Escribiendo…
+Wrong	Falsch	Incorrect	Incorrecto
 X axis	X-Achse	Axe X	Eje X
 X from the column of the page path	X aus der Spalte des Seitenpfads	X depuis la colonne du chemin de page	X de la columna de la ruta de página
 X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}
@@ -5986,6 +5997,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} rows	{} von {} Zeilen	{} lignes sur {}	{} de {} filas
 {} of {} wires	{} von {} Drähten	{} fils sur {}	{} de {} cables
 {} of {} wires assigned to cores of {}	{} von {} Leitungen den Adern von {} zugewiesen	{} fils sur {} affectés aux âmes de {}	{} de {} hilos asignados a los núcleos de {}
+{} of {} wires checked	{} von {} Drähten geprüft	{} fils vérifiés sur {}	{} de {} hilos comprobados
 {} of {} wires numbered	{} von {} Leitungen nummeriert	{} fils sur {} numérotés	{} de {} hilos numerados
 {} on generated pages were left as they are	{} auf generierten Seiten blieben unverändert	{} sur des pages générées sont restées inchangées	{} en páginas generadas se dejaron como estaban
 {} on pages locked by other users were left as they are	{} auf von anderen Benutzern gesperrten Seiten blieben unverändert	{} sur des pages verrouillées par d'autres utilisateurs sont restées inchangées	{} en páginas bloqueadas por otros usuarios se dejaron como estaban
@@ -6075,6 +6087,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} wires changed	{} Verbindungen geändert	{} fils modifiés	{} cables modificados
 {} wires numbered	{} Leitungen nummeriert	{} fils numérotés	{} hilos numerados
 {} wires recorded as exported	{} Leitungen als exportiert festgehalten	{} fils notés comme exportés	{} hilos registrados como exportados
+{} wires to be corrected	{} Drähte zu korrigieren	{} fils à corriger	{} hilos por corregir
 {} wires, {} cables and {} tubes routed	{} Drähte, {} Kabel und {} Schläuche verlegt	{} fils, {} câbles et {} tuyaux routés	{} cables, {} mangueras y {} tubos tendidos
 {} wires, {} – {} mm	{} Verbindungen, {} – {} mm	{} fils, {} – {} mm	{} cables, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} läuft durch die Stützpunkte: {} mm	{} {} passe par ses points de passage : {} mm	{} {} pasa por sus puntos de paso: {} mm

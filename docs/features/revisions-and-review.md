@@ -67,7 +67,8 @@ only suggestions for the safety checks, for a lower required performance level o
 suggestions. Where a program lowers such a level, the accepted messages of that safety function count again. A program cannot change this setting. Each
 change a program makes is recorded with its date, the program and the value before; the *Revisions* pane lists those since the last
 release beside the button that releases, and always shows the setting in force. The setting is saved in the project; an older version
-of OpenECraft that saves the project resets it to the default.
+of OpenECraft that saves the project resets it to the default. Beside it stands whether they may say that a wired wire is correct
+([wiring check](workshop.md#wiring-assistant)); they may by default, always under their own name (`set_wiring_check_policy`).
 
 The program takes an edit in the editor as made by a person, unless a plugin or a stored script made it. The question
 at a terminal protects against accidents and ordinary agents, not against somebody with a terminal of their own. Nor can the

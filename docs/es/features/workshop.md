@@ -26,6 +26,14 @@ bloqueado se pasa por alto y solo *Restablecer* lo vuelve a abrir. El filtro *Mo
 muestra los hilos modificados desde que se cablearon y los que ya no están en el proyecto. La
 orden es `mark_wire` con el estado `from`, `to` o `locked`.
 
+**Revisión:** la pestaña *Revisión* recorre los hilos cableados: *Correcto* o *Incorrecto* (con
+lo que hay que corregir en la nota), filtrados por *Por comprobar*, *Comprobados* y *Requiere
+corrección*. Con cada hilo queda registrado quién lo comprobó y cuándo. Un hilo incorrecto
+vuelve a estar pendiente en *Cableado* y es un mensaje de la comprobación del proyecto; cableado
+de nuevo, o modificado en el esquema, queda otra vez por comprobar. También pueden comprobar los
+programas y agentes de IA, siempre con su propio nombre (`check_wire`), salvo que *Ajustes de
+comprobación › Programas y agentes de IA* lo reserve a una persona.
+
 ## Asistente de montaje
 
 **Asistente de montaje** (en la línea de EPLAN Smart Mounting): el conmutador *Montaje*

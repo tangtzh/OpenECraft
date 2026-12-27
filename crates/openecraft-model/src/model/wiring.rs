@@ -120,6 +120,30 @@ pub struct WiringMark {
     /// How far the wire is, when it is neither wired nor a problem.
     #[serde(skip_serializing_if = "WireStep::is_whole")]
     pub step: WireStep,
+    /// The check of the wired wire. A wrong one has the mark [`Mark::Problem`], as with [`WireStep`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub check: Option<WireCheck>,
+}
+
+/// Who found a wired wire correct or wrong. Written by `openecraft_core::signoff` where a program checked it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct WireCheck {
+    pub verdict: Verdict,
+    /// The person, or the name of the program or AI agent.
+    pub by: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub date: String,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum Verdict {
+    Correct,
+    Wrong,
+    /// A verdict of a later version: the wire is still to be checked.
+    #[default]
+    #[serde(other)]
+    Unknown,
 }
 
 /// A wire between open and wired. Its [`WiringMark::mark`] is [`Mark::Problem`], so that a version that does not know

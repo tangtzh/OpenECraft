@@ -142,6 +142,11 @@ that a reset is seen, and lists what programs changed since the last release bes
 checks first and marked, with how many of their findings the settings hide or lower now. Every record has an ID of its own,
 so it stays listed after a change back, a save, a branch and a merge, until a release holds it.
 
+**The check of the wiring** ([D-H12](../roadmap/decisions.md#d-h12)): whether a wired wire is correct or wrong (`check_wire`) may be said by a
+program, unless `set_wiring_check_policy` leaves it to a person (`CheckSettings::person_checks_wiring`). The same gate holds it: it writes the
+name of the program and the date on every verdict a program gave, whatever the program wrote there, and where only a person checks it refuses
+a step that gives, changes or takes back one. A person sets it, as the setting above.
+
 ## Operation events
 
 Resolves [AG-28](coverage.md#ag-28-api-surface-events-extension-points-stored-scripts).

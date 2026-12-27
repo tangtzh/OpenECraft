@@ -18,6 +18,7 @@ impl App {
         } else {
             self.panel_ui.selection.clear();
             self.panel_ui.done_items.clear();
+            self.wiring_ui.user = self.user_name();
             self.wiring_ui.sync(&self.session.prj, &self.session.analysis, &mut self.panel_ui);
         }
     }

@@ -285,7 +285,7 @@ fn ferrule_colour_code_is_set() {
 }
 
 /// The wiring commands that change the project through typed ops.
-const TYPED_HERE: [&str; 12] = ["set_ferrule_length", "renumber_wires", "remove_wire_numbers", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+const TYPED_HERE: [&str; 13] = ["check_wire", "set_ferrule_length", "renumber_wires", "remove_wire_numbers", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
 
 #[test]
 fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
@@ -310,6 +310,7 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
         ("renumber_wires", json!({ "overwrite_fixed": true }), "pages"),
         ("remove_wire_numbers", json!({ "which": "all" }), "pages"),
         ("mark_wire", json!({ "from": from, "to": to, "state": "problem", "note": "short" }), "wiring_marks"),
+        ("check_wire", json!({ "from": to, "to": from, "verdict": "wrong", "note": "swapped" }), "wiring_marks"),
         ("set_marking_scheme", json!({ "name": "Mine", "columns": "Text,Count", "select": true }), "marking"),
         ("mark_mounted", json!({ "item": item, "state": "mounted" }), "mounting_marks"),
         ("set_termination", json!({ "at": from, "to": to, "kind": "ring" }), "any"),
@@ -319,8 +320,17 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     // The demo is numbered already: a new prefix gives the wires new numbers.
     let mut prefixed = prj.clone();
     prefixed.wire_numbering.prefix = "W".into();
+    // Only a wired wire is checked.
+    let mut wired = prj.clone();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.from == from && w.to == to).unwrap();
+    wiring::set_state(&mut wired, w, State::Wired, "").unwrap();
     for (name, args, area) in cases {
-        let base = if name == "renumber_wires" { &prefixed } else { &prj };
+        let base = match name {
+            "renumber_wires" => &prefixed,
+            "check_wire" => &wired,
+            _ => &prj,
+        };
         step(&p, base, name, args.clone(), true, &[]);
         let set = changes(&p, base, name, args);
         if area == "pages" {
@@ -565,4 +575,40 @@ fn the_next_wire_number_is_given_and_not_set() {
     assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
     assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
     assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}
+
+/// The check by an agent: under its own name, and refused where the project leaves it to a person.
+#[test]
+fn an_agent_checks_a_wire_unless_a_person_does() {
+    use crate::Plugins;
+    use openecraft_core::engine::Origin;
+    use openecraft_core::history::History;
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.today = Some(|| "2026-12-27".to_string());
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.normalize();
+    let mut h = History::new(&prj);
+    h.program.name = "MCP (test)".into();
+    let run = |h: &mut History, prj: &mut Project, origin, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), h, prj, origin, true, a.as_object().unwrap()).map(|(v, _)| v);
+    let wires = run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({})).unwrap()["wires"].as_array().unwrap().clone();
+    let ends = |i: usize| (wires[i]["from"].clone(), wires[i]["to"].clone());
+    let (from, to) = ends(0);
+    assert!(run(&mut h, &mut prj, Origin::Mcp, "check_wire", json!({ "from": from, "to": to, "verdict": "correct" })).is_err(), "not wired yet");
+    for i in 0..2 {
+        let (from, to) = ends(i);
+        run(&mut h, &mut prj, Origin::Mcp, "mark_wire", json!({ "from": from, "to": to, "state": "wired" })).unwrap();
+    }
+    let r = run(&mut h, &mut prj, Origin::Mcp, "check_wire", json!({ "from": from, "to": to, "verdict": "correct", "user": "Anna" })).unwrap();
+    assert_eq!((&r["check"], &r["checked"]), (&json!("correct"), &json!(1)));
+    let list = run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({ "check": "correct" })).unwrap();
+    let w = &list["wires"][0];
+    assert!(w["checked_by"].as_str().unwrap().starts_with("MCP"), "{w}");
+    // Left to a person: refused, by whatever name.
+    run(&mut h, &mut prj, Origin::Editor, "set_wiring_check_policy", json!({ "agents": false })).unwrap();
+    let (from, to) = ends(1);
+    let args = json!({ "from": from, "to": to, "verdict": "wrong", "user": "Anna" });
+    let e = run(&mut h, &mut prj, Origin::Mcp, "check_wire", args.clone()).unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+    assert_eq!(run(&mut h, &mut prj, Origin::Editor, "check_wire", args).unwrap()["check"], "wrong");
+    assert_eq!(run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({ "check": "wrong" })).unwrap()["wires"][0]["checked_by"], "Anna");
 }

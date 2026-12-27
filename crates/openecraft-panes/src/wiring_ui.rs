@@ -9,7 +9,7 @@ use openecraft_core::panel::RoutedWire;
 use crate::panel_ui::PanelUi;
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::wiring::{self, Order, Side, State, Status, Step};
+use openecraft_core::wiring::{self, Check, Order, Side, State, Status, Step, Verdict};
 use crate::session::Session;
 use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
@@ -22,6 +22,8 @@ pub enum Action {
     /// Brings the routed wire of the row (`wire`) and the ends (`key`, from and to) into the
     /// state, with the note; with `advance` the next wire that needs work becomes the current one.
     Mark { wire: usize, key: (String, String), state: State, note: String, advance: bool },
+    /// Records the verdict on the wired wire (none: to be checked again), under the name of the user.
+    Check { wire: usize, key: (String, String), verdict: Option<Verdict>, note: String, advance: bool },
     /// Removes the marks of wires that no longer exist.
     RemoveStale,
     /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
@@ -78,10 +80,48 @@ impl Filter {
     }
 }
 
+/// The wires of the check, by its state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum CheckFilter {
+    #[default]
+    ToCheck,
+    Checked,
+    Wrong,
+    All,
+}
+
+impl CheckFilter {
+    const ALL: [CheckFilter; 4] = [CheckFilter::ToCheck, CheckFilter::Checked, CheckFilter::Wrong, CheckFilter::All];
+
+    fn title(self) -> &'static str {
+        match self {
+            CheckFilter::ToCheck => Check::ToCheck.title(),
+            CheckFilter::Checked => Check::Correct.title(),
+            CheckFilter::Wrong => Check::Wrong.title(),
+            CheckFilter::All => tr("All"),
+        }
+    }
+
+    fn shows(self, c: Check) -> bool {
+        match self {
+            CheckFilter::ToCheck => c == Check::ToCheck,
+            CheckFilter::Checked => c == Check::Correct,
+            CheckFilter::Wrong => c == Check::Wrong,
+            // What is not wired yet has nothing to check.
+            CheckFilter::All => c != Check::NotWired,
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct WiringUi {
     pub order: Order,
     pub filter: Filter,
+    /// The wired wires are checked instead of wired.
+    pub checking: bool,
+    pub check_filter: CheckFilter,
+    /// Who checks: the name of the user (the app keeps it).
+    pub user: String,
     /// Enclosure shown; None = all.
     pub enclosure: Option<usize>,
     /// Current wire (from, to).
@@ -248,7 +288,15 @@ fn badge_of(s: Status) -> StepBadge {
         Status::Locked => StepBadge::Locked,
         Status::Done => StepBadge::Done,
         Status::Changed => StepBadge::Changed,
-        Status::Problem => StepBadge::Problem,
+        Status::Problem | Status::Wrong => StepBadge::Problem,
+    }
+}
+
+fn check_badge(c: Check) -> StepBadge {
+    match c {
+        Check::NotWired | Check::ToCheck => StepBadge::Open,
+        Check::Correct => StepBadge::Done,
+        Check::Wrong => StepBadge::Problem,
     }
 }
 
@@ -291,7 +339,8 @@ impl WiringUi {
     fn advance(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, wire: usize) {
         let steps = self.steps(prj, an);
         let at = steps.iter().position(|s| s.wire == wire);
-        match wiring::next_open(&steps, at) {
+        let next = if self.checking { wiring::next_to_check(prj, &an.wiring, &steps, at) } else { wiring::next_open(&steps, at) };
+        match next {
             Some(i) => self.select(prj, panel, &an.wiring[steps[i].wire]),
             None => {
                 self.current = None;
@@ -342,6 +391,21 @@ impl WiringUi {
                 }
                 Ok(())
             }
+            Action::Check { wire, key, verdict, note, advance } => {
+                let an = &session.analysis;
+                let Some(wire) = an.wiring.get(wire).filter(|w| w.key() == key).map(|_| wire).or_else(|| an.wiring.iter().position(|w| w.key() == key)) else {
+                    return Err(tr_fmt!("No routed wire {} – {}", key.0, key.1));
+                };
+                if verdict.is_some() && self.user.trim().is_empty() {
+                    return Err(tr("The check of a wire needs your name: set it in Settings › General").into());
+                }
+                let (w, user, date) = (an.wiring[wire].clone(), self.user.clone(), openecraft_ui::io::today());
+                crate::app::edit_copy(session, "check_wire", |prj| wiring::set_check(prj, &w, verdict, &user, &date, &note))?;
+                if advance {
+                    self.advance(&session.prj, &session.analysis, panel, wire);
+                }
+                Ok(())
+            }
             Action::RemoveStale => {
                 let wires = session.analysis.wiring.clone();
                 crate::app::edit_copy(session, "remove_stale_wire_marks", |prj| {
@@ -361,12 +425,16 @@ impl WiringUi {
         let prog = wiring::progress(prj, &an.wiring, self.enclosure);
         ui.add_space(4.0);
         openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.heading(tr("Wiring"));
-            ui.add(
-                egui::ProgressBar::new(prog.fraction())
-                    .desired_height(28.0)
-                    .text(RichText::new(tr_fmt!("{} of {} wires", prog.done - prog.changed, prog.total)).strong()),
-            );
+            openecraft_ui::ui_kit::segmented_tabs(ui, "wiring_mode_tabs", &[(false, tr("Wiring")), (true, tr("Check"))], &mut self.checking);
+            let bar = |ui: &mut egui::Ui, share: f32, text: String| ui.add(egui::ProgressBar::new(share).desired_height(28.0).text(RichText::new(text).strong()));
+            if self.checking {
+                bar(ui, prog.checked as f32 / prog.total.max(1) as f32, tr_fmt!("{} of {} wires checked", prog.checked, prog.total));
+            } else {
+                bar(ui, prog.fraction(), tr_fmt!("{} of {} wires", prog.done - prog.changed, prog.total));
+            }
+            if prog.wrong > 0 {
+                ui.colored_label(crate::style::warning(), tr_fmt!("{} wires to be corrected", prog.wrong));
+            }
             ui.label(tr_fmt!("{} m of {} m wired", format!("{:.1}", prog.length_done / 1000.0), format!("{:.1}", prog.length_total / 1000.0)));
             if prog.changed > 0 || prog.problems > 0 {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since wired · {} problems", prog.changed, prog.problems));
@@ -388,8 +456,13 @@ impl WiringUi {
                     ui.selectable_value(&mut self.order, o, o.title());
                 }
             });
-            let filters: Vec<(Filter, &str)> = Filter::ALL.into_iter().map(|f| (f, f.title())).collect();
-            openecraft_ui::ui_kit::segmented_tabs(ui, "wiring_filter_tabs", &filters, &mut self.filter);
+            if self.checking {
+                let filters: Vec<(CheckFilter, &str)> = CheckFilter::ALL.into_iter().map(|f| (f, f.title())).collect();
+                openecraft_ui::ui_kit::segmented_tabs(ui, "wiring_check_tabs", &filters, &mut self.check_filter);
+            } else {
+                let filters: Vec<(Filter, &str)> = Filter::ALL.into_iter().map(|f| (f, f.title())).collect();
+                openecraft_ui::ui_kit::segmented_tabs(ui, "wiring_filter_tabs", &filters, &mut self.filter);
+            }
         });
         ui.add_space(6.0);
         // Pin the footer BEFORE the scroll area so Export CSV / Remove old marks are never clipped.
@@ -415,8 +488,10 @@ impl WiringUi {
         let mut toggled: Option<usize> = None;
         let surf = crate::style::tones(ui.visuals());
         egui::ScrollArea::vertical().id_salt("wiring_steps").auto_shrink([false, false]).show(ui, |ui| {
-            let shown: Vec<&Step> = steps.iter().filter(|s| self.filter.shows(s.status)).collect();
-            if self.filter == Filter::Changed {
+            let checks = |s: &Step| wiring::check(prj, &an.wiring[s.wire]);
+            let shown: Vec<&Step> = steps.iter().filter(|s| if self.checking { self.check_filter.shows(checks(s)) } else { self.filter.shows(s.status) }).collect();
+            let with_gone = !self.checking && self.filter == Filter::Changed;
+            if with_gone {
                 // Their wires are gone: what is in the cabinet is to be taken out.
                 for m in &gone {
                     openecraft_ui::ui_kit::card(ui, |ui| {
@@ -428,7 +503,7 @@ impl WiringUi {
                     ui.add_space(4.0);
                 }
             }
-            if shown.is_empty() && (self.filter != Filter::Changed || gone.is_empty()) {
+            if shown.is_empty() && (!with_gone || gone.is_empty()) {
                 ui.weak(if an.wiring.is_empty() { tr("No routed wires: place the devices in the panel layout.") } else { tr("Nothing left in this list.") });
             }
             for s in shown {
@@ -442,12 +517,19 @@ impl WiringUi {
                 let row = frame.show(ui, |ui| {
                     ui.set_min_width(ui.available_width());
                     ui.horizontal(|ui| {
+                        if self.checking {
+                            // The verdict is given beside the wire, not by a tap in the list.
+                            let c = checks(s);
+                            if status_button(ui, check_badge(c), c.title()).clicked() {
+                                clicked = Some(s.wire);
+                            }
+                        }
                         let tip = match s.status {
                             Status::Open | Status::OneEnd(_) => tr("Mark as wired"),
                             Status::Locked => tr("Locked: shows the wire, where it can be opened again"),
                             _ => tr("Mark as open"),
                         };
-                        if status_button(ui, badge_of(s.status), tip).clicked() {
+                        if !self.checking && status_button(ui, badge_of(s.status), tip).clicked() {
                             toggled = Some(s.wire);
                         }
                         swatch(ui, Palette::of(prj), &w.color, 16.0);
@@ -522,7 +604,12 @@ impl WiringUi {
                 swatch(ui, Palette::of(prj), &w.color, ui.text_style_height(&egui::TextStyle::Heading));
                 ui.label(RichText::new(format!("{}  –  {}", w.from, w.to)).heading().strong());
                 let label = if let Status::OneEnd(side) = status { tr_fmt!("Only {} connected", side.of(&w)) } else { status.title().to_string() };
-                status_pill(ui, badge_of(status), &label);
+                let checked = wiring::check(prj, &w);
+                if self.checking && checked != Check::NotWired {
+                    status_pill(ui, check_badge(checked), checked.title());
+                } else {
+                    status_pill(ui, badge_of(status), &label);
+                }
                 details_toggle(ui, &mut self.details_hidden);
             });
             if self.details_hidden {
@@ -568,45 +655,52 @@ impl WiringUi {
                     );
                 }
             }
-            ui.horizontal_wrapped(|ui| {
-                let mark = |state: State, note: &str, advance: bool| Action::Mark { wire: wi, key: w.key(), state, note: note.to_string(), advance };
-                let locked = status == Status::Locked;
-                if ui.add_enabled_ui(!locked, |ui| primary_ok_button(ui, tr("Wired"))).inner.clicked() {
-                    actions.push(mark(State::Wired, &self.note, true));
-                }
-                // One end after the other: the second makes the wire wired.
-                if !locked && status != Status::Done {
-                    for side in [Side::From, Side::To] {
-                        if status != Status::OneEnd(side) && touch_icon_button(ui, Icon::Check, side.of(&w), None).on_hover_text(tr("This end is connected; with the other end the wire is wired")).clicked() {
-                            actions.push(mark(State::End(side), &self.note, matches!(status, Status::OneEnd(_))));
+            if let Some(c) = wiring::verdict_of(prj, &w).filter(|_| wiring::check(prj, &w) != Check::NotWired) {
+                ui.label(if c.date.is_empty() { tr_fmt!("Checked by {}", c.by) } else { tr_fmt!("Checked by {} on {}", c.by, c.date) });
+            }
+            if self.checking {
+                self.check_buttons(ui, prj, an, panel, wi, &mut actions);
+            } else {
+                ui.horizontal_wrapped(|ui| {
+                    let mark = |state: State, note: &str, advance: bool| Action::Mark { wire: wi, key: w.key(), state, note: note.to_string(), advance };
+                    let locked = status == Status::Locked;
+                    if ui.add_enabled_ui(!locked, |ui| primary_ok_button(ui, tr("Wired"))).inner.clicked() {
+                        actions.push(mark(State::Wired, &self.note, true));
+                    }
+                    // One end after the other: the second makes the wire wired.
+                    if !locked && status != Status::Done {
+                        for side in [Side::From, Side::To] {
+                            if status != Status::OneEnd(side) && touch_icon_button(ui, Icon::Check, side.of(&w), None).on_hover_text(tr("This end is connected; with the other end the wire is wired")).clicked() {
+                                actions.push(mark(State::End(side), &self.note, matches!(status, Status::OneEnd(_))));
+                            }
                         }
                     }
-                }
-                let warn_color = crate::style::colors(ui.visuals().dark_mode).error;
-                if !locked {
-                    if touch_icon_button(ui, Icon::Warning, tr("Problem"), Some(warn_color)).on_hover_text(tr("Mark as not wirable; describe the problem in the note")).clicked() {
-                        actions.push(mark(State::Problem, &self.note, true));
+                    let warn_color = crate::style::colors(ui.visuals().dark_mode).error;
+                    if !locked {
+                        if touch_icon_button(ui, Icon::Warning, tr("Problem"), Some(warn_color)).on_hover_text(tr("Mark as not wirable; describe the problem in the note")).clicked() {
+                            actions.push(mark(State::Problem, &self.note, true));
+                        }
+                        if touch_icon_button(ui, Icon::Lock, tr("Lock"), None).on_hover_text(tr("Not to be wired for now; say why in the note")).clicked() {
+                            actions.push(mark(State::Locked, &self.note, true));
+                        }
                     }
-                    if touch_icon_button(ui, Icon::Lock, tr("Lock"), None).on_hover_text(tr("Not to be wired for now; say why in the note")).clicked() {
-                        actions.push(mark(State::Locked, &self.note, true));
+                    if status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, WORKBENCH_TARGET))).on_hover_text(tr("Mark as open")).clicked() {
+                        actions.push(mark(State::Open, "", false));
                     }
-                }
-                if status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, WORKBENCH_TARGET))).on_hover_text(tr("Mark as open")).clicked() {
-                    actions.push(mark(State::Open, "", false));
-                }
-                let steps = self.steps(prj, an);
-                let at = steps.iter().position(|s| s.wire == wi);
-                let n = steps.len();
-                if let Some(at) = at.filter(|_| n > 1) {
-                    if touch_nav_button(ui, Icon::ChevronLeft, tr("Previous wire")).clicked() {
-                        self.select(prj, panel, &an.wiring[steps[(at + n - 1) % n].wire]);
+                    let steps = self.steps(prj, an);
+                    let at = steps.iter().position(|s| s.wire == wi);
+                    let n = steps.len();
+                    if let Some(at) = at.filter(|_| n > 1) {
+                        if touch_nav_button(ui, Icon::ChevronLeft, tr("Previous wire")).clicked() {
+                            self.select(prj, panel, &an.wiring[steps[(at + n - 1) % n].wire]);
+                        }
+                        if touch_nav_button(ui, Icon::ChevronRight, tr("Next wire")).clicked() {
+                            self.select(prj, panel, &an.wiring[steps[(at + 1) % n].wire]);
+                        }
+                        ui.label(RichText::new(format!("{} / {n}", at + 1)).strong());
                     }
-                    if touch_nav_button(ui, Icon::ChevronRight, tr("Next wire")).clicked() {
-                        self.select(prj, panel, &an.wiring[steps[(at + 1) % n].wire]);
-                    }
-                    ui.label(RichText::new(format!("{} / {n}", at + 1)).strong());
-                }
-            });
+                });
+            }
             ui.horizontal(|ui| {
                 ui.label(tr("Note"));
                 ui.add(egui::TextEdit::singleline(&mut self.note).desired_width(f32::INFINITY).hint_text(tr("e.g. wire too short, terminal missing")));
@@ -614,6 +708,40 @@ impl WiringUi {
         });
         actions.extend(self.view(ui, prj, an, panel));
         actions
+    }
+
+    /// The buttons of the check for the wire `wi`: its verdict and the wires before and after it in the list.
+    fn check_buttons(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi, wi: usize, actions: &mut Vec<Action>) {
+        let w = &an.wiring[wi];
+        let now = wiring::check(prj, w);
+        ui.horizontal_wrapped(|ui| {
+            let give = |verdict: Option<Verdict>, note: &str, advance: bool| Action::Check { wire: wi, key: w.key(), verdict, note: note.to_string(), advance };
+            if now == Check::NotWired {
+                ui.weak(tr("Not wired yet: nothing to check"));
+            } else {
+                if primary_ok_button(ui, tr("Correct")).clicked() {
+                    actions.push(give(Some(Verdict::Correct), &self.note, true));
+                }
+                let color = crate::style::colors(ui.visuals().dark_mode).error;
+                if touch_icon_button(ui, Icon::Warning, tr("Wrong"), Some(color)).on_hover_text(tr("To be corrected; describe what is wrong in the note")).clicked() {
+                    actions.push(give(Some(Verdict::Wrong), &self.note, true));
+                }
+                if now != Check::ToCheck && touch_icon_button(ui, Icon::Undo, tr("Take back"), None).on_hover_text(tr("The wire is to be checked again")).clicked() {
+                    actions.push(give(None, "", false));
+                }
+            }
+            let steps: Vec<Step> = self.steps(prj, an).into_iter().filter(|s| s.wire == wi || self.check_filter.shows(wiring::check(prj, &an.wiring[s.wire]))).collect();
+            let n = steps.len();
+            if let Some(at) = steps.iter().position(|s| s.wire == wi).filter(|_| n > 1) {
+                if touch_nav_button(ui, Icon::ChevronLeft, tr("Previous wire")).clicked() {
+                    self.select(prj, panel, &an.wiring[steps[(at + n - 1) % n].wire]);
+                }
+                if touch_nav_button(ui, Icon::ChevronRight, tr("Next wire")).clicked() {
+                    self.select(prj, panel, &an.wiring[steps[(at + 1) % n].wire]);
+                }
+                ui.label(RichText::new(format!("{} / {n}", at + 1)).strong());
+            }
+        });
     }
 
     /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose

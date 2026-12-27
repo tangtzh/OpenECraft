@@ -311,6 +311,8 @@ pub enum Step {
     ReopenChanged(bool),
     /// What programs and AI agents may change of the check settings.
     Agents(AgentPolicy),
+    /// Whether programs and AI agents may check the wiring.
+    WiringAgents(bool),
     /// Confirms or dismisses the suggestion of a program with the number `id`, by the user on the date.
     Decide { id: u64, confirm: bool, user: String, date: String },
     /// Runs the quick fix of a message: the command of the plugins with its arguments.
@@ -370,6 +372,11 @@ pub fn agents_section(ui: &mut egui::Ui, prj: &Project, found: &[Issue], setting
                 step = Some(Step::Agents(policy));
             }
         }
+        let mut agents_check = !settings.person_checks_wiring;
+        let wiring = egui::Checkbox::new(&mut agents_check, tr("May say whether a wired wire is correct"));
+        if ui.add_enabled(commands, wiring).on_hover_text(tr("In the wiring check of the workshop. Who checked a wire is recorded: a program or AI agent under its own name")).on_disabled_hover_text(plugin_off()).changed() {
+            step = Some(Step::WiringAgents(agents_check));
+        }
         ui.weak(tr("Releases, safety findings and the signature of the inspection report are left to a person with every choice."));
         if !settings.suggestions.is_empty() {
             ui.label(RichText::new(tr_fmt!("Suggestions ({})", settings.suggestions.len())).strong());
@@ -412,7 +419,7 @@ pub fn agents_section(ui: &mut egui::Ui, prj: &Project, found: &[Issue], setting
 
 /// The commands of the check settings plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
-    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages", "set_agent_check_policy", "decide_check_suggestion"].iter().all(|c| plugins.command(c).is_some())
+    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages", "set_agent_check_policy", "set_wiring_check_policy", "decide_check_suggestion"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks that run its commands are unavailable.
@@ -425,7 +432,7 @@ pub fn plugin_off() -> &'static str {
 /// switched off they give [`plugin_off`] and change nothing (the pane disables them); taking back what no check reports any more and
 /// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
-    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..) | Step::Agents(..) | Step::Decide { .. });
+    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..) | Step::Agents(..) | Step::WiringAgents(..) | Step::Decide { .. });
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -451,6 +458,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::UseScheme(name) => plugins_ui::run_named(session, plugins, "use_check_scheme", json!({ "name": name })).map(|_| ()),
         Step::ReopenChanged(on) => plugins_ui::run_named(session, plugins, "reopen_changed_messages", json!({ "enabled": on })).map(|_| ()),
         Step::Agents(policy) => plugins_ui::run_named(session, plugins, "set_agent_check_policy", json!({ "policy": policy.key() })).map(|_| ()),
+        Step::WiringAgents(on) => plugins_ui::run_named(session, plugins, "set_wiring_check_policy", json!({ "agents": on })).map(|_| ()),
         Step::Decide { id, confirm, user, date } => plugins_ui::run_named(session, plugins, "decide_check_suggestion", json!({ "id": id, "confirm": confirm, "user": user, "date": date })).map(|_| ()),
         Step::Fix(command, args) => plugins_ui::run_named(session, plugins, &command, args).map(|_| ()),
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),

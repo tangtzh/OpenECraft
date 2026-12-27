@@ -9,7 +9,7 @@ use crate::model::{natural_cmp, Project};
 use crate::panel::RoutedWire;
 use crate::production::{cross_section_mm2, EndTreatment, Ends, Twin};
 use std::fmt::Write;
-pub use crate::model::wiring::{Mark, WireStep, WiringMark};
+pub use crate::model::wiring::{Mark, Verdict, WireCheck, WireStep, WiringMark};
 
 /// An end of a routed wire.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -58,6 +58,39 @@ pub enum Status {
     /// Wired, but its colour, cross-section or number changed since.
     Changed,
     Problem,
+    /// Wired, but found wrong by the check: to be corrected.
+    Wrong,
+}
+
+/// How far the check of a wire is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Check {
+    /// Nothing to check yet, or not any more: the wire is not wired as the project has it.
+    NotWired,
+    ToCheck,
+    Correct,
+    Wrong,
+}
+
+impl Check {
+    pub fn title(self) -> &'static str {
+        match self {
+            Check::NotWired => tr("Not wired yet"),
+            Check::ToCheck => tr("To be checked"),
+            Check::Correct => tr("Checked"),
+            Check::Wrong => tr("Correction required"),
+        }
+    }
+
+    /// The state in commands and lists.
+    pub const fn code(self) -> &'static str {
+        match self {
+            Check::NotWired => "not_wired",
+            Check::ToCheck => "to_check",
+            Check::Correct => "correct",
+            Check::Wrong => "wrong",
+        }
+    }
 }
 
 impl Status {
@@ -69,6 +102,7 @@ impl Status {
             Status::Done => tr("Wired"),
             Status::Changed => tr("Changed since wired"),
             Status::Problem => tr("Problem"),
+            Status::Wrong => tr("Correction required"),
         }
     }
 
@@ -81,6 +115,7 @@ impl Status {
             Status::Done => "wired",
             Status::Changed => "changed",
             Status::Problem => "problem",
+            Status::Wrong => "wrong",
         }
     }
 }
@@ -151,13 +186,48 @@ pub fn status(prj: &Project, w: &RoutedWire) -> Status {
     match mark_of(prj, w) {
         None => Status::Open,
         Some(m) if m.step == WireStep::Locked => Status::Locked,
-        Some(m) if m.mark == Mark::Problem && !matches!(m.step, WireStep::From | WireStep::To) => Status::Problem,
+        Some(m) if m.mark == Mark::Problem && !matches!(m.step, WireStep::From | WireStep::To) && !is_wrong(m) => Status::Problem,
         Some(m) if m.color != w.color || m.cross_section != w.cross_section || m.number != w.number => Status::Changed,
+        Some(m) if is_wrong(m) => Status::Wrong,
         // The mark may name the ends the other way round.
         Some(m) if m.step == WireStep::From => Status::OneEnd(if m.from == w.from { Side::From } else { Side::To }),
         Some(m) if m.step == WireStep::To => Status::OneEnd(if m.to == w.to { Side::To } else { Side::From }),
         Some(_) => Status::Done,
     }
+}
+
+fn is_wrong(m: &WiringMark) -> bool {
+    m.check.as_ref().is_some_and(|c| c.verdict == Verdict::Wrong)
+}
+
+/// The check of a wire; a change after it makes the verdict void.
+pub fn check(prj: &Project, w: &RoutedWire) -> Check {
+    match status(prj, w) {
+        Status::Wrong => Check::Wrong,
+        Status::Done if verdict_of(prj, w).is_some_and(|c| c.verdict == Verdict::Correct) => Check::Correct,
+        Status::Done => Check::ToCheck,
+        _ => Check::NotWired,
+    }
+}
+
+/// The verdict on a wire with who gave it.
+pub fn verdict_of<'a>(prj: &'a Project, w: &RoutedWire) -> Option<&'a WireCheck> {
+    mark_of(prj, w)?.check.as_ref()
+}
+
+/// Records the verdict of `by` on a wired wire, or takes it back (`None`): the wire is to be checked again. A note
+/// replaces the one of the wire. Whether `by` may give it is for `crate::signoff`.
+pub fn set_check(prj: &mut Project, w: &RoutedWire, verdict: Option<Verdict>, by: &str, date: &str, note: &str) -> Result<(), String> {
+    if check(prj, w) == Check::NotWired {
+        return Err(tr_fmt!("The wire {} – {} is not wired: there is nothing to check yet", w.from, w.to));
+    }
+    let Some(m) = prj.wiring_marks.iter_mut().find(|m| m.matches(w)) else { return Ok(()) };
+    m.mark = if verdict == Some(Verdict::Wrong) { Mark::Problem } else { Mark::Done };
+    m.check = verdict.map(|verdict| WireCheck { verdict, by: by.trim().to_string(), date: date.to_string() });
+    if !note.trim().is_empty() {
+        m.note = note.trim().to_string();
+    }
+    Ok(())
 }
 
 /// Wires of an enclosure (all with `None`) as wiring steps in the given order; two
@@ -236,6 +306,10 @@ pub struct Progress {
     pub done: usize,
     pub changed: usize,
     pub problems: usize,
+    /// Wired, but to be corrected.
+    pub wrong: usize,
+    /// Wired and found correct.
+    pub checked: usize,
     /// Connected at one end only.
     pub one_end: usize,
     pub locked: usize,
@@ -261,8 +335,10 @@ pub fn progress(prj: &Project, wiring: &[RoutedWire], enclosure: Option<usize>) 
             Status::OneEnd(_) => p.one_end += 1,
             Status::Locked => p.locked += 1,
             Status::Problem => p.problems += 1,
+            Status::Wrong => p.wrong += 1,
             s => {
                 p.done += 1;
+                p.checked += usize::from(check(prj, w) == Check::Correct);
                 p.length_done += w.length;
                 if s == Status::Changed {
                     p.changed += 1;
@@ -286,6 +362,7 @@ pub fn set_mark(prj: &mut Project, w: &RoutedWire, mark: Option<Mark>, note: &st
             cross_section: w.cross_section.clone(),
             number: w.number.clone(),
             step: WireStep::Whole,
+            check: None,
         });
     }
 }
@@ -296,11 +373,18 @@ pub fn set_state(prj: &mut Project, w: &RoutedWire, state: State, note: &str) ->
     if now == Status::Locked && !matches!(state, State::Open | State::Locked) {
         return Err(tr_fmt!("The wire {} – {} is locked: open it first", w.from, w.to));
     }
+    // Wired already: its check stays.
+    if now == Status::Done && matches!(state, State::Wired | State::End(_)) {
+        if let Some(m) = prj.wiring_marks.iter_mut().find(|m| m.matches(w)) {
+            m.note = note.trim().to_string();
+        }
+        return Ok(());
+    }
     let (mark, step) = match state {
         State::Open => (None, WireStep::Whole),
         State::Wired => (Some(Mark::Done), WireStep::Whole),
         State::Problem => (Some(Mark::Problem), WireStep::Whole),
-        State::End(side) if now == Status::Done || now == Status::OneEnd(side.other()) => (Some(Mark::Done), WireStep::Whole),
+        State::End(side) if now == Status::OneEnd(side.other()) => (Some(Mark::Done), WireStep::Whole),
         State::End(Side::From) => (Some(Mark::Problem), WireStep::From),
         State::End(Side::To) => (Some(Mark::Problem), WireStep::To),
         State::Locked => (Some(Mark::Problem), WireStep::Locked),
@@ -329,6 +413,12 @@ pub fn remove_stale(prj: &mut Project, wiring: &[RoutedWire]) -> usize {
 pub fn next_open(steps: &[Step], current: Option<usize>) -> Option<usize> {
     let start = current.map(|c| c + 1).unwrap_or(0);
     (0..steps.len()).map(|k| (start + k) % steps.len().max(1)).find(|&i| !matches!(steps[i].status, Status::Done | Status::Locked))
+}
+
+/// The next step after `current` that is still to be checked, wrapping around.
+pub fn next_to_check(prj: &Project, wiring: &[RoutedWire], steps: &[Step], current: Option<usize>) -> Option<usize> {
+    let start = current.map(|c| c + 1).unwrap_or(0);
+    (0..steps.len()).map(|k| (start + k) % steps.len().max(1)).find(|&i| check(prj, &wiring[steps[i].wire]) == Check::ToCheck)
 }
 
 /// Checklist with the wiring state as CSV (machine readable, English headers).
