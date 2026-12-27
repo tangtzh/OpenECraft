@@ -574,3 +574,37 @@ fn page_numbers_per_designation_leave_out_describing_aspects() {
     prj.structures.describing = vec!["location".into()];
     assert!(taken(&prj));
 }
+
+#[test]
+fn replacing_in_the_structure_lists_the_changes_first_and_is_one_step() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    prj.pages[0].function = "Pump1".into();
+    let args = json!({ "aspect": "function", "find": "pump", "replace": "P", "in": "designations" });
+    let after = step(&p, &prj, "replace_in_structure", args, true, &[prj.pages[0].id]);
+    assert_eq!(after.pages[0].function, "P1");
+    let run = |name: &str, args: serde_json::Value| {
+        let mut copy = prj.clone();
+        let answer = p.run(p.command(name).unwrap(), &mut copy, args.as_object().unwrap());
+        (answer, copy)
+    };
+    let (answer, copy) = run("replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ", "dry_run": true }));
+    let answer = answer.unwrap();
+    assert_eq!((&answer["changes"][0]["new_identifier"], &answer["changes"][0]["joins"]), (&json!("=ZZ"), &json!(true)));
+    assert_eq!(copy.pages[0].function, "Pump1");
+    assert!(run("replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ" })).0.unwrap_err().contains("exists already"));
+    assert!(run("replace_in_structure", json!({ "find": "", "replace": "ZZ" })).0.is_err());
+    assert_eq!(run("upper_case_structure", json!({ "aspect": "function" })).1.pages[0].function, "PUMP1");
+    let (answer, copy) = run("paste_structure", json!({ "aspect": "location", "rows": "N1\tNorth\nN2" }));
+    assert_eq!(answer.unwrap(), json!({ "rows": 2, "new": 2 }));
+    assert_eq!(copy.structures.entry(Aspect::Location, "N1").unwrap().description, "North");
+}
+
+#[test]
+fn a_rename_can_leave_the_levels_below() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    (prj.pages[0].function, prj.pages[1].function) = ("QQ".into(), "QQ.1".into());
+    let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ", "new_id": "YY", "levels_below": false }), true, &[prj.pages[0].id]);
+    assert_eq!((after.pages[0].function.as_str(), after.pages[1].function.as_str()), ("YY", "QQ.1"));
+}

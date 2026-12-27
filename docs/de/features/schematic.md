@@ -223,6 +223,15 @@ gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und
 zwei Seiten danach einen vollen Namen hätten, wird die Änderung abgelehnt und nennt sie, höchstens zehn. Befehl:
 `set_structure_aspects --describing`.
 
+**Mehrere Kennzeichen auf einmal.** *Mehrere Kennzeichen bearbeiten* in der Strukturverwaltung ersetzt einen
+Text in den Kennzeichen und ihren Beschreibungen, wandelt Kennzeichen in Großbuchstaben um oder definiert die
+kopierten Zeilen einer Tabellenkalkulation (Kennzeichen, Beschreibung). Es zeigt vorher, was sich ändert; ein
+nicht erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text werden nur eins, wenn
+*Kennzeichen mit gleichem neuen Text zusammenführen* eingeschaltet ist. Eine Umbenennung fragt, ob die Ebenen
+darunter folgen (`A1.1` mit `A1`). Eine Umbenennung, nach der zwei Seiten einen vollen Namen hätten, wird
+abgelehnt und nennt sie. Befehle: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+
 ## Mitlaufende Querverweise
 
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen

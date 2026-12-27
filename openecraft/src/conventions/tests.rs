@@ -661,6 +661,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
     ("cablegen", &["cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
+    ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
     ("line", &["model", "netlist", "potentials"]),
     ("wiring", &["model", "panel", "production"]),

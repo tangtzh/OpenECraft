@@ -196,6 +196,14 @@ marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numb
 then have one full name, the change is refused and names them, ten at most. Command:
 `set_structure_aspects --describing`.
 
+**Several identifiers at once.** *Edit several identifiers* in the structure management replaces a text in the
+identifiers and their descriptions, turns identifiers into upper case or defines the rows copied from a
+spreadsheet (identifier, description). It shows what changes before; a character that is not allowed is
+refused, and identifiers that get the same text become one only when *Join identifiers that get the same text*
+is on. A rename asks whether the levels below follow (`A1.1` with `A1`). A rename that would give two pages one
+full name is refused and names them. Commands: `replace_in_structure`, `upper_case_structure`,
+`paste_structure`, `rename_structure --levels_below`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a

@@ -2546,7 +2546,7 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     // The rows of the levels exist before they are renamed, so that they keep their ids.
     prj.sync_structure_ids();
     prj.rename_level_texts(aspect, &old, &new);
-    rename_level_devices(prj, aspect, &old, &new, &plan);
+    rename_level_devices(prj, aspect, &|id| crate::structure::renamed(aspect, id, &old, &new), &plan);
     let joined = prj.structures.rename_rows(aspect, &old, &new);
     // A level renamed onto one that exists brings its counters along: the further of two counts.
     prj.numbering.join_rows(&joined);
@@ -2554,16 +2554,16 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
 }
 
 /// The device part of [`rename_level`]: the tags (with all their data), cables, harnesses and further
-/// designations that carry the level.
-pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &str, plan: &crate::structure::DeviceRenames) {
-    for (from, to) in &plan.renames {
-        rename_device(prj, from, to);
+/// designations that carry the level; `to` as in [`crate::structure::plan_rename_by`], which made `plan`.
+pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, to: &dyn Fn(&str) -> Option<String>, plan: &crate::structure::DeviceRenames) {
+    for (from, tag) in &plan.renames {
+        rename_device(prj, from, tag);
         if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == *from) {
-            c.tag = to.clone();
-            rename_cable(prj, from, to);
+            c.tag = tag.clone();
+            rename_cable(prj, from, tag);
         }
         for h in prj.harnesses.iter_mut().filter(|h| h.tag == *from) {
-            h.tag = to.clone();
+            h.tag = tag.clone();
         }
     }
     let tags: Vec<String> = prj.devices.keys().cloned().collect();
@@ -2573,7 +2573,7 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
             .lines()
             .map(|l| {
                 let mut dt = crate::structure::Dt::parse(l.trim());
-                match crate::structure::renamed(aspect, dt.get(aspect), old, new) {
+                match to(dt.get(aspect)) {
                     Some(id) if crate::structure::is_designation(l.trim()) => {
                         *dt.get_mut(aspect) = id;
                         dt.tag()

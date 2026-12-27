@@ -2371,7 +2371,6 @@ Rename in the whole project	プロジェクト全体で名前を変更
 Rename property	プロパティの名前を変更
 Renames the code on all pages	すべてのページでコードの名前を変更します
 Renames the devices (all their functions, also on other pages)	デバイス名を変更します (すべての機能、他のページも含む)
-Renames the identifier and the levels below it on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子とその下位の階層の名前を変更します
 Rename…	名前の変更…
 Renumber 1 … n	番号を振り直す 1 … n
 Renumber contact	接点番号を振り直す

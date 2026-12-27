@@ -26,7 +26,7 @@ use crate::geom::{P as Pt, R};
 use crate::model::structure::{in_places, split_level};
 use crate::model::{natural_cmp, Page, PageKind, Project};
 use crate::sort_key;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 pub use page_name::PageNameError;
 
 pub mod notation;
@@ -1181,7 +1181,7 @@ pub struct Template {
 }
 
 use Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
-pub use crate::model::structure_levels::renamed;
+pub use crate::model::structure_levels::{at_or_below, renamed};
 pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, Rank, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
@@ -1358,6 +1358,13 @@ pub fn rename_code(prj: &mut Project, kind: &PageAspectKind, old: &str, new: &st
     if old == new {
         return Ok(0);
     }
+    refuse_pages_alike(prj, &|pg| {
+        (kind.of(pg) == old).then(|| {
+            let mut renamed = pg.clone();
+            renamed.designation.insert(kind.key.to_string(), new.to_string());
+            renamed
+        })
+    })?;
     let mut n = 0;
     for pg in prj.whole_pages_mut_if(|p| kind.of(p) == old) {
         pg.designation.insert(kind.key.to_string(), new.to_string());
@@ -1481,17 +1488,23 @@ impl DeviceRenames {
     }
 }
 
-/// What renaming the level `old` of `aspect` to `new` (both clean, see [`clean_aspect`]) does to
-/// the devices, checked: an error when a renamed device tag exists already, nothing changes.
+/// What renaming the level `old` of `aspect` to `new` (both clean, see [`clean_aspect`]) and the levels
+/// below it does to the devices, checked: see [`plan_rename_by`].
 pub fn plan_rename(prj: &Project, aspect: Aspect, old: &str, new: &str) -> Result<DeviceRenames, String> {
     if old.is_empty() || new.is_empty() {
         return Err(tr("The identifier must not be empty").into());
     }
+    plan_rename_by(prj, aspect, &|id| renamed(aspect, id, old, new))
+}
+
+/// What giving the identifiers of `aspect` the text `to` has for them (None: it stays) does to the devices,
+/// checked: an error when a renamed device tag exists already or two pages would get one full name, nothing changes.
+pub fn plan_rename_by(prj: &Project, aspect: Aspect, to: &dyn Fn(&str) -> Option<String>) -> Result<DeviceRenames, String> {
     let existing = device_tags(prj);
     let mut renames = Vec::new();
     for tag in &existing {
         let mut dt = Dt::parse(tag);
-        if let Some(id) = renamed(aspect, dt.get(aspect), old, new) {
+        if let Some(id) = to(dt.get(aspect)) {
             *dt.get_mut(aspect) = id;
             let to = dt.tag();
             if existing.contains(&to) {
@@ -1500,17 +1513,53 @@ pub fn plan_rename(prj: &Project, aspect: Aspect, old: &str, new: &str) -> Resul
             renames.push((tag.clone(), to));
         }
     }
-    let on_page = |pg: &Page| renamed(aspect, Dt::of_page(pg).get(aspect), old, new).is_some();
-    let count = renames.len() + prj.pages.iter().filter(|pg| on_page(pg)).count();
+    let on_page = |pg: &Page| to(Dt::of_page(pg).get(aspect));
+    let count = renames.len() + prj.pages.iter().filter(|pg| on_page(pg).is_some()).count();
     // A released page that holds a renamed identifier or a renamed device changes: the next revision takes the rename.
-    let released = crate::model::released::Refusal::of(prj, prj.pages.iter().filter(|pg| on_page(pg) || pg.symbols.iter().any(|s| renames.iter().any(|(from, _)| *from == s.tag))).map(|pg| pg.id));
+    let released = crate::model::released::Refusal::of(prj, prj.pages.iter().filter(|pg| on_page(pg).is_some() || pg.symbols.iter().any(|s| renames.iter().any(|(from, _)| *from == s.tag))).map(|pg| pg.id));
     if !released.is_empty() {
         return Err(released.refuse());
     }
+    refuse_pages_alike(prj, &|pg| {
+        let id = on_page(pg)?;
+        let mut dt = Dt::of_page(pg);
+        *dt.get_mut(aspect) = id;
+        let mut renamed = pg.clone();
+        dt.apply_to(&mut renamed);
+        Some(renamed)
+    })?;
     Ok(DeviceRenames { renames, count })
 }
 
-
+/// Refuses a change of pages after which two of them that had different full names have the same: `changed` gives a
+/// page as it will be (None: it stays).
+fn refuse_pages_alike(prj: &Project, changed: &dyn Fn(&Page) -> Option<Page>) -> Result<(), String> {
+    const SHOWN: usize = 10;
+    let mut names: HashMap<String, Vec<(String, bool)>> = HashMap::new();
+    for pg in &prj.pages {
+        let before = prj.page_full_name(pg);
+        let new = changed(pg).map(|p| prj.page_full_name(&p));
+        names.entry(new.clone().unwrap_or_else(|| before.clone())).or_default().push((before, new.is_some()));
+    }
+    let mut clashes: Vec<String> = names
+        .iter()
+        .filter(|(_, held)| held.iter().any(|(_, new)| *new) && held.iter().any(|(before, _)| *before != held[0].0))
+        .map(|(name, held)| {
+            let mut from: Vec<&str> = held.iter().map(|(before, _)| before.as_str()).collect();
+            from.dedup();
+            format!("{name} ({})", from.join(", "))
+        })
+        .collect();
+    if clashes.is_empty() {
+        return Ok(());
+    }
+    clashes.sort_by(|a, b| natural_cmp(a, b));
+    if clashes.len() > SHOWN {
+        clashes.truncate(SHOWN);
+        clashes.push("…".into());
+    }
+    Err(openecraft_base::error_kind::coded(openecraft_base::error_kind::ErrorKind::NameConflict, tr_fmt!("Several pages would have the same full name: {}. Rename or renumber them first", clashes.join(", "))))
+}
 
 /// Identifiers and codes in use that the structure management does not define (only
 /// checked once it defines any of the aspect or page aspect); identifiers with the

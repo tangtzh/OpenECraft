@@ -2368,7 +2368,6 @@ Rename in the whole project	전체 프로젝트에서 이름 바꾸기
 Rename property	속성 이름 바꾸기
 Renames the code on all pages	모든 페이지에서 코드의 이름을 바꿉니다
 Renames the devices (all their functions, also on other pages)	장치의 이름을 변경합니다(다른 페이지를 포함한 모든 기능)
-Renames the identifier and the levels below it on all pages and in all device tags	모든 페이지와 모든 장치 태그에서 식별자와 그 하위 레벨의 이름을 바꿉니다
 Rename…	이름 바꾸기…
 Renumber 1 … n	1 … n으로 번호 다시 지정
 Renumber contact	접점 번호 다시 지정

@@ -221,6 +221,15 @@ ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruza
 página. Mientras dos páginas tuvieran entonces un mismo nombre completo, el cambio se rechaza y las nombra, diez como
 máximo. Comando: `set_structure_aspects --describing`.
 
+**Varios identificadores a la vez.** *Editar varios identificadores* en la gestión de la estructura reemplaza un
+texto en los identificadores y sus descripciones, pasa los identificadores a mayúsculas o define las filas
+copiadas de una hoja de cálculo (identificador, descripción). Antes muestra lo que cambia; un carácter no
+permitido se rechaza, y los identificadores que reciben el mismo texto pasan a ser uno solo si *Unir los
+identificadores que reciben el mismo texto* está activado. Al cambiar un nombre se pregunta si los niveles
+inferiores lo siguen (`A1.1` con `A1`). Un cambio que daría a dos páginas un mismo nombre completo se rechaza y
+las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+
 ## Referencias cruzadas en vivo
 
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una

@@ -225,6 +225,15 @@ l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les r
 Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
 Commande : `set_structure_aspects --describing`.
 
+**Plusieurs identificateurs à la fois.** *Modifier plusieurs identificateurs* dans la gestion de la structure
+remplace un texte dans les identificateurs et leurs descriptions, met les identificateurs en majuscules ou
+définit les lignes copiées d'un tableur (identificateur, description). Il montre d'abord ce qui change ; un
+caractère non autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus qu'un
+seulement si *Réunir les identificateurs qui reçoivent le même texte* est activé. Un renommage demande si les
+niveaux en dessous suivent (`A1.1` avec `A1`). Un renommage qui donnerait à deux pages un même nom complet est
+refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
