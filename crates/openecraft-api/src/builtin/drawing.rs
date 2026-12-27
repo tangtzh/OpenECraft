@@ -955,6 +955,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| on_its_page!(c, a, place_definition_points),
     },
     CtxSpec {
+        name: "update_connections",
+        help: tr_const!("Changes the values given of connections, each named by one of its wires, as the Connections pane does: on their connection definition points, placing one where a connection has none; an empty value is taken off again"),
+        params: &[
+            param("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection")),
+            optional("number", Kind::Str, tr_const!("Wire number, for one connection")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| update_connections(p, a)),
+    },
+    CtxSpec {
         name: "update_definition_points",
         help: tr_const!("Changes the values given of connection definition points; their connections take them"),
         params: &[
@@ -3132,6 +3145,32 @@ fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String>
     }
     let points: Vec<Value> = prj.pages[i].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| json!({ "id": c.id, "line": c.line, "x": c.pos.x, "y": c.pos.y })).collect();
     Ok(json!({ "ids": ids, "points": points, "wires_changed": changed }))
+}
+
+fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    // One wire of each numbering unit.
+    let mut units: Vec<openecraft_core::netlist::Net> = Vec::new();
+    for id in a.ids("wires") {
+        if units.iter().any(|u| u.wires.iter().any(|w| w.1 == id)) {
+            continue;
+        }
+        let unit = openecraft_core::wirenum::unit_of_wire(prj, &open, id);
+        units.push(unit.filter(|u| !u.wires.is_empty()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?);
+    }
+    if units.len() > 1 && change.number.is_some() {
+        return Err(tr("A wire number is given to one connection").to_string());
+    }
+    // A connection is changed on all its pages or not at all.
+    let mut locked: Vec<u64> = units.iter().flat_map(|u| &u.wires).filter_map(|w| open.net_of_wire(w.1)).flat_map(|n| &n.wires).map(|w| &prj.pages[w.0]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.sort_unstable();
+    locked.dedup();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    let changed = units.iter().filter(|u| conndef::set_values(prj, &open, u.wires[0].1, &change)).count();
+    Ok(json!({ "connections": units.len(), "changed": changed }))
 }
 
 fn update_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {

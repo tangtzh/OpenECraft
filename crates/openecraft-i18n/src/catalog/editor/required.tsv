@@ -52,6 +52,7 @@
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: die Lamellen liegen flach; 90: geschlossen, die äußere Kante unten; unter 0: die äußere Kante oben	0 : les lames sont à plat ; 90 : fermées, le bord extérieur en bas ; en dessous de 0 : le bord extérieur en haut	0: las lamas están planas; 90: cerradas, el borde exterior hacia abajo; por debajo de 0: el borde exterior hacia arriba
 0: the voltage of the part, unlimited without one	0: die Spannung des Artikels, ohne sie unbegrenzt	0 : la tension de l'article, illimitée sans elle	0: la tensión del artículo, ilimitada si no la tiene
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
+1 connection	1 Verbindung	1 liaison	1 conexión
 1 connection definition point	1 Verbindungsdefinitionspunkt	1 point de définition de liaison	1 punto de definición de conexión
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
 1 device	1 Gerät	1 appareil	1 equipo

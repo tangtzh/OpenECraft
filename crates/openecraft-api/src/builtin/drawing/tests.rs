@@ -3460,3 +3460,33 @@ fn a_line_places_definition_points_on_several_wires() {
     assert_eq!(run(&mut s, "update_definition_points", json!({"page": "1", "ids": [999_999], "color": "BU"})).unwrap_err(), "No connection definition point 999999");
     assert!(run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "XX"})).is_err());
 }
+
+/// F06.7: values given to connections by one of their wires, as the Connections pane does.
+#[test]
+fn connections_take_values_on_their_points_or_a_new_one() {
+    let mut s = new_session();
+    let mut add = |y: i32| run(&mut s, "add_wire", json!({"page": "1", "points": [[40, y], [80, y]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let (free, pointed) = (add(40), add(60));
+    for t in [0.25, 0.75] {
+        run(&mut s, "place_definition_point", json!({"page": "1", "line": pointed, "t": t, "color": "BK"})).unwrap();
+    }
+    let set = |s: &mut Session, args: Value| run(s, "update_connections", args);
+    let r = set(&mut s, json!({"wires": [free, pointed], "color": "BU", "cross_section": "1.5 mm²"})).unwrap();
+    assert_eq!((r["connections"].as_u64(), r["changed"].as_u64()), (Some(2), Some(2)));
+    let points = |s: &Session, line: u64| s.project().unwrap().pages[0].conn_defs.iter().filter(|c| c.line == line && !c.hidden).map(|c| format!("{} {}", c.color, c.cross_section)).collect::<Vec<_>>();
+    let wire = |s: &Session, id: u64| s.project().unwrap().pages[0].wires.iter().find(|w| w.id == id).map(|w| format!("{} {}", w.color, w.cross_section)).unwrap();
+    assert_eq!(points(&s, free), ["BU 1.5 mm²"], "one is placed");
+    assert_eq!(points(&s, pointed), ["BU 1.5 mm²"; 2], "both take it");
+    assert_eq!((wire(&s, free), wire(&s, pointed)), ("BU 1.5 mm²".into(), "BU 1.5 mm²".into()));
+    // Taken off again: the connection has no value of its own.
+    set(&mut s, json!({"wires": [pointed], "color": ""})).unwrap();
+    assert_eq!((points(&s, pointed)[0].as_str(), wire(&s, pointed).as_str()), (" 1.5 mm²", " 1.5 mm²"));
+    let numbered = set(&mut s, json!({"wires": [free], "number": "W7"})).unwrap();
+    assert_eq!(numbered["changed"], 1);
+    assert_eq!(run(&mut s, "next_wire_number", json!({"after": "W6"})).unwrap()["number"], "W8");
+    assert!(set(&mut s, json!({"wires": [free, pointed], "number": "W8"})).unwrap_err().contains("one connection"));
+    assert!(set(&mut s, json!({"wires": [999_999], "color": "BU"})).is_err());
+    assert!(set(&mut s, json!({"wires": [free], "color": "XX"})).is_err());
+    s.project_mut().unwrap().pages[0].locked = true;
+    assert!(set(&mut s, json!({"wires": [free], "color": "RD"})).is_err(), "a released page stays");
+}
