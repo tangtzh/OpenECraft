@@ -797,6 +797,32 @@ fn wire_type_and_part_have_a_default_on_every_level() {
     assert!(!clean.to_json().contains("wire_type"), "left out while empty");
 }
 
+/// F06.12: the places of a potential are its symbols and interruption points on every page, defined or not.
+#[test]
+fn a_potential_is_found_at_its_places_on_every_page() {
+    use openecraft_core::potentials::places;
+    let mut prj = Project::new_default();
+    branch(&mut prj, "fuse");
+    sym(&mut prj, "pot_l1", 40.0, 96.0, "", "X9");
+    let first = wire(&mut prj, 40.0, 100.0, 40.0, 116.0);
+    let pin = prj.symbol("intr").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+    sym(&mut prj, "intr", 40.0 - pin.x, 116.0 - pin.y, "", "X9");
+    let id = prj.new_id();
+    let mut page = Page::new(id, "2", "", PageKind::Schematic);
+    let far = SymbolInst { id: prj.new_id(), ..prj.pages[0].symbols.last().unwrap().clone() };
+    page.symbols.push(far.clone());
+    prj.pages.push(page);
+    let all = places(&prj, &Netlist::build(&prj, true));
+    let of = |name: &str| all.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("{name} in {all:?}"));
+    let ids = |name: &str| of(name).symbols.iter().map(|q| prj.pages[q.page].symbols[q.sym].id).collect::<Vec<_>>();
+    assert!(prj.potential("X9").is_none(), "without a definition");
+    assert_eq!((ids("X9").len(), of("X9").pages()), (3, vec![0, 1]));
+    assert_eq!(*ids("X9").last().unwrap(), far.id);
+    assert_eq!(of("X9").wires, [(0, first)]);
+    assert_eq!((ids("L1").len(), of("L1").pages()), (1, vec![0]));
+    assert!(of("N").symbols.is_empty() && of("N").wires.is_empty(), "defined, but not drawn");
+}
+
 #[test]
 fn the_wire_colours_of_a_page_follow_the_project_while_the_netlist_stays() {
     // As in a drag: the project changes frame by frame under the netlists of the last analysis.

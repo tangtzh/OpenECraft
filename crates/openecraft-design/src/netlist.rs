@@ -15,7 +15,7 @@ pub mod landing;
 pub use landing::landings;
 mod page_edit;
 mod supply;
-pub(crate) use supply::on_potential_symbol;
+pub(crate) use supply::{name_given, on_potential_symbol};
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 

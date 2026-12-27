@@ -1917,6 +1917,11 @@ impl App {
         let Some(extent) = tracked_extent(cmd) else { return };
         let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
         let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.follow_wire(ctx, wire, extent);
+    }
+
+    /// Follows the connection of `wire` as far as `extent` says on every page pane; without a wire ends it.
+    pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
         self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
         if let Some(t) = &self.editor.tracking {
             let pages: Vec<&str> = t.pages().into_iter().map(|p| self.session.prj.pages[p].name.as_str()).collect();

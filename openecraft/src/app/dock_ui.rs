@@ -423,9 +423,16 @@ impl App {
                 }
             }
             T::Potentials => {
-                if super::potentials_ui::potentials_pane(&mut self.session, ui) {
+                let asked = super::potentials_ui::potentials_pane(&mut self.session, ui);
+                if asked.overview {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(wire) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
                 }
             }
             T::BillOfMaterials => {
