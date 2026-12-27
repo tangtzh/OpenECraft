@@ -959,3 +959,31 @@ fn undo_the_rest_can_be_chosen_once_another_user_changed_a_part_of_the_last_step
     assert_eq!((app.session.prj.pages[0].name.as_str(), app.session.prj.pages[1].name.as_str()), ("Theirs", second.as_str()));
     assert!(!app.cmd_enabled(Cmd::UndoRest));
 }
+
+/// F02.4: the copied pages are pasted with another structure through the dialog, as one step.
+#[test]
+fn pages_are_pasted_with_the_structure_given_in_the_dialog() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.exec(&ctx, Cmd::CopyPages);
+    let count = app.session.prj.pages.len();
+    no_step(&mut app, "the dialog", |app| {
+        app.exec(&ctx, Cmd::PastePagesAdapted);
+        ctx.run_ui(egui::RawInput::default(), |ui| app.adapt_pages_window(ui.ctx())).textures_delta.clear();
+    });
+    let mut dialog = app.adapt_pages.take().expect("the dialog is open");
+    dialog.rows[0].structure.function = "PASTED".into();
+    dialog.rows[0].description = "Adapted".into();
+    one_named_step(&mut app, "paste_pages", |app| assert!(app.insert_adapted(&ctx, dialog, page + 1).is_ok()));
+    let made = &app.session.prj.pages[page + 1];
+    assert_eq!((app.session.prj.pages.len(), made.function.as_str(), made.description.as_str()), (count + 1, "PASTED", "Adapted"));
+    // Pages of another project whose aspects this one does not use open the dialog by themselves.
+    let mut other = openecraft_core::sample::demo_project();
+    other.structures.aspects = vec![openecraft_core::structure::Aspect::Location];
+    other.pages.truncate(1);
+    app.replace_project(other, Some("elsewhere/other.oec".into()));
+    no_step(&mut app, "pasting", |app| app.exec(&ctx, Cmd::PastePages));
+    let dialog = app.adapt_pages.as_ref().expect("the dialog is open");
+    assert_eq!((dialog.rows[0].structure.function.as_str(), dialog.adapt().is_plain()), ("", false));
+}

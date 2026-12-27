@@ -356,6 +356,8 @@ pub struct App {
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<transfer_ui::PageClip>,
+    /// The dialog that adapts the copied pages while they are pasted.
+    adapt_pages: Option<openecraft_panes::app::adapt_ui::AdaptPages>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -835,6 +837,7 @@ impl App {
             page_props: None,
             page_marks: Default::default(),
             page_clip: None,
+            adapt_pages: None,
             section_props: None,
             message: None,
             messages: Vec::new(),

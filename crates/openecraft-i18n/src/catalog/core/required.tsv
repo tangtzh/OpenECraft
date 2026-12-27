@@ -806,6 +806,7 @@ Device tags the project has already: {}. The symbols join these devices, which k
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
 Device {} is not connected to bus {}	Betriebsmittel {} ist nicht mit Bus {} verbunden	L'appareil {} n'est pas relié au bus {}	El dispositivo {} no está conectado al bus {}
+Device {} is not on the pages to copy	Betriebsmittel {} ist nicht auf den zu kopierenden Seiten	L'appareil {} n'est pas sur les pages à copier	El dispositivo {} no está en las páginas que se copian
 Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Betriebsmittel {} ist geschützt: Seine Artikel können nicht geändert und seine Funktionen nicht gelöscht werden	L'appareil {} est protégé : ses articles ne peuvent pas être modifiés ni ses fonctions supprimées	El equipo {} está protegido: sus artículos no se pueden cambiar ni sus funciones borrar
 Devices and connection points	Geräte und Anschlüsse	Appareils et points de connexion	Dispositivos y puntos de conexión
 Devices by structure	Betriebsmittel nach Struktur	Appareils par structure	Dispositivos por estructura
@@ -2107,7 +2108,6 @@ PV strings	PV-Strings	Chaînes photovoltaïques	Strings fotovoltaicos
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
-Page name	Seitenname	Nom de la page	Nombre de la página
 Page name {}: a subpage is missing after a period	Seitenname {}: Nach einem Punkt fehlt die Unterseite	Nom de page {} : la sous-page manque après un point	Nombre de página {}: falta la subpágina después de un punto
 Page name {}: no /, comma or semicolon, and no structure sign at its start	Seitenname {}: kein /, Komma oder Semikolon und kein Strukturkennzeichen am Anfang	Nom de page {} : pas de /, de virgule ni de point-virgule, et pas de signe de structure au début	Nombre de página {}: sin /, coma ni punto y coma, y sin signo de estructura al principio
 Page name {}: the page number is missing before the subpage	Seitenname {}: Vor der Unterseite fehlt die Seitennummer	Nom de page {} : le numéro de page manque devant la sous-page	Nombre de página {}: falta el número de página delante de la subpágina
@@ -2129,6 +2129,7 @@ Page {} is no cover sheet	Seite {} ist kein Deckblatt	La page {} n'est pas une p
 Page {} is no schematic, overview or graphics page: it takes no objects	Seite {} ist keine Schaltplan-, Übersichts- oder Grafikseite: Sie nimmt keine Objekte auf	La page {} n'est pas une page de schéma, de vue d'ensemble ou graphique : elle n'accepte aucun objet	La página {} no es una página de esquema, de vista general o gráfica: no admite objetos
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
 Page {} is protected: remove its protection to change or delete it	Seite {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	La page {} est protégée : retirez sa protection pour la modifier ou la supprimer	La página {} está protegida: quite su protección para cambiarla o borrarla
+Page {} is released and cannot be replaced	Seite {} ist freigegeben und kann nicht ersetzt werden	La page {} est validée et ne peut pas être remplacée	La página {} está liberada y no se puede reemplazar
 Page {} is released: it cannot be changed	Seite {} ist freigegeben: sie kann nicht geändert werden	La page {} est validée : elle ne peut pas être modifiée	La página {} está liberada: no se puede modificar
 Page {} shows an enclosure that no longer exists	Seite {} zeigt ein Gehäuse, das nicht mehr existiert	La page {} montre une armoire qui n'existe plus	La página {} muestra un armario que ya no existe
 Page {} takes no placements of functions: its symbols are graphics	Seite {} nimmt keine Platzierungen von Funktionen auf: ihre Symbole sind Grafiken	La page {} n'accepte aucun placement de fonction : ses symboles sont des graphiques	La página {} no admite colocaciones de funciones: sus símbolos son gráficos
@@ -3628,6 +3629,7 @@ Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
+Unknown page aspect: {}	Unbekannter Seitenaspekt: {}	Aspect de page inconnu : {}	Aspecto de página desconocido: {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato

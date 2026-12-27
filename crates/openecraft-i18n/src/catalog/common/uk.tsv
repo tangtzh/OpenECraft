@@ -585,6 +585,7 @@ PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
+Page name	Назва сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні

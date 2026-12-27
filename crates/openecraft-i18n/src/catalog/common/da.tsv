@@ -585,6 +585,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
+Page name	Sidenavn
 Page name as shown by list_pages	Sidenavn som vist af list_pages
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige

@@ -60,6 +60,7 @@ pub mod strips_pane;
 pub mod pane_views;
 pub mod unplaced_pane;
 pub mod devices_pane;
+pub mod adapt_ui;
 pub mod numbering_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;

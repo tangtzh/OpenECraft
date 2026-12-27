@@ -497,6 +497,7 @@ Automatic accessories	Automatisches Zubehör	Accessoires automatiques	Accesorios
 Automatic configuration	Automatische Konfiguration	Configuration automatique	Configuración automática
 Automatic mode pans with identified trackpad input, zooms with mouse-wheel input, and uses the wheel-source policy below for unknown sources.	Der automatische Modus verschiebt bei als Trackpad erkanntem Scrollen, zoomt bei als Mausrad erkanntem Scrollen und verwendet für unbekannte Quellen die unten gewählte Regel.	En mode automatique, le défilement identifié comme provenant d'un pavé tactile déplace la vue, celui d'une molette de souris zoome, et les sources inconnues suivent la règle ci-dessous.	En modo automático, el desplazamiento identificado como panel táctil desplaza la vista, el de la rueda del ratón hace zoom y las fuentes desconocidas siguen la regla siguiente.
 Automatic numbers	Automatische Nummern	Numéros automatiques	Números automáticos
+Automatic page names	Automatische Seitennamen	Noms de page automatiques	Nombres de página automáticos
 Automatic placement	Automatische Platzierung	Placement automatique	Colocación automática
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisch: wie die Zeichnung entscheidet; Nie: keine Querverweise; Immer: auch die, die die Funktion daneben desselben Geräts zeigt	Automatique : selon le dessin ; Jamais : aucun renvoi ; Toujours : aussi ceux que montre la fonction voisine du même appareil	Automático: según el dibujo; Nunca: sin referencias cruzadas; Siempre: también las que muestra la función contigua del mismo dispositivo
 Automatic: as the part says – its tech data \"Distribution board overview: Show\" or \"Hide\", else its functions (protective, residual current, surge protective and arc fault detection devices, switches on the mains of a board)	Automatisch: wie das Bauteil sagt – seine technischen Daten „Distribution board overview: Show“ oder „Hide“, sonst seine Funktionen (Schutz-, Fehlerstrom-, Überspannungsschutz- und Brandschutzschalter, Schalter an der Einspeisung eines Verteilers)	Automatique : comme l'indique l'article – ses données techniques « Distribution board overview: Show » ou « Hide », sinon ses fonctions (appareils de protection, différentiels, parafoudres et détecteurs d'arc, interrupteurs sur l'arrivée d'un tableau)	Automático: según el artículo – sus datos técnicos «Distribution board overview: Show» o «Hide», si no sus funciones (aparatos de protección, diferenciales, protectores contra sobretensiones y detectores de arco, interruptores en la acometida de un cuadro)
@@ -1282,6 +1283,7 @@ Device of the system not in the file	Betriebsmittel des Systems fehlt in der Dat
 Device properties	Geräteeigenschaften	Propriétés de l'appareil	Propiedades del equipo
 Device selection	Gerätewahl	Sélection d'appareil	Selección de dispositivo
 Device tags	Betriebsmittelkennzeichen	Repères des appareils	Identificadores de los equipos
+Device tags ({} of {} change)	Betriebsmittelkennzeichen ({} von {} ändern sich)	Repères d'appareil ({} sur {} changent)	Identificadores de dispositivo (cambian {} de {})
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
@@ -1463,6 +1465,7 @@ Drop between two buildings to move it there	Zwischen zwei Gebäuden ablegen, um 
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Zwischen zwei Zeilen ablegen, um das Gehäuse dorthin zu verschieben; ein angereihtes verschiebt sich innerhalb seiner Anreihung oder mit ihr	Déposez entre deux lignes pour y déplacer l'enveloppe ; une enveloppe juxtaposée se déplace dans sa juxtaposition ou avec elle	Suelte entre dos filas para mover la envolvente allí; una alineada se mueve dentro de su alineación o con ella
 Drop between two rows to move the room there, onto a level to put it on that level	Zwischen zwei Zeilen ablegen, um den Raum dorthin zu verschieben, auf eine Ebene, um ihn auf diese Ebene zu stellen	Déposez entre deux lignes pour y déplacer la salle, sur un niveau pour la placer sur ce niveau	Suelte entre dos filas para mover la sala allí, sobre un nivel para ponerla en ese nivel
 Drop here to move to the top level	Hier ablegen, um auf die oberste Ebene zu verschieben	Déposer ici pour déplacer au premier niveau	Soltar aquí para mover al nivel superior
+Drop the device tags given by hand	Von Hand vergebene Kennzeichen verwerfen	Supprimer les repères donnés à la main	Descartar los identificadores dados a mano
 Drop {} here	{} hier ablegen	Déposer {} ici	Soltar {} aquí
 Drop {} onto one of the highlighted places	{} auf einer der hervorgehobenen Stellen ablegen	Déposez {} sur l'un des emplacements mis en évidence	Suelte {} sobre uno de los lugares resaltados
 Drop {} onto {} to add it to the device	{} auf {} ablegen, um es dem Betriebsmittel hinzuzufügen	Déposez {} sur {} pour l'ajouter à l'appareil	Suelte {} sobre {} para añadirlo al dispositivo
@@ -2096,6 +2099,7 @@ Input of the PLC	Eingang der SPS	Entrée de l'automate	Entrada del PLC
 Inputs	Eingänge	Entrées	Entradas
 Inputs ({})	Eingaben ({})	Entrées ({})	Entradas ({})
 Insert	Einfügen	Insertion	Insertar
+Insert 1 page	1 Seite einfügen	Insérer 1 page	Insertar 1 página
 Insert a group of items (anchored items go to their place, the others where you click)	Eine Gruppe von Elementen einfügen (verankerte an ihren Platz, die anderen an die Klickstelle)	Insérer un groupe d'éléments (les éléments ancrés à leur place, les autres là où vous cliquez)	Insertar un grupo de elementos (los anclados en su sitio, los demás donde haga clic)
 Insert as report page	Als Berichtsseite einfügen	Insérer comme page de rapport	Insertar como página de informe
 Insert center	Einfügezentrum	Centre d'insertion	Centro de inserción
@@ -2106,10 +2110,13 @@ Insert page	Seite einfügen	Insérer la page	Insertar página
 Insert placeholder…	Platzhalter einfügen…	Insérer un espace réservé…	Insertar marcador…
 Insert with	Einfügen mit	Insérer avec	Insertar con
 Insert without	Ohne einfügen	Insérer sans	Insertar sin
+Insert {} pages	{} Seiten einfügen	Insérer {} pages	Insertar {} páginas
+Inserted as	Eingefügt als	Insérée comme	Insertada como
 Inserted {}	Eingefügt {}	Inséré le {}	Insertado el {}
 Insertion point	Einfügepunkt	Point d'insertion	Punto de inserción
 Inserts a point in the middle of the segment	Fügt in der Mitte des Abschnitts einen Punkt ein	Insère un point au milieu du tronçon	Inserta un punto en el centro del tramo
 Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags	Fügt die kopierten Seiten nach der aktuellen Seite ein (Strg+V in der Seitenliste): Die Kopien erhalten freie Seitennamen und ihre Betriebsmittel neue BMK	Insère les pages copiées après la page courante (Ctrl+V dans la liste des pages) : les copies reçoivent des noms de page libres et leurs appareils de nouveaux repères	Inserta las páginas copiadas después de la página actual (Ctrl+V en la lista de páginas): las copias reciben nombres de página libres y sus dispositivos nuevas identificaciones
+Inserts the copied pages after the current page and first shows their structure, names, descriptions and device tags to change them on the way	Fügt die kopierten Seiten nach der aktuellen Seite ein und zeigt vorher ihre Struktur, Namen, Beschreibungen und Betriebsmittelkennzeichen, um sie dabei zu ändern	Insère les pages copiées après la page actuelle et montre d'abord leur structure, leurs noms, descriptions et repères d'appareil pour les modifier au passage	Inserta las páginas copiadas después de la página actual y muestra antes su estructura, nombres, descripciones e identificadores de dispositivo para cambiarlos de paso
 Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
 Install OpenECraft {}	OpenECraft {} installieren	Installer OpenECraft {}	Instalar OpenECraft {}
@@ -3172,6 +3179,8 @@ Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
 Paste and keep tags	Einfügen und Kennzeichen behalten	Coller en gardant les repères	Pegar conservando los identificadores
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
+Paste pages adapted	Seiten angepasst einfügen	Coller les pages adaptées	Pegar páginas adaptadas
+Paste pages adapted…	Seiten angepasst einfügen…	Coller les pages adaptées…	Pegar páginas adaptadas…
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path	Pfad	Chemin	Ruta
 Path areas	Pfadbereiche	Zones de chemin	Áreas de ruta
@@ -3631,6 +3640,7 @@ Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
 Replace all {} symbols of this type	Alle {} Symbole dieses Typs ersetzen	Remplacer tous les {} symboles de ce type	Reemplazar los {} símbolos de este tipo
 Replace chosen ({})	Ausgewählte ersetzen ({})	Remplacer les choisis ({})	Reemplazar los elegidos ({})
+Replace pages of the same name	Seiten gleichen Namens ersetzen	Remplacer les pages du même nom	Reemplazar páginas del mismo nombre
 Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo…
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
@@ -4298,8 +4308,10 @@ Structure identifiers nothing uses ({})	Strukturkennzeichen, die nichts verwende
 Structure in the box	Struktur im Kasten	Structure dans le cadre	Estructura en el recuadro
 Structure in the region	Struktur in der Region	Structure dans la région	Estructura en la región
 Structure management	Strukturkennzeichenverwaltung	Gestion des identificateurs de structure	Gestión de identificadores de estructura
+Structure of the source	Struktur der Quelle	Structure de la source	Estructura del origen
 Structure of the target page	Struktur der Zielseite	Structure de la page cible	Estructura de la página destino
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturierter Text (IEC 61131-3): die Ein- und Ausgänge der SPS über Namen oder Adresse, Zeiten, Zähler und Flanken werden zwischen VAR und END_VAR deklariert.	Texte structuré (CEI 61131-3) : les entrées et sorties de l'automate par leur nom ou leur adresse, les temporisations, compteurs et fronts déclarés entre VAR et END_VAR.	Texto estructurado (IEC 61131-3): las entradas y salidas del PLC por su nombre o dirección, los temporizadores, contadores y flancos declarados entre VAR y END_VAR.
+Structures, names, descriptions and tags as in the source again	Strukturen, Namen, Beschreibungen und Kennzeichen wieder wie in der Quelle	Structures, noms, descriptions et repères de nouveau comme dans la source	Estructuras, nombres, descripciones e identificadores de nuevo como en el origen
 Style	Stil	Style	Estilo
 Sub-segment	Untersegment	Sous-segment	Subsegmento
 Submit again	Erneut einreichen	Soumettre à nouveau	Enviar de nuevo
@@ -4540,6 +4552,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The device tag, the designation, the function text, the connection point designations, the properties and the parts stay; the wires follow the connection points in their order.	Betriebsmittelkennzeichen, Bezeichnung, Funktionstext, Anschlussbezeichnungen, Eigenschaften und Artikel bleiben; die Verbindungen folgen den Anschlüssen in ihrer Reihenfolge.	Le repère, la désignation, le texte de fonction, les désignations des points de connexion, les propriétés et les articles restent ; les fils suivent les points de connexion dans leur ordre.	La identificación, la designación, el texto de función, las designaciones de los puntos de conexión, las propiedades y los artículos se mantienen; los cables siguen los puntos de conexión en su orden.
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Das Betriebsmittel, zu dem diese Funktion gehört. Ein anderes BMK verschiebt die Funktion zu diesem Betriebsmittel (Enter übernimmt, Esc stellt wieder her); Betriebsmittel umbenennen weiter unten benennt das ganze Betriebsmittel um.	L'appareil auquel appartient cette fonction. Un autre repère déplace la fonction vers cet appareil (Entrée applique, Échap rétablit) ; Renommer l'appareil plus bas renomme l'appareil entier.	El dispositivo al que pertenece esta función. Otra identificación mueve la función a ese dispositivo (Intro aplica, Esc restablece); Renombrar dispositivo más abajo renombra el dispositivo completo.
 The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Les appareils ne tiennent pas sur le rail	Los aparatos no caben en el carril
+The devices of a page move along with its structure. An empty name takes the free name shown.	Die Betriebsmittel einer Seite ziehen mit ihrer Struktur mit. Ein leerer Name nimmt den angezeigten freien Namen.	Les appareils d'une page suivent sa structure. Un nom vide prend le nom libre affiché.	Los dispositivos de una página se mueven con su estructura. Un nombre vacío toma el nombre libre mostrado.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
 The differences changed meanwhile	Die Unterschiede wurden inzwischen geändert	Les différences ont changé entre-temps	Las diferencias cambiaron entretanto
@@ -5372,6 +5385,7 @@ current	aktuell	à jour	actual
 deleted	gelöscht	supprimé	eliminado
 description	Beschreibung	description	descripción
 device centre	Gerätemitte	centre de l'appareil	centro del equipo
+different	unterschiedlich	différents	distintos
 different symbols	verschiedenen Symbolen	des symboles différents	símbolos distintos
 different: taking over replaces it	verschieden: Übernehmen ersetzt es	différent : la reprise le remplace	diferente: adoptar lo reemplaza
 e.g. 1.5 mm²	z. B. 1,5 mm²	p. ex. 1,5 mm²	p. ej. 1,5 mm²
@@ -5480,6 +5494,7 @@ per section	je Abschnitt	par section	por sección
 pin and socket	Stift und Buchse	broche et douille	macho y hembra
 placed / provided by the parts	platziert / von den Artikeln bereitgestellt	placé / fourni par les articles	colocado / proporcionado por los artículos
 reached: PL {}	erreicht: PL {}	atteint : PL {}	alcanzado: PL {}
+replaces the page	ersetzt die Seite	remplace la page	reemplaza la página
 review round {}	Prüfrunde {}	tour de vérification {}	ronda de revisión {}
 ridge {} m	First {} m	faîtage {} m	cumbrera {} m
 running	läuft	en cours	en curso
