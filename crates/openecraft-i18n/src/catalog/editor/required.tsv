@@ -3318,6 +3318,8 @@ Projects on the project server {}	Projekte auf dem Projektserver {}	Projets sur 
 Projects on the server	Projekte auf dem Server	Projets sur le serveur	Proyectos en el servidor
 Projects you open or save appear here.	Hier erscheinen die Projekte, die Sie öffnen oder speichern.	Les projets que vous ouvrez ou enregistrez apparaissent ici.	Aquí aparecen los proyectos que abre o guarda.
 Properties defined with inherit_from_region (command define_property) take their values here.	Mit inherit_from_region definierte Eigenschaften (Befehl define_property) erhalten hier ihre Werte.	Les propriétés définies avec inherit_from_region (commande define_property) prennent ici leurs valeurs.	Las propiedades definidas con inherit_from_region (comando define_property) toman aquí sus valores.
+Properties of {} devices	Eigenschaften von {} Betriebsmitteln	Propriétés de {} appareils	Propiedades de {} dispositivos
+Properties of {} functions	Eigenschaften von {} Funktionen	Propriétés de {} fonctions	Propiedades de {} funciones
 Properties pane	Eigenschaftenfenster	Panneau des propriétés	Panel de propiedades
 Properties…	Eigenschaften…	Propriétés…	Propiedades…
 Property arrangements nothing uses ({})	Eigenschaftsanordnungen, die nichts verwendet ({})	Dispositions des propriétés que rien n'utilise ({})	Disposiciones de propiedades que nada usa ({})
@@ -3858,6 +3860,7 @@ Select it in the floor plan	Im Grundriss auswählen	La sélectionner dans le pla
 Select none	Nichts auswählen	Ne rien sélectionner	No seleccionar nada
 Select objects on the page first	Wählen Sie zuerst Objekte auf der Seite aus	Sélectionnez d'abord des objets sur la page	Seleccione primero objetos en la página
 Select on this page	Auf dieser Seite auswählen	Sélectionner sur cette page	Seleccionar en esta página
+Select same type	Gleichen Typ auswählen	Sélectionner le même type	Seleccionar el mismo tipo
 Select wire	Verbindung auswählen	Sélectionner le fil	Seleccionar el cable
 Select wires on this page	Verbindungsstücke auf dieser Seite auswählen	Sélectionner les fils sur cette page	Seleccionar los cables de esta página
 Selected objects: {}	Ausgewählte Objekte: {}	Objets sélectionnés : {}	Objetos seleccionados: {}
@@ -3866,6 +3869,7 @@ Selection ({})	Auswahl ({})	Sélection ({})	Selección ({})
 Selective main circuit breakers	Selektive Hauptleitungsschutzschalter	Disjoncteurs de branchement sélectifs	Interruptores automáticos selectivos de acometida
 Selective up to (kA)	Selektiv bis (kA)	Sélectif jusqu'à (kA)	Selectivo hasta (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivität und Back-up-Schutz von Gerätepaaren, wie vom Hersteller geprüft, nach Artikelnummer. Sie ersetzen die Abschätzung aus den Zeit-Strom-Kennlinien.	Sélectivité et protection d'accompagnement de paires d'appareils telles que testées par le fabricant, par référence. Elles remplacent l'estimation tirée des courbes temps-courant.	Selectividad y protección de respaldo de pares de aparatos según los ensayos del fabricante, por referencia. Sustituyen la estimación a partir de las curvas tiempo-corriente.
+Selects everything of the page of the types selected: the same symbols, wires, texts, shapes …	Wählt alles auf der Seite aus, was vom Typ der Auswahl ist: gleiche Symbole, Leitungen, Texte, Formen …	Sélectionne tout ce qui, sur la page, est du type de la sélection : mêmes symboles, fils, textes, formes…	Selecciona todo lo de la página que es del tipo seleccionado: los mismos símbolos, hilos, textos, formas…
 Semicircle	Halbkreis	Demi-cercle	Semicírculo
 Semicolon	Semikolon	Point-virgule	Punto y coma
 Send	Senden	Envoyer	Enviar
@@ -4728,6 +4732,7 @@ The selected device in the 3D view of its cabinet or room, seen from close by	Da
 The selected device in the layout of its cabinet or room	Das gewählte Betriebsmittel im Aufbau seines Schaltschranks oder Raums	L'appareil sélectionné dans l'implantation de son armoire ou de sa salle	El equipo seleccionado en el diseño de su armario o sala
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Das ausgewählte Betriebsmittel wird auf allen Seiten hervorgehoben: eine Spule mit allen ihren Kontakten, die anderen Funktionen des Betriebsmittels	L'appareil sélectionné est mis en évidence sur toutes les pages : une bobine avec tous ses contacts, les autres fonctions de l'appareil	El dispositivo seleccionado se resalta en todas las páginas: una bobina con todos sus contactos, las demás funciones del dispositivo
 The selected devices side by side on the selected rail, from its left end	Die ausgewählten Geräte nebeneinander auf der ausgewählten Schiene, ab ihrem linken Ende	Les appareils sélectionnés côte à côte sur le rail sélectionné, depuis son extrémité gauche	Los aparatos seleccionados uno junto a otro en el carril seleccionado, desde su extremo izquierdo
+The selected objects have no such property in common.	Die ausgewählten Objekte haben keine solche Eigenschaft gemeinsam.	Les objets sélectionnés n'ont aucune propriété de ce genre en commun.	Los objetos seleccionados no tienen ninguna propiedad así en común.
 The selected symbol as DXF drawing	Das ausgewählte Symbol als DXF-Zeichnung	Le symbole sélectionné en dessin DXF	El símbolo seleccionado como dibujo DXF
 The selected symbols are drawn with {} now, a symbol of the project	Die ausgewählten Symbole sind jetzt mit {} gezeichnet, einem Symbol des Projekts	Les symboles sélectionnés sont maintenant dessinés avec {}, un symbole du projet	Los símbolos seleccionados se dibujan ahora con {}, un símbolo del proyecto
 The selected symbols changed while this dialog was open. Select them again.	Die ausgewählten Symbole haben sich geändert, während dieser Dialog offen war. Wählen Sie sie erneut aus.	Les symboles sélectionnés ont changé pendant que cette boîte de dialogue était ouverte. Sélectionnez-les à nouveau.	Los símbolos seleccionados cambiaron mientras este diálogo estaba abierto. Selecciónelos de nuevo.

@@ -459,6 +459,13 @@ quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page
 pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
 le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
 
+Quand plusieurs symboles sont sélectionnés, le volet *Propriétés* liste les propriétés que
+leurs appareils et leurs fonctions ont en commun. Une valeur partagée est montrée,
+*(plusieurs)* figure là où elles diffèrent, et une saisie vaut pour tous en une seule étape,
+ou pour aucun si l'un la refuse. *Accueil › Rechercher › Sélectionner le même type* étend la
+sélection aux mêmes symboles, fils, textes ou formes de la page. Commande : `set_properties`
+avec `objects`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un

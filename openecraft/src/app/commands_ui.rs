@@ -97,6 +97,7 @@ impl App {
             Cmd::PastePages => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
+            Cmd::SelectSameType => !self.editor.selection.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
@@ -746,6 +747,11 @@ impl App {
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll if self.editor.text_mode => self.editor.select_all_texts(),
+            Cmd::SelectSameType => {
+                let pg = &self.session.prj.pages[page];
+                let chosen = &self.editor.selection;
+                self.editor.selection = ops::same_type(pg, chosen).into_iter().filter(|id| chosen.contains(id) || graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
+            }
             Cmd::SelectAll => {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();

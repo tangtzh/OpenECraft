@@ -2384,6 +2384,38 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     out
 }
 
+/// A property several objects have in common ([`shared`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<'a> {
+    pub key: String,
+    pub def: &'a PropDef,
+    /// The value all of them have (empty: none has one); `None` when it differs.
+    pub value: Option<String>,
+}
+
+/// Values that name one object, so that several never take the same.
+const NAMING: [&str; 3] = ["function.label", "terminal.number", "terminal.level"];
+
+/// The properties that all of `objects` have and that can be changed there, in the order of the
+/// definitions, with the value they share. Lists and what names an object ([`NAMING`]) are left out.
+pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
+    let Some((first, rest)) = objects.split_first() else { return Vec::new() };
+    let _kept = keep_device_symbols(prj);
+    let others: Vec<std::collections::HashSet<String>> = rest.iter().map(|o| keys_of(prj, o, true, false).into_iter().map(|k| k.0).collect()).collect();
+    let fits = |k: &str, d: &PropDef| {
+        d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) && !NAMING.contains(&k) && others.iter().all(|o| o.contains(k))
+    };
+    keys_of(prj, first, true, false)
+        .into_iter()
+        .filter(|(k, d)| fits(k, d))
+        .map(|(key, def)| {
+            let value = get(prj, first, &key);
+            let same = rest.iter().all(|o| get(prj, o, &key) == value);
+            Shared { value: same.then_some(value), key, def }
+        })
+        .collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {

@@ -89,6 +89,7 @@ pub enum Cmd {
     CommandSearch,
     CommandLine,
     SelectAll,
+    SelectSameType,
     SelectTool,
     // Insert
     SpecialText,
@@ -747,6 +748,7 @@ pub static ALL: &[Def] = &[
     d(C::PreviousHit, "previous_hit", tr_const!("Previous hit"), I::Previous).keys("Ctrl+Shift+G").tip(tr_const!("Shows the previous hit of the last search on its page")),
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
+    d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Selects everything of the page of the types selected: the same symbols, wires, texts, shapes …")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert

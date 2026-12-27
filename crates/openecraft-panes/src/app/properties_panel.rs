@@ -289,6 +289,46 @@ impl PropertiesState<'_> {
         });
     }
 
+    /// The properties the devices and the functions of the selected symbols share.
+    fn shared_properties(&mut self, ui: &mut egui::Ui, pi: usize, out: &mut Edits) {
+        let prj = &self.session.prj;
+        let symbols: Vec<&SymbolInst> = prj.pages[pi].symbols.iter().filter(|s| self.editor.selection.contains(&s.id)).collect();
+        if symbols.len() < 2 {
+            return;
+        }
+        let held = symbols.iter().find_map(|s| function_held(prj, &self.limits, pi, s));
+        let mut tags: Vec<&str> = symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+        tags.sort_unstable();
+        tags.dedup();
+        let devices = tags.into_iter().map(|t| properties::Object::Device(t.into())).collect::<Vec<_>>();
+        let mut ids: Vec<u64> = symbols.iter().filter_map(|s| prj.function_id(s.id).ok()).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        let functions = ids.into_iter().map(properties::Object::Function).collect::<Vec<_>>();
+        let grids = &mut *self.grids;
+        let sets = [
+            (tr_fmt!("Properties of {} devices", devices.len()), devices, &mut grids.device_grid, "shared_devices"),
+            (tr_fmt!("Properties of {} functions", functions.len()), functions, &mut grids.function_grid, "shared_functions"),
+        ];
+        for (title, objects, grid, id) in sets {
+            if objects.len() < 2 {
+                continue;
+            }
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| {
+                ui_kit::card_header(ui, &title);
+                if let Some(reason) = &held {
+                    ui.weak(reason);
+                }
+                ui.add_enabled_ui(held.is_none(), |ui| {
+                    if let Some((key, value)) = properties_ui::shared_grid(ui, prj, prj.generation(), &objects, grid, id) {
+                        out.steps.push(Step::Shared { objects: objects.iter().map(object_key).collect(), key, value });
+                    }
+                });
+            });
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     fn properties_draw(&mut self, ui: &mut egui::Ui, idx: &Index, out: &mut Edits) {
         // The pane's tab and the window are titled Properties already.
@@ -439,6 +479,8 @@ impl PropertiesState<'_> {
                     }
                 });
             }
+            // Last: the table is long, and the buttons of the wires stay in sight.
+            self.shared_properties(ui, pi, out);
             return;
         }
         let id = sel[0];
@@ -1464,6 +1506,15 @@ pub fn function_held(prj: &Project, limits: &PageLimits<'_>, page: usize, s: &Sy
 }
 
 /// The open edits for what the user did in a property grid.
+/// The object as the commands name it.
+fn object_key(object: &properties::Object) -> String {
+    match object {
+        properties::Object::Device(tag) => format!("device:{tag}"),
+        properties::Object::Function(id) => format!("function:{id}"),
+        _ => String::new(),
+    }
+}
+
 fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
     edits
         .into_iter()

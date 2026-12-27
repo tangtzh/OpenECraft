@@ -254,6 +254,9 @@ pub enum Step {
     RenameDevice { symbol: u64, tag: String },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
+    /// Sets the value of a property on several objects, on all of them or on none, by the command
+    /// `set_properties` of the properties plugin.
+    Shared { objects: Vec<String>, key: String, value: String },
     /// A suggestion of the dictionaries chosen under a text field: `text` sets the field, the translations of
     /// `chosen` the project dictionary has not yet go into it.
     Suggestion { text: Open, chosen: openecraft_core::translation::Suggestion },
@@ -442,6 +445,10 @@ pub fn open_edit(session: &mut Session, open: Open) -> Result<(), String> {
 /// message to show for it, if any; a step that is refused gives the reason and changes nothing.
 pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &PartsDb, step: Step) -> Result<Option<String>, String> {
     match step {
+        Step::Shared { objects, key, value } => {
+            super::super::plugins_ui::run_named(session, plugins, "set_properties", serde_json::json!({ "objects": objects.join(","), "values": { key: value } }))?;
+            Ok(None)
+        }
         Step::AssignCores { page, wires, cable } => {
             let total = wires.len();
             let mut n = 0;

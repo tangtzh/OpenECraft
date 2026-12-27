@@ -470,6 +470,32 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .collect()
 }
 
+/// Every item of the page of the types of the items `sel`, with them: a symbol has the type of its
+/// symbol definition, a shape that of its form, everything else that of its kind.
+pub fn same_type(page: &Page, sel: &BTreeSet<u64>) -> BTreeSet<u64> {
+    let g = page.graphics();
+    let plain = |kind: &'static str, id: u64| (id, (kind, String::new()));
+    let form = |s: &Shape| format!("{:?}", std::mem::discriminant(&s.kind));
+    let items: Vec<(u64, (&'static str, String))> = page
+        .symbols
+        .iter()
+        .map(|s| (s.id, ("symbol", s.sym.clone())))
+        .chain(page.wires.iter().map(|w| plain("wire", w.id)))
+        .chain(page.texts.iter().map(|t| plain("text", t.id)))
+        .chain(g.shapes().iter().map(|s| (s.id, ("shape", form(s)))))
+        .chain(g.dimensions().iter().map(|s| plain("dimension", s.id)))
+        .chain(g.images().iter().map(|s| plain("image", s.id)))
+        .chain(page.conn_defs.iter().map(|s| plain("connection_definition", s.id)))
+        .chain(page.cable_defs.iter().map(|s| plain("cable_definition", s.id)))
+        .chain(page.junctions.iter().map(|s| plain("junction", s.id)))
+        .chain(page.structure_boxes.iter().map(|s| plain("structure_box", s.id)))
+        .chain(page.regions.iter().map(|s| plain("region", s.id)))
+        .collect();
+    let types: BTreeSet<&(&'static str, String)> = items.iter().filter(|i| sel.contains(&i.0)).map(|i| &i.1).collect();
+    let all: BTreeSet<u64> = all_ids(page).into_iter().collect();
+    items.iter().filter(|i| types.contains(&i.1) && all.contains(&i.0)).map(|i| i.0).chain(sel.iter().copied()).collect()
+}
+
 /// Whether the selection holds a drawn item (shape, dimension, image), so that edits of
 /// symbols, wires and texts alone never take the drawn fields for writing. Decided by the
 /// ids of the drawn items alone: an id a drawn item shares with an engineering item (before

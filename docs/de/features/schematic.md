@@ -460,6 +460,13 @@ gibt die Seite an den Mauszeiger zurück; F9 zeigt oder verbirgt den Cursor. Die
 bleiben bei einem Textfeld, das die Tastatur hat; sie lassen sich unter *Datei ›
 Einstellungen › Tasten und Gesten* ändern.
 
+Sind mehrere Symbole ausgewählt, listet der Bereich *Eigenschaften* die Eigenschaften, die
+ihre Betriebsmittel und ihre Funktionen gemeinsam haben. Ein gemeinsamer Wert wird gezeigt,
+*(mehrere)* steht, wo sie sich unterscheiden, und eine Eingabe gilt als ein Schritt für alle
+oder, wenn eines sie ablehnt, für keines. *Start › Suchen › Gleichen Typ auswählen* erweitert
+die Auswahl um die gleichen Symbole, Leitungen, Texte oder Formen der Seite. Befehl:
+`set_properties` mit `objects`.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

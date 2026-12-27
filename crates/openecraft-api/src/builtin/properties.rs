@@ -194,7 +194,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
+        params: &[
+            optional("object", Kind::Str, OBJECT_HELP),
+            optional("objects", Kind::Str, tr_const!("Several objects instead of one, comma-separated; the values are set on all of them or on none")),
+            param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}")),
+        ],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -367,7 +371,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
+const OBJECT_HELP: &str = tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>");
+const OBJECT: super::Param = param("object", Kind::Str, OBJECT_HELP);
 
 fn class_of(text: &str) -> Result<ObjectClass, String> {
     ObjectClass::from_key(text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown object class: {}", text)))
@@ -656,9 +661,19 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
-    let obj = Object::parse(prj, a.req("object"))?;
+    let given = |name| a.str(name).map(str::trim).filter(|t| !t.is_empty());
+    match (given("object"), given("objects")) {
+        (Some(one), None) => set_values(prj, one, &values),
+        (None, Some(all)) => all.split(',').map(str::trim).filter(|o| !o.is_empty()).map(|o| set_values(prj, o, &values)).collect(),
+        (None, None) => Err(tr_fmt!("Missing parameter: {}", "object")),
+        _ => Err(tr_fmt!("Give only one of {}", "object, objects")),
+    }
+}
+
+fn set_values(prj: &mut Project, object: &str, values: &Map<String, Value>) -> Result<Value, String> {
+    let obj = Object::parse(prj, object)?;
     let mut set = Map::new();
-    for (k, v) in &values {
+    for (k, v) in values {
         let text = match v {
             Value::String(t) => t.clone(),
             Value::Null => String::new(),

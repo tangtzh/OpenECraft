@@ -455,6 +455,12 @@ panel de la página. Mover o pulsar el ratón sobre la página devuelve la pági
 puntero; F9 muestra u oculta el cursor. Las teclas se quedan con un campo de texto que
 tiene el teclado; se cambian en *Archivo › Ajustes › Teclas y gestos*.
 
+Con varios símbolos seleccionados, el panel *Propiedades* lista las propiedades que sus
+dispositivos y sus funciones tienen en común. Un valor compartido se muestra, *(varios)*
+aparece donde difieren, y una entrada vale para todos en un solo paso, o para ninguno si uno
+la rechaza. *Inicio › Buscar › Seleccionar el mismo tipo* amplía la selección a los mismos
+símbolos, hilos, textos o formas de la página. Comando: `set_properties` con `objects`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
