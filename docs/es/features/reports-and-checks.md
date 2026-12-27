@@ -134,6 +134,14 @@ actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyect
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
 
+**Bloques que valen para algunos proyectos**: la *Condición* de un bloque de informe es un
+formato del proyecto (`project.name = "Line 1"`, cualquier propiedad del proyecto). Un bloque
+cuya condición no es verdadera no tiene páginas; así un proyecto plantilla puede contener dos
+portadas o listas de materiales y cada proyecto genera la de su cliente o su norma. Una
+condición que falla detiene la generación con su motivo y deja las páginas como están.
+`generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
+informe.
+
 **Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
 cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
 la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 47 con 10 y

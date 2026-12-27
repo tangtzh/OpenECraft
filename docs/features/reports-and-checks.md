@@ -141,6 +141,13 @@ last page. *Least rows of a group* (`group_rows=`) is for several groups on one 
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
 
+**Blocks that apply to some projects**: the *Condition* of a report block is a format of the
+project (`project.name = "Line 1"`, any property of the project). A block whose condition is
+not true has no pages, so that a template project can hold two title sheets or parts lists
+and each project generates the one for its customer or standard; a condition that fails
+stops the generation with its reason and leaves the pages as they are.
+`generate_report_blocks kind=terminal_diagram` generates all blocks of one report again.
+
 **Names, descriptions and structure of the pages of a block**: *Number the pages with every
 generation* counts the pages on from the last page before the block: *Offset* is the
 distance from it and *Next multiple of* rounds up (page 47 with 10 and 10 gives 60), for

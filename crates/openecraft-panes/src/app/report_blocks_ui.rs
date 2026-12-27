@@ -214,6 +214,17 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.add(egui::TextEdit::singleline(&mut b.description).hint_text(tr("automatic, or e.g. {report} {from} – {to}")).desired_width(240.0))
                                 .on_hover_text(tr("Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group"));
                             ui.end_row();
+                            ui.label(tr("Condition"));
+                            ui.vertical(|ui| {
+                                ui.add(egui::TextEdit::singleline(&mut b.condition).hint_text("project.name = \"…\"").desired_width(240.0))
+                                    .on_hover_text(tr("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies"));
+                                match report_blocks::applies(prj, b) {
+                                    Ok(true) => {}
+                                    Ok(false) => drop(ui.weak(tr("Does not apply to this project"))),
+                                    Err(e) => drop(ui.colored_label(ui.visuals().warn_fg_color, e)),
+                                }
+                            });
+                            ui.end_row();
                             ui.label(tr("Page numbers"));
                             numbering_ui(ui, &mut b.numbering);
                             ui.end_row();
