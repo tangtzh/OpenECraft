@@ -42,6 +42,10 @@ pub struct Structures {
     /// `.` ([`crate::sections::page_separator`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page_separator: Option<String>,
+    /// How sub-pages are named; none: numbers, letters once the project has sections
+    /// ([`crate::subpages::style`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub subpages: Option<SubpageStyle>,
     /// Prefixes and level separators that differ from the default
     /// (`crate::structure::notation`); tags are stored in the default.
     pub notation: crate::structure::notation::Notation,
@@ -96,6 +100,8 @@ pub struct Stored {
     page_numbers: PageNumbers,
     #[serde(skip_serializing_if = "Option::is_none")]
     page_separator: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    subpages: Option<SubpageStyle>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     notation: Vec<NotationRow>,
 }
@@ -409,7 +415,7 @@ impl From<Stored> for Structures {
             // Back in the order of the aspects, as the structure management keeps them.
             segments.sort_by_key(|e| e.aspect);
         }
-        let mut read = Structures { aspects, describing: s.describing, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, notation: Default::default() };
+        let mut read = Structures { aspects, describing: s.describing, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, subpages: s.subpages, notation: Default::default() };
         for r in s.notation {
             if let Some(a) = r.aspect.aspect() {
                 read.notation.set(a, Some(&r.prefix), Some(&r.separator));
@@ -444,6 +450,7 @@ impl From<Structures> for Stored {
             page_tree: s.page_tree,
             page_numbers: s.page_numbers,
             page_separator: s.page_separator,
+            subpages: s.subpages,
             notation: notation_rows(&s.notation),
             ..Stored::default()
         }
@@ -473,8 +480,10 @@ impl Structures {
             page_aspects: self.page_aspects.clone(),
             page_tree: self.page_tree.clone(),
             page_numbers: self.page_numbers,
-            // Changing it renames pages (`crate::sections::set_page_separator`): no template sets it.
+            // Changing them renames pages (`crate::sections::set_page_separator`, `crate::subpages::set_style`): no
+            // template sets them.
             page_separator: None,
+            subpages: None,
             notation: notation_rows(&self.notation),
             segments: Vec::new(),
         }
@@ -502,6 +511,21 @@ pub struct Code {
     pub id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+}
+
+/// What follows the period in the name of a sub-page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SubpageStyle {
+    /// The project has no sub-pages: none can be added.
+    None,
+    /// `3.A`
+    UpperCase,
+    /// `3.1`
+    Numbers,
+    /// `3.a`; also for values of newer versions.
+    #[serde(other)]
+    LowerCase,
 }
 
 /// What a new page number counts in.

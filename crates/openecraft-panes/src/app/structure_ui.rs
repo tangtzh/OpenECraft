@@ -12,6 +12,7 @@ use openecraft_api::Plugins;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
+use openecraft_core::model::structure::SubpageStyle;
 use openecraft_core::structure_edit::{self, Edit};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
@@ -116,6 +117,8 @@ pub enum Step {
     PageTree(Vec<Level>),
     /// What page numbers count in.
     PageNumbers(PageNumbers),
+    /// How sub-pages are named; those there are are renamed.
+    Subpages(SubpageStyle),
     /// A new work area with a free name.
     AddWorkArea,
     /// Deletes the work area of the row and the name.
@@ -246,6 +249,10 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
                 PageNumbers::PerDesignation => "per_designation",
             };
             plugins_ui::run_named(session, plugins, "set_page_tree", json!({ "numbers": numbers })).map(|_| None)
+        }
+        Step::Subpages(style) => {
+            let answer = plugins_ui::run_named(session, plugins, "set_subpages", json!({ "style": style.key() }))?;
+            Ok(answer["renamed"].as_u64().filter(|n| *n > 0).map(|n| tr_fmt!("{} pages renamed", n)))
         }
         Step::AddWorkArea => {
             let s = &session.prj.structures;
@@ -403,7 +410,7 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
 }
 
 /// The levels of the page tree, what page numbers count in and the sorting.
-pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &mut Option<Action>) {
+pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, subpages: SubpageStyle, action: &mut Option<Action>) {
     ui.label(RichText::new(tr("Page tree")).strong());
     ui.weak(tr("The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation."));
     let mut levels = page_tree::levels(structures);
@@ -461,6 +468,22 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
         }
         if icons::text_button(ui, Icon::Structure, tr("Sort pages by designation")).clicked() {
             *action = Some(Action::SortPages);
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Sub-pages"));
+        let mut style = subpages;
+        egui::ComboBox::from_id_salt("subpage_style")
+            .selected_text(style.title())
+            .show_ui(ui, |ui| {
+                for s in SubpageStyle::ALL {
+                    ui.selectable_value(&mut style, s, s.title());
+                }
+            })
+            .response
+            .on_hover_text(tr("The sub-pages there are are renamed; their order and the references to them stay"));
+        if style != subpages {
+            *action = Some(Action::Edit(Step::Subpages(style)));
         }
     });
 }
@@ -764,7 +787,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                 ui.add_space(6.0);
             }
             openecraft_ui::ui_kit::card(ui, |ui| {
-                page_tree_settings(ui, structures, &mut action);
+                page_tree_settings(ui, structures, openecraft_core::subpages::style(&session.prj), &mut action);
             });
             ui.add_space(6.0);
 

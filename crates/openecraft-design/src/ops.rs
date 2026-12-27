@@ -207,19 +207,15 @@ pub fn add_page_in(prj: &mut Project, kind: PageKind, section: u64) -> usize {
 
 /// Inserts a schematic sub-page of page `of` (`3` → `3.1`, then `3.2`, …) after the
 /// page and its sub-pages, in the page's structure and section; returns its index.
-/// Once the project has sections, sub-pages are lettered (`3.a`, `1.2.a`), so that
-/// they cannot be mistaken for the pages of a section.
+/// The suffix follows the setting of the project ([`crate::subpages::style`]); a project
+/// without sub-pages is to be asked first ([`crate::subpages::allowed`]).
 pub fn add_subpage(prj: &mut Project, of: usize) -> usize {
     let section = sections::of_page(prj, of);
     let local = sections::local_name(prj, of);
     let main = format!("{}{}", sections::prefix(prj, section), local.split_once('.').map_or(local, |(m, _)| m));
     let sub = |name: &str| name.strip_prefix(main.as_str()).and_then(|r| r.strip_prefix('.')).filter(|r| !r.is_empty()).map(str::to_string);
     let subs: Vec<String> = (0..prj.pages.len()).filter(|&i| sections::of_page(prj, i) == section).filter_map(|i| sub(&prj.pages[i].name)).collect();
-    let next = if prj.sections.is_empty() {
-        (subs.iter().filter_map(|n| n.parse::<u32>().ok()).max().unwrap_or(0) + 1).to_string()
-    } else {
-        (0..).map(letters).find(|l| !subs.contains(l)).unwrap_or_default()
-    };
+    let next = crate::subpages::next(crate::subpages::style(prj), &subs);
     let mut at = of + 1;
     while at < prj.pages.len() && sections::of_page(prj, at) == section && sub(&prj.pages[at].name).is_some() {
         at += 1;
@@ -231,18 +227,7 @@ pub fn add_subpage(prj: &mut Project, of: usize) -> usize {
     at
 }
 
-/// `a` … `z`, `aa`, `ab` … for 0, 1, 2 …
-pub fn letters(n: usize) -> String {
-    let mut n = n + 1;
-    let mut out = Vec::new();
-    while n > 0 {
-        n -= 1;
-        out.push(b'a' + (n % 26) as u8);
-        n /= 26;
-    }
-    out.reverse();
-    String::from_utf8(out).unwrap_or_default()
-}
+pub use crate::subpages::letters;
 
 /// The key of a page's own search direction; none: the project's setting `project.search_direction`.
 pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";

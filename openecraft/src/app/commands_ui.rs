@@ -698,7 +698,7 @@ impl App {
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
-            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| Ok(ops::add_subpage(prj, page))) {
+            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| openecraft_core::subpages::allowed(prj).map(|()| ops::add_subpage(prj, page))) {
                 Ok(at) => self.goto_page(at, 0),
                 Err(e) => self.notify_error(ctx, e),
             },

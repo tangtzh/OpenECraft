@@ -1586,6 +1586,7 @@ Longest trip time of selective RCDs at IΔn (ms)	Längste Auslösezeit selektive
 Louvre blind, 80 mm slats	Raffstore, 80-mm-Lamellen	Brise-soleil orientable, lames de 80 mm	Persiana graduable, lamas de 80 mm
 Low voltage main distribution	Niederspannungshauptverteilung	Distribution principale basse tension	Distribución principal de baja tensión
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Niederspannungs-Schaltgerätekombinationen: Bemessungsbelastungsfaktor, Erwärmung, Dokumentation	Ensembles d'appareillage à basse tension : facteur de diversité assigné, échauffement, documentation	Conjuntos de aparamenta de baja tensión: factor de diversidad asignado, calentamiento, documentación
+Lower-case letters (3.a)	Kleinbuchstaben (3.a)	Lettres minuscules (3.a)	Letras minúsculas (3.a)
 Lowest fault current at the supply point: not given, derived from the highest one with twice its impedance	Kleinster Fehlerstrom am Einspeisepunkt: nicht angegeben, aus dem größten mit der doppelten Impedanz abgeleitet	Courant de défaut minimal au point d'alimentation : non indiqué, déduit du courant maximal avec le double de son impédance	Corriente de defecto mínima en el punto de alimentación: no indicada, deducida de la máxima con el doble de su impedancia
 Lowest insulation resistance of SELV and PELV (MΩ)	Kleinster Isolationswiderstand SELV und PELV (MΩ)	Résistance d'isolement minimale TBTS et TBTP (MΩ)	Resistencia de aislamiento mínima MBTS y MBTP (MΩ)
 Lowest insulation resistance of the mains (MΩ)	Kleinster Isolationswiderstand des Netzes (MΩ)	Résistance d'isolement minimale du réseau (MΩ)	Resistencia de aislamiento mínima de la red (MΩ)
@@ -1878,6 +1879,7 @@ No rooms found in the floor plan	Keine Räume im Grundriss erkannt	Aucune pièce
 No rooms on this level	Keine Räume auf dieser Ebene	Aucune salle à ce niveau	No hay salas en este nivel
 No segment template named {}	Keine Segmentvorlage namens {}	Aucun modèle de segment nommé {}	No hay ninguna plantilla de segmento llamada {}
 No simulation scenario tests that {} starts and stops as intended	Kein Simulationsszenario prüft, ob {} wie vorgesehen startet und stoppt	Aucun scénario de simulation ne teste si {} démarre et s'arrête comme prévu	Ningún escenario de simulación comprueba que {} arranque y pare como está previsto
+No sub-pages	Keine Unterseiten	Pas de sous-pages	Sin subpáginas
 No single wire is routed in the panel layout: place the devices and check the open wires	Im Schaltschrankaufbau ist keine Einzelader verlegt: Geräte platzieren und offene Leitungen prüfen	Aucun fil simple n'est routé dans l'implantation d'armoire : placez les appareils et vérifiez les fils ouverts	Ningún hilo suelto está enrutado en el diseño del armario: coloque los aparatos y revise los hilos abiertos
 No subproject {}	Kein Teilprojekt {}	Aucun sous-projet {}	No hay ningún subproyecto {}
 No such inner wall	Keine solche Innenwand	Aucun mur intérieur de ce type	No existe esa pared interior
@@ -1983,6 +1985,7 @@ Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex
 Numbering units	Nummerierungseinheiten	Unités de numérotation	Unidades de numeración
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
+Numbers (3.1)	Zahlen (3.1)	Nombres (3.1)	Números (3.1)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
 Object {} is protected: remove its protection to change or delete it	Objekt {} ist geschützt: Heben Sie den Schutz auf, um es zu ändern oder zu löschen	L'objet {} est protégé : retirez sa protection pour le modifier ou le supprimer	El objeto {} está protegido: quite su protección para cambiarlo o borrarlo
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
@@ -3370,6 +3373,7 @@ The page {} belongs in {}	Die Seite {} gehört in {}	La page {} va dans {}	La p�
 The page {} of this drawing is lost: the drawing is kept beside the folder	Die Seite {} dieser Zeichnung ist verloren: Die Zeichnung wird neben dem Ordner aufbewahrt	La page {} de ce dessin est perdue : le dessin est conservé à côté du dossier	La página {} de este dibujo se perdió: el dibujo se guarda junto a la carpeta
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
+The pages {} and {} would get the same name {}. Rename one of them first	Die Seiten {} und {} bekämen denselben Namen {}. Benennen Sie zuerst eine davon um	Les pages {} et {} auraient le même nom {}. Renommez d'abord l'une d'elles	Las páginas {} y {} tendrían el mismo nombre {}. Cambie antes el nombre de una de ellas
 The pairs the current passes through name connection point {}, which the definition does not have	Die Paare, durch die der Strom fließt, nennen den Anschlusspunkt {}, den die Definition nicht hat	Les paires que le courant traverse nomment le point de connexion {}, que la définition n'a pas	Los pares que atraviesa la corriente nombran el punto de conexión {}, que la definición no tiene
 The paper needs a format with a fixed size	Das Papier braucht ein Format mit fester Größe	Le papier demande un format de taille fixe	El papel necesita un formato de tamaño fijo
 The parameter {} has no value	Der Parameter {} hat keinen Wert	Le paramètre {} n'a pas de valeur	El parámetro {} no tiene valor
@@ -3419,6 +3423,7 @@ The project has no device of this tag	Das Projekt hat kein Betriebsmittel mit di
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
 The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
+The project has no sub-pages: change the setting in the structure management first	Das Projekt hat keine Unterseiten: Ändern Sie zuerst die Einstellung in der Strukturkennzeichenverwaltung	Le projet n'a pas de sous-pages : changez d'abord le réglage dans la gestion de structure	El proyecto no tiene subpáginas: cambie antes el ajuste en la gestión de estructura
 The project has several copper bars: name one or export them all	Das Projekt hat mehrere Kupferschienen: eine nennen oder alle exportieren	Le projet a plusieurs barres de cuivre : en nommer une ou les exporter toutes	El proyecto tiene varias pletinas de cobre: indicar una o exportarlas todas
 The project has several harnesses: {}	Das Projekt hat mehrere Kabelbäume: {}	Le projet a plusieurs faisceaux : {}	El proyecto tiene varios mazos: {}
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Das Projekt liegt im Dateiformat {} vor, geschrieben von einer neueren Version von OpenECraft; diese Version ({}) öffnet Dateiformate bis {}. Aktualisieren Sie OpenECraft, um es zu öffnen.	Le projet est au format de fichier {}, écrit par une version plus récente d'OpenECraft ; cette version ({}) ouvre les formats de fichier jusqu'à {}. Mettez OpenECraft à jour pour l'ouvrir.	El proyecto está en el formato de archivo {}, escrito por una versión más reciente de OpenECraft; esta versión ({}) abre formatos de archivo hasta el {}. Actualice OpenECraft para abrirlo.
@@ -3749,6 +3754,7 @@ Unsupported PDF filter {}	Nicht unterstützter PDF-Filter {}	Filtre PDF non pris
 Unterminated symbol record	Unvollständiger Symboldatensatz	Enregistrement de symbole inachevé	Registro de símbolo sin terminar
 Unused connection points	Nicht belegte Anschlusspunkte	Points de connexion non utilisés	Puntos de conexión no utilizados
 Upper limit of the setting range	Obergrenze des Einstellbereichs	Limite supérieure de la plage de réglage	Límite superior del rango de ajuste
+Upper-case letters (3.A)	Großbuchstaben (3.A)	Lettres majuscules (3.A)	Letras mayúsculas (3.A)
 Upstream	Vorgeschaltet	Amont	Aguas arriba
 Upwards	Nach oben	Vers le haut	Hacia arriba
 Use drawn wire targets	Gezeichnete Drahtziele verwenden	Utiliser les destinations des fils dessinés	Usar los destinos de los hilos dibujados

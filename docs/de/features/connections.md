@@ -437,7 +437,10 @@ die nicht platziert sind
 Seiten neu nummerieren…* nummeriert Seiten
 mit Startwert und Schrittweite, je Struktur neu beginnend und unter Beibehaltung der
 Unterseiten (`3.a`; *Start › Neue Seite › Neue
-Unterseite* fügt `3.1`, `3.2`, … nach der aktuellen Seite ein). Seitenabschnitte
+Unterseite* fügt `3.1`, `3.2`, … nach der aktuellen Seite ein). Wie Unterseiten heißen, ist eine Einstellung des Projekts
+(*Strukturkennzeichenverwaltung › Unterseiten*, `set_subpages`): Kleinbuchstaben (`3.a`), Großbuchstaben (`3.A`), Zahlen (`3.1`) oder keine
+Unterseiten; ohne Wahl sind es Zahlen, und Buchstaben, sobald es Abschnitte gibt. Eine Änderung benennt die vorhandenen Unterseiten um, ihre
+Reihenfolge und die Verweise auf sie bleiben; sie wird abgelehnt, solange zwei Seiten einen Namen bekämen. Seitenabschnitte
 enthalten Seiten
 und Unterabschnitte wie Verzeichnisse (*Start › Neuer Abschnitt*, Seiten im Navigator
 *Seiten* darauf ziehen); die Seitennamen tragen die Abschnittsnummern (`2.3.1`), folgen,

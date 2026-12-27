@@ -9,7 +9,8 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::structure::{self, Aspect, Dt};
 use openecraft_core::numbering::{self, PageNumbering};
-use openecraft_core::{frame, ops, potentials, sections};
+use openecraft_core::model::structure::SubpageStyle;
+use openecraft_core::{frame, ops, potentials, sections, subpages};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -118,6 +119,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow"),
         params: &[param("separator", Kind::Str, tr_const!(". (default), empty for none or another character such as -"))],
         run: set_section_separator,
+    },
+    CtxSpec {
+        name: "set_subpages",
+        help: tr_const!("Sets how sub-pages are named (3.a, 3.A, 3.1) or that the project has none; the sub-pages there are are renamed, their order stays"),
+        params: &[param("style", Kind::Str, tr_const!("lower_case, upper_case, numbers or none (no new sub-pages, the names of those there are stay)"))],
+        run: set_subpages,
+    },
+    CtxSpec {
+        name: "add_subpage",
+        help: tr_const!("Adds a schematic sub-page after a page and its sub-pages (3.a after 3), in the structure of the page"),
+        params: &[PAGE],
+        run: add_subpage,
     },
     CtxSpec {
         name: "set_page",
@@ -342,6 +355,23 @@ fn set_section_separator(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         sections::set_page_separator(prj, a.req("separator").trim()).map_err(tr)?;
         Ok(json!({ "separator": sections::page_separator(prj), "pages": prj.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>() }))
+    })
+}
+
+fn set_subpages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let style = SubpageStyle::from_key(a.req("style").trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", a.req("style"))))?;
+    ctx.edit(|prj| {
+        let renamed = subpages::set_style(prj, style)?;
+        Ok(json!({ "style": style.key(), "renamed": renamed }))
+    })
+}
+
+fn add_subpage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let page = page_index(ctx.project(), a.req("page"))?;
+    subpages::allowed(ctx.project())?;
+    ctx.edit(|prj| {
+        let at = openecraft_core::ops::add_subpage(prj, page);
+        Ok(page_json(prj, &prj.pages[at]))
     })
 }
 
