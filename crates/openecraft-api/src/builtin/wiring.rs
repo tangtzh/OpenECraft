@@ -83,6 +83,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: renumber_wires,
     },
     CtxSpec {
+        name: "next_wire_number",
+        help: tr_const!("Gives the next wire number that no connection has, without setting it: after a number its last digits counted on, else the first free counted number of the numbering"),
+        params: &[optional("after", Kind::Str, tr_const!("Wire number to count on from, e.g. W102"))],
+        run: |c, a| {
+            let open = openecraft_core::netlist::Netlist::build(c.project(), false);
+            Ok(json!({ "number": openecraft_core::wirenum::next_free(c.project(), &open, a.str("after").unwrap_or_default()) }))
+        },
+    },
+    CtxSpec {
         name: "remove_wire_numbers",
         help: tr_const!("Removes the numbers of wires; connections on released pages keep theirs"),
         params: &[

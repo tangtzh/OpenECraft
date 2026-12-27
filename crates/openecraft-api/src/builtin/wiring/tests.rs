@@ -520,3 +520,14 @@ fn a_ferrule_is_shortened_and_made_whole_again() {
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
 }
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}
