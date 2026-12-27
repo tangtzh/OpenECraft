@@ -211,7 +211,9 @@ una sala.
 ## Artículos en el proyecto
 
 - **Artículos del proyecto**: los artículos se copian al proyecto cuando se asignan;
-  sincronizar proyecto ← base de datos, transferir proyecto → base de datos, quitar los
+  *Extras › Comparar los artículos del proyecto con la base de datos…* lista las diferencias
+  campo por campo y adopta los campos marcados (comandos `list_project_part_differences`,
+  `sync_project_parts`); transferir proyecto → base de datos, quitar los
   artículos del proyecto no usados.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por

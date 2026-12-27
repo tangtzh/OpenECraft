@@ -204,9 +204,11 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 ## Artikel im Projekt
 
-- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert; Projekt ←
-  Datenbank synchronisieren, Projekt → Datenbank übernehmen, nicht verwendete
-  Projektartikel entfernen.
+- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert;
+  *Extras › Projektartikel mit der Datenbank vergleichen…* listet die Unterschiede Feld für
+  Feld und übernimmt die angehakten Felder (Befehle `list_project_part_differences`,
+  `sync_project_parts`); Projekt → Datenbank übernehmen, nicht verwendete Projektartikel
+  entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).

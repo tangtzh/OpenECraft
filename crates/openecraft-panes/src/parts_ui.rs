@@ -12,6 +12,8 @@ use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
 use openecraft_ui::portal::{self, Browser, BrowserEvent};
 use openecraft_ui::ui_kit::{card, toolbar};
 
+mod compare;
+
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
     let mut browser = Browser::new();
@@ -141,6 +143,8 @@ pub struct PartsUi {
     /// The list the parts were checked in.
     checked_source: Source,
     confirm: Option<Confirm>,
+    /// The project parts compared with the database, while it is shown.
+    compare: Option<compare::Compare>,
     editor: EditorState,
     select: Option<SelectRequest>,
     sel_filter: PartFilter,
@@ -174,6 +178,7 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
+            compare: None,
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
             select: None,
             sel_filter: PartFilter::default(),
@@ -465,6 +470,12 @@ impl PartsUi {
             });
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
+            if !project {
+                self.compare = None;
+            }
+            if self.compare.as_mut().is_some_and(|c| c.ui(ui, db, prj, self.kept.as_deref(), &mut actions)) {
+                self.compare = None;
+            }
             if self.show_server {
                 let selected = self.selected.as_ref().and_then(|n| match self.source {
                     Source::Database => db.get(n).cloned(),
@@ -576,10 +587,8 @@ impl PartsUi {
             ui.separator();
             ui.add_enabled_ui(project, |ui| {
                 let (open, why) = (self.kept.is_none(), self.kept.as_deref().unwrap_or_default());
-                let sync = ui.add_enabled(open, egui::Button::new(tr("Synchronize project parts from database"))).on_disabled_hover_text(why);
-                if sync.on_hover_text(tr("Updates the project parts with the current database data")).clicked() {
-                    let n = parts::sync_project_from_db(prj, db);
-                    actions.push(PartsAction::Message(tr_fmt!("{} project parts updated", n)));
+                if ui.button(tr("Compare project parts with the database…")).on_hover_text(tr("Lists what differs and takes over the fields you choose")).clicked() {
+                    self.compare = Some(compare::Compare::new(prj, db));
                 }
                 if ui.button(tr("Transfer project parts to database")).on_hover_text(tr("Adds parts that only exist in the project to the database")).clicked() {
                     let n = parts::transfer_project_to_db(prj, db);

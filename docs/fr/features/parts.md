@@ -212,8 +212,9 @@ pièce.
 ## Articles dans le projet
 
 - **Articles du projet** : les articles sont copiés dans le projet lors de l'affectation ;
-  synchroniser le projet à partir de la base de données, transférer du projet vers la
-  base de données, supprimer les articles du projet inutilisés.
+  *Extras › Comparer les articles du projet avec la base…* liste les différences champ par
+  champ et reprend les champs cochés (commandes `list_project_part_differences`,
+  `sync_project_parts`) ; transférer du projet vers la base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire).

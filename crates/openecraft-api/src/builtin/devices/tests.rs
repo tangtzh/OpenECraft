@@ -915,3 +915,23 @@ fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     assert_eq!(found["quantity"].as_f64().unwrap(), line["quantity"].as_f64().unwrap() + 2.0);
     assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).is_err());
 }
+
+#[test]
+fn project_parts_take_the_chosen_fields_of_a_database_in_one_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let mut part = prj.parts.iter().find(|p| prj.devices.values().any(|d| d.parts.iter().any(|r| r.number == p.number))).unwrap().clone();
+    let number = part.number.clone();
+    (part.description, part.current) = ("From the database".into(), "99 A".into());
+    let database = json!([part]);
+    let mut s = demo_session();
+    let found = run(&mut s, "list_project_part_differences", json!({ "database": database })).unwrap();
+    let fields: Vec<&str> = found["different"][0]["fields"].as_array().unwrap().iter().map(|f| f["field"].as_str().unwrap()).collect();
+    assert_eq!((found["different"][0]["part"].as_str(), fields), (Some(number.as_str()), vec!["current", "description"]));
+    assert!(!found["only_in_project"].as_array().unwrap().is_empty());
+    let after = step(&p, &prj, "sync_project_parts", json!({ "database": database, "keep": "description" }), true, &[]);
+    let of = |prj: &Project| prj.parts.iter().find(|p| p.number == number).map(|p| (p.description.clone(), p.current.clone())).unwrap();
+    assert_eq!(of(&after), (of(&prj).0, "99 A".to_string()));
+    assert!(run(&mut s, "sync_project_parts", json!({ "database": database, "parts": "NOPE.1" })).unwrap_err().contains("NOPE.1"));
+    assert!(run(&mut s, "sync_project_parts", json!({ "database": [1] })).is_err());
+}

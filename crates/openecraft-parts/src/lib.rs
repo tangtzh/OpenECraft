@@ -33,6 +33,7 @@ pub mod cabinet;
 mod catalog;
 pub mod certificate;
 pub mod changelog;
+pub mod compare;
 mod connection;
 pub mod connector;
 mod csv;
