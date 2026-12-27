@@ -152,3 +152,19 @@ fn a_page_of_the_same_name_is_replaced_in_its_place() {
     to.pages[1].locked = true;
     assert!(copy(&from, &[1], &mut to.clone(), &Adapt { overwrite: true, ..Default::default() }).is_err());
 }
+
+/// Roadmap F03.1: the target names devices by its own schemes, also on pages that keep their structure.
+#[test]
+fn copies_are_named_by_the_schemes_of_the_target() {
+    use crate::structure::schemes::{DeviceKind, DeviceScheme};
+    let from = source();
+    let scheme = DeviceScheme { describing: vec![crate::structure::Aspect::Location], ..Default::default() };
+    let mut to = Project::new_default();
+    to.structures.device_schemes.insert(DeviceKind::General, scheme);
+    let mut moved = to.clone();
+    copy(&from, &[0, 1], &mut to, &Adapt::default()).unwrap();
+    assert_eq!((tags(&to.pages[1]), tags(&to.pages[2])), (vec!["=A1-K1"], vec!["=A1-K1", "=A1-K2"]));
+    assert_eq!(to.devices["=A1-K1"].parts[0].number, "SRC");
+    copy(&from, &[0], &mut moved, &Adapt { pages: vec![structure("=A5+CAB9")], ..Default::default() }).unwrap();
+    assert_eq!(tags(&moved.pages[1]), ["=A5-K1"]);
+}

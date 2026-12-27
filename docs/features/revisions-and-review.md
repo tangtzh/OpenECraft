@@ -79,6 +79,7 @@ step would complete one, by whatever command:
 - the inspector, the tester, the answers OK and Not OK, the limits and the signature of the inspection report, and any
   change of a signed report;
 - taking a protection off, and unlocking released pages without starting the next revision;
+- measured values an inspector or a tester answers for, and who approved a page or the project in the title block;
 - taking over a branch that brings one of these.
 
 A program can start the next revision as a draft when one is released, fill in measured values, and suggest a change
@@ -91,6 +92,19 @@ change a program makes is recorded with its date, the program and the value befo
 release beside the button that releases, and always shows the setting in force. The setting is saved in the project; an older version
 of OpenECraft that saves the project resets it to the default. Beside it stands whether they may say that a wired wire is correct
 ([wiring check](workshop.md#wiring-assistant)); they may by default, always under their own name (`set_wiring_check_policy`).
+
+Before a release a person sees which safety checks are off or lowered now, with the number of their findings, whoever changed
+them and whenever: in the *Revisions* pane, in the question that starts the next revision and in the question at a terminal. A
+check that is off stays off after the release, and is named again before the next one.
+
+The setting does not cover the data the safety checks work with: the supply, the channels of a safety function, the declared
+ratings of an enclosure. A program may always enter them; each change is recorded and listed with the others. Changes of part data (breaking capacity, for example) are not recorded. When the project
+later gives other verdicts or limits than those an inspection report was signed with, the report shows the signature as
+*Out of date*.
+
+Before a branch is merged, the *Project branches* pane lists the releases and sign-offs it brings, with their names and dates. It cannot
+tell which program wrote them. Over MCP an agent also writes a project over no other existing one, and repairs a project folder only with files as they were last saved: an earlier copy would bring back what a person changed since. An AI agent with a shell can run git or `merge_project_file` itself; the refusal holds for MCP only. A check scheme whose file another program changes is taken over and recorded while the project is
+open; one changed while it was closed is named in the *Revisions* pane. A master library the project follows is recorded the same way.
 
 The program takes an edit in the editor as made by a person, unless a plugin or a stored script made it. The question
 at a terminal protects against accidents and ordinary agents, not against somebody with a terminal of their own. Nor can the

@@ -15,7 +15,7 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::checks::{AgentPolicy, CheckSettings, Level};
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::natural_cmp;
 use openecraft_view::{IssueRow, ViewParams};
 use openecraft_ui::icons::{self, Icon};
 use egui::RichText;
@@ -316,7 +316,7 @@ pub enum Step {
     /// Confirms or dismisses the suggestion of a program with the number `id`, by the user on the date.
     Decide { id: u64, confirm: bool, user: String, date: String },
     /// Runs the quick fix of a message: the command of the plugins with its arguments.
-    Fix(String, serde_json::Value),
+    Fix { command: String, args: serde_json::Value, check: String },
 }
 
 /// What the hover of a message tells about its acceptance: who accepted it when and why, or that it was accepted
@@ -364,7 +364,7 @@ pub fn policy_title(policy: AgentPolicy) -> &'static str {
 }
 
 /// The section of programs and AI agents: what they may change, what they suggest and what they changed.
-pub fn agents_section(ui: &mut egui::Ui, prj: &Project, found: &[Issue], settings: &CheckSettings, commands: bool, user: &str, date: &str) -> Option<Step> {
+pub fn agents_section(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, found: &[Issue], settings: &CheckSettings, commands: bool, user: &str, date: &str) -> Option<Step> {
     let mut step = None;
     egui::CollapsingHeader::new(RichText::new(tr("Programs and AI agents")).strong()).default_open(!settings.suggestions.is_empty()).show(ui, |ui| {
         for policy in AgentPolicy::ALL {
@@ -460,7 +460,14 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::Agents(policy) => plugins_ui::run_named(session, plugins, "set_agent_check_policy", json!({ "policy": policy.key() })).map(|_| ()),
         Step::WiringAgents(on) => plugins_ui::run_named(session, plugins, "set_wiring_check_policy", json!({ "agents": on })).map(|_| ()),
         Step::Decide { id, confirm, user, date } => plugins_ui::run_named(session, plugins, "decide_check_suggestion", json!({ "id": id, "confirm": confirm, "user": user, "date": date })).map(|_| ()),
-        Step::Fix(command, args) => plugins_ui::run_named(session, plugins, &command, args).map(|_| ()),
+        // The finding of a plugin names command and values: what it completes is the plugin's step, not the person's.
+        Step::Fix { command, args, check } => {
+            let plugin = plugins.list().iter().find(|l| l.origin != openecraft_api::Origin::BuiltIn && l.registry.checks.iter().any(|c| c.name == check));
+            session.history.cause = plugin.map(|l| openecraft_core::engine::Cause { plugin: l.info.id.clone(), ..Default::default() });
+            let ran = plugins_ui::run_named(session, plugins, &command, args);
+            session.history.cause = None;
+            ran.map(|_| ())
+        }
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));
@@ -708,7 +715,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                             let known = fixes.contains(fix.command.as_str());
                             let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
                             if fix_btn.clicked() {
-                                action = Some(Action::Edit(Step::Fix(fix.command.clone(), fix.args.clone())));
+                                action = Some(Action::Edit(Step::Fix { command: fix.command.clone(), args: fix.args.clone(), check: issue.check.clone() }));
                                 ui.close();
                             }
                         }

@@ -1107,6 +1107,7 @@ yes	tak
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
+{} is not a language of the project	{} nie jest językiem projektu
 {} is not a number	{} nie jest liczbą
 {} is not defined	{} nie jest zdefiniowany
 {} is used by: {}	{} jest używany przez: {}

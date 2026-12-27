@@ -8,6 +8,7 @@ use crate::index::Index;
 use crate::issue::{Issue, Severity};
 use crate::macros::MacroLibrary;
 use crate::model::Project;
+use crate::structure::schemes::DeviceKind;
 use crate::structure::Dt;
 pub use crate::model::preplanning::{DefinitionChild, PlannedDevice, PlanningKind, Preplanning, Segment, SegmentDefinition, SegmentTemplate};
 use openecraft_i18n::tr;
@@ -132,7 +133,7 @@ pub fn structure(prj: &Project, id: u64) -> (String, String) {
 /// Complete device tag of a planned device (`=A1+L1-M1`).
 pub fn full_tag(prj: &Project, seg: u64, d: &PlannedDevice) -> String {
     let (function, location) = structure(prj, seg);
-    Dt { function, location, ..Default::default() }.complete(&d.tag)
+    prj.structures.identity(DeviceKind::General, &Dt { function, location, ..Default::default() }.complete(&d.tag))
 }
 
 /// The first free tag `-<letter>1`, `-<letter>2`, … for a new planned device of segment `seg`: its complete tag is that of

@@ -15,11 +15,12 @@ use openecraft_core::ops::{self, PlaceCtx};
 use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
+use openecraft_core::structure::schemes::DeviceKind;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::{inputs, variants, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, graphics, macro_boxes, placement_ops, references, render, representation, routing, symbol_inputs};
+use openecraft_core::{cabledef, conndef, device_kinds, graphics, macro_boxes, placement_ops, references, render, representation, routing, symbol_inputs};
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -1558,10 +1559,10 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The tag given to a function at `pos`, completed with the structure in effect there
 /// like a tag typed in the editor (`-F2` on a page at `+MP` is `+MP-F2`); `None` when
 /// it is missing or empty.
-fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
+fn entered_tag(prj: &Project, page: usize, pos: P, kind: DeviceKind, a: &Args) -> Result<Option<String>, String> {
     let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
     ops::check_tag_in(&prj.structures.notation, tag)?;
-    Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
+    Ok(Some(prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[page], pos), kind, tag.trim())))
 }
 
 pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1570,7 +1571,7 @@ pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String>
     let def = symbol_def(prj, a.req("symbol"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     // An empty tag means the next free one, as without the parameter.
-    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = entered_tag(prj, i, pos, device_kinds::of_new(&def), a)?;
     let untagged = a.flag("untagged");
     if untagged && tag.is_some() {
         return Err(tr("Give a tag or untagged, not both").to_string());
@@ -2271,7 +2272,7 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let key = a.str("variant");
     let rot = rotation(a)?.unwrap_or(0);
-    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = entered_tag(prj, i, pos, DeviceKind::General, a)?;
     let tag = tag.as_deref();
     let selected = part.eplan_variants.iter().find(|v| match key {
         Some(key) => v["symbol"]["key"].as_str() == Some(key),
@@ -2347,7 +2348,8 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = match a.str("tag") {
         Some(t) => {
             ops::check_tag_in(&prj.structures.notation, t)?;
-            Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
+            let kind = prj.pages[i].symbols.iter().find(|x| x.id == id).and_then(|x| prj.symbol(&x.sym)).map_or(DeviceKind::General, |d| device_kinds::of_new(&d));
+            Some(prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[i], to), kind, t.trim()))
         }
         None => None,
     };

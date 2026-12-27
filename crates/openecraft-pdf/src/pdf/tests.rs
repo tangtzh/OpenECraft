@@ -921,3 +921,20 @@ fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
         assert_eq!(pdf.matches("(FRONT) Tj").count(), 8, "{layers}");
     }
 }
+
+#[test]
+fn a_document_of_several_languages_holds_an_attached_file_once() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
+    *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    prj.pages.push(doc);
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let sel: Vec<usize> = (0..prj.pages.len()).collect();
+    for options in [Options::default(), Options { pdfa: true, ..Default::default() }] {
+        let parts = ["A", "B"].map(|title| part(&prj, &an, &sel, options, title.into())).into();
+        let pdf = document_of_parts(&prj, &sel, parts, options);
+        assert_eq!(pdf.matches("/Type /EmbeddedFile ").count(), 1);
+        assert_eq!(pdf.matches("/Subtype /FileAttachment").count(), 2, "an icon on the page of each language");
+    }
+}

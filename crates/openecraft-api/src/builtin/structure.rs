@@ -11,7 +11,8 @@ use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
-use openecraft_core::{letter_codes, structure_boxes, structure_edit};
+use openecraft_core::structure::schemes::{DeviceKind, Naming};
+use openecraft_core::{device_schemes, letter_codes, structure_boxes, structure_edit};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -162,6 +163,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("describing", Kind::Str, tr_const!("Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)")),
         ],
         run: set_aspects,
+    },
+    CtxSpec {
+        name: "set_device_scheme",
+        help: tr_const!("Sets which structure aspects identify the devices of a kind: the others leave their tags, one that identifies again comes from the place of the device. Refused when two devices would then have one tag"),
+        params: &[
+            param("kind", Kind::Str, tr_const!("general, terminal_strip, cable or device_box")),
+            optional("describing", Kind::Str, tr_const!("Aspects that only describe these devices, separated by commas (function,location): a device has that of its place. Empty: none; left out: as they are")),
+            optional("unavailable", Kind::Str, tr_const!("Aspects these devices do not have, separated by commas. Empty: none; left out: as they are")),
+        ],
+        run: set_device_scheme,
     },
     CtxSpec {
         name: "structure_notation",
@@ -318,6 +329,9 @@ fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     });
     if let Some(s) = letter_codes::scheme(prj) {
         v["letter_codes"] = json!({ "name": s.name, "title": letter_codes::title(&s) });
+    }
+    if !prj.structures.device_schemes.is_empty() {
+        v["device_schemes"] = device_schemes_json(prj);
     }
     if !codes.is_empty() || !schemes.is_empty() {
         v["codes"] = codes.into();
@@ -608,6 +622,39 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Two pages would have the same full name: {}. Rename or renumber them first", pages.join(", "))));
         }
         Ok(json!({ "aspects": prj.structures.aspect_keys(), "describing": prj.structures.describing }))
+    })
+}
+
+fn device_schemes_json(prj: &Project) -> Value {
+    let keys = |list: &[Aspect]| list.iter().map(|a| a.key()).collect::<Vec<_>>();
+    prj.structures.device_schemes.iter().map(|(kind, s)| (kind.key().to_string(), json!({ "describing": keys(&s.describing), "unavailable": keys(&s.unavailable) }))).collect::<serde_json::Map<_, _>>().into()
+}
+
+fn set_device_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let not_found = |text: String| crate::coded(crate::ErrorKind::NotFound, text);
+    let kind = DeviceKind::from_key(a.req("kind")).ok_or_else(|| not_found(tr_fmt!("Unknown kind of device: {}", a.req("kind"))))?;
+    let list = |name: &str| -> Result<Option<Vec<Aspect>>, String> {
+        let Some(keys) = a.str(name) else { return Ok(None) };
+        crate::builtin::common::words(keys).into_iter().map(|key| Aspect::from_key(key).ok_or_else(|| not_found(tr_fmt!("Unknown aspect: {}", key)))).collect::<Result<_, _>>().map(Some)
+    };
+    let (describing, unavailable) = (list("describing")?, list("unavailable")?);
+    if let Some(both) = describing.iter().flatten().find(|x| unavailable.iter().flatten().any(|y| y == *x)) {
+        return Err(tr_fmt!("{} cannot describe the devices and be missing at once", both.title()));
+    }
+    ctx.edit(|prj| {
+        let mut scheme = prj.structures.device_schemes.get(&kind).cloned().unwrap_or_default();
+        for (given, naming) in [(&describing, Naming::Describing), (&unavailable, Naming::Unavailable)] {
+            let Some(given) = given else { continue };
+            for x in Aspect::ALL {
+                if scheme.naming(x) == naming {
+                    scheme.set(x, Naming::Identifying);
+                }
+            }
+            given.iter().for_each(|x| scheme.set(*x, naming));
+        }
+        let plan = device_schemes::set(prj, kind, scheme)?;
+        let renamed: Vec<Value> = plan.renames.iter().map(|(old, new)| json!({ "old": old, "new": new })).collect();
+        Ok(json!({ "kind": kind.key(), "device_schemes": device_schemes_json(prj), "renamed": renamed, "lost_values": plan.lost }))
     })
 }
 

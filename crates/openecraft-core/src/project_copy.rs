@@ -178,6 +178,8 @@ fn header(prj: &Project) -> Project {
     // number: master data, kept).
     out.check_settings.accepted.clear();
     out.check_settings.suggestions.clear();
+    // The record is of the project it was made in; a safety check that is off is shown with every release.
+    out.check_settings.agent_changes.clear();
     out.electrical.safety.clear();
     unlink(&mut out);
     out.normalize();

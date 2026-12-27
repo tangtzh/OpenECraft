@@ -58,3 +58,37 @@ fn a_scheme_of_a_standard_is_shown_without_its_fields() {
     let seen = texts_seen(&ctx, |ui| _ = card(ui, &session.prj, "House"));
     assert!(!seen.iter().any(|t| t == tr("Cable ducts")) && seen.iter().any(|t| t.contains("acme")), "{seen:?}");
 }
+
+/// A page a branch holds keeps its scheme, and a branch limited to a section leaves the schemes of the project alone.
+#[test]
+fn a_working_section_keeps_the_scheme_of_its_page_and_the_schemes_of_the_project() {
+    use openecraft_core::collab::held;
+    use openecraft_core::forms::{ReportRoot, ViewDef};
+    let (session, page, pi) = mounting();
+    let kept = |session: &mut Session, step: LabelStep| {
+        let before = openecraft_core::model::Project::clone(&session.prj);
+        let steps = session.history.undo_steps();
+        assert!(run(session, page, step).unwrap_err().contains("Kept"));
+        assert!(before == *session.prj && session.history.undo_steps() == steps);
+    };
+    let mut prj = openecraft_core::model::Project::clone(&session.prj);
+    let filter = format!("page.name = \"{}\"", prj.pages[pi].name);
+    prj.forms.view_defs.push(ViewDef { name: "Kept".into(), root: ReportRoot::Page, filter, working_section: true, ..Default::default() });
+    prj.panel_label_schemes.push(PanelLabelScheme { name: "House".into(), rules: Vec::new() });
+    let limit = held::take(&prj, "sub", "Kept").unwrap();
+    let new = PanelLabelScheme { name: "Mine".into(), rules: Vec::new() };
+    let set = PanelLabelScheme { name: "House".into(), rules: vec![LabelRule { hidden: true, ..LabelRule::new(Labelled::Duct) }] };
+    let mut main = prj.clone();
+    held::hold(&mut main.subprojects, limit.clone());
+    let mut session = Session::new(main, None);
+    for step in [LabelStep::Choose("House".into()), LabelStep::New(new.clone())] {
+        kept(&mut session, step);
+    }
+    prj.subprojects.limit = Some(limit);
+    let mut session = Session::new(prj, None);
+    for step in [LabelStep::New(new), LabelStep::Set(set), LabelStep::Remove("House".into())] {
+        kept(&mut session, step);
+    }
+    run(&mut session, page, LabelStep::Choose("House".into())).unwrap();
+    assert_eq!(session.prj.pages[pi].label_scheme, "House", "the page is the branch's");
+}

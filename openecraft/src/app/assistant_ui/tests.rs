@@ -739,7 +739,7 @@ fn a_program_ends_without_a_result_when_another_project_takes_the_place_of_its_o
 fn an_agent_in_the_editor_completes_no_sign_off() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut session = Session::new(demo_project(), None);
-    session.history.program = openecraft_core::history::Program { name: "AI assistant (test)".into(), person: String::new(), today: Some(|| "2026-12-26".into()) };
+    session.history.program = openecraft_core::history::Program { name: "AI assistant (test)".into(), person: String::new(), today: Some(|| "2026-12-26".into()), ..Default::default() };
     let before = project(&session);
     let accept = json!({ "fingerprint": "safety.3f9a1c:3f9a1c2b:7", "user": "Anna" });
     for (name, a) in [

@@ -415,3 +415,28 @@ fn an_agent_takes_over_no_branch_that_brings_a_sign_off() {
         assert_eq!(s.project().unwrap().inspection.header.signed_by, "Kim");
     });
 }
+
+/// The policy of the project counts, not that of the branch, which its own files give.
+#[test]
+fn a_branch_brings_no_check_change_the_project_forbids() {
+    use openecraft_core::engine::Origin;
+    use openecraft_core::model::checks::AgentPolicy;
+    let (mut s, _) = folder("branch-policy");
+    run(&mut s, "branch_create", json!({ "name": "b" })).unwrap();
+    run(&mut s, "branch_switch", json!({ "name": "b" })).unwrap();
+    s.origin = Origin::Mcp;
+    run(&mut s, "set_check", json!({ "name": "safety", "enabled": false })).unwrap();
+    run(&mut s, "branch_switch", json!({})).unwrap();
+    s.origin = Origin::Editor;
+    s.edit("", |p| p.check_settings.agents = AgentPolicy::SuggestSafety).unwrap();
+    s.origin = Origin::Mcp;
+    let e = run(&mut s, "branch_merge", json!({ "name": "b" })).unwrap_err();
+    assert!(e.contains("only suggest"), "{e}");
+    assert!(s.project().unwrap().checks().is_enabled("safety"));
+    s.origin = Origin::Editor;
+    s.edit("", |p| p.check_settings.agents = AgentPolicy::All).unwrap();
+    s.origin = Origin::Mcp;
+    run(&mut s, "branch_merge", json!({ "name": "b" })).unwrap();
+    let c = &s.project().unwrap().check_settings.agent_changes;
+    assert!(c.iter().any(|c| c.name.starts_with("safety") && c.after == "off"), "{c:?}");
+}

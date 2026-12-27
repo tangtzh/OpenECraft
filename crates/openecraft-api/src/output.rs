@@ -1000,7 +1000,7 @@ pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Proj
     if let Some(c) = charset.filter(|_| e.accepts.is_some()) {
         args.insert(interchange::CHARSET.into(), c);
     }
-    translation::with_language(prj, &lang, |prj| {
+    translation::with_language(prj, e.text_language(prj, &args, &lang), |prj| {
         let mut an = Analysis::build(prj);
         an.set_reports(plugins.reports_of(prj));
         (e.run)(prj, &an, &Args(&args))

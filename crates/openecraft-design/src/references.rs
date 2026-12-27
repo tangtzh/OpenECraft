@@ -1,7 +1,7 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
 use crate::index::{DeviceEntry, Index, Loc};
-use crate::model::{ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
+use crate::model::{CableDef, ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
 use openecraft_i18n::{tr, tr_fmt};
@@ -446,6 +446,23 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);
         refs.extend(placed.into_iter().map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
+    }
+    refs
+}
+
+/// The other definition lines of the cable of the line `def` on page `page_i`, on the other pages, in
+/// schematic order (roadmap F09.1); with [`crate::model::CrossRefs::first_only`] the first of them. Lines whose
+/// references read the same are named once.
+pub fn cable_lines(prj: &Project, idx: &Index, page_i: usize, def: &CableDef) -> Vec<Reference> {
+    let Some(lines) = idx.cable_lines.get(&def.cable).filter(|_| !def.cable.is_empty()) else { return Vec::new() };
+    let mut others = per_type(prj, lines.iter().filter(|l| l.page != page_i));
+    others.sort_by_cached_key(|l| l.order(prj));
+    let mut refs: Vec<Reference> = Vec::new();
+    for loc in others {
+        let text = loc.reference_from(prj, page_i);
+        if refs.iter().all(|r| r.text != text || r.page != Some(loc.page)) {
+            refs.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+        }
     }
     refs
 }

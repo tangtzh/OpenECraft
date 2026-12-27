@@ -1051,6 +1051,19 @@ pub struct ItemGroup {
     /// Macro it was inserted from.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub source: String,
+    /// The point it is moved by (`crate::panel::group_handle`): a handle of one of its items, with the item 0 one
+    /// of the box around it; none: the left top corner of that.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub handle: Option<ConstraintRef>,
+}
+
+impl ItemGroup {
+    /// Its handle in a copy, where `new` gives the ID of the copy of an item; none on an item not copied.
+    pub fn handle_among(&self, new: &dyn Fn(u64) -> Option<u64>) -> Option<ConstraintRef> {
+        let r = self.handle.as_ref()?;
+        let item = if r.item == 0 { 0 } else { new(r.item)? };
+        Some(ConstraintRef { item, point: r.point.clone() })
+    }
 }
 
 /// Place of a line-up in the room, floor plan in mm like the 3D view (x to the right,

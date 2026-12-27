@@ -139,7 +139,7 @@ macro_rules! project_fields {
                     return p.field.same(v);
                 }
                 if let FieldValue::pages(v) = self {
-                    return p.pages.len() == v.len() && p.pages.iter().zip(v).all(|(a, b)| std::ptr::eq(a, b) || crate::model::shared_list::same(a, b));
+                    return p.pages.len() == v.len() && p.pages.iter().zip(v).all(|(a, b)| std::ptr::eq(a, b) || shared_list::same(a, b));
                 }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
@@ -491,7 +491,7 @@ impl Project {
         back.iter().for_each(|o| _ = o.apply(self));
         let done = if failed.is_some() { &back[..] } else { ops };
         if let Some((working, pages)) = to.filter(|_| failed.is_none() && ops.iter().all(keeps_other_pages)) {
-            self.pages.adopt(&working.pages, pages);
+            self.pages.share(&working.pages, pages);
             if ops.iter().any(|op| matches!(op, Op::Typed(TypedOp::DeviceId { .. }))) {
                 self.bind_devices_beside_pages();
             }

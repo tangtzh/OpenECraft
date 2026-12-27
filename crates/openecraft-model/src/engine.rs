@@ -154,15 +154,15 @@ impl Engine {
         self.run(&txn)?;
         // The pages that are as in `working` now are shared with it: this comparison and those of later steps skip them.
         let named = pages.map(|pages| pages.iter().copied().collect::<std::collections::HashSet<u64>>());
-        let share = |prj: &mut Project| stats::read(prj.pages.share(&working.pages, |id| named.as_ref().is_none_or(|n| n.contains(&id))));
+        let share = |prj: &mut Project| stats::read(prj.pages.share_same(&working.pages, |id| named.as_ref().is_none_or(|n| n.contains(&id))));
         share(&mut self.prj);
         let beyond = match pages {
             Some(pages) => ctx::diff_pages_with(&self.prj, working, pages, tags),
             None => diff(&self.prj, working),
         };
         let beyond: Vec<Op> = beyond.into_iter().map(Op::Typed).collect();
-        // `diff` checked its ops against the engine's own project, so they fit; a value that is not equal to itself (a NaN)
-        // makes them stale: the step is refused and the ops that ran are taken back.
+        // `diff` checked its ops against the engine's own project, so they fit. Should they not, the step is refused and the
+        // ops that ran are taken back.
         let done = match held {
             Some(pages) => self.prj.apply_step_to(&beyond, working, pages),
             None => self.prj.apply_step(&beyond),

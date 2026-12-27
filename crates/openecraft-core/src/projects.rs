@@ -211,6 +211,28 @@ pub fn is_project_file(path: &str) -> bool {
     EXTENSIONS.iter().any(|ext| lower.ends_with(&format!(".{ext}"))) && !is_folder_backup(std::path::Path::new(path))
 }
 
+/// The file at `path` (resolved: no links, no `..`) is a project, or belongs to the own files of a project folder or split
+/// project, there already or not. Other files a user keeps in such a folder are none of them.
+pub fn holds_project(path: &std::path::Path) -> bool {
+    use std::path::Path;
+    let text = path.to_string_lossy();
+    let json = || path.extension().is_some_and(|e| e.eq_ignore_ascii_case("json")) && std::fs::read(path).is_ok_and(|bytes| is_project_json(&bytes));
+    if path.is_file() && (is_project_file(&text) || is_folder_backup(path) || json()) {
+        return true;
+    }
+    let is_entry = |p: &Path| p.extension().is_some_and(|e| e.eq_ignore_ascii_case(crate::store::layout::EXT) || e.eq_ignore_ascii_case(crate::storage::INDEX_EXT));
+    let entry = |dir: &Path| std::fs::read_dir(dir).is_ok_and(|list| list.flatten().any(|e| is_entry(&e.path()) && e.path().is_file()));
+    path.ancestors().skip(1).filter(|dir| !dir.as_os_str().is_empty()).any(|dir| {
+        let first = path.strip_prefix(dir).ok().and_then(|rel| rel.components().next()).map(|c| c.as_os_str().to_string_lossy().to_lowercase());
+        first.is_some_and(|f| crate::store::layout::OWN.contains(&f.as_str())) && entry(dir)
+    })
+}
+
+/// The keys every project file has at its top.
+fn is_project_json(bytes: &[u8]) -> bool {
+    serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(bytes).is_ok_and(|top| ["format", "info", "pages"].iter().all(|k| top.contains_key(*k)))
+}
+
 /// `backup.oecz` beside the manifest of a project folder (`store::integrity::BACKUP`).
 fn is_folder_backup(path: &std::path::Path) -> bool {
     path.file_name().is_some_and(|n| n == crate::store::integrity::BACKUP)
@@ -393,8 +415,8 @@ pub struct Batch {
     pub replace: Vec<(String, String, String)>,
     /// Property renames (old → new name).
     pub rename: Vec<(String, String)>,
-    /// Made by a program: it writes no revision index of a released project ([`crate::signoff`]).
-    pub by_program: bool,
+    /// The name of the program that makes the changes: what stays with a person is refused ([`crate::signoff`]). None: a person.
+    pub program: Option<String>,
 }
 
 /// A changed value.
@@ -412,12 +434,10 @@ impl Batch {
 
     /// Applies the changes to a project. Returns the changed values.
     pub fn apply(&self, prj: &mut Project) -> Result<Vec<Change>, String> {
-        let index = prj.info.revision.clone();
+        let Some(program) = &self.program else { return self.applied(prj) };
+        let before = prj.clone();
         let changes = self.applied(prj)?;
-        // The one guarded value a batch can write.
-        if self.by_program && index != prj.info.revision && crate::revision::last_released(prj).is_some() {
-            return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::Refused, crate::signoff::set_by_release().to_string()));
-        }
+        crate::signoff::settle_file(&before, prj, program, "")?;
         Ok(changes)
     }
 

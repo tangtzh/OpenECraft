@@ -1188,6 +1188,8 @@ fn an_agent_writes_no_plugin_and_no_answer_for_one_whatever_its_root_is() {
             assert!(r["content"][0]["text"].as_str().unwrap().contains("not open to AI agents"), "{path}: {r}");
         }
         for free in [dir.join("plan.oec"), data.join("trusted-plugins.json.oec"), dir.join("work").join("plan.oec")] {
+            // Of the round before: an agent writes over no other project.
+            let _ = std::fs::remove_file(&free);
             let r = call_tool(&mut s, "save_project", json!({ "path": free.display().to_string() }));
             assert_eq!(r["isError"], false, "{}: {r}", free.display());
         }
@@ -1346,6 +1348,30 @@ fn an_agent_completes_no_sign_off_and_its_check_changes_name_it() {
     let c = s.project().unwrap().check_settings.agent_changes.iter().find(|c| c.setting == "check").unwrap().clone();
     assert_eq!((c.by.as_str(), c.before.as_str(), c.after.as_str()), ("MCP (Testagent)", "on", "off"));
     assert!(!c.date.is_empty());
+}
+
+/// The tools a batch takes as steps are held to it too, given in the call or in a file.
+#[test]
+fn a_step_of_a_batch_sets_no_index_of_a_released_project() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.workflow = Default::default();
+    openecraft_core::revision::create(&mut prj, "A", "", "", "", true);
+    let dir = std::env::temp_dir().join(format!("openecraft-batch-index-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = |name: &str| dir.join(name).display().to_string();
+    std::fs::write(path("p.oec"), prj.checked_json().unwrap()).unwrap();
+    let steps = json!([{ "command": "add_page", "args": { "name": "99" } }, { "command": "set_project_info", "args": { "revision": "Z" } }]);
+    std::fs::write(path("steps.json"), steps.to_string()).unwrap();
+    let mut s = session();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    assert_eq!(call_tool(&mut s, "open_project", json!({ "path": path("p.oec") }))["isError"], json!(false));
+    let before = s.project().unwrap().clone();
+    for (name, a) in [("set_project_info", json!({ "revision": "Z" })), ("batch", json!({ "steps": steps })), ("batch", json!({ "script": path("steps.json") }))] {
+        let r = call_tool(&mut s, name, a.clone());
+        assert_eq!(r["structuredContent"]["code"], json!("refused"), "{name} {a}: {r}");
+        assert!(*s.project().unwrap() == before, "{name} {a}");
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
 }
 
 /// An agent undoes no release a person made in the same history, nor does it again.

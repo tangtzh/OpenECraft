@@ -573,3 +573,14 @@ fn the_continuation_of_a_report_goes_with_its_first_page() {
     let fixed = step(&p, &prj, "delete_page", json!({ "page": "R1" }), true, &[]);
     assert_eq!((names(&fixed), fixed.report_blocks.len()), (vec!["R1.1".to_string(), "R1.2".to_string()], 1));
 }
+
+#[test]
+fn list_cross_references_names_the_other_lines_of_a_cable() {
+    let (p, mut prj) = setup();
+    for (page, id) in [(0, 9001), (1, 9002)] {
+        prj.pages[page].cable_defs.push(openecraft_core::model::CableDef { id, a: openecraft_core::geom::p(60., 100.), b: openecraft_core::geom::p(100., 100.), cable: "-W77".into(), ..Default::default() });
+    }
+    let rows = p.run(p.command("list_cross_references").unwrap(), &mut prj, json!({ "id": 9001 }).as_object().unwrap()).unwrap();
+    assert_eq!(rows.as_array().unwrap().len(), 1);
+    assert_eq!((rows[0]["tag"].as_str(), rows[0]["references"][0]["id"].as_u64()), (Some("-W77"), Some(9002)));
+}

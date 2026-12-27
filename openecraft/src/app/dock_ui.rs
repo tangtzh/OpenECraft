@@ -469,6 +469,19 @@ impl App {
                     self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
                 }
             }
+            T::InterruptionPoints => {
+                let can_sort = self.plugins.command("sort_interruption_points").is_some();
+                let asked = self.interruptions.ui(&self.session, can_sort, ui);
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(label) = asked.place {
+                    self.editor.place_in_sequence(vec![crate::editor::PlacePayload { symbol: "intr", label, ..Default::default() }]);
+                }
+                if !asked.steps.is_empty() {
+                    self.drawing_steps(&ui.ctx().clone(), asked.steps);
+                }
+            }
             T::TerminalStrips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let sections = self.sections();
@@ -616,6 +629,7 @@ impl App {
             }
             T::Revisions => {
                 let user = self.user_name();
+                self.count_weak_checks(ui.ctx());
                 let out = super::revisions_ui::revisions_pane(&mut self.session, &mut self.revisions_ui, &user, &mut self.editor.show_revision_marks, ui);
                 let ctx = ui.ctx().clone();
                 match out.notice {

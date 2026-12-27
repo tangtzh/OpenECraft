@@ -215,7 +215,8 @@ pub struct Check {
     /// The findings may be kept in the project folder and taken at the next open of the same
     /// project (roadmap 2.11, `store::results`). Only for a check known to read nothing but the
     /// project, its analysis, the settings and the dictionary of this computer and the language:
-    /// a built-in one. Never that of an external plugin, whose code may change or read anything.
+    /// a built-in one. Never that of an external plugin, whose code may change or read anything; one of a
+    /// module in the sandbox is kept by [`Declared::content`] instead.
     pub stored: bool,
     /// For a stored check that reads something else too (the device models of the simulation): the number of
     /// what it reads now while that is the build's own, none while it is not. Findings are taken only while there is
@@ -323,7 +324,15 @@ pub struct Declared {
     /// the reader (`Reader::slice`, inside this crate only): finer than the areas.
     pub slice: Option<Arc<SliceFn>>,
     pub run: Arc<DeclaredFn>,
+    /// Names everything `run` makes its issues of, by content: equal names, equal issues, in every session with the
+    /// same language and settings. The findings are then kept in the project folder by that name (roadmap 2.13), so
+    /// that a check of the same content is not run again. None: not known now. Only for code that can read nothing
+    /// else: a module in the sandbox, named with its hash.
+    pub content: Option<Arc<ContentFn>>,
 }
+
+/// [`Declared::content`].
+pub type ContentFn = dyn Fn(&Reader) -> Option<String> + Send + Sync;
 
 /// The part of the project a declared check reads, compared by value.
 #[derive(Clone)]
@@ -369,7 +378,7 @@ impl Check {
             trade: String::new(),
             stored: false,
             stored_while: None,
-            reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
+            reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))), content: None }),
         }
     }
 
@@ -387,7 +396,7 @@ impl Check {
             trade: String::new(),
             stored: false,
             stored_while: None,
-            reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
+            reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run, content: None }),
         }
     }
 
@@ -491,7 +500,22 @@ pub struct Exporter {
     /// block names); `None` if it takes every name as it is. The export maps the rest
     /// and lists every name it changed ([`Exported::changed`]).
     pub accepts: Option<Charset>,
+    /// The export translates by itself when its argument [`LANGUAGES`] names languages: the host then
+    /// hands it the project as it is written ([`Exporter::text_language`]).
+    pub own_languages: bool,
     pub run: Arc<ExportFn>,
+}
+
+/// The argument of an exporter with [`Exporter::own_languages`]: the languages of its texts.
+pub const LANGUAGES: &str = "languages";
+
+impl Exporter {
+    /// The language the host translates the project into for a run with `args`: `lang`, or that of the project
+    /// itself when the export makes the languages its arguments name.
+    pub fn text_language<'a>(&self, prj: &'a Project, args: &serde_json::Map<String, serde_json::Value>, lang: &'a str) -> &'a str {
+        let named = args.get(LANGUAGES).and_then(|v| v.as_str()).is_some_and(|l| !l.trim().is_empty());
+        if self.own_languages && named { &prj.languages.source } else { lang }
+    }
 }
 
 /// Reads the project file of another program as a new project (editor: File › Open,
@@ -928,7 +952,16 @@ impl Registry {
     /// this a check added with [`Registry::check`] reads everything. (The reports have [`Registry::reads`].)
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
-            c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+            c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads), content: None });
+        }
+        self
+    }
+
+    /// Lets the findings of the check added last, which declares its reads ([`Registry::check_reads`]), be kept in the
+    /// project folder by what `content` names ([`Declared::content`]).
+    pub fn check_content(&mut self, content: impl Fn(&Reader) -> Option<String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(Check { reads: Reads::Declared(d), .. }) = self.checks.last_mut() {
+            d.content = Some(Arc::new(content));
         }
         self
     }
@@ -1036,7 +1069,7 @@ impl Registry {
         run: impl Fn(&Project, &Analysis, &Args) -> Result<R, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let run = move |prj: &Project, an: &Analysis, args: &Args| run(prj, an, args).map(Into::into);
-        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, run: Arc::new(run) });
+        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, own_languages: false, run: Arc::new(run) });
         self
     }
 
@@ -1044,6 +1077,14 @@ impl Registry {
     pub fn accepts(&mut self, charset: Charset) -> &mut Self {
         if let Some(e) = self.exporters.last_mut() {
             e.accepts = Some(charset);
+        }
+        self
+    }
+
+    /// The exporter added last translates by itself into the languages of its parameter [`LANGUAGES`].
+    pub fn own_languages(&mut self) -> &mut Self {
+        if let Some(e) = self.exporters.last_mut() {
+            e.own_languages = true;
         }
         self
     }
@@ -1245,7 +1286,7 @@ impl Registry {
 
 pub mod cancel;
 mod queries;
-pub use queries::CheckQueries;
+pub use queries::{CheckQueries, Findings};
 
 #[cfg(test)]
 mod tests;

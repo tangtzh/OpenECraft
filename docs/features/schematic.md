@@ -223,6 +223,14 @@ marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numb
 then have one full name, the change is refused and names them, ten at most. Command:
 `set_structure_aspects --describing`.
 
+**Which aspects name a device.** *Device tags* in the structure management says for general devices, terminal strips,
+cables and device boxes what each aspect does: *Identifying* aspects are part of the tag, a *Describing* one is not
+and is that of the place of the device, one that is *Not available* the devices do not have. With the location
+describing the terminal strips, `=F1+MC-X1` becomes `=F1-X1` and new strips are named like that; its property
+Location still says `MC`. The devices are renamed in one step. While two of them would then have one tag, or a
+released page would change, it is refused. The check *Aspects of device tags* finds tags that came in another way.
+Command: `set_device_scheme`.
+
 **Several identifiers at once.** *Edit several identifiers* in the structure management replaces a text in the
 identifiers and their descriptions, turns identifiers into upper case or defines the rows copied from a
 spreadsheet (identifier, description). It shows what changes before; a character that is not allowed is
@@ -327,6 +335,10 @@ click and moves them up and down: the order decides the pairs, the source of the
 order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
 ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
 `list_interruption_points`, `sort_interruption_points`.
+
+The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
+a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
+click on the page.
 
 *Source of the star* in the same place (property `function.interruption_star`, command `set_properties`) makes one name a
 star in every mode: its source refers to all other points of the name and they refer to it, and the other names go on as

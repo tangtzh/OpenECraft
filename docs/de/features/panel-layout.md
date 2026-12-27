@@ -79,6 +79,15 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   ausgewählte Element auf seiner Fläche gezogen wird und ein zu platzierendes Betriebsmittel
   auf die angeklickte Fläche kommt. Die Eigenschaften zeigen und ändern *Anfasspunkt* und
   *Montagepunkt*; die Wahl eines Punktes verschiebt das Element dorthin.
+- **Anfasspunkt einer Baugruppe.** Elemente, die mit *Als Baugruppe gruppieren* verbunden sind,
+  bewegen sich an einem Punkt, der rot markiert ist, wenn die ganze Baugruppe gewählt ist: die
+  linke obere Ecke des Rahmens um sie oder der unter *Anfasspunkt* in den Eigenschaften gewählte
+  Punkt, ein anderer des Rahmens oder einer ihrer Elemente. In die Nähe eines Montagepunkts
+  gezogen, geht die Baugruppe in beiden Ansichten auf diesen; Elemente, die mit ihrer Mitte auf
+  einem anderen Element liegen, werden darauf montiert. *X* und *Y* neben dem Anfasspunkt bewegen
+  die Baugruppe mit Zahlen. Der Anfasspunkt bleibt, wenn Elemente hinzukommen oder gehen, und
+  Kopien haben ihn auch; geht das Element des Anfasspunkts, tritt die Ecke des Rahmens an seine
+  Stelle. Befehle: `set_group_handle`, `move_panel_group`.
 - **Bedingungen.** *Zeichnen › Bedingung* legt fest, wie zwei Elemente eines Schranks zueinander
   liegen: einen Punkt des ersten und einen des zweiten anklicken, in der Vorderansicht oder der
   3D-Ansicht; die Punkte neben dem Mauszeiger sind markiert. Die Art wird unter *Bedingungen* in
@@ -1612,8 +1621,15 @@ seiner Schlaufe, wofür er ist (Drähte, Kabel, Schläuche oder alles) und die K
 zulässt. Die Befehle `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` und
 `list_door_crossings` schreiben und listen sie, und die Prüfung *Türübergänge* meldet einen,
 der über seinen Flügel hinausreicht, einen anderen überlappt oder dessen Flügel es nicht mehr
-gibt. Ändern sich die Flügel der Tür, behält ein Übergang sein Scharnier. Bisher werden sie nur gespeichert und geprüft: Drähte, Kabel und Schläuche überqueren
-das Scharnier weiter wie ohne sie (Roadmap 2.27).
+gibt. Ändern sich die Flügel der Tür, behält ein Übergang sein Scharnier. Was zu einem Gerät auf der
+Tür führt, läuft auf der Tür zu dem Übergang ihres Flügels, der für seine Art oder Klasse
+gedacht ist, sonst zu einem, der für alles offen ist; von mehreren zum nächsten. Dort
+überquert es das Scharnier so nah an seinem Gerät, wie die Breite es zulässt, und die
+eingestellte Länge der Schlaufe zählt zur Länge des Drahts (0: wie ohne Übergang). Lässt kein
+Übergang es zu, überquert es das Scharnier wie an einer Tür ohne Übergänge. Ein auf der Tür
+von Hand geführter Weg überquert es auf der Höhe seines letzten Punkts dort. Die Übergänge der
+Schläuche zählen zu ihrer berechneten Länge; der Weg eines Schlauchs in 3D folgt ihnen noch
+nicht (Roadmap 2.27).
 
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie

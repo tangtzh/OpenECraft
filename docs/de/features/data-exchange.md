@@ -12,7 +12,8 @@ Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift 
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
 `margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), mit Links, die mit
 einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezeichen nach dem Seitenbaum oder je Seitentyp
-(`bookmarks`), **DXF** und **DWG**
+(`bookmarks`), in mehreren Sprachen des Projekts in einer Datei (`languages`, z. B. `de, en`: alle Seiten einmal je
+Sprache, jede Sprache mit eigenen Lesezeichen), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der

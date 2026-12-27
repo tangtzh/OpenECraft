@@ -31,6 +31,7 @@ pub use page_name::PageNameError;
 
 pub mod notation;
 pub mod page_name;
+pub mod schemes;
 pub mod segments;
 pub mod tag_fields;
 

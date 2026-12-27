@@ -1103,6 +1103,7 @@ yes	да
 {} has nothing to manufacture	{}: нечего изготавливать
 {} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
+{} is not a language of the project	{} не является языком проекта
 {} is not a number	{} не является числом
 {} is not defined	{} не определён
 {} is used by: {}	{} используется: {}

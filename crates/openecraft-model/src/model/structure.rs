@@ -1,7 +1,8 @@
 //! Data of `crate::structure` that the project file holds (see `docs/architecture.md`).
 
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
+use crate::structure::schemes::{DeviceKind, DeviceScheme};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Structure management of the project. In memory `segments` holds every identifier
 /// with its full text; the file holds one row per level with a permanent hidden id
@@ -16,6 +17,10 @@ pub struct Structures {
     /// stay on it and its devices inherit them, but its full name leaves them out (roadmap F03.1).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub describing: Vec<String>,
+    /// The aspects that do not name the devices of a kind; none: all name them
+    /// ([`crate::structure::schemes`]).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub device_schemes: BTreeMap<DeviceKind, DeviceScheme>,
     /// The identifiers of the project, defined (with a description) or only in use or
     /// above one in use, each with its hidden id. [`crate::structure`] keeps them in
     /// step with the pages and devices (`Project::sync_structure_ids`).
@@ -86,6 +91,8 @@ pub struct Stored {
     more_aspects: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     describing: Vec<String>,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    device_schemes: BTreeMap<DeviceKind, DeviceScheme>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     segments: Vec<Row>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -425,7 +432,7 @@ impl From<Stored> for Structures {
             // Back in the order of the aspects, as the structure management keeps them.
             segments.sort_by_key(|e| e.aspect);
         }
-        let mut read = Structures { aspects, describing: s.describing, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, subpages: s.subpages, page_name_length: s.page_name_length, notation: Default::default() };
+        let mut read = Structures { aspects, describing: s.describing, device_schemes: s.device_schemes, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, subpages: s.subpages, page_name_length: s.page_name_length, notation: Default::default() };
         for r in s.notation {
             if let Some(a) = r.aspect.aspect() {
                 read.notation.set(a, Some(&r.prefix), Some(&r.separator));
@@ -453,6 +460,7 @@ impl From<Structures> for Stored {
         Stored {
             aspects: s.aspects,
             describing: s.describing,
+            device_schemes: s.device_schemes,
             segments: write_rows(s.segments),
             work_areas: s.work_areas,
             letters: s.letters,
@@ -495,6 +503,8 @@ impl Structures {
             // template sets them.
             page_separator: None,
             subpages: None,
+            // It renames devices (`openecraft_design::device_schemes`).
+            device_schemes: BTreeMap::new(),
             page_name_length: self.page_name_length,
             notation: notation_rows(&self.notation),
             segments: Vec::new(),

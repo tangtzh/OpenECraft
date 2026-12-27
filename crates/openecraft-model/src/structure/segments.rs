@@ -210,6 +210,7 @@ impl Structures {
         }
         self.aspects == other.aspects
             && self.describing == other.describing
+            && self.device_schemes == other.device_schemes
             && self.work_areas == other.work_areas
             && self.letters == other.letters
             && self.page_aspects == other.page_aspects

@@ -1046,6 +1046,41 @@ fn a_command_whose_ops_do_not_fit_the_committed_project_is_taken_back() {
     assert!(prj == pending && h.undo_steps() == 0, "the command is taken back, no step");
 }
 
+/// A value that is not a number on a page stands in the way of no command, neither one that gives devices of that page
+/// another tag and id nor one that places a symbol, and undo gives back what was there.
+#[test]
+fn commands_work_in_a_project_with_a_value_that_is_not_a_number() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    prj.sync_device_ids();
+    let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-Q1")).unwrap();
+    prj.pages[page].symbols.iter_mut().find(|s| s.tag == "-Q1").unwrap().pos.x = f32::NAN;
+    let name = openecraft_core::structure::page_full_name(&prj.pages[page]);
+    let of = |tag: &str| prj.pages[page].symbols.iter().find(|s| s.tag == tag).map(|s| s.id).unwrap();
+    let (odd, other) = (of("-Q1"), prj.pages[page].symbols.iter().find(|s| !s.tag.is_empty() && s.tag != "-Q1").unwrap().id);
+    let text = |prj: &Project| (prj.to_json(), prj.pages[page].symbols.iter().filter(|s| s.pos.x.is_nan()).count());
+    for (command, args) in [
+        ("rename_device", json!({ "tag": "-K1", "new_tag": "-K77" })),
+        ("rename_device", json!({ "tag": "-Q1", "new_tag": "-K79" })),
+        ("rename_symbol_device", json!({ "id": odd, "new_tag": "-K80" })),
+        ("rename_symbol_device", json!({ "id": other, "new_tag": "-K81" })),
+        ("renumber_devices", json!({ "start": 50 })),
+        ("place_symbol", json!({ "page": name, "symbol": "coil", "x": 40, "y": 40, "tag": "-K82" })),
+    ] {
+        let mut prj = prj.clone();
+        let mut h = History::new(&prj);
+        let before = text(&prj);
+        p.run_txn(p.command(command).unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{command} {args}: {e}"));
+        assert_eq!(h.undo_steps(), 1, "{command} {args}");
+        let after = text(&prj);
+        assert_eq!(h.undo(&mut prj), None);
+        assert!(text(&prj) == before, "{command} {args}: undo");
+        assert_eq!(h.redo(&mut prj), None);
+        assert!(text(&prj) == after, "{command} {args}: redo");
+    }
+}
+
 /// A plugin with a ribbon button for its command, or for `command` when it has none of that name.
 struct Buttons(&'static str);
 
@@ -2299,6 +2334,7 @@ mod sign_offs {
             ("inspection_report", json!({ "header": { "signed_by": "Anna", "signed_on": "2026-12-26" } })),
             ("inspection_report", json!({ "header": { "inspector": "Anna" } })),
             ("inspection_report", json!({ "header": { "check.fire": "ok" } })),
+            ("set_properties", json!({ "object": "project", "values": { "project.approved_by": "Anna" } })),
             ("edit_revision", json!({ "revision": "A", "author": "Bob" })),
             ("delete_revision", json!({ "revision": "A" })),
             ("set_agent_check_policy", json!({ "policy": "none" })),
@@ -2335,6 +2371,39 @@ mod sign_offs {
         }
     }
 
+    /// Completing pages, the watermark of the others, the reason for a deleted page and the merge of revisions
+    /// (roadmap F19.3) go through the same gate.
+    #[test]
+    fn a_program_completes_no_page_and_merges_no_revisions() {
+        let (p, mut prj, _) = setup();
+        revision::create(&mut prj, "B", "2026-11-01", "Anna", "Second release", true);
+        prj.revision_marking.drafts = true;
+        prj.pages.iter_mut().for_each(|page| page.locked = false);
+        prj.pages[0].description.push('!');
+        let gone = prj.page_full_name(prj.pages.last().unwrap());
+        prj.pages.pop();
+        let page = prj.page_full_name(&prj.pages[0]);
+        let before = prj.clone();
+        let calls = [
+            ("complete_pages", json!({ "pages": [page], "reason": "Request 7" })),
+            ("complete_pages", json!({ "reason": "Request 7" })),
+            ("set_revision_marking", json!({ "drafts": false })),
+            ("explain_deleted_pages", json!({ "pages": [gone], "reason": "Not needed" })),
+            ("merge_revisions", json!({ "from": "A", "to": "B" })),
+        ];
+        for (name, a) in calls {
+            for origin in [EngineOrigin::Mcp, EngineOrigin::Plugin, EngineOrigin::Cli] {
+                let mut h = History::new(&prj);
+                let e = run(&p, &mut h, &mut prj, origin, name, a.clone()).expect_err(name);
+                assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{name} {a}: {e}");
+                assert!(prj == before && h.undo_steps() == 0, "{name} {a} left something");
+            }
+            let (mut mine, mut h) = (prj.clone(), History::new(&prj));
+            run(&p, &mut h, &mut mine, EngineOrigin::Editor, name, a.clone()).unwrap_or_else(|e| panic!("{name} {a}: {e}"));
+            assert!(mine != before, "{name}: a person");
+        }
+    }
+
     #[test]
     fn a_person_at_the_terminal_is_asked_and_an_agent_never() {
         let (mut p, mut prj, mut h) = setup();
@@ -2346,7 +2415,8 @@ mod sign_offs {
         p.ask_sign_off = Some(|q| q.contains("Safety function Stop has no subsystems") && !q.contains("typo"));
         assert!(run(&p, &mut h, &mut prj, EngineOrigin::Mcp, "accept_message", accept.clone()).is_err());
         assert!(run(&p, &mut h, &mut prj, EngineOrigin::Plugin, "accept_message", accept.clone()).is_err());
-        run(&p, &mut h, &mut prj, EngineOrigin::Cli, "accept_message", accept.clone()).unwrap();
+        let told = run(&p, &mut h, &mut prj, EngineOrigin::Cli, "accept_message", accept.clone()).unwrap();
+        assert!(told["accepted"].as_array().unwrap().iter().any(|a| a["user"] == "Kim") && !told.to_string().contains("typo"), "the answer tells what was signed: {told}");
         assert_eq!(prj.check_settings.accepted.last().unwrap().user, "Kim", "the name of the settings, not of the parameter");
         assert_eq!(prj.check_settings.accepted.last().unwrap().message, "Safety function Stop has no subsystems");
         // A finding the project does not have is not signed.
@@ -2540,7 +2610,7 @@ fn the_gate_costs_the_same_on_every_project() {
         let mut ops = h.log().entries().last().unwrap().txn.ops.clone();
         let start = std::time::Instant::now();
         for _ in 0..1000 {
-            signoff::settle_step(&h, &mut prj, &mut ops, EngineOrigin::Mcp, None, None).unwrap();
+            signoff::settle_step(&h, &mut prj, &mut ops, EngineOrigin::Mcp, None, None, signoff::Way::Step).unwrap();
         }
         let gate = start.elapsed() / 1000;
         let start = std::time::Instant::now();
@@ -2549,10 +2619,13 @@ fn the_gate_costs_the_same_on_every_project() {
         let start = std::time::Instant::now();
         assert!(p.finding(&prj, "short_circuit.1:2:3").is_none());
         println!("{pages} pages: looking a finding up for the question: safety {safety:?}, short circuit {:?}", start.elapsed());
-        let an = Analysis::build(&prj);
         openecraft_core::signoff::SAFETY_CHECKS.iter().for_each(|c| prj.check_settings.set_enabled(c, false));
         let start = std::time::Instant::now();
-        let hidden = openecraft_core::signoff::hidden(&prj, &an);
+        let (at_once, copy) = (openecraft_core::signoff::weakened_checks(&prj).len(), prj.clone());
+        println!("{pages} pages: the {at_once} checks that are off and a copy of the project for the count: {:?}", start.elapsed());
+        drop(copy);
+        let start = std::time::Instant::now();
+        let hidden = openecraft_core::signoff::weak_checks(&prj);
         println!("{pages} pages: counting what all four hide: {:?} {hidden:?}", start.elapsed());
         println!("{pages} pages: edit {without:?} without, {with:?} with the gate; the gate alone {:?}", gate);
     }

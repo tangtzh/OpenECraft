@@ -8,6 +8,7 @@ pub mod block_format;
 pub mod changes;
 pub mod checks;
 pub mod devdesc;
+pub mod device_kinds;
 pub mod document;
 pub mod draw;
 pub mod engine;

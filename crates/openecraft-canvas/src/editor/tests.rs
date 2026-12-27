@@ -4742,6 +4742,24 @@ fn spikes_on_an_outline_do_not_fill_its_notch() {
 }
 
 #[test]
+fn a_cross_reference_of_a_cable_line_leads_to_the_line_on_the_other_page() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    prj.cables.push(openecraft_core::model::Cable { id: 90, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() });
+    for (page, id) in [(0, 7), (1, 8)] {
+        prj.pages[page].cable_defs.push(openecraft_core::model::CableDef { id, a: p(60., 100.), b: p(100., 100.), cable: "-W1".into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let area = render::cable_reference_targets(&prj, &idx, 0, &prj.pages[0].cable_defs[0])[0].0;
+    assert_eq!(ed.link_at(&prj, &idx, 0, area.center()), Some((1, 8)));
+}
+
+#[test]
 fn the_key_of_the_next_routing_places_the_next_variant_of_a_symbol() {
     let mut prj = Project::new_default();
     let line = openecraft_core::symbols::Prim::Line { a: p(0.0, -8.0), b: p(0.0, 8.0), dashed: false.into(), color: None, width: 0.0 };

@@ -25,6 +25,7 @@ The panel layout already holds most of these tables. Item 2.26 extends its recor
 | Rail handle | `PanelItem::rail_mount`, from `MountingData::rail` of the part | |
 | `plane` features | `Face`, and `MountingPlane` with its two sides; the fronts of items are computed (`panel::types::auto_planes`) | |
 | Locked areas | `MountingData::restricted` of the enclosure's part | On parts only, not drawn by the user |
+| Group with a handle | `ItemGroup` with `handle`, its members by `PanelItem::group` | A list beside the hierarchy, not a placement of its own: members keep their supports. The handle is a point of the box around the group or of a member (`panel::group_handle`) |
 | `constraints` | `Enclosure::constraints` | The space is the record's place, so there is no `layout_space_id`; a reference is an item ID and the key of a point |
 | A surface referred to | `SurfaceRef`: the ID of its owner (enclosure, plane, inner wall, item) and its name there | Resolved by `panel::surfaces::find`; nothing stores one yet |
 | Patterns | `MountingData::holes`, `cutouts`, `patterns` | |

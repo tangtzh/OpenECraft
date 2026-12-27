@@ -77,6 +77,14 @@ los muestran.
   la vista frontal y en la vista 3D, donde el elemento seleccionado se arrastra en su cara y
   un dispositivo por colocar va a la cara en la que se hace clic. Las propiedades muestran y
   cambian *Punto de agarre* y *Punto de montaje*; elegir un punto mueve el elemento allí.
+- **Punto de agarre de un conjunto.** Los elementos unidos con *Agrupar como conjunto* se mueven por
+  un punto, marcado en rojo cuando está seleccionado el conjunto entero: la esquina superior
+  izquierda del marco que lo rodea, o el punto elegido en *Punto de agarre* en las propiedades, otro
+  del marco o de uno de sus elementos. Arrastrado cerca de un punto de montaje, el conjunto se coloca
+  sobre él en ambas vistas; los elementos cuyo centro queda sobre otro elemento se montan en él. *X* e
+  *Y* junto al punto de agarre mueven el conjunto con números. El punto se mantiene cuando entran o
+  salen elementos, y las copias también lo tienen; cuando sale el elemento del punto, la esquina del
+  marco ocupa su lugar. Comandos: `set_group_handle`, `move_panel_group`.
 - **Restricciones.** *Dibujar › Restricción* establece cómo quedan dos elementos de un armario
   entre sí: haga clic en un punto del primero y en uno del segundo, en la vista frontal o en la
   vista 3D; los puntos cercanos al puntero se marcan. El tipo se elige en *Restricciones*, en las
@@ -1615,8 +1623,14 @@ sirve (hilos, cables, tubos o todos) y las clases que admite. Los comandos
 `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` y `list_door_crossings` los
 escriben y listan, y la comprobación *Pasos de puerta* notifica el que sobresale de su hoja,
 se solapa con otro o cuya hoja ya no existe. Cuando cambian las hojas de la
-puerta, un paso conserva su bisagra. Por ahora solo se guardan y se comprueban: los
-hilos, cables y tubos siguen cruzando la bisagra como sin ellos (hoja de ruta 2.27).
+puerta, un paso conserva su bisagra. Lo que va a un aparato de la puerta
+recorre la puerta hasta el paso de su hoja previsto para su tipo o clase, y si no hay ninguno,
+hasta uno abierto a todos; de varios, hasta el más cercano. Allí cruza tan cerca de su aparato
+como lo permite el ancho, y la longitud fijada para el bucle cuenta en la longitud del hilo
+(0: como sin paso). Si ningún paso lo admite, cruza como en una puerta sin pasos. Un camino
+llevado a mano por la puerta cruza a la altura de su último punto en ella. Los pasos de los
+tubos cuentan en su longitud calculada; el camino de un tubo en 3D todavía no los sigue (hoja
+de ruta 2.27).
 
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un

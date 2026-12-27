@@ -27,6 +27,8 @@ pub struct Program {
     /// The person of this computer by its settings, who signs what they confirm at the terminal.
     pub person: String,
     pub today: Option<fn() -> String>,
+    /// Check schemes changed outside the program, which who releases at the terminal is told.
+    pub outside: Vec<String>,
 }
 
 pub struct History {

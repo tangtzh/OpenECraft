@@ -217,6 +217,7 @@ impl Plan {
     pub(super) fn apply(&self, from: &Project, stage: &mut Project, to: &mut Project, copied: &mut Copied) -> Result<(), String> {
         let tags = tags_of(&stage.pages);
         let mut wanted: BTreeMap<String, String> = BTreeMap::new();
+        let kinds = if to.structures.device_schemes.is_empty() { Default::default() } else { stage.all_device_kinds() };
         for n in 0..stage.pages.len() {
             let old = Dt::of_page(&stage.pages[n]);
             self.change(n, &mut stage.pages[n]);
@@ -224,9 +225,16 @@ impl Plan {
             if old != new {
                 // A device drawn on several pages follows the first of them.
                 for tag in tags_of([&stage.pages[n]]) {
-                    let moved = new.complete(&old.relative(&tag));
+                    let moved = to.structures.identity(kinds.get(&tag), &new.complete(&old.relative(&tag)));
                     wanted.entry(tag).or_insert(moved);
                 }
+            }
+        }
+        // The target names devices by its own schemes, on pages that keep their structure too.
+        for tag in &tags {
+            let named = to.structures.identity(kinds.get(tag), tag);
+            if named != *tag {
+                wanted.entry(tag.clone()).or_insert(named);
             }
         }
         for (tag, new) in &self.adapt.tags {

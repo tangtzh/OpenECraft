@@ -140,7 +140,7 @@ impl<'a> Ctx<'a> {
         let mut after = self.prj.clone();
         let result = f(&mut after)?;
         // A walk of `f` may have copied pages it left as they were: they are the shared ones again.
-        stats::read(after.pages.share(&self.prj.pages, |_| true));
+        stats::read(after.pages.share_same(&self.prj.pages, |_| true));
         let typed = diff(self.prj, &after);
         if typed.iter().any(TypedOp::is_whole_objects) {
             return Err(refusal(&self.prj.pages, &after.pages));
@@ -182,7 +182,7 @@ impl<'a> Ctx<'a> {
                     }
                 };
                 #[cfg(debug_assertions)]
-                debug_assert!(self.prj.pages == rest.pages, "a step beside the pages changed pages");
+                debug_assert!(same_pages(&self.prj.pages, &rest.pages), "a step beside the pages changed pages");
                 let typed = super::tables::table_ops(&rest, self.prj).into_iter().chain(beside_ops(changed_beside_objects(&rest, self.prj)));
                 self.ops.extend(typed.map(Op::Typed));
                 Ok(result)
@@ -375,7 +375,7 @@ pub(super) fn diff_pages_with(before: &Project, after: &Project, pages: &[u64], 
     debug_assert!(
         {
             let mut check = Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() };
-            // Ops that do not apply (a NaN is not equal to itself) are refused by the caller ([`super::Engine::apply_over_in`]).
+            // Ops that do not apply are refused by the caller ([`super::Engine::apply_over_in`]).
             !ops.iter().all(|o| o.apply(&mut check).is_ok()) || FieldValue::pages(check.pages.clone()).is_in(after) && check.devices == after.devices && check.names == after.names && check.parts == after.parts
         },
         "a step changed pages or devices it did not name: {pages:?}"

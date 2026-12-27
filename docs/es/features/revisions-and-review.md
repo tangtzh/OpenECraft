@@ -85,6 +85,7 @@ se rechaza cuando un paso completaría una, sea cual sea el comando:
 - el inspector, quien ensaya, las respuestas OK y No conforme, los límites y la firma del informe de inspección, y
   cualquier cambio de un informe firmado;
 - quitar una protección, y desbloquear páginas liberadas sin iniciar la revisión siguiente;
+- los valores medidos de los que responde un inspector o quien ensaya, y quién aprobó una página o el proyecto en el cajetín;
 - incorporar una rama que traiga algo de esto.
 
 Un programa puede iniciar la revisión siguiente como borrador cuando hay una liberada, rellenar los valores medidos y proponer un
@@ -99,6 +100,21 @@ puede cambiar este ajuste. Cada cambio de un programa queda registrado con la fe
 proyecto; una versión anterior de OpenECraft que guarda el proyecto lo restablece al valor predeterminado. Al lado está si pueden
 decir que un hilo cableado es correcto ([revisión del cableado](workshop.md#asistente-de-cableado)); por defecto pueden, siempre
 con su propio nombre (`set_wiring_check_policy`).
+
+Antes de una liberación, una persona ve qué comprobaciones de seguridad están desactivadas o rebajadas en ese momento, con el número
+de sus mensajes, sea quien sea quien las cambió y cuando: en el panel *Revisiones*, en la pregunta que inicia la revisión siguiente
+y en la pregunta en un terminal. Una comprobación desactivada sigue así después de la liberación y se nombra de nuevo antes de la
+siguiente.
+
+El ajuste no abarca los datos con los que trabajan las comprobaciones de seguridad: la alimentación, los canales de una función de
+seguridad, los valores asignados declarados de un armario. Un programa siempre puede introducirlos; cada cambio queda registrado y
+se enumera con los demás. Los cambios de los datos de artículo (el poder de corte, por ejemplo) no se registran. Cuando el proyecto da más tarde otros veredictos o límites que al firmar un informe de inspección, el
+informe muestra la firma como *Desactualizado*.
+
+Antes de fusionar una rama, el panel *Ramas del proyecto* enumera las liberaciones y aprobaciones que trae, con sus nombres y fechas. No puede
+saber qué programa las escribió. Por MCP un agente tampoco sobrescribe otro proyecto existente, y repara una carpeta de proyecto solo con archivos tal como se guardaron por última vez: una copia anterior traería de vuelta lo que una persona cambió desde entonces. Un agente de IA con un shell puede ejecutar git o `merge_project_file` por sí mismo; el rechazo solo vale para MCP. Un esquema de comprobación cuyo archivo cambia otro programa se incorpora y queda registrado mientras
+el proyecto está abierto; uno cambiado mientras estaba cerrado se nombra en el panel *Revisiones*. Una biblioteca maestra que
+el proyecto sigue queda registrada del mismo modo.
 
 Una edición en el editor cuenta como de una persona, salvo que la haga un plugin o un script guardado. La pregunta en
 un terminal protege de descuidos y de agentes corrientes, no de alguien con un terminal propio. El programa tampoco puede saber

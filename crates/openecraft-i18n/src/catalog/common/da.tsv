@@ -1102,6 +1102,7 @@ yes	ja
 {} has nothing to manufacture	{} har intet at producere
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not a language of the project	{} er ikke et sprog i projektet
 {} is not a number	{} er ikke et tal
 {} is not defined	{} er ikke defineret
 {} is used by: {}	{} bruges af: {}

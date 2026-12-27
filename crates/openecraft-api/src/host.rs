@@ -249,7 +249,7 @@ impl<'a> DynamicBatch<'a> {
             .into_iter()
             .map(openecraft_core::engine::Op::Typed)
             .collect();
-        if let Err(reason) = signoff::settle_step(self.history, self.prj, &mut ops, self.origin, None, plugins.ask(&|p, key| plugins.finding(p, key))) {
+        if let Err(reason) = signoff::settle_step(self.history, self.prj, &mut ops, self.origin, None, plugins.ask(&|p, key| plugins.finding(p, key)), signoff::Way::Step) {
             *self.prj = before;
             return Err(reason);
         }
@@ -1047,7 +1047,7 @@ impl Plugins {
                 let date = self.today.map(|today| today()).unwrap_or_default();
                 // Without a history there are no ops yet: those of what it did.
                 let mut ops = openecraft_core::engine::diff(&before, prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
-                signoff::settle(&before, prj, &mut ops, &signoff::Maker { origin: EngineOrigin::Cli, code: self.external_of(command), name: "program", date: &date, person: "terminal", ask: self.ask(&|p, key| self.finding(p, key)) }).map(|()| v)
+                signoff::settle(&before, prj, &mut ops, &signoff::Maker { origin: EngineOrigin::Cli, code: self.external_of(command), name: "program", date: &date, person: "terminal", ask: self.ask(&|p, key| self.finding(p, key)), outside: &[] }, signoff::Way::Step).map(|()| v)
             }
         });
         if result.is_err() {
@@ -1156,14 +1156,14 @@ impl Plugins {
         // settings is recorded in its step. A plain command has its ops at the end.
         let result = result.and_then(|v| {
             let Some(made) = &mut ops else { return Ok(v) };
-            if let Err(reason) = signoff::settle_step(history, prj, made, origin, self.external_of(command), self.ask(&|p, key| self.finding(p, key))) {
+            if let Err(reason) = signoff::settle_step(history, prj, made, origin, self.external_of(command), self.ask(&|p, key| self.finding(p, key)), signoff::Way::Step) {
                 if before.is_none() {
                     let undo: Vec<_> = made.iter().rev().map(openecraft_core::engine::Op::inverse).collect();
                     prj.apply_step(&undo).map_err(|e| e.to_string())?;
                 }
                 return Err(reason);
             }
-            Ok(v)
+            Ok(crate::builtin::check_settings::settled(prj, v))
         });
         let mut value = match result {
             Ok(v) => v,
@@ -1222,7 +1222,7 @@ impl Plugins {
             Some(ops) => ops,
             None => {
                 let mut ops = openecraft_core::engine::diff(history.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
-                if let Err(reason) = signoff::settle_step(history, prj, &mut ops, origin, self.external_of(command), self.ask(&|p, key| self.finding(p, key))) {
+                if let Err(reason) = signoff::settle_step(history, prj, &mut ops, origin, self.external_of(command), self.ask(&|p, key| self.finding(p, key)), signoff::Way::Step) {
                     if let Some(before) = before {
                         *prj = before;
                     }

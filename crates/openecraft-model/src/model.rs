@@ -51,6 +51,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod strip_accessories;
 pub mod part_refs;
 pub mod harness;
 pub mod config;
@@ -118,6 +119,7 @@ pub mod page_graphics;
 pub mod file_format;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
+pub use strip_accessories::StripAccessory;
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 pub use shared_list::{EnclosureList, PageList, SharedList};
 /// The file format this version writes and the newest it reads: 3 has the hidden
@@ -196,6 +198,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// builds before would drop on a save.
 /// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), which the builds before would drop on
 /// a save.
+/// A terminal strip can have entered accessories ([`StripData::accessories`], roadmap F08.4), which the builds before
+/// would drop on a save.
 /// A definition point can set the wire type, the part and the length of its connection ([`ConnDef`], roadmap F06.6),
 /// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
 /// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
@@ -2819,6 +2823,9 @@ pub struct StripData {
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
+    /// Accessories entered at their place on the rail, those beside one terminal in this order.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub accessories: Vec<StripAccessory>,
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_accessories: bool,

@@ -813,7 +813,7 @@ runs only that part (a few minutes at all three sizes), `forms` only the forms.
   declared check or report gets (`Reader::view`) hold the same rows. A walk with `iter_mut` copies every
   shared row it is handed: pick the rows first (`iter_mut().filter(…)`, `.find(…)`,
   `Project::whole_pages_mut_if`), or use `SharedList::update` when only the change itself tells. A step shares the
-  pages it left alone again (`PageList::share`: `Ctx::edit` with the project before it, the engine with the working project),
+  pages it left alone again (`PageList::share_same`: `Ctx::edit` with the project before it, the engine with the working project),
   and a comparison takes a page both sides share as unchanged without reading it (`stats::Counts::pages_read` counts the others). Derived state is written in one of four places, each
   before the history starts or inside a step: `Project::normalize` and the working copy of a
   project folder run on the project before `History::new` / `History::replace`; the client

@@ -14,6 +14,7 @@ use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::model::structure::SubpageStyle;
 use openecraft_core::structure_edit::{self, Edit};
+use openecraft_core::structure::schemes::{DeviceKind, Naming};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
 use serde_json::json;
@@ -114,6 +115,8 @@ pub enum Step {
     PageAspect(&'static PageAspectKind, bool),
     /// The keys of the aspects and page aspects that only describe a page.
     Describing(Vec<&'static str>),
+    /// What an aspect does for the devices of a kind.
+    DeviceScheme(DeviceKind, Aspect, Naming),
     /// Defines an identifier with the description, or gives a defined one the description.
     Define(Aspect, String, String),
     /// Removes the definition of an identifier.
@@ -217,6 +220,19 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
         Step::Describing(keys) => {
             let args = json!({ "aspects": session.prj.structures.aspect_keys().join(","), "describing": keys.join(",") });
             plugins_ui::run_named(session, plugins, "set_structure_aspects", args).map(|_| None)
+        }
+        Step::DeviceScheme(kind, aspect, naming) => {
+            let mut scheme = session.prj.structures.device_schemes.get(&kind).cloned().unwrap_or_default();
+            scheme.set(aspect, naming);
+            let keys = |list: &[Aspect]| list.iter().map(|a| a.key()).collect::<Vec<_>>().join(",");
+            let args = json!({ "kind": kind.key(), "describing": keys(&scheme.describing), "unavailable": keys(&scheme.unavailable) });
+            let answer = plugins_ui::run_named(session, plugins, "set_device_scheme", args)?;
+            let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+            Ok(match (count("renamed"), count("lost_values")) {
+                (0, _) => None,
+                (n, 0) => Some(tr_fmt!("Devices renamed: {}", n)),
+                (n, lost) => Some(tr_fmt!("Devices renamed: {}. With an identifier of their own, not that of their place: {}", n, lost)),
+            })
         }
         Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
         Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
@@ -621,6 +637,9 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         }
                     }
                 });
+                if let Some(step) = device_schemes_section(ui, structures) {
+                    action = Some(Action::Edit(step));
+                }
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Letter codes"));
                     let current = structures.letters.as_ref().map(letter_codes::resolve);
@@ -878,3 +897,35 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
     let error = open_structures(session, std::mem::take(structures)).err();
     StructureOut { error, action }
 }
+/// What each aspect does for the devices of each kind: the scheme of the kind, a row of choices.
+fn device_schemes_section(ui: &mut egui::Ui, structures: &Structures) -> Option<Step> {
+    let mut step = None;
+    let used = structures.page_aspects();
+    let shown: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || DeviceKind::ALL.into_iter().any(|k| structures.naming(k, *a) != Naming::Identifying)).collect();
+    egui::CollapsingHeader::new(tr("Device tags")).id_salt("device_schemes").show(ui, |ui| {
+        ui.label(tr("Identifying aspects are part of the tag. A describing one is not: the device has that of its place."));
+        egui::Grid::new("device_schemes").num_columns(shown.len() + 1).spacing([10.0, 4.0]).show(ui, |ui| {
+            ui.label("");
+            for a in &shown {
+                ui.strong(format!("{} {}", a.title(), structures.notation.prefix(*a)));
+            }
+            ui.end_row();
+            for kind in DeviceKind::ALL {
+                ui.label(kind.title());
+                for a in &shown {
+                    let now = structures.naming(kind, *a);
+                    egui::ComboBox::from_id_salt(("device_scheme", kind.key(), a.key())).selected_text(now.title()).width(110.0).show_ui(ui, |ui| {
+                        for n in Naming::ALL {
+                            if ui.selectable_label(n == now, n.title()).clicked() && n != now {
+                                step = Some(Step::DeviceScheme(kind, *a, n));
+                            }
+                        }
+                    });
+                }
+                ui.end_row();
+            }
+        });
+    });
+    step
+}
+

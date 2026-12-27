@@ -78,6 +78,14 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   et dans la vue 3D, où l'élément sélectionné est glissé sur sa face et où un appareil à
   placer va sur la face cliquée. Les propriétés affichent et modifient *Point d'accroche* et
   *Point de montage* ; choisir un point y déplace l'élément.
+- **Point d'accroche d'un ensemble.** Les éléments réunis par *Grouper en ensemble* se déplacent
+  par un point, marqué en rouge quand l'ensemble entier est sélectionné : le coin supérieur gauche
+  du cadre qui l'entoure, ou le point choisi sous *Point d'accroche* dans les propriétés, un autre
+  du cadre ou d'un de ses éléments. Tiré près d'un point de montage, l'ensemble s'y place dans les
+  deux vues ; les éléments dont le milieu se trouve sur un autre élément y sont montés. *X* et *Y*
+  à côté du point d'accroche déplacent l'ensemble par des nombres. Le point reste quand des
+  éléments arrivent ou partent, et les copies l'ont aussi ; quand l'élément du point part, le coin
+  du cadre prend sa place. Commandes : `set_group_handle`, `move_panel_group`.
 - **Contraintes.** *Dessiner › Contrainte* fixe la position de deux éléments d'une armoire l'un
   par rapport à l'autre : cliquez un point du premier et un du deuxième, en vue de face ou en vue
   3D ; les points proches du pointeur sont marqués. Le type se choisit sous *Contraintes* dans
@@ -1645,8 +1653,15 @@ longueur de sa boucle, son usage (fils, câbles, tuyaux ou tous) et les classes 
 Les commandes `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` et
 `list_door_crossings` les écrivent et les listent, et le contrôle *Passages de porte* signale
 celui qui dépasse de son vantail, en chevauche un autre ou dont le vantail n'existe plus. Quand
-les vantaux de la porte changent, un passage garde sa charnière. Pour l'instant, ils sont seulement enregistrés et contrôlés : les fils, les câbles et les tuyaux
-franchissent encore la charnière comme sans eux (feuille de route 2.27).
+les vantaux de la porte changent, un passage garde sa charnière. Ce qui va à un appareil de la
+porte longe la porte jusqu'au passage de son vantail prévu pour son genre ou sa classe, sinon
+jusqu'à un passage ouvert à tous ; de plusieurs, jusqu'au plus proche. Il y franchit la
+charnière aussi près de son appareil que la largeur le permet, et la longueur fixée pour la
+boucle compte dans la longueur du fil (0 : comme sans passage). Si aucun passage ne l'admet, il
+la franchit comme sur une porte sans passages. Un trajet mené à la main sur la porte la
+franchit à la hauteur de son dernier point sur celle-ci. Les passages des tuyaux comptent dans
+leur longueur calculée ; le trajet d'un tuyau en 3D ne les suit pas encore (feuille de route
+2.27).
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme

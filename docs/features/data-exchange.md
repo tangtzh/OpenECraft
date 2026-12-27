@@ -11,7 +11,8 @@ references and report rows (links to pages left out are dropped); texts beyond L
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
 project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
-(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`), **DXF** and **DWG** (AutoCAD 2004 in
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`), in several languages of the project in one file
+(`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its

@@ -948,6 +948,10 @@ The other ways to write a project:
 - **The revision of a project on the server** is in a state file beside it, written after the project. It names a
   fingerprint of the files (`Tracked::fingerprint`): files that are not those of the revision, because the state file was
   not written or another program changed them, get a revision of their own at the next start.
+- **A save on the project server** has three steps (`store::writing`): rights, revision and page locks are judged under the
+  lock of the project (`project_locks`) and that of the server, the files are written under that of the project alone, and
+  the server takes over what came of it. The save is made once its journal is on the disk. One that is broken off by a
+  fault of the program is read again from its files, so that the server never works from a state they do not have.
 - **A project file** (`.oec`) and an archive (`.oecz`) are written beside their place, flushed and renamed
   (`fsys::save_file`). A file whose owner or group cannot be given to a new file, or that cannot be renamed over, is
   written in place, one program at a time and read back, while a copy of the new content lies beside it
@@ -1621,7 +1625,13 @@ open does not compute them again:
   known to be all a check read; any change runs the checks again. Stored are the list of `openecraft_analysis::checks`,
   the panel layout check and the lighting checks. Those of the simulation read the device models too, which plugins may
   add: their findings are stored while all models are those of the build, and neither taken nor kept while a plugin
-  gives one (`Check::stored_while`). Those of an external plugin never are: its code may read anything.
+  gives one (`Check::stored_while`). Those of a plugin that is a program never are: its code may read anything.
+- **Findings of the checks of WASM plugins** (`Declared::content`, `results::content_key`), by the hash of the module, the
+  check and the content of what it declared to read, as it is sent. A module in the sandbox can read nothing else, so a
+  change of something else asks it nothing, and another module takes nothing of the one before. A drawing counts by the
+  hash its graphics file has or will have, so that one edited in memory is found again from its file; one read from a file changed since the open makes
+  nothing to keep. An embedded file counts by its name, its hash: in a damaged folder, one altered in place is not
+  noticed. A check that failed or was ended is asked again. Over the limit below, these findings are left out first.
 - A cache of more than 256 MB is neither read nor written (`results::LIMIT`): the file may come with the folder, and its
   hash can only be checked once it is in memory.
 - Two programs with the folder open write one file per user; the last write stays. Each takes from it only what is

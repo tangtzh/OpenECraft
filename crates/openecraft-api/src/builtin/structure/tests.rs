@@ -608,3 +608,27 @@ fn a_rename_can_leave_the_levels_below() {
     let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ", "new_id": "YY", "levels_below": false }), true, &[prj.pages[0].id]);
     assert_eq!((after.pages[0].function.as_str(), after.pages[1].function.as_str()), ("YY", "QQ.1"));
 }
+
+/// Roadmap F03.1: the scheme of a kind of device renames its devices in one step that undoes.
+#[test]
+fn the_scheme_of_a_kind_of_device_is_one_step() {
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    (prj.pages[0].function, prj.pages[0].location) = ("A1".into(), "CAB1".into());
+    for (sym, tag) in [("coil", "=A1+CAB1-K1"), ("term", "=A1+CAB1-X1")] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    prj.sync_structure_ids();
+    let after = step(&p, &prj, "set_device_scheme", json!({ "kind": "terminal_strip", "describing": "location" }), true, &[]);
+    let tags: Vec<&str> = after.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect();
+    assert_eq!(tags, ["=A1+CAB1-K1", "=A1-X1"]);
+    let run = |args: Value| p.run(p.command("set_device_scheme").unwrap(), &mut after.clone(), args.as_object().unwrap());
+    // What is left out stays; an unknown kind or aspect and one in both lists are refused.
+    let kept = run(json!({ "kind": "terminal_strip", "unavailable": "function" })).unwrap();
+    assert_eq!(kept["device_schemes"]["terminal_strip"], json!({ "describing": ["location"], "unavailable": ["function"] }));
+    for bad in [json!({ "kind": "motor" }), json!({ "kind": "cable", "describing": "colour" }), json!({ "kind": "cable", "describing": "location", "unavailable": "location" })] {
+        assert!(run(bad).is_err());
+    }
+}

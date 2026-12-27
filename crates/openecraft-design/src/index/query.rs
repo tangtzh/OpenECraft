@@ -44,6 +44,7 @@ pub struct PageIndex {
     devices: BTreeMap<String, DeviceEntry>,
     interruptions: BTreeMap<String, Vec<Loc>>,
     by_hand: BTreeMap<String, Vec<Loc>>,
+    cable_lines: BTreeMap<String, Vec<Loc>>,
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
@@ -55,6 +56,11 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     let mut idx = PageIndex::default();
     if scope == DeviceScope::Nothing {
         return Ok(idx);
+    }
+    if scope == DeviceScope::Functions {
+        for (tag, loc) in super::cable_lines(page) {
+            idx.cable_lines.entry(tag.to_string()).or_default().push(loc);
+        }
     }
     for s in &page.symbols {
         let Some(def) = symbols.0.get(&s.sym) else { continue };
@@ -98,6 +104,9 @@ fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
         for (name, locs) in &part.by_hand {
             idx.by_hand.entry(name.clone()).or_default().extend(locs.iter().map(at));
         }
+        for (tag, locs) in &part.cable_lines {
+            idx.cable_lines.entry(tag.clone()).or_default().extend(locs.iter().map(at));
+        }
     }
     for (tag, d) in part.devices.iter().filter(|(t, _)| only.is_none_or(|o| o == t.as_str())) {
         let e = idx.devices.entry(tag.clone()).or_default();
@@ -135,7 +144,11 @@ fn both<T>(a: &BTreeMap<String, T>, b: &BTreeMap<String, T>) -> BTreeSet<String>
 /// entries differ to `tags`.
 fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mut BTreeSet<String>) {
     let at = |l: &Loc| Loc { page: pi, ..*l };
-    for (map, old, new) in [(&mut idx.interruptions, &old.interruptions, &new.interruptions), (&mut idx.by_hand, &old.by_hand, &new.by_hand)] {
+    for (map, old, new) in [
+        (&mut idx.interruptions, &old.interruptions, &new.interruptions),
+        (&mut idx.by_hand, &old.by_hand, &new.by_hand),
+        (&mut idx.cable_lines, &old.cable_lines, &new.cable_lines),
+    ] {
         for name in &both(old, new) {
             if old.get(name) != new.get(name) {
                 let locs = new.get(name).into_iter().flatten().map(at).collect();

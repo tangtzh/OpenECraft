@@ -25,7 +25,8 @@ keep their value; the change is one undo step.
 
 1. **Pages.** The setting, the full name in lookup, cross references, page numbers, reports and exports; the command
    `set_structure_aspects` with `describing`; a row in the structure management.
-2. **Devices.** A scheme each for general devices, terminal strips, cables and device boxes: which aspects of the page and
-   of its boxes a tag shows and takes part in the identity. Touches `structure::shown_tag`, `complete`, `relative` and the
-   renames, so it has a migration of its own.
+2. **Devices.** A scheme each for general devices, terminal strips, cables and device boxes
+   (`Structures::device_schemes`). A stored tag holds only the aspects that identify its device, so everything that joins
+   by the tag stays as it is; a describing aspect is read from the place of the main function. Changing a scheme
+   renames the devices of the kind in the same step (`device_schemes::set`).
 3. **Copies.** Copied pages keep a describing aspect and lose one that is not available (with F03.6).

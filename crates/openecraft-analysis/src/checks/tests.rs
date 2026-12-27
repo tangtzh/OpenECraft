@@ -586,6 +586,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
         "knx" => openecraft_core::knx::problems(prj),
         "page_numbers" => check_page_numbers(prj),
+        "device_schemes" => openecraft_core::device_schemes::problems(prj),
         "open_tags" => check_open_tags(prj),
         "bill_numbers" => check_bill_numbers(prj, &an.index, &an.wiring, &an.connections),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
@@ -646,6 +647,9 @@ fn odd_demo() -> Project {
     let mut unknown_class = openecraft_core::model::DeviceData::default();
     unknown_class.values.insert(openecraft_core::letter_codes::DEVICE_CLASS.into(), "no_such_class".into());
     odd.devices.insert("=UNDEFINED-K99".into(), unknown_class);
+    // Its function does not identify a general device.
+    let scheme = openecraft_core::structure::schemes::DeviceScheme { describing: vec![openecraft_core::model::structure::Aspect::Function], ..Default::default() };
+    odd.structures.device_schemes.insert(openecraft_core::structure::schemes::DeviceKind::General, scheme);
     // A KNX actuator without a KNX power supply.
     odd.parts.extend(openecraft_parts::default_catalog().into_iter().filter(|p| p.number == "GEN.KNX-SA-4-16A"));
     let knx = openecraft_core::model::PartRef { number: "GEN.KNX-SA-4-16A".into(), count: 1, ..Default::default() };

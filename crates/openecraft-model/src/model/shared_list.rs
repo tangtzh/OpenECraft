@@ -14,10 +14,39 @@ use std::sync::Arc;
 pub struct SharedList<T>(Vec<Arc<T>>);
 
 /// Whether `a` and `b` hold the same, a value that is not a number too (`==` never finds such a value equal to itself):
-/// those that are not equal to themselves are compared by their text, which costs nothing for the others.
+/// those that are not equal to themselves are compared by their text, which costs nothing for the others. As in `==` the
+/// ids a text is bound to (`DeviceRef`, `CableRef`) are left out, and 0.0 is -0.0.
 #[allow(clippy::eq_op)]
 pub(crate) fn same<T: PartialEq + std::fmt::Debug + ?Sized>(a: &T, b: &T) -> bool {
-    a == b || (a != a && b != b && format!("{a:?}") == format!("{b:?}"))
+    a == b || (a != a && b != b && compared(&format!("{a:?}")) == compared(&format!("{b:?}")))
+}
+
+/// The debug text `text` without what `==` leaves out; what stands in quotes, the texts of the user, stays as it is.
+fn compared(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        let reference = ["DeviceRef(", "CableRef("].into_iter().find(|name| rest.starts_with(name));
+        let taken = if c == '"' {
+            // Up to the closing quote, over the escaped ones.
+            let mut escaped = false;
+            rest[1..].find(|c| c == '"' && !escaped || { escaped = c == '\\' && !escaped; false }).map_or(rest.len(), |end| end + 2)
+        } else if rest.starts_with("'\"'") {
+            3
+        } else if let Some(name) = reference {
+            out.push_str(name);
+            rest = rest[name.len()..].trim_start_matches(|c: char| c.is_ascii_digit());
+            continue;
+        } else if rest.strip_prefix("-0.0").is_some_and(|after| !after.starts_with(|c: char| c.is_ascii_digit())) {
+            rest = &rest[1..];
+            continue;
+        } else {
+            c.len_utf8()
+        };
+        out.push_str(&rest[..taken]);
+        rest = &rest[taken..];
+    }
+    out
 }
 
 /// The pages of a project.
@@ -196,9 +225,9 @@ impl PageList {
         }
     }
 
-    /// Takes the pages of `other`, with what their holders are bound to: the pages `ids`, known to be equal to those here in
+    /// Shares the pages of `other`, with what their holders are bound to: the pages `ids`, known to be equal to those here in
     /// the same places, and others that are held apart but equal. Pages shared already cost nothing.
-    pub(crate) fn adopt(&mut self, other: &PageList, ids: &[u64]) {
+    pub(crate) fn share(&mut self, other: &PageList, ids: &[u64]) {
         for (mine, theirs) in self.0.iter_mut().zip(&other.0).filter(|(mine, theirs)| !Arc::ptr_eq(mine, theirs)) {
             if mine.id == theirs.id && (ids.contains(&mine.id) || mine == theirs) {
                 *mine = theirs.clone();
@@ -208,8 +237,9 @@ impl PageList {
 
     /// Shares the pages with `other` that can stand for each other ([`Page::interchangeable`]), of those
     /// here that `of` names by id: a step leaves the pages it did not change shared, so that the next one
-    /// tells by their address that they did not change. A page both share is not looked at. Gives how many were.
-    pub fn share(&mut self, other: &PageList, of: impl Fn(u64) -> bool) -> usize {
+    /// tells by their address that they did not change. A page both share is not looked at. Gives how many
+    /// were. Unlike [`PageList::share`] it takes no page as known to be equal and leaves apart what is bound otherwise.
+    pub fn share_same(&mut self, other: &PageList, of: impl Fn(u64) -> bool) -> usize {
         let mut read = 0;
         let mut by_id: Option<HashMap<u64, &Arc<Page>>> = None;
         for (i, own) in self.0.iter_mut().enumerate() {

@@ -251,6 +251,15 @@ ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruza
 página. Mientras dos páginas tuvieran entonces un mismo nombre completo, el cambio se rechaza y las nombra, diez como
 máximo. Comando: `set_structure_aspects --describing`.
 
+**Qué aspectos nombran un dispositivo.** *Identificadores de los equipos* en la gestión de la estructura indica, para
+los dispositivos generales, las regletas de bornes, los cables y las cajas de dispositivo, qué hace cada aspecto: uno
+*Identificativo* forma parte del identificador, uno *Descriptivo* no y es el del lugar del dispositivo, y uno *No
+disponible* no lo tienen los dispositivos. Si la ubicación describe las regletas, `=F1+MC-X1` pasa a ser `=F1-X1` y las
+regletas nuevas se nombran igual; su propiedad Ubicación sigue diciendo `MC`. Los dispositivos cambian de nombre en un
+paso. Mientras dos tuvieran entonces un mismo identificador, o cambiara una página liberada, se rechaza. La
+comprobación *Aspectos de los identificadores de los equipos* encuentra los que llegaron de otro modo. Comando:
+`set_device_scheme`.
+
 **Varios identificadores a la vez.** *Editar varios identificadores* en la gestión de la estructura reemplaza un
 texto en los identificadores y sus descripciones, pasa los identificadores a mayúsculas o define las filas
 copiadas de una hoja de cálculo (identificador, descripción). Antes muestra lo que cambia; un carácter no
@@ -366,6 +375,10 @@ un clic y los mueve hacia arriba y hacia abajo: el orden decide los pares, el or
 orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colocado más tarde va después de los
 ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
 `list_interruption_points`, `sort_interruption_points`.
+
+El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
+puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
+punto más con él con el próximo clic en la página.
 
 *Origen de la estrella* en el mismo lugar (propiedad `function.interruption_star`, comando `set_properties`) convierte un nombre en
 estrella en cualquier modo: su origen remite a todos los demás puntos del nombre y estos a él; los demás nombres siguen el

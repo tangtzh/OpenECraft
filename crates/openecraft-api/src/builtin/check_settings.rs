@@ -195,6 +195,12 @@ fn decide(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The answer of a command that tells the check settings, as they are once the gate of the sign-offs wrote who signed and
+/// what was recorded.
+pub(crate) fn settled(prj: &Project, answer: Value) -> Value {
+    if ["accepted", "agent_changes"].iter().all(|k| answer.get(k).is_some()) { show(prj, &Args(&Default::default())).unwrap_or(answer) } else { answer }
+}
+
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
     use openecraft_core::settings::{min_text_height, min_text_height_floor, text_clearance};
     let (s, checks) = (&prj.check_settings, prj.checks());
