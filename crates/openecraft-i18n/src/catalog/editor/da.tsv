@@ -1437,6 +1437,7 @@ Items copied: {}	Kopierede elementer: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierede elementer: {} (udeladte enheder: {}, en enhed placeres kun én gang)
 Items cut: {}	Klippede elementer: {}
 Items cut: {} (devices back to the devices to place: {})	Klippede elementer: {} (enheder tilbage blandt enheder, der skal placeres: {})
+Items numbered: {}	Nummererede elementer: {}
 Items on the layer	Elementer på laget
 Items pasted: {}	Indsatte elementer: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementer med et anker beholder det; de andre indsættes i forhold til klikket.
@@ -1519,6 +1520,8 @@ Left edges	Venstre kanter
 Left leaf	Venstre fløj
 Left or top end	Venstre eller øverste ende
 Left out when it is empty in every row	Udelades, når den er tom i hver række
+Legend number	Forklaringsnummer
+Legend numbers	Forklaringsnumre
 Legend plates (door devices)	Betegnelsesskilte (dørenheder)
 Length from the node to the device	Længde fra knuden til enheden
 Length inside an enclosure	Længde inde i en kapsling
@@ -1936,6 +1939,7 @@ Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number prefix	Nummerpræfiks
+Number the legend	Nummerér forklaringen
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
 Numbering	Nummerering
@@ -2427,6 +2431,7 @@ Remove the folder from the database	Fjern mappen fra databasen
 Remove the language (its translations stay in the dictionary)	Fjern sproget (dets oversættelser bliver i ordbogen)
 Remove the macro box (its items stay)	Fjern makroboksen (dens elementer bevares)
 Remove the mounting plane with everything mounted on it	Fjern monteringsplanet med alt, hvad der er monteret på det
+Remove the numbers	Fjern numrene
 Remove the value	Fjern værdien
 Remove the {} messages no longer reported	Fjern de {} meddelelser, der ikke længere rapporteres
 Remove unused	Fjern ubrugte
@@ -2590,6 +2595,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	Går gennem {} punkter
 SVG drawing	SVG-tegning
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Sikkerhedsfunktioner efter ISO 13849-1: hvert delsystem (indgang, logik, udgang) med enhederne i en kanal, dets kategori, diagnostisk dækning og antal koblinger pr. år. Enheder tæller med PL / PFHd, MTTFd eller B10d for deres artikler.
+Same number for the same part	Samme nummer for samme artikel
 Save a selection under this name with another variant to add one.	Gem en markering under dette navn med en anden variant for at tilføje en.
 Save access	Gem adgang
 Save and release	Gem og frigiv
@@ -2904,6 +2910,7 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Start af en flytning: Bevar forbindelser omvendt
 Start of the arc	Buens start
 Start point	Startpunkt
+Start value	Startværdi
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Starter simuleringen af projektet i hvile, en gang til afslutter den; mens den kører, kan siderne ikke redigeres
 Station	Station
 Stations and racks	Stationer og racks
@@ -3609,6 +3616,7 @@ changed in the library	ændret i biblioteket
 computed	beregnet
 connection point	tilslutningspunkt
 connection point (generated)	tilslutningspunkt (genereret)
+counted	talt
 current	aktuel
 description	beskrivelse
 device centre	enhedens midte

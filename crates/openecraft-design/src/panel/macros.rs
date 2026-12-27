@@ -134,7 +134,7 @@ pub fn macro_from_items(e: &super::Enclosure, ids: &[u64], name: &str) -> Option
     let out = items
         .into_iter()
         .map(|i| {
-            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, group: 0, ..i.clone() };
+            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, group: 0, legend_number: 0, ..i.clone() };
             it.set_tag("");
             it.set_owner_device("");
             if it.mounted_on!=0 {it.mounted_on=local.get(&it.mounted_on).copied().unwrap_or(0);it.mounting_explicit=true;}

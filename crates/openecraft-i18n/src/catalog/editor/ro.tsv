@@ -1437,6 +1437,7 @@ Items copied: {}	Elemente copiate: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Elemente copiate: {} (dispozitive omise: {}, un dispozitiv se plasează o singură dată)
 Items cut: {}	Elemente decupate: {}
 Items cut: {} (devices back to the devices to place: {})	Elemente decupate: {} (dispozitive revenite la dispozitivele de plasat: {})
+Items numbered: {}	Elemente numerotate: {}
 Items on the layer	Elemente pe strat
 Items pasted: {}	Elemente lipite: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementele cu ancoră o păstrează; celelalte se inserează relativ la punctul de clic.
@@ -1519,6 +1520,8 @@ Left edges	Marginile din stânga
 Left leaf	Canatul stâng
 Left or top end	Capătul stâng sau de sus
 Left out when it is empty in every row	Omisă când este goală în fiecare rând
+Legend number	Număr de legendă
+Legend numbers	Numere de legendă
 Legend plates (door devices)	Plăcuțe de identificare (dispozitive de ușă)
 Length from the node to the device	Lungimea de la nod la dispozitiv
 Length inside an enclosure	Lungime în interiorul unei carcase
@@ -1936,6 +1939,7 @@ Number cores	Numerotare fire
 Number devices	Numerotare dispozitive
 Number of points	Numărul de puncte
 Number prefix	Prefix număr
+Number the legend	Numerotează legenda
 Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
 Numbering	Numerotare
@@ -2427,6 +2431,7 @@ Remove the folder from the database	Eliminarea folderului din baza de date
 Remove the language (its translations stay in the dictionary)	Eliminare limbă (traducerile ei rămân în dicționar)
 Remove the macro box (its items stay)	Eliminarea casetei macro (elementele sale rămân)
 Remove the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
+Remove the numbers	Elimină numerele
 Remove the value	Eliminarea valorii
 Remove the {} messages no longer reported	Eliminare {} mesaje care nu mai sunt raportate
 Remove unused	Eliminare neutilizați
@@ -2590,6 +2595,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	Trece prin {} puncte
 SVG drawing	Desen SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funcții de securitate conform ISO 13849-1: fiecare subsistem (intrare, logică, ieșire) cu dispozitivele unui canal, categoria sa, acoperirea diagnosticului și manevrele pe an. Dispozitivele contează cu PL / PFHd, MTTFd sau B10d ale articolelor lor.
+Same number for the same part	Același număr pentru același articol
 Save a selection under this name with another variant to add one.	Salvați o selecție sub acest nume cu altă variantă pentru a adăuga una.
 Save access	Salvare acces
 Save and release	Salvare și eliberare
@@ -2904,6 +2910,7 @@ Start byte	Octet de start
 Start of a move: Keep connections the other way round	Începutul unei mutări: Păstrează conexiunile invers
 Start of the arc	Începutul arcului
 Start point	Punct de început
+Start value	Valoare de început
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Pornește simularea proiectului din repaus, iar la o nouă apăsare o încheie; cât timp rulează, paginile nu pot fi editate
 Station	Stație
 Stations and racks	Stații și rack-uri
@@ -3608,6 +3615,7 @@ changed in the library	modificat în bibliotecă
 computed	calculat
 connection point	punct de conexiune
 connection point (generated)	punct de conexiune (generat)
+counted	numărat
 current	actual
 description	descriere
 device centre	centrul dispozitivului

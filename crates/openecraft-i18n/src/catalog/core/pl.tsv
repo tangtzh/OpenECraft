@@ -233,6 +233,7 @@ Buzzer	Brzęczyk
 Buzzer BZ (JIS)	Brzęczyk BZ (JIS)
 By cross-section (thickest first)	Według przekroju (od najgrubszego)
 By device	Według urządzenia
+By device tag	Według oznaczenia urządzenia
 By position (top left first)	Według położenia (od lewego górnego)
 By wire number	Według numeru przewodu
 CH (Switzerland)	CH (Szwajcaria)
@@ -350,6 +351,7 @@ Colour of highlighted objects	Kolor wyróżnionych obiektów
 Colour of new objects being placed	Kolor nowych obiektów podczas wstawiania
 Colour of selected objects	Kolor zaznaczonych obiektów
 Column Segment is missing	Brak kolumny Segment
+Column by column	Kolumna po kolumnie
 Column of the main function	Kolumna funkcji głównej
 Column {} cannot be changed	Nie można zmienić kolumny {}
 Commercial kitchen	Kuchnia gastronomiczna
@@ -1927,6 +1929,7 @@ Round punch	Stempel okrągły
 Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nie ma punktu pośredniego {}
 Routing list (3D)	Lista prowadzenia (3D)
+Row by row	Wiersz po wierszu
 Row {} not found	Nie znaleziono wiersza {}
 Row {}: no job	Wiersz {}: brak zlecenia
 Row {}: unknown status {}	Wiersz {}: nieznany status {}

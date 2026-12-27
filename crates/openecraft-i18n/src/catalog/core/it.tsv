@@ -231,6 +231,7 @@ Buzzer	Cicalino
 Buzzer BZ (JIS)	Cicalino BZ (JIS)
 By cross-section (thickest first)	Per sezione (prima la più grande)
 By device	Per dispositivo
+By device tag	Per sigla apparecchio
 By position (top left first)	Per posizione (prima in alto a sinistra)
 By wire number	Per numero conduttore
 CH (Switzerland)	CH (Svizzera)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Colore degli oggetti evidenziati
 Colour of new objects being placed	Colore dei nuovi oggetti durante il posizionamento
 Colour of selected objects	Colore degli oggetti selezionati
 Column Segment is missing	Manca la colonna Segment
+Column by column	Colonna per colonna
 Column of the main function	Colonna della funzione principale
 Column {} cannot be changed	La colonna {} non può essere modificata
 Commercial kitchen	Cucina professionale
@@ -1916,6 +1918,7 @@ Round punch	Punzone tondo
 Route {}	Percorso {}
 Route {} has no control point {}	Il percorso {} non ha il punto di passaggio {}
 Routing list (3D)	Lista di instradamento (3D)
+Row by row	Riga per riga
 Row {} not found	Riga {} non trovata
 Row {}: no job	Riga {}: nessuna commessa
 Row {}: unknown status {}	Riga {}: stato sconosciuto {}

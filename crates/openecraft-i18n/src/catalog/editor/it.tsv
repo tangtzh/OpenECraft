@@ -1437,6 +1437,7 @@ Items copied: {}	Elementi copiati: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Elementi copiati: {} (dispositivi esclusi: {}, un dispositivo si posiziona una sola volta)
 Items cut: {}	Elementi tagliati: {}
 Items cut: {} (devices back to the devices to place: {})	Elementi tagliati: {} (dispositivi tornati tra i dispositivi da posizionare: {})
+Items numbered: {}	Elementi numerati: {}
 Items on the layer	Elementi del livello
 Items pasted: {}	Elementi incollati: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Gli elementi con ancoraggio lo mantengono; gli altri vengono inseriti rispetto al clic.
@@ -1519,6 +1520,8 @@ Left edges	Bordi sinistri
 Left leaf	Anta sinistra
 Left or top end	Estremità sinistra o superiore
 Left out when it is empty in every row	Omessa quando è vuota in ogni riga
+Legend number	Numero di legenda
+Legend numbers	Numeri di legenda
 Legend plates (door devices)	Targhette di identificazione (dispositivi sulla porta)
 Length from the node to the device	Lunghezza dal nodo al dispositivo
 Length inside an enclosure	Lunghezza all'interno di un armadio
@@ -1936,6 +1939,7 @@ Number cores	Numera anime
 Number devices	Numera dispositivi
 Number of points	Numero di punti
 Number prefix	Prefisso numero
+Number the legend	Numera la legenda
 Number wires	Numera conduttori
 Number within the section if the target is in the same section	Numero nella sezione se la destinazione è nella stessa sezione
 Numbering	Numerazione
@@ -2427,6 +2431,7 @@ Remove the folder from the database	Rimuovi la cartella dal database
 Remove the language (its translations stay in the dictionary)	Rimuovi la lingua (le sue traduzioni restano nel dizionario)
 Remove the macro box (its items stay)	Rimuovi il riquadro macro (i suoi elementi restano)
 Remove the mounting plane with everything mounted on it	Rimuovi il piano di montaggio con tutto ciò che vi è montato
+Remove the numbers	Rimuovi i numeri
 Remove the value	Rimuovi il valore
 Remove the {} messages no longer reported	Rimuovi i {} messaggi non più segnalati
 Remove unused	Rimuovi non utilizzati
@@ -2590,6 +2595,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	Passa per {} punti
 SVG drawing	Disegno SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funzioni di sicurezza della ISO 13849-1: ogni sottosistema (ingresso, logica, uscita) con i dispositivi di un canale, la sua categoria, la copertura diagnostica e le manovre all'anno. I dispositivi contano con PL / PFHd, MTTFd o B10d dei loro articoli.
+Same number for the same part	Stesso numero per lo stesso articolo
 Save a selection under this name with another variant to add one.	Salva una selezione con questo nome e un'altra variante per aggiungerne una.
 Save access	Salva accesso
 Save and release	Salva e rilascia
@@ -2904,6 +2910,7 @@ Start byte	Byte iniziale
 Start of a move: Keep connections the other way round	Inizio di uno spostamento: Mantieni collegamenti al contrario
 Start of the arc	Inizio dell'arco
 Start point	Punto iniziale
+Start value	Valore iniziale
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Avvia la simulazione del progetto a riposo, una seconda volta la termina; mentre è in corso le pagine non possono essere modificate
 Station	Stazione
 Stations and racks	Stazioni e rack
@@ -3609,6 +3616,7 @@ changed in the library	modificata nella libreria
 computed	calcolato
 connection point	punto di connessione
 connection point (generated)	punto di connessione (generato)
+counted	contato
 current	attuale
 description	descrizione
 device centre	centro del dispositivo

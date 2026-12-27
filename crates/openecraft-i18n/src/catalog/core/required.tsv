@@ -409,6 +409,7 @@ Buzzer	Summer	Ronfleur	Zumbador
 Buzzer BZ (JIS)	Summer BZ (JIS)	Ronfleur BZ (JIS)	Zumbador BZ (JIS)
 By cross-section (thickest first)	Nach Querschnitt (dickste zuerst)	Par section (la plus forte d'abord)	Por sección (la mayor primero)
 By device	Nach Betriebsmittel	Par appareil	Por equipo
+By device tag	Nach Betriebsmittelkennzeichen	Par repère d'appareil	Por identificador de aparato
 By position (top left first)	Nach Position (oben links zuerst)	Par position (en haut à gauche d'abord)	Por posición (arriba a la izquierda primero)
 By wire number	Nach Drahtnummer	Par numéro de fil	Por número de cable
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° nach unten, R {} mm, bei {} mm	B{} : {}° vers le bas, R {} mm, à {} mm	B{}: {}° hacia abajo, R {} mm, a {} mm
@@ -568,6 +569,7 @@ Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur d
 Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
 Colour or number of the connection	Farbe oder Nummer der Verbindung	Couleur ou numéro de la liaison	Color o número de la conexión
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
+Column by column	Spalte für Spalte	Colonne par colonne	Columna por columna
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
 Comment {}	Kommentar {}	Commentaire {}	Comentario {}
@@ -2596,6 +2598,7 @@ Routing rule {}: the {} does not admit them, step {} is skipped for {}	Verlegere
 Routing rule {}: the {} is closed, step {} is skipped	Verlegeregel {}: Gesperrt: {}. Schritt {} wird übersprungen	Règle de routage {} : bloqué : {}. L'étape {} est ignorée	Regla de tendido {}: bloqueada: {}. El paso {} se omite
 Routing rule {}: what has control points or follows another route is not led by it: {}	Verlegeregel {}: Was Stützpunkte hat oder einer anderen Verlegung folgt, führt sie nicht: {}	Règle de routage {} : elle ne guide pas ce qui a des points de passage ou suit un autre tracé : {}	Regla de tendido {}: no guía lo que tiene puntos de paso o sigue otro recorrido: {}
 Routing rule {}: {} is no longer in the panel layout, its control points are kept	Verlegeregel {}: {} ist nicht mehr im Schaltschrankaufbau, die Stützpunkte bleiben erhalten	Règle de routage {} : {} n'est plus dans l'implantation de l'armoire, ses points de passage sont conservés	Regla de tendido {}: {} ya no está en el diseño del armario, sus puntos de paso se conservan
+Row by row	Reihe für Reihe	Rangée par rangée	Fila por fila
 Row {} not found	Zeile {} nicht gefunden	Ligne {} introuvable	Fila {} no encontrada
 Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}

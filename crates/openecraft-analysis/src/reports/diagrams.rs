@@ -96,15 +96,10 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
     let mut t = Table::with_widths(&cols);
-    let order = |a: &&openecraft_core::panel::PanelItem, b: &&openecraft_core::panel::PanelItem| a.face.order().cmp(&b.face.order()).then(a.y.round().total_cmp(&b.y.round())).then(a.x.total_cmp(&b.x));
     for e in &prj.layout.enclosures {
         // The devices, then the rails, ducts and busbars to cut to length with their
-        // cross-section (width × height) and cut length.
-        let mut devices: Vec<_> = e.items.iter().filter(|i| i.kind == ItemKind::Device).collect();
-        devices.sort_by(order);
-        let mut profiles: Vec<_> = e.items.iter().filter(|i| i.kind.is_profile()).collect();
-        profiles.sort_by(|a, b| a.kind.layer().cmp(&b.kind.layer()).then(order(a, b)));
-        for (n, it) in devices.into_iter().chain(profiles).enumerate() {
+        // cross-section (width × height) and cut length; in the order of their numbers.
+        for (number, it) in openecraft_core::panel::legend::numbered(e) {
             let part = find(&it.part);
             let part = part.as_deref();
             let part_text = || part.map(|p| p.description.clone()).filter(|d| !d.is_empty());
@@ -116,7 +111,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
             } else {
                 (part_text().unwrap_or_else(|| it.kind.title().into()), None, it.profile_section(), openecraft_core::panel::mm_text(it.length()))
             };
-            let mut row = vec![e.name.clone(), (n + 1).to_string(), it.tag.clone(), description, it.part.clone()];
+            let mut row = vec![e.name.clone(), number.to_string(), it.tag.clone(), description, it.part.clone()];
             row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
             row.extend([it.face.title().into(), format!("{:.0} / {:.0}", it.x, it.y), size, length]);
             t.push(row, target);

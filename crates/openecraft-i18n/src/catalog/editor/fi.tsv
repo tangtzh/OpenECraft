@@ -1881,6 +1881,7 @@ Items copied: {}	Kopioidut kohteet: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopioidut kohteet: {} (pois jätetyt laitteet: {}, laite sijoitetaan vain kerran)
 Items cut: {}	Leikatut kohteet: {}
 Items cut: {} (devices back to the devices to place: {})	Leikatut kohteet: {} (sijoitettaviin laitteisiin palautetut laitteet: {})
+Items numbered: {}	Numeroituja kohteita: {}
 Items on the layer	Tason kohteet
 Items pasted: {}	Liitetyt kohteet: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Ankkuroidut kohteet säilyttävät ankkurinsa; muut lisätään suhteessa napsautukseen.
@@ -1986,6 +1987,8 @@ Left leaf	Vasen lehti
 Left or top end	Vasen tai yläpää
 Left out when it is empty in every row	Jätetään pois, kun se on tyhjä jokaisella rivillä
 Legend	Selite
+Legend number	Selitteen numero
+Legend numbers	Selitteen numerot
 Legend plates (door devices)	Nimikilvet (ovilaitteet)
 Length from the node to the device	Pituus solmusta laitteeseen
 Length inside an enclosure	Pituus kotelon sisällä
@@ -2506,6 +2509,7 @@ Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
 Number of points	Pisteiden määrä
 Number prefix	Numeron etuliite
+Number the legend	Numeroi selite
 Number the rows as rungs	Numeroi rivit askelmina
 Number wires	Numeroi johdot
 Number within the section if the target is in the same section	Numero osion sisällä, jos kohde on samassa osiossa
@@ -3130,6 +3134,7 @@ Remove the inner wall with everything on it	Poista sisäseinä kaikkine siinä o
 Remove the language (its translations stay in the dictionary)	Poista kieli (sen käännökset jäävät sanakirjaan)
 Remove the macro box (its items stay)	Poista makrolaatikko (sen kohteet säilyvät)
 Remove the mounting plane with everything mounted on it	Poista asennustaso ja kaikki siihen asennettu
+Remove the numbers	Poista numerot
 Remove the value	Poista arvo
 Remove the {} messages no longer reported	Poista {} ilmoitusta, joita ei enää ilmoiteta
 Remove unused	Poista käyttämättömät
@@ -3333,6 +3338,7 @@ Rung {}	Askelma {}
 Runs through {} points	Kulkee {} pisteen kautta
 SVG drawing	SVG-piirustus
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1:n turvatoiminnot: jokainen osajärjestelmä (tulo, logiikka, lähtö) kanavan laitteineen, luokkineen, diagnostiikan kattavuuksineen ja vuotuisine kytkentäkertoineen. Laitteet lasketaan niiden osien PL / PFHd-, MTTFd- tai B10d-arvoilla.
+Same number for the same part	Sama numero samalle tuotteelle
 Same on both sides	Sama molemmilla puolilla
 Same wire number on both sides	Sama johdinnumero molemmilla puolilla
 Save a selection under this name with another variant to add one.	Lisää muunnelma tallentamalla valinta tällä nimellä toisena muunnelmana.
@@ -3729,6 +3735,7 @@ Start of the arc	Kaaren alku
 Start point	Alkupiste
 Start revision {}	Aloita revisio {}
 Start the program	Käynnistä ohjelma
+Start value	Alkuarvo
 Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder	Aloittaa uuden tyhjän osatietokannan omaan osakansioonsa, esim. suuren tietokannan tuonnin jälkeen; nykyinen jää omaan kansioonsa
 Starts a project in a window of its own beside the open ones; the panes follow the window in front	Aloittaa projektin omassa ikkunassaan avointen projektien rinnalla; ruudut seuraavat etualalla olevaa ikkunaa
 Starts the program to see that it is installed	Käynnistää ohjelman tarkistaakseen, että se on asennettu
@@ -4640,6 +4647,7 @@ compared with the documents	verrattu asiakirjoihin
 computed	laskettu
 connection point	liitäntäpiste
 connection point (generated)	liitäntäpiste (luotu)
+counted	laskettu
 current	ajan tasalla
 description	kuvaus
 device centre	laitteen keskikohta

@@ -1401,6 +1401,7 @@ Items copied: {}	コピーした要素: {}
 Items copied: {} (devices left out: {}, a device is placed once)	コピーした要素: {} (除外したデバイス: {}、デバイスは一度だけ配置されます)
 Items cut: {}	切り取った要素: {}
 Items cut: {} (devices back to the devices to place: {})	切り取った要素: {} (配置するデバイスに戻したデバイス: {})
+Items numbered: {}	番号を付けた項目: {}
 Items on the layer	レイヤー上のアイテム
 Items pasted: {}	貼り付けた要素: {}
 Items with an anchor keep it; the others are inserted relative to the click.	アンカーを持つアイテムはそれを保持し、その他はクリック位置を基準に挿入されます。
@@ -1479,6 +1480,8 @@ Left edges	左端
 Left leaf	左扉
 Left or top end	左端または上端
 Left out when it is empty in every row	すべての行で空の場合は省略
+Legend number	凡例番号
+Legend numbers	凡例番号
 Legend plates (door devices)	銘板 (扉取付機器)
 Length from the node to the device	ノードからデバイスまでの長さ
 Length inside an enclosure	エンクロージャー内の長さ
@@ -1882,6 +1885,7 @@ Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
 Number of points	点の数
 Number prefix	番号のプレフィックス
+Number the legend	凡例に番号を付ける
 Number wires	電線に番号を付ける
 Numbering	番号付け
 Numeric	数値
@@ -2356,6 +2360,7 @@ Remove the folder from the database	フォルダーをデータベースから�
 Remove the language (its translations stay in the dictionary)	言語を削除 (その翻訳は辞書に残ります)
 Remove the macro box (its items stay)	マクロボックスを削除 (アイテムは残ります)
 Remove the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除
+Remove the numbers	番号を削除
 Remove the value	値を削除
 Remove the {} messages no longer reported	報告されなくなった {} 件のメッセージを削除
 Remove unused	未使用のものを削除
@@ -2515,6 +2520,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	{} 個の点を通過
 SVG drawing	SVG 図面
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 の安全機能: 各サブシステム (入力、ロジック、出力) と、そのチャンネルのデバイス、カテゴリ、診断範囲、年間動作回数。デバイスは部品の PL / PFHd、MTTFd、または B10d で計算されます。
+Same number for the same part	同じ部品には同じ番号
 Save a selection under this name with another variant to add one.	別のバリアントを追加するには、この名前で別のバリアントとして選択範囲を保存してください。
 Save access	アクセスを保存
 Save and release	保存して解放
@@ -2817,6 +2823,7 @@ Start again when the page structure changes	ページの構造が変わったら
 Start at	開始番号
 Start byte	開始バイト
 Start of a move: Keep connections the other way round	移動の開始時：接続を保持を逆にする
+Start value	開始値
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	プロジェクトのシミュレーションを初期状態から開始します。もう一度実行すると終了します。実行中はページを編集できません
 Station	ステーション
 Stations and racks	ステーションとラック
@@ -3502,6 +3509,7 @@ changed in the library	ライブラリで変更済み
 computed	計算値
 connection point	接続ポイント
 connection point (generated)	接続ポイント (生成)
+counted	自動
 current	最新
 description	説明
 device centre	デバイスの中心

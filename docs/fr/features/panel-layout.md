@@ -215,6 +215,15 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Numéros de position de la légende : les éléments comptent à partir de 1 tant qu'aucun
+  numéro n'est donné. *Numéros de légende* dans les propriétés d'une armoire numérote ses
+  appareils, rails, goulottes et jeux de barres à partir d'une valeur de départ et d'un pas,
+  rangée par rangée, colonne par colonne ou par repère d'appareil, et donne au besoin un
+  même numéro aux mêmes articles ; *Numéro de légende* dans les propriétés d'un élément en
+  change un seul. Les numéros restent quand des éléments sont déplacés ou ajoutés (un
+  nouveau reçoit le suivant), et les pages d'implantation nomment les appareils dont le
+  repère ne tient pas par le même numéro que la légende de l'armoire. Commandes :
+  `number_panel_legend`, `set_panel_item` avec `legend_number`.
 - Les éléments se modifient aussi sur la page d'implantation : avec l'outil de sélection,
   faites glisser un appareil, un rail ou une goulotte pour le déplacer par pas de 5 mm (ce
   qui est monté dessus suit, un appareil s'enclenche sur le rail où il arrive),

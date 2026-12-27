@@ -230,6 +230,7 @@ Buzzer	Зуммер
 Buzzer BZ (JIS)	Зуммер BZ (JIS)
 By cross-section (thickest first)	По сечению (сначала самые толстые)
 By device	По устройству
+By device tag	По обозначению устройства
 By position (top left first)	По положению (сначала левый верхний)
 By wire number	По номеру провода
 CH (Switzerland)	CH (Швейцария)
@@ -346,6 +347,7 @@ Colour of highlighted objects	Цвет выделенных объектов
 Colour of new objects being placed	Цвет новых объектов при размещении
 Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
+Column by column	Столбец за столбцом
 Column of the main function	Столбец главной функции
 Column {} cannot be changed	Столбец {} нельзя изменить
 Commercial kitchen	Профессиональная кухня
@@ -1913,6 +1915,7 @@ Round punch	Круглый пуансон
 Route {}	Трасса {}
 Route {} has no control point {}	У трассы {} нет опорной точки {}
 Routing list (3D)	Список прокладки (3D)
+Row by row	Ряд за рядом
 Row {} not found	Строка {} не найдена
 Row {}: no job	Строка {}: нет задания
 Row {}: unknown status {}	Строка {}: неизвестный статус {}

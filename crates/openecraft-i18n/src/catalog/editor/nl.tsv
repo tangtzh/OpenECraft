@@ -1437,6 +1437,7 @@ Items copied: {}	Gekopieerde elementen: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Gekopieerde elementen: {} (weggelaten apparaten: {}, een apparaat wordt maar één keer geplaatst)
 Items cut: {}	Geknipte elementen: {}
 Items cut: {} (devices back to the devices to place: {})	Geknipte elementen: {} (apparaten terug bij de te plaatsen apparaten: {})
+Items numbered: {}	Genummerde elementen: {}
 Items on the layer	Elementen op de laag
 Items pasted: {}	Geplakte elementen: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementen met een verankering behouden die; de andere worden ten opzichte van de klik ingevoegd.
@@ -1519,6 +1520,8 @@ Left edges	Linkerranden
 Left leaf	Linkervleugel
 Left or top end	Linker- of bovenuiteinde
 Left out when it is empty in every row	Weggelaten als ze in elke rij leeg is
+Legend number	Legendanummer
+Legend numbers	Legendanummers
 Legend plates (door devices)	Tekstplaatjes (deurapparaten)
 Length from the node to the device	Lengte van het knooppunt tot het apparaat
 Length inside an enclosure	Lengte in de behuizing
@@ -1936,6 +1939,7 @@ Number cores	Aders nummeren
 Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number prefix	Nummervoorvoegsel
+Number the legend	Legenda nummeren
 Number wires	Draden nummeren
 Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
 Numbering	Nummering
@@ -2427,6 +2431,7 @@ Remove the folder from the database	De map uit de database verwijderen
 Remove the language (its translations stay in the dictionary)	De taal verwijderen (de vertalingen blijven in het woordenboek)
 Remove the macro box (its items stay)	Het macrokader verwijderen (de elementen ervan blijven)
 Remove the mounting plane with everything mounted on it	Het montagevlak verwijderen met alles wat erop gemonteerd is
+Remove the numbers	Nummers verwijderen
 Remove the value	Waarde verwijderen
 Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verwijderen
 Remove unused	Ongebruikte verwijderen
@@ -2590,6 +2595,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	Loopt door {} punten
 SVG drawing	SVG-tekening
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Veiligheidsfuncties volgens ISO 13849-1: elk subsysteem (ingang, logica, uitgang) met de apparaten van een kanaal, de categorie, de diagnostische dekkingsgraad en het aantal schakelcycli per jaar. Apparaten tellen mee met PL / PFHd, MTTFd of B10d van hun artikelen.
+Same number for the same part	Hetzelfde nummer voor hetzelfde artikel
 Save a selection under this name with another variant to add one.	Sla een selectie op onder deze naam met een andere variant om er een toe te voegen.
 Save access	Toegang opslaan
 Save and release	Opslaan en vrijgeven
@@ -2904,6 +2910,7 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Begin van een verplaatsing: Verbindingen behouden omgekeerd
 Start of the arc	Begin van de boog
 Start point	Beginpunt
+Start value	Startwaarde
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Start de simulatie van het project in rust, nogmaals beëindigt deze; zolang de simulatie loopt, kunnen de pagina's niet worden bewerkt
 Station	Station
 Stations and racks	Stations en racks
@@ -3609,6 +3616,7 @@ changed in the library	gewijzigd in de bibliotheek
 computed	berekend
 connection point	aansluitpunt
 connection point (generated)	aansluitpunt (gegenereerd)
+counted	geteld
 current	actueel
 description	beschrijving
 device centre	midden van het apparaat

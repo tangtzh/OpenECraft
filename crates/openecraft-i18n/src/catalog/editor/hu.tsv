@@ -1440,6 +1440,7 @@ Items copied: {}	Másolt elemek: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Másolt elemek: {} (kihagyott készülékek: {}, egy készüléket csak egyszer lehet elhelyezni)
 Items cut: {}	Kivágott elemek: {}
 Items cut: {} (devices back to the devices to place: {})	Kivágott elemek: {} (az elhelyezendő készülékek közé visszakerült készülékek: {})
+Items numbered: {}	Számozott elemek: {}
 Items on the layer	A réteg elemei
 Items pasted: {}	Beillesztett elemek: {}
 Items with an anchor keep it; the others are inserted relative to the click.	A horgonnyal rendelkező elemek megtartják azt; a többi a kattintáshoz képest kerül beszúrásra.
@@ -1522,6 +1523,8 @@ Left edges	Bal élek
 Left leaf	Bal szárny
 Left or top end	Bal vagy felső vég
 Left out when it is empty in every row	Kimarad, ha minden sorban üres
+Legend number	Jelmagyarázat száma
+Legend numbers	Jelmagyarázat számai
 Legend plates (door devices)	Feliratos táblák (ajtókészülékek)
 Length from the node to the device	Hossz a csomóponttól a készülékig
 Length inside an enclosure	Hossz a szekrényen belül
@@ -1941,6 +1944,7 @@ Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
 Number prefix	Számelőtag
+Number the legend	Jelmagyarázat számozása
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
 Numbering	Számozás
@@ -2432,6 +2436,7 @@ Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
+Remove the numbers	Számok eltávolítása
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása
@@ -2595,6 +2600,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	{} ponton halad át
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
+Same number for the same part	Azonos szám az azonos cikkhez
 Save a selection under this name with another variant to add one.	Változat hozzáadásához mentsen egy kijelölést ezen a néven egy másik változattal.
 Save access	Hozzáférés mentése
 Save and release	Mentés és zárolás feloldása
@@ -2909,6 +2915,7 @@ Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
 Start of the arc	Az ív kezdete
 Start point	Kezdőpont
+Start value	Kezdőérték
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Station	Állomás
 Stations and racks	Állomások és modultartók
@@ -3614,6 +3621,7 @@ changed in the library	módosult a könyvtárban
 computed	számított
 connection point	csatlakozási pont
 connection point (generated)	csatlakozási pont (generált)
+counted	számolt
 current	aktuális
 description	leírás
 device centre	készülék közepe

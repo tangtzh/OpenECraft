@@ -1399,6 +1399,7 @@ Items copied: {}	복사한 요소: {}
 Items copied: {} (devices left out: {}, a device is placed once)	복사한 요소: {} (제외된 장치: {}, 장치는 한 번만 배치됩니다)
 Items cut: {}	잘라낸 요소: {}
 Items cut: {} (devices back to the devices to place: {})	잘라낸 요소: {} (배치할 장치로 돌아간 장치: {})
+Items numbered: {}	번호를 매긴 항목: {}
 Items on the layer	레이어의 항목
 Items pasted: {}	붙여넣은 요소: {}
 Items with an anchor keep it; the others are inserted relative to the click.	앵커가 있는 항목은 앵커를 유지하고, 나머지 항목은 클릭 위치를 기준으로 삽입됩니다.
@@ -1477,6 +1478,8 @@ Left edges	왼쪽 가장자리
 Left leaf	왼쪽 날개
 Left or top end	왼쪽 또는 위쪽 끝
 Left out when it is empty in every row	모든 행에서 비어 있으면 생략
+Legend number	범례 번호
+Legend numbers	범례 번호
 Legend plates (door devices)	명판(도어 장치)
 Length from the node to the device	노드에서 장치까지의 길이
 Length inside an enclosure	외함 내부 길이
@@ -1880,6 +1883,7 @@ Number cores	심선 번호 지정
 Number devices	장치 번호 지정
 Number of points	포인트 수
 Number prefix	번호 접두사
+Number the legend	범례에 번호 매기기
 Number wires	전선 번호 지정
 Numbering	번호 지정
 Numeric	숫자
@@ -2353,6 +2357,7 @@ Remove the folder from the database	데이터베이스에서 폴더 제거
 Remove the language (its translations stay in the dictionary)	언어 제거(번역은 사전에 남음)
 Remove the macro box (its items stay)	매크로 박스 제거(항목은 유지됨)
 Remove the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거
+Remove the numbers	번호 제거
 Remove the value	값 제거
 Remove the {} messages no longer reported	더 이상 보고되지 않는 메시지 {}개 제거
 Remove unused	사용하지 않는 항목 제거
@@ -2512,6 +2517,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	{}개 점을 지남
 SVG drawing	SVG 도면
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1의 안전 기능: 각 하위 시스템(입력, 로직, 출력)과 채널의 장치, 카테고리, 진단 범위 및 연간 동작 횟수. 장치는 부품의 PL / PFHd, MTTFd 또는 B10d로 계산됩니다.
+Same number for the same part	같은 부품에 같은 번호
 Save a selection under this name with another variant to add one.	변형을 추가하려면 선택 항목을 이 이름과 다른 변형으로 저장하세요.
 Save access	액세스 저장
 Save and release	저장 후 잠금 해제
@@ -2814,6 +2820,7 @@ Start again when the page structure changes	페이지 구조가 바뀌면 다시
 Start at	시작 값
 Start byte	시작 바이트
 Start of a move: Keep connections the other way round	이동 시작 시: 연결 유지를 반대로
+Start value	시작 값
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	프로젝트의 시뮬레이션을 초기 상태에서 시작합니다. 다시 실행하면 종료합니다. 실행 중에는 페이지를 편집할 수 없습니다
 Station	스테이션
 Stations and racks	스테이션 및 랙
@@ -3498,6 +3505,7 @@ changed in the library	라이브러리에서 변경됨
 computed	계산됨
 connection point	연결 지점
 connection point (generated)	연결 지점(생성됨)
+counted	자동
 current	최신
 description	설명
 device centre	장치 중심

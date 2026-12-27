@@ -231,6 +231,7 @@ Buzzer	Buzzer
 Buzzer BZ (JIS)	Buzzer BZ (JIS)
 By cross-section (thickest first)	Kesite göre (önce en kalın)
 By device	Cihaza göre
+By device tag	Cihaz işaretine göre
 By position (top left first)	Konuma göre (önce sol üst)
 By wire number	Tel numarasına göre
 CH (Switzerland)	CH (İsviçre)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Vurgulanan nesnelerin rengi
 Colour of new objects being placed	Yerleştirilen yeni nesnelerin rengi
 Colour of selected objects	Seçili nesnelerin rengi
 Column Segment is missing	Segment sütunu eksik
+Column by column	Sütun sütun
 Column of the main function	Ana işlevin sütunu
 Column {} cannot be changed	{} sütunu değiştirilemez
 Commercial kitchen	Ticari mutfak
@@ -1913,6 +1915,7 @@ Round punch	Yuvarlak zımba
 Route {}	Güzergah {}
 Route {} has no control point {}	{} güzergâhında {} numaralı ara nokta yok
 Routing list (3D)	Yönlendirme listesi (3D)
+Row by row	Satır satır
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}

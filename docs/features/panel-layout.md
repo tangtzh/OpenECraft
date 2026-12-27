@@ -194,6 +194,14 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   count the material once); enclosures per piece. The panel legend lists every rail,
   duct and busbar system after the devices with its part number, cross-section
   (width × height) and cut length.
+- Position numbers of the legend: the items count from 1 until numbers are given. *Legend
+  numbers* in the properties of an enclosure numbers its devices, rails, ducts and busbar
+  systems from a start value in steps, row by row, column by column or by device tag, and
+  gives equal parts one number if wanted; *Legend number* in the properties of an item
+  changes a single one. The numbers are kept when items move or are added (a new one gets
+  the next number), and the mounting layout pages name the devices whose tag does not fit
+  by the same number as the panel legend. Commands: `number_panel_legend`,
+  `set_panel_item` with `legend_number`.
 - The items are edited on the mounting layout page too: with the select tool drag a
   device, rail or duct to move it in steps of 5 mm (what is mounted on it goes along, a
   device snaps onto the rail it comes to lie on), move it with the arrow keys, turn or

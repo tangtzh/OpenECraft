@@ -73,7 +73,7 @@ pub fn copy_items(e: &Enclosure, ids: &[u64]) -> PanelClip {
                 id
             }),
         };
-        let mut it = PanelItem { id: local[&i.id], x: i.x - min_x, y: i.y - min_y, anchor: Default::default(), group, ..i.clone() };
+        let mut it = PanelItem { id: local[&i.id], x: i.x - min_x, y: i.y - min_y, anchor: Default::default(), group, legend_number: 0, ..i.clone() };
         if it.mounted_on != 0 {
             it.mounted_on = local.get(&it.mounted_on).copied().unwrap_or(0);
             it.mounting_explicit = true;

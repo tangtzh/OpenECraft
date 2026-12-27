@@ -2140,6 +2140,7 @@ Items copied: {}	Kopierte Elemente: {}	Éléments copiés : {}	Elementos copiado
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierte Elemente: {} (ausgelassene Betriebsmittel: {}, ein Betriebsmittel wird nur einmal platziert)	Éléments copiés : {} (appareils omis : {}, un appareil n'est placé qu'une fois)	Elementos copiados: {} (dispositivos omitidos: {}, un dispositivo se coloca una sola vez)
 Items cut: {}	Ausgeschnittene Elemente: {}	Éléments coupés : {}	Elementos cortados: {}
 Items cut: {} (devices back to the devices to place: {})	Ausgeschnittene Elemente: {} (Betriebsmittel zurück bei den zu platzierenden Betriebsmitteln: {})	Éléments coupés : {} (appareils retournés dans les appareils à placer : {})	Elementos cortados: {} (dispositivos devueltos a los dispositivos por colocar: {})
+Items numbered: {}	Nummerierte Elemente: {}	Éléments numérotés : {}	Elementos numerados: {}
 Items on the layer	Objekte auf der Ebene	Éléments sur le calque	Elementos en la capa
 Items pasted: {}	Eingefügte Elemente: {}	Éléments collés : {}	Elementos pegados: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elemente mit Verankerung behalten sie; die anderen werden relativ zum Klick eingefügt.	Les éléments ancrés gardent leur ancrage ; les autres sont insérés par rapport au clic.	Los elementos anclados lo conservan; los demás se insertan respecto al clic.
@@ -2269,6 +2270,8 @@ Left leaf	Linker Flügel	Vantail gauche	Hoja izquierda
 Left or top end	Linkes oder oberes Ende	Extrémité gauche ou supérieure	Extremo izquierdo o superior
 Left out when it is empty in every row	Weggelassen, wenn sie in jeder Zeile leer ist	Omise quand elle est vide dans chaque ligne	Se omite cuando está vacía en todas las filas
 Legend	Legende	Légende	Leyenda
+Legend number	Legendennummer	Numéro de légende	Número de leyenda
+Legend numbers	Legendennummern	Numéros de légende	Números de leyenda
 Legend plates (door devices)	Bezeichnungsschilder (Türgeräte)	Plaques de repérage (appareils de porte)	Placas de leyenda (equipos de puerta)
 Length from the node to the device	Länge vom Knoten bis zum Gerät	Longueur du nœud à l'appareil	Longitud del nodo al aparato
 Length inside an enclosure	Länge im Schaltschrank	Longueur dans une armoire	Longitud dentro de un armario
@@ -2860,6 +2863,7 @@ Number of entries	Anzahl der Einträge	Nombre d'entrées	Número de entradas
 Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
+Number the legend	Legende nummerieren	Numéroter la légende	Numerar la leyenda
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
 Number within the section if the target is in the same section	Nummer im Abschnitt, wenn das Ziel im selben Abschnitt liegt	Numéro dans la section si la cible est dans la même section	Número dentro de la sección si el destino está en la misma sección
@@ -2867,6 +2871,7 @@ Numbering	Nummerierung	Numérotation	Numeración
 Numbers for	Nummern für	Numéros pour	Números para
 Numbers removed from {} connections	Nummern von {} Verbindungen entfernt	Numéros retirés de {} liaisons	Números eliminados de {} conexiones
 Numbers removed from {} wires	Nummern von {} Leitungen entfernt	Numéros retirés de {} fils	Números eliminados de {} hilos
+Numbers the devices, rails, cable ducts and busbars anew; the panel legend and the mounting layout pages show the numbers	Nummeriert Geräte, Schienen, Kabelkanäle und Sammelschienen neu; die Schaltschranklegende und die Montageplanseiten zeigen die Nummern	Renumérote les appareils, rails, goulottes et jeux de barres ; la légende de l'armoire et les pages d'implantation montrent les numéros	Numera de nuevo los aparatos, carriles, canaletas y barras; la leyenda del armario y las páginas de distribución de montaje muestran los números
 Numbers set by hand	Von Hand gesetzte Nummern	Numéros fixés à la main	Números definidos a mano
 Numbers that change: {}	Geänderte Nummern: {}	Numéros qui changent : {}	Números que cambian: {}
 Numbers the cables per structure and identifying letters in the order of the drawing.	Nummeriert die Kabel je Struktur und Kennbuchstaben in der Reihenfolge der Zeichnung.	Numérote les câbles par structure et lettres repères dans l'ordre du dessin.	Numera los cables por estructura y letras identificativas en el orden del dibujo.
@@ -3297,6 +3302,7 @@ Port function	Anschlussfunktion	Fonction du port	Función del puerto
 Portrait	Hochformat	Portrait	Vertical
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm	Position X {} mm, Y {} mm	Posición X {} mm, Y {} mm
 Position in the parts list	Position in der Artikelliste	Position dans la liste des articles	Posición en la lista de artículos
+Position number in the panel legend and on the mounting layout pages; 0: counted	Positionsnummer in der Schaltschranklegende und auf den Montageplanseiten; 0: gezählt	Numéro de position dans la légende de l'armoire et sur les pages d'implantation ; 0 : compté	Número de posición en la leyenda del armario y en las páginas de distribución de montaje; 0: contado
 Position of the cursor	Position des Mauszeigers	Position du curseur	Posición del cursor
 Position of the cursor from the base point	Position des Mauszeigers vom Basispunkt	Position du curseur depuis le point de base	Posición del cursor desde el punto base
 Position of the cursor from the base point, in steps of the grid ({} mm)	Position des Mauszeigers vom Basispunkt, in Rasterschritten ({} mm)	Position du curseur depuis le point de base, en pas de grille ({} mm)	Posición del cursor desde el punto base, en pasos de rejilla ({} mm)
@@ -3571,6 +3577,7 @@ Remove the inner wall with everything on it	Innenwand mit allem, was daran ist, 
 Remove the language (its translations stay in the dictionary)	Sprache entfernen (ihre Übersetzungen bleiben im Wörterbuch)	Retirer la langue (ses traductions restent dans le dictionnaire)	Quitar el idioma (sus traducciones quedan en el diccionario)
 Remove the macro box (its items stay)	Makrokasten entfernen (seine Elemente bleiben)	Supprimer la boîte de macro (ses éléments restent)	Eliminar la caja de macro (sus elementos se quedan)
 Remove the mounting plane with everything mounted on it	Die Montageebene mit allem entfernen, was darauf montiert ist	Retirer le plan de montage avec tout ce qui y est monté	Quitar el plano de montaje con todo lo montado sobre él
+Remove the numbers	Nummern entfernen	Retirer les numéros	Quitar los números
 Remove the value	Wert entfernen	Supprimer la valeur	Eliminar el valor
 Remove the {} messages no longer reported	Die {} nicht mehr gemeldeten Meldungen entfernen	Retirer les {} messages qui ne sont plus signalés	Quitar los {} mensajes que ya no se notifican
 Remove this step	Diesen Schritt entfernen	Supprimer cette étape	Eliminar este paso
@@ -3798,6 +3805,7 @@ Runs through {} points	Läuft durch {} Punkte	Passe par {} points	Pasa por {} pu
 SVG drawing	SVG-Zeichnung	Dessin SVG	Dibujo SVG
 Safety check	Sicherheitsprüfung	Vérification de sécurité	Comprobación de seguridad
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Sicherheitsfunktionen nach ISO 13849-1: jedes Teilsystem (Eingang, Logik, Ausgang) mit den Betriebsmitteln eines Kanals, seiner Kategorie, dem Diagnosedeckungsgrad und den Schaltspielen pro Jahr. Betriebsmittel zählen mit PL / PFHd, MTTFd oder B10d ihrer Artikel.	Fonctions de sécurité de l'ISO 13849-1 : chaque sous-système (entrée, logique, sortie) avec les appareils d'un canal, sa catégorie, sa couverture de diagnostic et ses manœuvres par an. Les appareils comptent avec le PL / PFHd, le MTTFd ou le B10d de leurs articles.	Funciones de seguridad de ISO 13849-1: cada subsistema (entrada, lógica, salida) con los equipos de un canal, su categoría, cobertura de diagnóstico y maniobras por año. Los equipos cuentan con el PL / PFHd, MTTFd o B10d de sus artículos.
+Same number for the same part	Gleiche Nummer für gleichen Artikel	Même numéro pour le même article	Mismo número para el mismo artículo
 Same on both sides	Auf beiden Seiten gleich	Identique des deux côtés	Igual en ambos lados
 Same wire number on both sides	Dieselbe Leitungsnummer auf beiden Seiten	Même numéro de fil des deux côtés	Mismo número de hilo a ambos lados
 Save a selection under this name with another variant to add one.	Eine Auswahl unter diesem Namen mit einer anderen Variante speichern, um eine hinzuzufügen.	Enregistrer une sélection sous ce nom avec une autre variante pour en ajouter une.	Guardar una selección con este nombre y otra variante para añadir una.
@@ -4243,6 +4251,7 @@ Start of the branch {}	Beginn des Zweigs {}	Début de la branche {}	Inicio de la
 Start point	Startpunkt	Point de départ	Punto inicial
 Start revision {}	Revision {} starten	Démarrer la révision {}	Iniciar la revisión {}
 Start the program	Programm starten	Lancer le programme	Iniciar el programa
+Start value	Startwert	Valeur de départ	Valor inicial
 Start this run at	Diesen Lauf beginnen bei	Commencer cette numérotation à	Empezar esta numeración en
 Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder	Beginnt eine neue leere Artikeldatenbank in einem eigenen Artikelordner, z. B. nach dem Import einer riesigen Datenbank; die bisherige bleibt in ihrem Ordner	Commence une nouvelle base d'articles vide dans un dossier d'articles à elle, p. ex. après l'import d'une base énorme ; la base actuelle reste dans son dossier	Empieza una base de datos de artículos nueva y vacía en una carpeta de artículos propia, p. ej. tras importar una base enorme; la actual se queda en su carpeta
 Starts a project in a window of its own beside the open ones; the panes follow the window in front	Beginnt ein Projekt in einem eigenen Fenster neben den offenen; die Bereiche folgen dem vorderen Fenster	Démarre un projet dans sa propre fenêtre à côté de ceux qui sont ouverts ; les volets suivent la fenêtre au premier plan	Inicia un proyecto en una ventana propia junto a los abiertos; los paneles siguen a la ventana en primer plano
@@ -4599,6 +4608,7 @@ The last changes are not in the files of the project: save it and commit them, t
 The last changes are not in the files of the project: save it, then commit	Die letzten Änderungen sind nicht in den Dateien des Projekts: Speichern Sie es, dann committen Sie	Les dernières modifications ne sont pas dans les fichiers du projet : enregistrez-le, puis faites le commit	Los últimos cambios no están en los archivos del proyecto: guárdelo y después haga el commit
 The last save failed: {}. Your changes are not saved on the project server.	Das letzte Speichern ist fehlgeschlagen: {}. Ihre Änderungen sind nicht auf dem Projektserver gespeichert.	Le dernier enregistrement a échoué : {}. Vos modifications ne sont pas enregistrées sur le serveur de projets.	El último guardado falló: {}. Sus cambios no están guardados en el servidor de proyectos.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Die letzte Speicherung ist fehlgeschlagen: {}. Ihre Änderungen sind nicht auf dem Projektserver gespeichert; die automatische Speicherung versucht es erneut.	Le dernier enregistrement a échoué : {}. Vos modifications ne sont pas enregistrées sur le serveur de projets ; l'enregistrement automatique réessaie.	El último guardado ha fallado: {}. Sus cambios no están guardados en el servidor de proyectos; el guardado automático lo intenta de nuevo.
+The legend counts its items again	Die Legende zählt ihre Elemente wieder	La légende compte de nouveau ses éléments	La leyenda vuelve a contar sus elementos
 The level of a building the room is on (Layout space › Buildings); it moves with the building and its level	Die Ebene eines Gebäudes, auf der der Raum liegt (Layoutraum › Gebäude); er bewegt sich mit dem Gebäude und seiner Ebene	Le niveau d'un bâtiment sur lequel se trouve la pièce (Espace de montage › Bâtiments) ; elle suit le bâtiment et son niveau	El nivel de un edificio en el que está la sala (Espacio de montaje › Edificios); se mueve con el edificio y su nivel
 The level whose rooms the lighting view shows, or all levels beside each other	Die Etage, deren Räume die Beleuchtungsansicht zeigt, oder alle Etagen nebeneinander	Le niveau dont la vue d'éclairage affiche les salles, ou tous les niveaux côte à côte	El nivel cuyas salas muestra la vista de iluminación, o todos los niveles uno al lado del otro
 The levels at which a value may be set: for the project, in a function definition, for a single object	Die Ebenen, auf denen ein Wert gesetzt werden darf: für das Projekt, in einer Funktionsdefinition, für ein einzelnes Objekt	Les niveaux auxquels une valeur peut être définie : pour le projet, dans une définition de fonction, pour un objet unique	Los niveles en los que se puede fijar un valor: para el proyecto, en una definición de función, para un objeto individual
@@ -5358,6 +5368,7 @@ compared with the documents	mit den Dokumenten abgeglichen	comparées aux docume
 computed	berechnet	calculé	calculado
 connection point	Anschluss	point de connexion	punto de conexión
 connection point (generated)	Anschluss (erzeugt)	point de connexion (généré)	punto de conexión (generado)
+counted	gezählt	compté	contado
 current	aktuell	à jour	actual
 deleted	gelöscht	supprimé	eliminado
 description	Beschreibung	description	descripción

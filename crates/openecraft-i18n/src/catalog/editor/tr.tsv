@@ -1445,6 +1445,7 @@ Items copied: {}	Kopyalanan öğeler: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopyalanan öğeler: {} (atlanan cihazlar: {}, bir cihaz yalnızca bir kez yerleştirilir)
 Items cut: {}	Kesilen öğeler: {}
 Items cut: {} (devices back to the devices to place: {})	Kesilen öğeler: {} (yerleştirilecek cihazlara geri dönen cihazlar: {})
+Items numbered: {}	Numaralanan öğeler: {}
 Items on the layer	Katmandaki öğeler
 Items pasted: {}	Yapıştırılan öğeler: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Ankrajı olan öğeler ankrajlarını korur; diğerleri tıklanan noktaya göre eklenir.
@@ -1528,6 +1529,8 @@ Left edges	Sol kenarlar
 Left leaf	Sol kanat
 Left or top end	Sol veya üst uç
 Left out when it is empty in every row	Her satırda boşsa atlanır
+Legend number	Lejant numarası
+Legend numbers	Lejant numaraları
 Legend plates (door devices)	Tanıtım plakaları (kapı cihazları)
 Length from the node to the device	Düğümden cihaza uzunluk
 Length inside an enclosure	Pano içi uzunluk
@@ -1945,6 +1948,7 @@ Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
 Number of points	Nokta sayısı
 Number prefix	Numara öneki
+Number the legend	Lejantı numaralandır
 Number wires	Telleri numaralandır
 Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
 Numbering	Numaralandırma
@@ -2437,6 +2441,7 @@ Remove the folder from the database	Klasörü veritabanından kaldır
 Remove the language (its translations stay in the dictionary)	Dili kaldır (çevirileri sözlükte kalır)
 Remove the macro box (its items stay)	Makro kutusunu kaldır (öğeleri kalır)
 Remove the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldır
+Remove the numbers	Numaraları kaldır
 Remove the value	Değeri kaldır
 Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldır
 Remove unused	Kullanılmayanları kaldır
@@ -2601,6 +2606,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	{} noktadan geçer
 SVG drawing	SVG çizimi
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 güvenlik fonksiyonları: bir kanalın cihazları, kategorisi, tanı kapsamı ve yıllık çalışma sayısıyla her alt sistem (giriş, mantık, çıkış). Cihazlar, parçalarının PL / PFHd, MTTFd veya B10d değerleriyle hesaba katılır.
+Same number for the same part	Aynı ürün için aynı numara
 Save a selection under this name with another variant to add one.	Varyant eklemek için bir seçimi bu adla ve başka bir varyantla kaydedin.
 Save access	Erişimi kaydet
 Save and release	Kaydet ve kilidi kaldır
@@ -2915,6 +2921,7 @@ Start byte	Başlangıç baytı
 Start of a move: Keep connections the other way round	Taşıma başlangıcı: Bağlantıları koru tersine
 Start of the arc	Yayın başlangıcı
 Start point	Başlangıç noktası
+Start value	Başlangıç değeri
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Projenin simülasyonunu durağan durumda başlatır, yeniden seçildiğinde sonlandırır; simülasyon çalışırken sayfalar düzenlenemez
 Station	İstasyon
 Stations and racks	İstasyonlar ve raflar
@@ -3621,6 +3628,7 @@ changed in the library	kütüphanede değişti
 computed	hesaplanan
 connection point	bağlantı noktası
 connection point (generated)	bağlantı noktası (oluşturulan)
+counted	sayılan
 current	güncel
 description	açıklama
 device centre	cihaz merkezi

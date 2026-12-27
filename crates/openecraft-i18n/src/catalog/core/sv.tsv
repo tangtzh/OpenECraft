@@ -231,6 +231,7 @@ Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tvärsnitt (grövsta först)
 By device	Efter apparat
+By device tag	Efter apparatbeteckning
 By position (top left first)	Efter position (överst till vänster först)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Färg på framhävda objekt
 Colour of new objects being placed	Färg på nya objekt som placeras
 Colour of selected objects	Färg på markerade objekt
 Column Segment is missing	Kolumnen Segment saknas
+Column by column	Kolumn för kolumn
 Column of the main function	Kolumn för huvudfunktionen
 Column {} cannot be changed	Kolumnen {} kan inte ändras
 Commercial kitchen	Storkök
@@ -1915,6 +1917,7 @@ Round punch	Rund stans
 Route {}	Dragning {}
 Route {} has no control point {}	Dragningen {} har ingen stödpunkt {}
 Routing list (3D)	Dragningslista (3D)
+Row by row	Rad för rad
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}

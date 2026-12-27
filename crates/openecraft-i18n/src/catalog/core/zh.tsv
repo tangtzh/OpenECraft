@@ -213,6 +213,7 @@ Buzzer	蜂鸣器
 Buzzer BZ (JIS)	蜂鸣器 BZ (JIS)
 By cross-section (thickest first)	按截面积（最粗优先）
 By device	按设备
+By device tag	按设备标识
 By position (top left first)	按位置（左上优先）
 By wire number	按线号
 CPU	CPU
@@ -321,6 +322,7 @@ Colour of highlighted objects	突出显示的对象的颜色
 Colour of new objects being placed	正在放置的新对象的颜色
 Colour of selected objects	所选对象的颜色
 Column Segment is missing	缺少 Segment 列
+Column by column	逐列
 Column of the main function	主功能的列
 Column {} cannot be changed	列 {} 无法更改
 Commercial kitchen	商用厨房
@@ -1821,6 +1823,7 @@ Round punch	圆形冲头
 Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
+Row by row	逐行
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}

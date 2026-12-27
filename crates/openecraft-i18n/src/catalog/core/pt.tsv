@@ -231,6 +231,7 @@ Buzzer	Cigarra
 Buzzer BZ (JIS)	Cigarra BZ (JIS)
 By cross-section (thickest first)	Por seção transversal (mais grossa primeiro)
 By device	Por dispositivo
+By device tag	Por identificação do aparelho
 By position (top left first)	Por posição (superior esquerdo primeiro)
 By wire number	Por número do fio
 CH (Switzerland)	CH (Suíça)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Cor dos objetos realçados
 Colour of new objects being placed	Cor dos novos objetos ao posicioná-los
 Colour of selected objects	Cor dos objetos selecionados
 Column Segment is missing	A coluna Segment está ausente
+Column by column	Coluna por coluna
 Column of the main function	Coluna da função principal
 Column {} cannot be changed	A coluna {} não pode ser alterada
 Commercial kitchen	Cozinha industrial
@@ -1916,6 +1918,7 @@ Round punch	Punção redondo
 Route {}	Rota {}
 Route {} has no control point {}	A rota {} não tem ponto de passagem {}
 Routing list (3D)	Lista de roteamento (3D)
+Row by row	Linha por linha
 Row {} not found	Linha {} não encontrada
 Row {}: no job	Linha {}: nenhuma ordem
 Row {}: unknown status {}	Linha {}: status desconhecido {}

@@ -231,6 +231,7 @@ Buzzer	Bzučák
 Buzzer BZ (JIS)	Bzučák BZ (JIS)
 By cross-section (thickest first)	Podle průřezu (nejsilnější první)
 By device	Podle přístroje
+By device tag	Podle označení přístroje
 By position (top left first)	Podle polohy (nejdříve vlevo nahoře)
 By wire number	Podle čísla vodiče
 CH (Switzerland)	CH (Švýcarsko)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Barva zvýrazněných objektů
 Colour of new objects being placed	Barva nových objektů při umísťování
 Colour of selected objects	Barva vybraných objektů
 Column Segment is missing	Chybí sloupec Segment
+Column by column	Sloupec po sloupci
 Column of the main function	Sloupec hlavní funkce
 Column {} cannot be changed	Sloupec {} nelze změnit
 Commercial kitchen	Profesionální kuchyně
@@ -1914,6 +1916,7 @@ Round punch	Kruhový razník
 Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nemá průchozí bod {}
 Routing list (3D)	Seznam vedení (3D)
+Row by row	Řada po řadě
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}

@@ -212,6 +212,15 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Números de posición de la leyenda: los elementos cuentan desde 1 hasta que se dan números.
+  *Números de leyenda* en las propiedades de un armario numera sus aparatos, carriles,
+  canaletas y sistemas de barras desde un valor inicial y con un paso, fila por fila,
+  columna por columna o por identificador de aparato, y da si se desea un mismo número a los
+  artículos iguales; *Número de leyenda* en las propiedades de un elemento cambia uno solo.
+  Los números se conservan al mover o añadir elementos (uno nuevo recibe el siguiente), y
+  las páginas de distribución de montaje nombran los aparatos cuyo identificador no cabe con
+  el mismo número que la leyenda del armario. Comandos: `number_panel_legend`,
+  `set_panel_item` con `legend_number`.
 - Los elementos también se editan en la página de distribución de montaje: con la
   herramienta de selección arrastre un aparato, un carril o una canaleta para moverlo en
   pasos de 5 mm (lo montado en él lo acompaña, un aparato encaja en el carril sobre el que

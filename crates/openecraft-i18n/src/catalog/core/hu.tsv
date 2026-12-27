@@ -230,6 +230,7 @@ Buzzer	Zümmer
 Buzzer BZ (JIS)	Zümmer BZ (JIS)
 By cross-section (thickest first)	Keresztmetszet szerint (először a legvastagabb)
 By device	Készülék szerint
+By device tag	Készülékjelölés szerint
 By position (top left first)	Pozíció szerint (először bal felül)
 By wire number	Vezetékszám szerint
 CH (Switzerland)	CH (Svájc)
@@ -346,6 +347,7 @@ Colour of highlighted objects	A kiemelt objektumok színe
 Colour of new objects being placed	Az elhelyezés alatt álló új objektumok színe
 Colour of selected objects	A kijelölt objektumok színe
 Column Segment is missing	Hiányzik a Segment oszlop
+Column by column	Oszlopról oszlopra
 Column of the main function	A fő funkció oszlopa
 Column {} cannot be changed	A(z) {} oszlop nem módosítható
 Commercial kitchen	Közületi konyha
@@ -1912,6 +1914,7 @@ Round punch	Kerek lyukasztó
 Route {}	Nyomvonal {}
 Route {} has no control point {}	A(z) {} nyomvonalnak nincs {}. támpontja
 Routing list (3D)	Nyomvonallista (3D)
+Row by row	Sorról sorra
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}

@@ -983,7 +983,7 @@ fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
     let mut e = rail_of_modules(9);
     e.items.reverse();
     let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
-    assert_eq!(list, (1..=9).map(|i| format!("-ADI{i}")).collect::<Vec<_>>());
+    assert_eq!(list, (1..=9).map(|i| (i, format!("-ADI{i}"))).collect::<Vec<_>>());
     assert_eq!(numbers.len(), 9);
     for i in 0..9u64 {
         assert_eq!(numbers[&(10 + i)], TagNumber { number: i as usize + 1, rank: i as usize });
@@ -1027,7 +1027,7 @@ fn devices_of_different_heights_on_one_rail_share_a_row() {
     assert_eq!(order, [5, 2, 3, 1, 4]);
     let e = Enclosure { name: "+1E62".into(), width: 600.0, height: 400.0, items, ..Default::default() };
     let (numbers, list) = numbered_tags(&Project::default(), &e, &[Face::Plate], 0.1);
-    assert_eq!(list, ["-K5", "-K2", "-K3", "-K1", "-K4"]);
+    assert_eq!(list, ["-K5", "-K2", "-K3", "-K1", "-K4"].into_iter().enumerate().map(|(i, t)| (i + 1, t.to_string())).collect::<Vec<_>>());
     assert_eq!(numbers[&4], TagNumber { number: 5, rank: 4 });
 }
 
@@ -1107,7 +1107,7 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     assert!(right < *columns.first().unwrap() as f32 - 3.0, "the views stay left of the legend: {right}");
     // Only as many entries as there are places for.
     let mut d = Rec::default();
-    draw_tag_legend(&mut d, &(1..=20).map(|i| format!("-K{i}")).collect::<Vec<_>>(), p(0.0, 0.0), 4, 2);
+    draw_tag_legend(&mut d, &(1..=20).map(|i| (i, format!("-K{i}"))).collect::<Vec<_>>(), p(0.0, 0.0), 4, 2);
     assert_eq!(d.texts.len(), 1 + 8);
 }
 
@@ -1137,6 +1137,18 @@ fn a_mounting_page_lists_the_numbered_tags_in_a_legend() {
     let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
     assert!(texts.contains(&"Tag") && texts.contains(&"1  -ADI1") && texts.contains(&"9  -ADI9"), "{texts:?}");
     assert!(!texts.iter().any(|t| t.contains("+1E62-ADI")), "{texts:?}");
+}
+
+#[test]
+fn a_mounting_page_names_the_devices_by_the_numbers_of_the_legend() {
+    let prj = Project::default();
+    let mut e = rail_of_modules(3);
+    // Two of them share a number; the third has none yet and gets the next one.
+    e.items[0].legend_number = 40;
+    e.items[1].legend_number = 40;
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    assert_eq!(list, [(40, "-ADI1".to_string()), (40, "-ADI2".to_string()), (41, "-ADI3".to_string())]);
+    assert_eq!(numbers.values().map(|n| (n.number, n.rank)).collect::<Vec<_>>(), [(40, 0), (40, 1), (41, 2)]);
 }
 
 #[test]

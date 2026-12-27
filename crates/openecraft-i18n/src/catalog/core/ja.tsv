@@ -214,6 +214,7 @@ Buzzer	ブザー
 Buzzer BZ (JIS)	ブザー BZ (JIS)
 By cross-section (thickest first)	断面積順 (太いものから)
 By device	デバイス順
+By device tag	機器タグ順
 By position (top left first)	位置順 (左上から)
 By wire number	電線番号順
 CH (Switzerland)	CH (スイス)
@@ -324,6 +325,7 @@ Colour of highlighted objects	強調表示されたオブジェクトの色
 Colour of new objects being placed	配置中の新しいオブジェクトの色
 Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
+Column by column	列ごと
 Column of the main function	主機能の列
 Column {} cannot be changed	列 {} は変更できません
 Commercial kitchen	業務用厨房
@@ -1846,6 +1848,7 @@ Round punch	丸パンチ
 Route {}	配線ルート {}
 Route {} has no control point {}	ルート {} に経由点 {} はありません
 Routing list (3D)	配線リスト (3D)
+Row by row	行ごと
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}

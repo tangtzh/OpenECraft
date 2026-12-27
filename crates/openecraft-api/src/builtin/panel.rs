@@ -378,6 +378,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("owner_device",Kind::Str,tr_const!("Material owner device tag")),
             optional("bom_excluded",Kind::Bool,tr_const!("Exclude from bill of materials")),
             optional("cover",Kind::Bool,tr_const!("Panel of a field grid: with its plastic cover (false: taken off)")),
+            optional("legend_number",Kind::Int,tr_const!("Position number in the legend; 0: counted")),
         ],
         run: set_panel_item,
     },
@@ -467,6 +468,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pitch_y", Kind::Num, tr_const!("Vertical pitch of the pattern in mm")),
         ],
         run: arrange_panel_items,
+    },
+    CtxSpec {
+        name: "number_panel_legend",
+        help: tr_const!("Numbers the items of the legend of an enclosure (devices, rails, cable ducts and busbars) anew and stores the numbers: the panel legend and the mounting layout pages show them"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            optional("start", Kind::Int, tr_const!("First number (1 by default)")),
+            optional("step", Kind::Int, tr_const!("Step from one number to the next (1 by default)")),
+            optional("order", Kind::Str, tr_const!("rows (row by row from the top, default), columns (column by column from the left) or tag (by device tag)")),
+            optional("same", Kind::Bool, tr_const!("Items of the same part get the same number")),
+            optional("clear", Kind::Bool, tr_const!("Take the numbers away: the legend counts its items again")),
+        ],
+        run: number_panel_legend,
     },
     CtxSpec {
         name: "copy_panel_items",
@@ -711,6 +725,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "mounted_on":it.mounted_on,"mounting_explicit":it.mounting_explicit,"rail_mount_override":it.rail_mount_override,"rail_mount":it.rail_mount,"rail_vertical":it.rail_vertical,
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
+        "legend_number":it.legend_number,
     })
 }
 
@@ -1368,6 +1383,7 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     if let Some(tag)=a.str("owner_device") {it.set_owner_device(tag);}
     if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
     if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
+    if let Some(n)=int_in(a,"legend_number",0,NUMBER_MAX)? {it.legend_number=n as u32;}
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
         it.mounted_on=parent as u64;
@@ -1551,6 +1567,30 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     let e = &prj.layout.enclosures[ei];
     let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
     Ok(json!({ "items": items, "created": created }))
+}
+
+/// The largest position number that can be entered.
+const NUMBER_MAX: i64 = 99_999;
+
+fn number_panel_legend(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::legend::{self, NumberOrder, Numbering};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let number = |name: &str| Ok::<_, String>(int_in(a, name, 1, NUMBER_MAX)?.map_or(1, |n| n as u32));
+        let order = match a.str("order").filter(|o| !o.trim().is_empty()) {
+            Some(o) => NumberOrder::from_key(o).ok_or_else(|| tr_fmt!("Unknown order: {}", o))?,
+            None => NumberOrder::default(),
+        };
+        let how = Numbering { start: number("start")?, step: number("step")?, order, same: a.flag("same") };
+        let e = &mut prj.layout.enclosures[ei];
+        if a.flag("clear") {
+            legend::clear(e);
+        } else {
+            legend::renumber(e, how);
+        }
+        let rows: Vec<Value> = legend::numbered(e).into_iter().map(|(n, i)| json!({ "number": n, "id": i.id, "tag": i.tag, "part": i.part })).collect();
+        Ok(json!({ "enclosure": e.name, "legend": rows }))
+    })
 }
 
 fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

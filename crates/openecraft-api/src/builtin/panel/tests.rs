@@ -456,6 +456,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("move_panel_items", json!({ "enclosure": "+CAB2", "ids": [id], "dx": 5, "dy": 10 }));
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
     c.step("place_devices_in_row", json!({ "enclosure": "+CAB2", "tags": ["-K1"], "x": 200, "y": 300, "direction": "down" }));
+    c.step("number_panel_legend", json!({ "enclosure": "+CAB2", "start": 5 }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
     let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
@@ -756,6 +757,27 @@ fn terminals_lose_their_power_once_and_a_device_is_placed_once() {
     for x in [10, 60] {
         run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "", "width": 40, "height": 50, "x": x })).unwrap();
     }
+}
+
+#[test]
+fn the_legend_is_numbered_and_an_item_gets_a_number_of_its_own() {
+    let mut s = demo();
+    let enclosure = s.project().unwrap().layout.enclosures[0].name.clone();
+    let out = run(&mut s, "number_panel_legend", json!({ "enclosure": enclosure, "start": 10, "step": 2 })).unwrap();
+    let rows = out["legend"].as_array().unwrap().clone();
+    assert_eq!(rows.iter().map(|r| r["number"].as_u64().unwrap()).collect::<Vec<_>>(), (0..rows.len() as u64).map(|n| 10 + 2 * n).collect::<Vec<_>>());
+    let changed = run(&mut s, "set_panel_item", json!({ "enclosure": enclosure, "id": rows[0]["id"], "legend_number": 7 })).unwrap();
+    assert_eq!(changed["legend_number"], 7);
+    let before = s.project().unwrap().to_json();
+    for args in [json!({ "order": "sideways" }), json!({ "start": 0 }), json!({ "step": -1 })] {
+        let mut args = args;
+        args["enclosure"] = json!(enclosure);
+        assert!(run(&mut s, "number_panel_legend", args.clone()).is_err(), "{args}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    let out = run(&mut s, "number_panel_legend", json!({ "enclosure": enclosure, "clear": true })).unwrap();
+    assert_eq!(out["legend"][0]["number"], 1);
+    assert!(s.project().unwrap().layout.enclosures[0].items.iter().all(|i| i.legend_number == 0));
 }
 
 #[test]

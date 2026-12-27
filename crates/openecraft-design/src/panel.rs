@@ -36,6 +36,7 @@ pub mod mounting;
 pub mod placement;
 pub mod earthing;
 pub mod fit;
+pub mod legend;
 pub mod floorplan;
 pub mod lightning;
 pub mod modules;

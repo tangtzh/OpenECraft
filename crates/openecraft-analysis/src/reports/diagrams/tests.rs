@@ -130,6 +130,19 @@ fn panel_legend_numbers_the_devices() {
 }
 
 #[test]
+fn panel_legend_lists_the_items_by_the_numbers_given() {
+    use openecraft_core::panel::legend;
+    let mut prj = demo_project();
+    legend::renumber(&mut prj.layout.enclosures[0], legend::Numbering { start: 100, step: 10, order: legend::NumberOrder::Tag, same: false });
+    let an = crate::checked_analysis(&prj);
+    let t = &an.report(&prj, ReportKind::PanelLegend).unwrap();
+    let cab = rows(t, "+CAB1");
+    assert_eq!(cab.iter().map(|r| r[1].clone()).collect::<Vec<_>>(), (0..cab.len()).map(|n| (100 + 10 * n).to_string()).collect::<Vec<_>>());
+    let tags: Vec<&str> = cab.iter().map(|r| r[2].as_str()).take_while(|t| !t.is_empty()).collect();
+    assert!(tags.len() > 2 && tags.windows(2).all(|w| openecraft_core::model::natural_cmp(w[0], w[1]).is_le()), "{tags:?}");
+}
+
+#[test]
 fn panel_legend_lists_profiles_with_section_and_cut_length() {
     let prj = demo_project();
     let an = crate::checked_analysis(&prj);

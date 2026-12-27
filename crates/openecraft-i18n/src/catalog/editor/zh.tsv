@@ -1398,6 +1398,7 @@ Items copied: {}	已复制的元素：{}
 Items copied: {} (devices left out: {}, a device is placed once)	已复制的元素：{}（省略的设备：{}，设备只放置一次）
 Items cut: {}	已剪切的元素：{}
 Items cut: {} (devices back to the devices to place: {})	已剪切的元素：{}（回到待放置设备中的设备：{}）
+Items numbered: {}	已编号的项目：{}
 Items on the layer	图层上的元素
 Items pasted: {}	已粘贴的元素：{}
 Items with an anchor keep it; the others are inserted relative to the click.	带锚定的元素保留其锚定；其他元素相对于单击位置插入。
@@ -1476,6 +1477,8 @@ Left edges	左边缘
 Left leaf	左门扇
 Left or top end	左端或上端
 Left out when it is empty in every row	若在每一行中均为空则省略
+Legend number	图例编号
+Legend numbers	图例编号
 Legend plates (door devices)	铭牌（柜门设备）
 Length from the node to the device	节点到设备的长度
 Length inside an enclosure	机柜内长度
@@ -1878,6 +1881,7 @@ Number cores	为芯线编号
 Number devices	为设备编号
 Number of points	点数
 Number prefix	编号前缀
+Number the legend	为图例编号
 Number wires	为导线编号
 Numbering	编号
 Numeric	数值
@@ -2351,6 +2355,7 @@ Remove the folder from the database	从数据库中删除该文件夹
 Remove the language (its translations stay in the dictionary)	移除该语言（其翻译保留在词典中）
 Remove the macro box (its items stay)	删除宏边框（其元素保留）
 Remove the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
+Remove the numbers	删除编号
 Remove the value	删除值
 Remove the {} messages no longer reported	删除 {} 条不再报告的消息
 Remove unused	移除未使用的
@@ -2510,6 +2515,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	经过 {} 个点
 SVG drawing	SVG 图纸
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 的安全功能：每个子系统（输入、逻辑、输出）及一个通道的设备、其类别、诊断覆盖率和每年操作次数。设备按其部件的 PL / PFHd、MTTFd 或 B10d 计入。
+Same number for the same part	相同部件使用相同编号
 Save a selection under this name with another variant to add one.	以此名称和另一个变体保存所选内容即可添加变体。
 Save access	保存访问权限
 Save and release	保存并释放
@@ -2811,6 +2817,7 @@ Start again when the page structure changes	页结构更改时重新开始
 Start at	起始值
 Start byte	起始字节
 Start of a move: Keep connections the other way round	开始移动时：保持连接反向
+Start value	起始值
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	从初始状态启动项目的仿真，再次单击则结束仿真；仿真运行期间无法编辑页
 Station	站
 Stations and racks	站和机架
@@ -3495,6 +3502,7 @@ changed in the library	已在库中更改
 computed	计算值
 connection point	连接点
 connection point (generated)	连接点（生成）
+counted	自动计数
 current	最新
 description	说明
 device centre	设备中心

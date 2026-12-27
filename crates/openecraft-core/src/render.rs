@@ -3048,11 +3048,13 @@ fn tag_fits(it: &PanelItem, text: &str, size: f32, k: f32) -> bool {
 
 /// The devices of `faces` whose tag does not fit them at the smallest text height of a
 /// page: each tag gets a number, in reading order face by face ([`reading_order`]); a
-/// device without a place of its own on its strip is left out. The map gives the number
-/// of each device, the list the tag of each number.
-fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, TagNumber>, Vec<String>) {
+/// device without a place of its own on its strip is left out. Once the legend of the
+/// enclosure has numbers they are the ones used. The map gives the number of each device,
+/// the list the tags with their numbers.
+fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, TagNumber>, Vec<(usize, String)>) {
     let tags = PageTags::page(None);
-    let (mut numbers, mut list) = (BTreeMap::new(), Vec::<String>::new());
+    let given = panel::legend::given(e);
+    let (mut numbers, mut list) = (BTreeMap::new(), Vec::<(usize, String)>::new());
     for face in faces {
         let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
         for it in reading_order(items) {
@@ -3060,13 +3062,17 @@ fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTree
             if tag_fits(it, &text, tags.size(tag_size(it, k, tag_labelled(prj, it))), k) {
                 continue;
             }
-            let n = list.iter().position(|t| *t == text).unwrap_or_else(|| {
-                list.push(text);
-                list.len() - 1
+            let own = given.get(&it.id).map(|n| *n as usize);
+            let same = list.iter().find(|(n, t)| *t == text && own.is_none_or(|own| own == *n)).map(|r| r.0);
+            let number = same.unwrap_or_else(|| {
+                let n = own.unwrap_or(list.len() + 1);
+                list.push((n, text));
+                n
             });
-            numbers.insert(it.id, TagNumber { number: n + 1, rank: numbers.len() });
+            numbers.insert(it.id, TagNumber { number, rank: numbers.len() });
         }
     }
+    list.sort_by_key(|r| r.0);
     (numbers, list)
 }
 
@@ -3091,13 +3097,13 @@ fn number_lift(it: &PanelItem, rank: usize, text: &str, size: f32, k: f32) -> f3
 
 /// The legend of the numbered tags from `at`, `rows` rows to a column in at most
 /// `columns` columns; the tags beyond them are left out.
-fn draw_tag_legend(d: &mut dyn Draw, list: &[String], at: P, rows: usize, columns: usize) {
+fn draw_tag_legend(d: &mut dyn Draw, list: &[(usize, String)], at: P, rows: usize, columns: usize) {
     d.text(at, tr("Tag"), 2.5, Anchor::Left, VAnchor::Middle, Ink::Text);
     d.line(at + p(0.0, 2.0), at + p(TAG_LEGEND_COLUMN - 4.0, 2.0), 0.15, Ink::Frame, false);
-    for (i, text) in list.iter().enumerate().take(rows * columns) {
+    for (i, (n, text)) in list.iter().enumerate().take(rows * columns) {
         let (col, row) = (i / rows, i % rows);
         let c = at + p(col as f32 * TAG_LEGEND_COLUMN, 2.0 + (row as f32 + 1.0) * TAG_LEGEND_ROW);
-        d.text(c, &format!("{}  {}", i + 1, text), 2.2, Anchor::Left, VAnchor::Middle, Ink::Text);
+        d.text(c, &format!("{n}  {text}"), 2.2, Anchor::Left, VAnchor::Middle, Ink::Text);
     }
 }
 

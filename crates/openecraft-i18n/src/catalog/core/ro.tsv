@@ -231,6 +231,7 @@ Buzzer	Buzer
 Buzzer BZ (JIS)	Buzer BZ (JIS)
 By cross-section (thickest first)	După secțiune (întâi cele mai groase)
 By device	După dispozitiv
+By device tag	După marcajul aparatului
 By position (top left first)	După poziție (întâi stânga sus)
 By wire number	După numărul conductorului
 CH (Switzerland)	CH (Elveția)
@@ -347,6 +348,7 @@ Colour of highlighted objects	Culoarea obiectelor evidențiate
 Colour of new objects being placed	Culoarea obiectelor noi în curs de plasare
 Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
+Column by column	Coloană cu coloană
 Column of the main function	Coloana funcției principale
 Column {} cannot be changed	Coloana {} nu poate fi modificată
 Commercial kitchen	Bucătărie profesională
@@ -1914,6 +1916,7 @@ Round punch	Poanson rotund
 Route {}	Traseu {}
 Route {} has no control point {}	Traseul {} nu are punctul de trecere {}
 Routing list (3D)	Listă de pozare (3D)
+Row by row	Rând cu rând
 Row {} not found	Rândul {} nu a fost găsit
 Row {}: no job	Rândul {}: nicio comandă de lucru
 Row {}: unknown status {}	Rândul {}: stare necunoscută {}

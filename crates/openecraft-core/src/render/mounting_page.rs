@@ -16,7 +16,8 @@ struct Sheet {
     /// The scale: 1 : n.
     n: f32,
     numbers: BTreeMap<u64, TagNumber>,
-    legend: Vec<String>,
+    /// Numbers and tags.
+    legend: Vec<(usize, String)>,
     legend_rows: usize,
     columns: usize,
     /// The right end of the views on the page; the legend stands beyond it.
