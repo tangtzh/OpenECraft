@@ -83,7 +83,7 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
-            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
+            Cmd::Cut | Cmd::CutSection | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.is_some(),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
@@ -640,6 +640,19 @@ impl App {
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
                 if cmd == Cmd::Cut {
                     self.delete_items(page, &items, "cut");
+                }
+            }
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
             Cmd::Paste | Cmd::PasteKeepTags => {
