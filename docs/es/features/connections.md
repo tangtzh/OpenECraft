@@ -73,6 +73,12 @@ color: una clase de conexión, la definición del potencial y, para conexiones s
 campo vacío de un hilo o de un punto de definición muestra el valor vigente y su procedencia. Los conductores de una manguera no toman
 ningún valor por defecto, porque su material es la manguera.
 
+En un proyecto nuevo los valores por defecto del proyecto pasan a través de los potenciales: una conexión de un potencial definido toma
+del proyecto cada valor (color, sección, tipo de conductor, artículo) que no definen ni su hilo, ni su clase, ni el potencial. Un conductor
+de protección no toma ningún color por defecto. Un proyecto anterior sigue mostrando lo mismo hasta que se activa *Transmitir a través de
+los potenciales* en el panel Potenciales, que indica antes cuántas conexiones reciben otros valores; el comando `set_wire_defaults` admite
+`through_potentials`, y `dry_run` solo cuenta.
+
 ## Cables
 
 Definiciones de cable (identificador, tipo, conductores, sección, longitud, artículo del

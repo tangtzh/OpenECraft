@@ -196,7 +196,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// a save.
 /// A definition point can set the wire type, the part and the length of its connection ([`ConnDef`], roadmap F06.6),
 /// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
-/// class and the project default ([`potentials::WireDefaults`], roadmap F06.4).
+/// class and the project default ([`potentials::WireDefaults`], roadmap F06.4) and that the default passes on
+/// through the potentials.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

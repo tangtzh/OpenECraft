@@ -70,6 +70,12 @@ connection class, the definition of the potential and, for connections without a
 empty field of a wire or a definition point shows the value in effect and where it comes from. Cable cores take no default, because
 the cable is their material.
 
+In a new project the defaults of the project pass on through the potentials: a connection of a defined potential takes from the
+project each value (colour, cross-section, wire type, part) that neither its wire, its class nor the potential sets. A protective
+conductor takes no default colour. A project from before keeps showing what it did until *Pass on through the potentials* is
+switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
+`through_potentials`, and `dry_run` only counts.
+
 ## Cables
 
 Cable definitions (tag, type, cores, cross-section, length, part from the

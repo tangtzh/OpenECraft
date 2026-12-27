@@ -72,6 +72,12 @@ couleur : une classe de liaison, la définition du potentiel et, pour les liaiso
 champ vide d'un fil ou d'un point de définition montre la valeur en vigueur et son origine. Les conducteurs d'un câble ne prennent
 aucune valeur par défaut, car leur matériel est le câble.
 
+Dans un nouveau projet, les valeurs par défaut du projet passent par les potentiels : une liaison d'un potentiel défini prend du projet
+chaque valeur (couleur, section, type de conducteur, article) que ni son fil, ni sa classe, ni le potentiel ne définissent. Un conducteur
+de protection ne prend pas de couleur par défaut. Un projet plus ancien montre toujours la même chose jusqu'à ce que *Transmettre par les
+potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
+`set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
+
 ## Câbles
 
 Définitions de câble (repère, type, conducteurs, section, longueur, article du
