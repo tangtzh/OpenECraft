@@ -238,9 +238,8 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for locs in idx.interruptions.values() {
-        let mut all = locs.clone();
-        all.sort_by_key(|l| l.order(prj));
+    for name in idx.interruptions.keys() {
+        let all = idx.interruption_points(prj, name);
         let (first, last) = (all[0].page, all[all.len() - 1].page);
         if first == last {
             continue;
@@ -260,7 +259,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
             let (there, other_way) = chain_targets(prj, &all, at);
             if let Some(t) = there.first().filter(|_| !other_way) {
                 let page = &prj.pages[t.page].name;
-                let found = if t.page > l.page {
+                let found = if all.iter().position(|x| x.sym_id == t.sym_id) > Some(at) {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)

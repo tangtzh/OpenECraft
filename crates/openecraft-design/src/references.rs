@@ -4,6 +4,7 @@ use crate::index::{DeviceEntry, Index, Loc};
 use crate::model::{ContactImageForm, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT, DEFAULT_MODULE_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
+use openecraft_i18n::{tr, tr_fmt};
 use crate::symbols::{BlockRow, ContactKind, Func, Prim, SymbolDef};
 use std::cell::OnceCell;
 
@@ -32,6 +33,46 @@ pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {
         Some(false)
     } else {
         None
+    }
+}
+
+/// Puts the interruption points `ids`, all of one name, in this order for the pairs, the star
+/// and the chain of [`crate::model::InterruptionMode`], the other points of the name after them.
+/// An empty list of a name takes the order by hand away ([`clear_order`]).
+pub fn set_order(prj: &mut Project, ids: &[u64]) -> Result<(), String> {
+    let key = |id: u64| {
+        let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id)?;
+        let def = prj.symbol(&s.sym)?;
+        (s.func(&def) == Func::Interruption).then(|| s.interruption_key())
+    };
+    let mut name = None;
+    for &id in ids {
+        let of = key(id).ok_or_else(|| tr_fmt!("No interruption point with id {}", id))?;
+        if name.get_or_insert_with(|| of.clone()) != &of {
+            return Err(tr("The interruption points do not have the same name").to_string());
+        }
+    }
+    let Some(name) = name else { return Ok(()) };
+    if ids.iter().collect::<std::collections::HashSet<_>>().len() != ids.len() {
+        return Err(tr("An interruption point is named twice").to_string());
+    }
+    clear_order(prj, &name);
+    let keys = openecraft_model::sort_key::spread(ids.len());
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols) {
+        if let Some(i) = ids.iter().position(|id| *id == s.id) {
+            s.sort_key.clone_from(&keys[i]);
+        }
+    }
+    Ok(())
+}
+
+/// Takes the order by hand of the interruption points of a name away: schematic order again.
+pub fn clear_order(prj: &mut Project, name: &str) {
+    let symbols = prj.symbol_table();
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| !s.sort_key.is_empty()) {
+        if symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption) && s.interruption_key() == name {
+            s.sort_key.clear();
+        }
     }
 }
 

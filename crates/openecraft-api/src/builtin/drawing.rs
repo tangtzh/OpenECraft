@@ -756,6 +756,21 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| on_its_page!(c, a, distribute_items),
     },
     CtxSpec {
+        name: "list_interruption_points",
+        help: tr_const!("Lists the interruption points by name in their order, each with its page, its reference and the points it refers to; a name without a counterpart has one point"),
+        params: &[optional("name", Kind::Str, tr_const!("Only the points of this name"))],
+        run: |c, a| list_interruption_points(c.project(), a),
+    },
+    CtxSpec {
+        name: "sort_interruption_points",
+        help: tr_const!("Puts the interruption points of a name in the order given, which decides the pairs, the source of a star and the chain; points left out follow in schematic order"),
+        params: &[
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            optional("schematic", Kind::Bool, tr_const!("Take the order by hand of their name away: schematic order again")),
+        ],
+        run: |c, a| c.edit(|p| sort_interruption_points(p, a)),
+    },
+    CtxSpec {
         name: "place_interruption_texts",
         help: tr_const!("Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point"),
         params: &[
@@ -2831,6 +2846,44 @@ fn distribute_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sel = selection(&prj.pages[i], a)?;
     let n = arrange::distribute(prj, i, &sel, !a.flag("vertical"));
     Ok(json!({ "moved": n }))
+}
+
+fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
+    let idx = openecraft_core::index::Index::build(prj);
+    let mut list = Vec::new();
+    for key in idx.interruptions.keys() {
+        let all = idx.interruption_points(prj, key);
+        let symbol = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
+        let Some(name) = all.first().and_then(symbol).map(|s| s.label.as_str()) else { continue };
+        if a.str("name").is_some_and(|n| n.trim() != name) {
+            continue;
+        }
+        let points: Vec<Value> = all.iter().map(|l| {
+            let targets: Vec<u64> = idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.sym_id).collect();
+            json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "targets": targets })
+        }).collect();
+        list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
+    }
+    Ok(Value::Array(list))
+}
+
+fn sort_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    let first = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| Some(&s.id) == ids.first()).map(|s| (s.interruption_key(), s.label.clone()));
+    let Some((key, name)) = first else { return Err(tr("Give the interruption points to sort").to_string()) };
+    let points = |prj: &Project| openecraft_core::index::Index::build(prj).interruption_points(prj, &key);
+    // The order is that of all points of the name: one on a released page would refer to others.
+    let mut locked: Vec<u64> = points(prj).iter().map(|l| &prj.pages[l.page]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.dedup();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    if a.flag("schematic") {
+        openecraft_core::references::clear_order(prj, &key);
+    } else {
+        openecraft_core::references::set_order(prj, &ids)?;
+    }
+    Ok(json!({ "name": name, "order": points(prj).iter().map(|l| l.sym_id).collect::<Vec<_>>() }))
 }
 
 fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String> {

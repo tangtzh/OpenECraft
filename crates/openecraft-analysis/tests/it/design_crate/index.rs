@@ -262,3 +262,35 @@ fn the_place_of_a_device_goes_by_the_types_of_its_pages() {
     prj.pages[1].symbols.push(coil);
     assert_eq!(device_place(&prj, "-K6").map(|(page, _)| page), Some(2));
 }
+
+/// F06.11: an order by hand changes who pairs with whom; new points come after it.
+#[test]
+fn interruption_points_pair_in_the_order_set_by_hand() {
+    use openecraft_core::references::{clear_order, set_order};
+    let mut prj = Project::default();
+    prj.xref.interruptions = InterruptionMode::Pairs;
+    let add = |prj: &mut Project, x: f32, label: &str| {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(x, 60.0), label: label.into(), ..Default::default() });
+        id
+    };
+    let v: Vec<u64> = [40.0, 80.0, 120.0, 160.0].map(|x| add(&mut prj, x, "L1")).into();
+    let other = add(&mut prj, 200.0, "L2");
+    let partner = |prj: &Project, id: u64| Index::build(prj).interruption_targets(prj, "L1", id).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!(partner(&prj, v[0]), [v[1]]);
+    set_order(&mut prj, &[v[0], v[2], v[1], v[3]]).unwrap();
+    assert_eq!((partner(&prj, v[0]), partner(&prj, v[1])), (vec![v[2]], vec![v[3]]));
+    let new = add(&mut prj, 10.0, "L1");
+    assert!(partner(&prj, new).is_empty(), "a new point comes last, the pairs stay");
+    assert_eq!(partner(&prj, v[0]), [v[2]]);
+    assert!(set_order(&mut prj, &[v[0], other]).is_err(), "of another name");
+    assert!(set_order(&mut prj, &[v[0], v[0]]).is_err());
+    assert!(set_order(&mut prj, &[999_999]).is_err());
+    clear_order(&mut prj, "L1");
+    assert_eq!(partner(&prj, new), [v[0]], "schematic order again");
+    // A star starts from the first point of the order.
+    prj.xref.interruptions = InterruptionMode::Star;
+    set_order(&mut prj, &[v[3]]).unwrap();
+    assert_eq!(partner(&prj, v[0]), [v[3]]);
+    assert_eq!(partner(&prj, v[3]), [new, v[0], v[1], v[2]]);
+}
