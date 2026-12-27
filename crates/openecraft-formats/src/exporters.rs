@@ -28,6 +28,8 @@ const DEPTH: Param = optional("depth", Kind::Int, tr_const!("Colour depth in bit
 const QUALITY: Param = optional("quality", Kind::Int, tr_const!("Quality of a JPG, 1 to 100 (default: 90)")).range(*QUALITIES.start(), *QUALITIES.end());
 const PAPER: Param = optional_values("paper", tr_const!("Paper format every page is scaled to (default: the format of its plot frame)"), &["A0", "A1", "A2", "A3", "A4", "Letter", "Legal", "Tabloid"]);
 const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the page in mm, with paper (default: 10)"));
+const ZOOM: Param = optional("zoom", Kind::Str, tr_const!("What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200"));
+const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)"), &crate::pdf::Bookmarks::NAMES);
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
 
@@ -176,8 +178,8 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", false, |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())? };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
