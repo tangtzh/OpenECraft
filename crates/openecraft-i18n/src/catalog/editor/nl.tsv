@@ -855,6 +855,7 @@ Disconnection of distribution circuits	Uitschakeling van verdeelstroomkringen
 Disconnection of final circuits	Uitschakeling van eindgroepen
 Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
+Distance from the last page before the block; 1: the next number	Afstand tot de laatste pagina vóór het blok; 1: het volgende nummer
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
 Distance of the points	Afstand van de punten
@@ -1192,6 +1193,7 @@ Furniture	Meubilair
 Furniture and task areas	Meubilair en taakgebieden
 Furniture, task areas and observers	Meubilair, taakgebieden en waarnemers
 Further devices	Verdere apparaten
+Further pages of a group as subpages (60.1, 60.2)	Verdere pagina's van een groep als subpagina's (60.1, 60.2)
 Further placement of the function on page {}	Verdere plaatsing van de functie op pagina {}
 Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
@@ -1806,6 +1808,7 @@ Newer version: {}	Nieuwere versie: {}
 Next free contact numbers on this device	Volgende vrije contactnummers op dit apparaat
 Next handle of the layout item being moved or placed	Volgend grijppunt van het lay-outelement dat wordt verplaatst of geplaatst
 Next item	Volgend element
+Next multiple of	Volgend veelvoud van
 Next open pane	Volgend geopend paneel
 Next page tab	Volgend paginatabblad
 Next pane	Volgend paneel
@@ -1928,6 +1931,7 @@ Number cores	Aders nummeren
 Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number prefix	Nummervoorvoegsel
+Number the pages with every generation	Pagina's bij elke generatie nummeren
 Number wires	Draden nummeren
 Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
 Numbering	Nummering
@@ -1938,6 +1942,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Va
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Uit: de klokken lopen in de tijdzone waarin de lengtegraad van het perceel ligt. Aan: hoeveel ze voorlopen op UTC wordt ingetypt, zomertijd meegerekend
 Offer it again	Opnieuw aanbieden
+Offset for every group	Offset voor elke groep
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Verschuiving van de ene rij naar de volgende: omlaag voor lijsten, zijwaarts voor rijen naast elkaar
 Older version: {}	Oudere versie: {}
 Ollama (on this computer)	Ollama (op deze computer)
@@ -2084,6 +2089,7 @@ PV array {} lies outside the protection of the air-termination system	PV-veld {}
 PV array {} of building {}: {} modules	PV-veld {} van gebouw {}: {} modules
 PV array {} of building {}: {} modules, {} kWp	PV-veld {} van gebouw {}: {} modules, {} kWp
 PV arrays	PV-velden
+Page 47 and an offset of 10 give 60 for 10; 0: any number	Pagina 47 en een offset van 10 geven 60 bij 10; 0: elk nummer
 Page back to main window	Pagina terug naar hoofdvenster
 Page beside the 3D view	Pagina naast de 3D-weergave
 Page conditions	Paginavoorwaarden
@@ -2096,6 +2102,7 @@ Page macro	Paginamacro
 Page macro {} inserted as page {}	Paginamacro {} ingevoegd als pagina {}
 Page macro: {}	Paginamacro: {}
 Page name / number	Paginanaam / -nummer
+Page numbers	Paginanummers
 Page numbers count	Paginanummering
 Page of the target	Pagina van het doel
 Page properties…	Pagina-eigenschappen…
@@ -2110,6 +2117,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Pagina {} is vergrendeld
 Page {} is now page {}	Pagina {} is nu pagina {}
 Page {} locked	Pagina {} vergrendeld
 Pages and templates using the frame follow	Pagina's en sjablonen die het kader gebruiken, volgen
+Pages in the structure of their group	Pagina's in de structuur van hun groep
 Pages of revision {}	Pagina's van revisie {}
 Pages of the panel layout and of buildings stay in their project	Pagina's van de kastlay-out en van gebouwen blijven in hun project
 Pages of the selected block	Pagina's van het geselecteerde blok
@@ -3542,6 +3550,7 @@ Withdraw	Intrekken
 Without a reference point the plant is measured from its origin, north towards the rear.	Zonder referentiepunt wordt de installatie vanuit haar oorsprong gemeten, noorden naar achteren.
 Without approvers a new revision is released directly.	Zonder goedkeurders wordt een nieuwe revisie direct vrijgegeven.
 Without bus system	Zonder bussysteem
+Without it, pages keep the names they have	Zonder dit behouden pagina's hun naam
 Without picture	Zonder afbeelding
 Without power loss data: {}	Zonder gegevens over vermogensverlies: {}
 Work area	Werkgebied
@@ -3588,6 +3597,7 @@ along z	langs z
 always	altijd
 always last	altijd als laatste
 any	willekeurig
+automatic, or e.g. {report} {from} – {to}	automatisch, of bijv. {report} {from} – {to}
 both ends	beide einden
 built-in	ingebouwd
 by hand	handmatig

@@ -1151,6 +1151,7 @@ Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
 Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance from the last page before the block; 1: the next number	Etäisyys lohkoa edeltävästä sivusta; 1: seuraava numero
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
 Distance of the points	Pisteiden väli
@@ -1585,6 +1586,7 @@ Furniture	Kalusteet
 Furniture and task areas	Kalusteet ja tehtäväalueet
 Furniture, task areas and observers	Kalusteet, tehtäväalueet ja tarkkailijat
 Further devices	Muut laitteet
+Further pages of a group as subpages (60.1, 60.2)	Ryhmän muut sivut alasivuina (60.1, 60.2)
 Further placement of the function on page {}	Sivulla {} olevan toiminnon lisäsijoitus
 Further project settings	Muut projektin asetukset
 Gap	Väli
@@ -2335,6 +2337,7 @@ Newer version: {}	Uudempi versio: {}
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
+Next multiple of	Seuraava monikerta luvulle
 Next open pane	Seuraava avoin ruutu
 Next page tab	Seuraava sivuvälilehti
 Next pane	Seuraava ruutu
@@ -2498,6 +2501,7 @@ Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
 Number of points	Pisteiden määrä
 Number prefix	Numeron etuliite
+Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the rows as rungs	Numeroi rivit askelmina
 Number wires	Numeroi johdot
 Number within the section if the target is in the same section	Numero osion sisällä, jos kohde on samassa osiossa
@@ -2516,6 +2520,7 @@ Off: the clocks run in the time zone the longitude of the plot lies in. On: what
 Off: the colour of the revision style's mark, else the highlight colour	Pois: revisiotyylin merkinnän väri, muuten korostusväri
 Offer it again	Tarjoa uudelleen
 Offset	Siirtymä
+Offset for every group	Siirtymä jokaiselle ryhmälle
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Siirtymä rivistä seuraavaan: alaspäin luetteloille, sivuttain vierekkäisille riveille
 Older	Vanhempi
 Older in the source	Vanhempi lähteessä
@@ -2689,6 +2694,7 @@ PV array {} lies outside the protection of the air-termination system	Aurinkopan
 PV array {} of building {}: {} modules	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia
 PV array {} of building {}: {} modules, {} kWp	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia, {} kWp
 PV arrays	Aurinkopaneelikentät
+Page 47 and an offset of 10 give 60 for 10; 0: any number	Sivu 47 ja siirtymä 10 antavat luvulla 10 sivun 60; 0: mikä tahansa numero
 Page back to main window	Sivu takaisin pääikkunaan
 Page beside the 3D view	Sivu 3D-näkymän vieressä
 Page conditions	Sivuehdot
@@ -2701,6 +2707,7 @@ Page macro	Sivumakro
 Page macro {} inserted as page {}	Sivumakro {} lisätty sivuksi {}
 Page macro: {}	Sivumakro: {}
 Page name / number	Sivun nimi / numero
+Page numbers	Sivunumerot
 Page numbers count	Sivunumerointi
 Page of the report block {}	Raporttilohkon {} sivu
 Page of the target	Kohteen sivu
@@ -2720,6 +2727,7 @@ Page, Insert center and properties	Sivu, Lisäyskeskus ja ominaisuudet
 Pages and structure	Sivut ja rakenne
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Tämän sivun perään lisätään sivuja riveille, jotka eivät mahdu, ja niitä poistetaan jälleen rivimäärän pienentyessä
+Pages in the structure of their group	Sivut ryhmänsä rakenteessa
 Pages of revision {}	Revision {} sivut
 Pages of the panel layout and of buildings stay in their project	Kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Pages of the selected block	Valitun lohkon sivut
@@ -4557,6 +4565,7 @@ Withdraw	Peru
 Without a reference point the plant is measured from its origin, north towards the rear.	Ilman vertailupistettä laitos mitataan origostaan, pohjoinen taaksepäin.
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää
+Without it, pages keep the names they have	Ilman tätä sivut säilyttävät nimensä
 Without picture	Ilman kuvaa
 Without power loss data: {}	Ilman häviötehotietoja: {}
 Without them the values stay in the project but the properties are not defined. The setting is under Settings > Further project settings.	Ilman niitä arvot säilyvät projektissa, mutta ominaisuuksia ei ole määritetty. Asetus löytyy kohdasta Asetukset > Muut projektin asetukset.
@@ -4616,6 +4625,7 @@ along z	z:n suuntaan
 always	aina
 always last	aina viimeinen
 any	mikä tahansa
+automatic, or e.g. {report} {from} – {to}	automaattinen tai esim. {report} {from} – {to}
 both ends	molemmat päät
 built-in	sisäinen
 by hand	käsin

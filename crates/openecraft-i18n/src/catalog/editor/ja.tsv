@@ -832,6 +832,7 @@ Disconnection of distribution circuits	分岐回路の遮断
 Disconnection of final circuits	最終回路の遮断
 Distance	距離
 Distance from devices, rails and busbars	デバイス、レール、ブスバーからの距離
+Distance from the last page before the block; 1: the next number	ブロックの前の最後のページからの間隔。1: 次の番号
 Distance of signals and fluids from power	信号と流体の動力からの距離
 Distance of the opening from the left end of the wall, seen from inside the room	部屋の内側から見た、壁の左端から開口部までの距離
 Distance of the points	点の間隔
@@ -1161,6 +1162,7 @@ Furniture	家具
 Furniture and task areas	家具と作業領域
 Furniture, task areas and observers	家具、作業領域、観測者
 Further devices	その他のデバイス
+Further pages of a group as subpages (60.1, 60.2)	グループの以降のページをサブページにする (60.1, 60.2)
 Further placement of the function on page {}	ページ {} の機能の追加配置
 Further project settings	その他のプロジェクト設定
 Gap	間隔
@@ -1758,6 +1760,7 @@ Newer version: {}	新しいバージョン：{}
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next handle of the layout item being moved or placed	移動または配置中のレイアウト部品の次の基準点
 Next item	次のアイテム
+Next multiple of	次の倍数
 Next open pane	次の開いているペイン
 Next page tab	次のページタブ
 Next pane	次のペイン
@@ -1874,6 +1877,7 @@ Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
 Number of points	点の数
 Number prefix	番号のプレフィックス
+Number the pages with every generation	生成のたびにページに番号を付ける
 Number wires	電線に番号を付ける
 Numbering	番号付け
 Numeric	数値
@@ -1883,6 +1887,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	オフ: 年間気象では、太陽が作業面に当たる時間はブラインドは設定どおりで、それ以外は上げられます。オン: 年間を通して設定どおり
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	オフ: 時計は敷地の経度が属するタイムゾーンで動きます。オン: UTC との差を入力します(夏時間を含む)
 Offer it again	再び提示する
+Offset for every group	グループごとのオフセット
 Offset from one row to the next: downwards for lists, sideways for rows side by side	行から次の行へのオフセット: リストの場合は下方向、横に並ぶ行の場合は横方向
 Older version: {}	古いバージョン：{}
 Ollama (on this computer)	Ollama (このコンピューター上)
@@ -2027,6 +2032,7 @@ PV array {} lies outside the protection of the air-termination system	PVアレ�
 PV array {} of building {}: {} modules	建物 {1} の PVアレイ {0}：{2} 枚のモジュール
 PV array {} of building {}: {} modules, {} kWp	建物 {1} の PVアレイ {0}：{2} 枚のモジュール、{3} kWp
 PV arrays	PVアレイ
+Page 47 and an offset of 10 give 60 for 10; 0: any number	ページ 47、オフセット 10、倍数 10 で 60 になります。0: 任意の番号
 Page back to main window	ページをメインウィンドウに戻す
 Page beside the 3D view	ページを 3D ビューの横に
 Page conditions	ページ条件
@@ -2039,6 +2045,7 @@ Page macro	ページマクロ
 Page macro {} inserted as page {}	ページマクロ {} をページ {} として挿入しました
 Page macro: {}	ページマクロ: {}
 Page name / number	ページ名 / 番号
+Page numbers	ページ番号
 Page numbers count	ページ番号の付け方
 Page properties…	ページプロパティ…
 Page template {} saved	ページテンプレート {} を保存しました
@@ -2052,6 +2059,7 @@ Page {} is locked by {}: nothing can be copied onto it.	ページ {} は {} に�
 Page {} is now page {}	ページ {} はページ {} になりました
 Page {} locked	ページ {} はロックされています
 Pages and templates using the frame follow	この図枠を使用しているページとテンプレートも変更されます
+Pages in the structure of their group	ページをグループの構造に置く
 Pages of revision {}	リビジョン {} のページ
 Pages of the panel layout and of buildings stay in their project	盤レイアウトと建物のページはそのプロジェクトに残ります
 Pages of the selected block	選択したブロックのページ
@@ -3439,6 +3447,7 @@ Withdraw	取り下げ
 Without a reference point the plant is measured from its origin, north towards the rear.	基準点がない場合、設備は原点から測定され、北は後方です。
 Without approvers a new revision is released directly.	承認者がいない場合、新しいリビジョンは直接リリースされます。
 Without bus system	バスシステムなし
+Without it, pages keep the names they have	これがない場合、ページは名前を保持します
 Without picture	画像がない場合
 Without power loss data: {}	損失電力データなし: {}
 Work area	作業領域
@@ -3481,6 +3490,7 @@ along z	z 方向
 always	常に
 always last	常に最後
 any	任意
+automatic, or e.g. {report} {from} – {to}	自動、または例: {report} {from} – {to}
 both ends	両端
 built-in	組み込み
 by hand	手動

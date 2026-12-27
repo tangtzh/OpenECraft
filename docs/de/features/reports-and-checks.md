@@ -134,6 +134,19 @@ Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt 
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
 
+**Namen, Beschreibungen und Struktur der Seiten eines Blocks**: *Seiten bei jedem Erzeugen
+nummerieren* zählt die Seiten ab der letzten Seite vor dem Block weiter: *Versatz* ist der
+Abstand zu ihr und *Nächstes Vielfaches von* rundet auf (Seite 47 mit 10 und 10 ergibt
+60), für die erste Seite oder mit *Versatz für jede Gruppe* für jede Leiste, jeden Stecker
+oder jedes Kabel; weitere Seiten einer Gruppe bekommen die nächsten Nummern oder werden
+Unterseiten (`60.1`). Ohne sie behalten die Seiten ihre Namen. Die *Seitenbeschreibung*
+nimmt die Platzhalter `{report}`, `{group}`, `{from}` und `{to}` (die Gruppe der ersten und
+letzten Zeile der Seite), `{page}`, `{pages}` und die Spalten der Auswertung mit ihrer
+Überschrift, wie in der ersten Zeile: `{report} {from} – {to}`. *Seiten in der Struktur
+ihrer Gruppe* legt den Klemmenplan von `=A1+CAB1-X1` nach `=A1+CAB1`; ein Kennzeichen ohne
+Struktur bleibt bei der des Blocks. Der Befehl ist `set_report_block` mit `description`,
+`own_structure` und `numbering`.
+
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
 die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,
