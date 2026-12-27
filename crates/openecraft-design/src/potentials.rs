@@ -11,7 +11,7 @@ use crate::model::*;
 use crate::netlist::{Net, Netlist, PinRef};
 use crate::units::parse_voltage;
 use std::collections::{HashMap, HashSet};
-pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
+pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults, MAX_FREQUENCY};
 
 /// Wire colour codes of IEC 60757 with a display colour.
 pub const COLORS: [(&str, &str, [u8; 3]); 15] = [
@@ -292,6 +292,51 @@ fn potential_and_passed(prj: &Project, nl: &Netlist, net: &Net, memo: &mut HashM
         Some(name) => (name.clone(), true),
         None => Default::default(),
     }
+}
+
+/// Two potentials at one consumer that do not go together ([`PotentialDef::counters`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct WrongPair {
+    /// The symbol of the consumer (page index, id) and its device tag.
+    pub at: (usize, u64),
+    pub tag: String,
+    /// The potential that states its counter potentials, and the one it does not name.
+    pub potential: String,
+    pub other: String,
+}
+
+/// The consumers (motors, heaters, coils, valves, brakes, lamps, sockets) between two defined potentials of which one
+/// states its counter potentials and neither names the other. Only the potentials that reach the consumer by name or
+/// through devices that pass them on are known; behind a control contact there is none. A protective conductor goes
+/// with every potential, and so do a potential and its signals.
+pub fn wrong_pairs(prj: &Project, nl: &Netlist) -> Vec<WrongPair> {
+    if prj.potentials.iter().all(|d| d.counters.is_empty()) {
+        return Vec::new();
+    }
+    let mut names: HashMap<usize, Option<String>> = HashMap::new();
+    let mut out = Vec::new();
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in pg.symbols.iter().filter(|s| crate::functions::kind_of(prj, s).is_some_and(crate::functions::consumes)) {
+            let nets = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied());
+            let mut at: Vec<String> = nets.filter_map(|n| names.entry(n).or_insert_with(|| potential_at(prj, nl, n)).clone()).collect();
+            at.sort_by(|a, b| natural_cmp(a, b));
+            at.dedup();
+            let defs: Vec<_> = at.iter().filter(|n| !is_protective(prj, n)).filter_map(|n| prj.potential(n)).collect();
+            for (i, a) in defs.iter().enumerate() {
+                for b in &defs[i + 1..] {
+                    let names = |x: &PotentialDef, y: &PotentialDef| x.counters.iter().any(|c| *c == y.name || c == prj.potential_root(&y.name));
+                    if prj.potential_root(&a.name) == prj.potential_root(&b.name) || names(a, b) || names(b, a) {
+                        continue;
+                    }
+                    let (states, other) = if a.counters.is_empty() { (b, a) } else { (a, b) };
+                    if !states.counters.is_empty() {
+                        out.push(WrongPair { at: (pi, s.id), tag: s.tag.clone(), potential: states.name.clone(), other: other.name.clone() });
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 /// The potential of net `i` of the bridged netlist: its own, else the one passed on to it

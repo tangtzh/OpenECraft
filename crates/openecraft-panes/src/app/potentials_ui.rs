@@ -238,42 +238,21 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         egui::ScrollArea::vertical().id_salt("potentials_pane").auto_shrink([false, false]).show(ui, |ui| {
             open_card(ui, shut.is_none(), |ui| {
                 egui::ScrollArea::horizontal().id_salt("potentials_scroll").auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("potentials").striped(true).num_columns(12).spacing([10.0, 4.0]).show(ui, |ui| {
-                        for h in [tr("Potential"), tr("Signal of"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Wire type"), tr("Part"), tr("Layer"), tr("Description"), tr("Wires"), ""] {
+                    egui::Grid::new("potentials").striped(true).num_columns(14).spacing([10.0, 4.0]).show(ui, |ui| {
+                        for h in [tr("Potential"), tr("Signal of"), tr("Type"), tr("Voltage"), tr("Frequency"), tr("Counter potentials"), tr("Colour"), tr("Cross-section"), tr("Wire type"), tr("Part"), tr("Layer"), tr("Description"), tr("Wires"), ""] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
                         let roots: Vec<String> = prj.potentials.iter().filter(|d| d.signal_of.is_empty()).map(|d| d.name.clone()).collect();
                         let holds: Vec<String> = prj.potentials.iter().map(|d| d.signal_of.clone()).filter(|n| !n.is_empty()).collect();
+                        let all: Vec<String> = prj.potentials.iter().map(|d| d.name.clone()).collect();
                         for (i, d) in prj.potentials.iter_mut().enumerate() {
                             let name = d.name.clone();
                             ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(70.0));
                             if d.name != name {
                                 renamed = Some((name.clone(), d.name.clone()));
                             }
-                            // A potential with signals is no signal itself.
-                            ui.add_enabled_ui(!holds.contains(&name), |ui| {
-                                egui::ComboBox::from_id_salt(("potsignal", i)).selected_text(d.signal_of.as_str()).width(60.0).show_ui(ui, |ui| {
-                                    ui.selectable_value(&mut d.signal_of, String::new(), tr("(none)"));
-                                    for of in roots.iter().filter(|r| **r != name) {
-                                        ui.selectable_value(&mut d.signal_of, of.clone(), of);
-                                    }
-                                })
-                                .response
-                                .on_hover_text(tr("A signal takes the values it does not set from its potential; tracking the potential runs through its signals"));
-                            });
-                            egui::ComboBox::from_id_salt(("potkind", i)).selected_text(d.kind.title()).show_ui(ui, |ui| {
-                                for k in PotentialKind::ALL {
-                                    ui.selectable_value(&mut d.kind, k, k.title());
-                                }
-                            });
-                            ui.add(egui::TextEdit::singleline(&mut d.voltage).hint_text(tr("e.g. 400 V AC")).desired_width(110.0));
-                            ui.horizontal(|ui| color_field(ui, palette, &mut d.color, "", "", 60.0));
-                            ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
-                            ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
-                            ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
-                            line_layer_menu(ui, ("potlayer", i), &mut d.layer, &session.prj);
-                            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, 180.0));
+                            definition_fields(ui, (i, &name), d, &Known { roots: &roots, holds: &holds, all: &all, palette, prj: &session.prj });
                             ui.label(wires.get(d.name.as_str()).copied().unwrap_or(0).to_string());
                             if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                                 steps.push(Step::Remove(i, d.name.clone()));
@@ -389,6 +368,62 @@ fn through_potentials(ui: &mut egui::Ui, session: &Session) -> Option<bool> {
         });
     }
     chosen
+}
+
+/// What the fields of a definition offer: the potentials that are no signals, those that have signals, all names, the
+/// wire colours and the layers.
+struct Known<'a> {
+    roots: &'a [String],
+    holds: &'a [String],
+    all: &'a [String],
+    palette: Palette<'a>,
+    prj: &'a openecraft_core::model::Project,
+}
+
+/// The fields of the definition `d` of the row `i` after its name, which was `name` when the row began.
+fn definition_fields(ui: &mut egui::Ui, (i, name): (usize, &String), d: &mut PotentialDef, known: &Known) {
+    // A potential with signals is no signal itself.
+    ui.add_enabled_ui(!known.holds.contains(name), |ui| {
+        egui::ComboBox::from_id_salt(("potsignal", i)).selected_text(d.signal_of.as_str()).width(60.0).show_ui(ui, |ui| {
+            ui.selectable_value(&mut d.signal_of, String::new(), tr("(none)"));
+            for of in known.roots.iter().filter(|r| *r != name) {
+                ui.selectable_value(&mut d.signal_of, of.clone(), of);
+            }
+        })
+        .response
+        .on_hover_text(tr("A signal takes the values it does not set from its potential; tracking the potential runs through its signals"));
+    });
+    egui::ComboBox::from_id_salt(("potkind", i)).selected_text(d.kind.title()).show_ui(ui, |ui| {
+        for k in PotentialKind::ALL {
+            ui.selectable_value(&mut d.kind, k, k.title());
+        }
+    });
+    ui.add(egui::TextEdit::singleline(&mut d.voltage).hint_text(tr("e.g. 400 V AC")).desired_width(110.0));
+    ui.add(egui::DragValue::new(&mut d.frequency).speed(1.0).range(0.0..=potentials::MAX_FREQUENCY).clamp_existing_to_range(false).suffix(" Hz")).on_hover_text(tr("Frequency in Hz (0: not set)"));
+    counter_menu(ui, i, name, &mut d.counters, known.all);
+    ui.horizontal(|ui| color_field(ui, known.palette, &mut d.color, "", "", 60.0));
+    ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+    ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
+    ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+    line_layer_menu(ui, ("potlayer", i), &mut d.layer, known.prj);
+    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, 180.0));
+}
+
+/// The potentials a consumer may be connected to beside the potential `name`, each to tick.
+fn counter_menu(ui: &mut egui::Ui, i: usize, name: &String, counters: &mut Vec<String>, all: &[String]) {
+    let shown = if counters.is_empty() { tr("(not stated)").to_string() } else { counters.join(", ") };
+    egui::ComboBox::from_id_salt(("potcounter", i)).selected_text(shown).width(90.0).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show_ui(ui, |ui| {
+        // One that is no longer defined can be taken off too.
+        let gone: Vec<String> = counters.iter().filter(|c| !all.contains(c)).cloned().collect();
+        for n in all.iter().filter(|n| *n != name && !n.is_empty()).chain(&gone) {
+            let mut on = counters.contains(n);
+            if ui.checkbox(&mut on, n).changed() {
+                if on { counters.push(n.clone()) } else { counters.retain(|c| c != n) }
+            }
+        }
+    })
+    .response
+    .on_hover_text(tr("Potentials a consumer on this one may also be connected to; the check reports a consumer between two that do not go together"));
 }
 
 /// The values of the project defaults in one line.

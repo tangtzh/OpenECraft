@@ -201,7 +201,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
 /// through the potentials, and the potential a name is a signal of ([`potentials::PotentialDef::signal_of`],
 /// roadmap F06.12). A potential and a definition point also name the layer their connections are drawn as
-/// (roadmap F06.6), and the project one per type of potential (F06.12).
+/// (roadmap F06.6), and the project one per type of potential (F06.12). A potential has a frequency and counter
+/// potentials.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

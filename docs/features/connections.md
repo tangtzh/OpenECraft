@@ -64,6 +64,12 @@ signal takes the layer of its potential. Hiding the layer, or not printing it, d
 A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
 the potential nor a point names one: all phases thick, the protective conductor dashed.
 
+A potential states its **frequency** and its **counter potentials**: those a consumer on it may also be connected to (`N`, `L2` and `L3` for
+`L1`). The check of the potential definitions reports a motor, heater, coil, valve, brake, lamp or socket between two potentials of which one
+states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
+reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
+without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

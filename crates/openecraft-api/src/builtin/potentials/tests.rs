@@ -425,3 +425,19 @@ fn a_type_of_potential_gets_a_layer_by_command() {
     assert!(set(&mut s, "l", "nope").is_err() && set(&mut s, "x", "Power").is_err());
     assert_eq!(set(&mut s, "l", "").unwrap()["type_layers"], json!([]));
 }
+
+/// F06.12: frequency and counter potentials by command; an unknown potential and the potential itself are refused.
+#[test]
+fn a_potential_states_its_frequency_and_counter_potentials() {
+    let mut s = new_session();
+    let set = run(&mut s, "set_potential", json!({ "name": "L1", "frequency": 50, "counter_potentials": ["N", "L2", "N"] })).unwrap();
+    assert_eq!((&set["frequency"], &set["counter_potentials"]), (&json!(50.0), &json!(["N", "L2"])));
+    for wrong in [json!(["nope"]), json!(["L1"])] {
+        assert!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": wrong })).is_err());
+    }
+    assert!(run(&mut s, "set_potential", json!({ "name": "L1", "frequency": -1 })).is_err());
+    let signal = run(&mut s, "set_potential", json!({ "name": "1L1", "signal_of": "L1" })).unwrap();
+    assert_eq!(signal["counter_potentials"], json!([]), "what it sets itself");
+    assert_eq!(s.project().unwrap().potential("1L1").unwrap().frequency, 50.0, "taken from its potential");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": [] })).unwrap()["counter_potentials"], json!([]));
+}

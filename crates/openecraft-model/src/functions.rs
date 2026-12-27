@@ -155,6 +155,13 @@ pub fn switches(kind: FnKind) -> bool {
     matches!(kind, K::Disconnector3 | K::Disconnector4 | K::MainContacts3 | K::MainContacts4 | K::MainContact)
 }
 
+/// Whether a function of the kind is a consumer between the potentials at its connection points: not a device that
+/// makes another voltage of them (power supplies, transformers, drives).
+pub fn consumes(kind: FnKind) -> bool {
+    use FnKind as K;
+    matches!(kind, K::Motor3 | K::Motor1 | K::MotorDc | K::Heater | K::SocketOutlet | K::Coil | K::Valve | K::Brake | K::Signal)
+}
+
 type Row = (&'static str, &'static str, FnCategory, FnKind, &'static str, &'static [&'static str], &'static str);
 
 /// Key, name, category, kind, letter, the symbols the definition stands for (the first

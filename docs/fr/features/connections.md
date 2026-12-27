@@ -65,6 +65,12 @@ le potentiel, un signal prend le calque de son potentiel. Masquer le calque, ou 
 Un calque pour tout un **type de potentiel** (*Calque par type de potentiel* sous les définitions, `set_potential_type_layer`) vaut là où ni le
 potentiel ni un point n'en nomme un : toutes les phases épaisses, le conducteur de protection en tirets.
 
+Un potentiel indique sa **fréquence** et ses **contre-potentiels** : ceux auxquels un consommateur sur lui peut aussi être raccordé (`N`, `L2` et
+`L3` pour `L1`). La vérification des définitions de potentiel signale un moteur, un chauffage, une bobine, une vanne, un frein, une lampe ou une
+prise entre deux potentiels dont l'un indique ses contre-potentiels et dont aucun ne nomme l'autre ; un conducteur de protection va avec tout
+potentiel. Elle ne connaît que les potentiels qui atteignent le consommateur par leur nom, à travers les fusibles ou les contacts principaux : une bobine
+derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-potentiels non plus. `set_potential` prend `frequency` et `counter_potentials`.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

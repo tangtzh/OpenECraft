@@ -35,6 +35,13 @@ pub struct WireDefaults {
     pub colors: Vec<ColorCode>,
 }
 
+/// The highest frequency a potential can be given, in Hz.
+pub const MAX_FREQUENCY: f32 = 100_000.0;
+
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
+}
+
 /// The layer of the connections of one type of potential.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -65,6 +72,13 @@ pub struct PotentialDef {
     pub kind: PotentialKind,
     /// e.g. "400 V AC".
     pub voltage: String,
+    /// In Hz; 0: not set.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub frequency: f32,
+    /// The potentials and signals a consumer on this one may also be connected to (`N`, `L2`, `L3` for `L1`). Empty:
+    /// not stated, nothing is checked.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub counters: Vec<String>,
     /// Wire colour (IEC 60757 code, e.g. "BK", or one of [`WireDefaults::colors`]).
     pub color: String,
     /// e.g. "2.5 mm²".
@@ -220,6 +234,12 @@ impl Project {
         if d.kind == PotentialKind::Other {
             d.kind = of.kind;
         }
+        if d.frequency == 0.0 {
+            d.frequency = of.frequency;
+        }
+        if d.counters.is_empty() {
+            d.counters.clone_from(&of.counters);
+        }
         for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part), (&mut d.layer, &of.layer)] {
             if own.is_empty() {
                 own.clone_from(given);
@@ -239,11 +259,12 @@ impl Project {
         self.potentials.iter().find(|p| p.name == name).and_then(|d| self.potential_of(d)).map_or(name, |p| p.name.as_str())
     }
 
-    /// Gives the signals of the potential `old` its new name.
+    /// Gives the signals of the potential `old` and the counter potentials that name it its new name.
     pub fn rename_signal_potential(&mut self, old: &str, new: &str) {
         for d in self.potentials.iter_mut().filter(|d| !old.is_empty() && d.signal_of == old) {
             d.signal_of = new.to_string();
         }
+        self.potentials.iter_mut().flat_map(|d| &mut d.counters).filter(|c| !old.is_empty() && *c == old).for_each(|c| *c = new.to_string());
     }
 
     /// The connection class `name`; none for an empty or unknown name.
@@ -302,8 +323,8 @@ impl Project {
     pub fn apply_preset(&mut self, preset: Preset) {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                // It names no signal, no wire type, no part and no layer: those stay.
-                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
+                // It names nothing else: that stays.
+                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), frequency: p.frequency, counters: std::mem::take(&mut p.counters), ..d },
                 None => self.potentials.push(d),
             }
         }
