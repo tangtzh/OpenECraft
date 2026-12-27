@@ -29,3 +29,21 @@ fn find_and_replace_take_patterns_and_a_scope() {
     let done = run(&mut s, "replace_text", json!({ "find": r"Pump (\d+)", "replace": "Fan $1", "mode": "regex", "pages": name, "kinds": "page" })).unwrap();
     assert_eq!((done["changed"].as_u64(), s.project().unwrap().pages[page].description.as_str()), (Some(1), "Fan 12"));
 }
+
+#[test]
+fn replace_text_changes_only_the_hits_given() {
+    use crate::builtin::testing::*;
+    let mut s = demo_session();
+    let pages: Vec<usize> = (0..3).collect();
+    for i in &pages {
+        s.project_mut().unwrap().pages[*i].description = "Zeta plan".into();
+    }
+    let hits = run(&mut s, "find", json!({ "text": "Zeta", "kinds": "page" })).unwrap();
+    let keys: Vec<&str> = hits.as_array().unwrap().iter().map(|h| h["key"].as_str().unwrap()).collect();
+    assert_eq!(keys.len(), 3);
+    let done = run(&mut s, "replace_text", json!({ "find": "Zeta", "replace": "Eta", "hits": keys[1] })).unwrap();
+    assert_eq!(done["changed"], 1);
+    let now: Vec<&str> = pages.iter().map(|i| s.project().unwrap().pages[*i].description.as_str()).collect();
+    assert_eq!(now, ["Zeta plan", "Eta plan", "Zeta plan"]);
+    assert!(run(&mut s, "replace_text", json!({ "find": "Zeta", "replace": "Eta", "hits": "text:1" })).unwrap_err().contains("text:1"));
+}

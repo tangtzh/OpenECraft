@@ -647,6 +647,9 @@ is `$1` in the replacement. *Only the current page* and *In the structure* (`=A1
 terminals and cables by their tag, the rest by its page) limit the search and the replacement.
 Potentials and placed macros are found by name.
 
+Hits ticked in the list are replaced alone with *Replace chosen*; *Next hit* and *Previous
+hit* (`Ctrl+G`, `Ctrl+Shift+G`) go through the results on their pages.
+
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the

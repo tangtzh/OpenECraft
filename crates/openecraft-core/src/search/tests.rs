@@ -243,3 +243,24 @@ fn potentials_and_macro_boxes_are_found_by_name() {
     let hits = find(&prj, &Query { kinds: vec![Kind::Macro], ..Query::new("starter") }).unwrap();
     assert_eq!(hits.iter().map(|h| (h.page, h.item)).collect::<Vec<_>>(), [(Some(page), item)]);
 }
+
+#[test]
+fn only_the_chosen_hits_are_replaced() {
+    let mut prj = structured();
+    prj.devices.insert("=A1+L1-M1".into(), crate::model::DeviceData { description: "Spare pump".into(), ..Default::default() });
+    let q = Query::new("pump");
+    let hits = find(&prj, &q).unwrap();
+    assert_eq!(hits.len(), 9);
+    assert!(hits.iter().all(|h| !h.key.is_empty() && h.kind.replaceable()));
+    let chosen: BTreeSet<String> = [0, 3, 8].map(|i: usize| hits[i].key.clone()).into();
+    assert_eq!(replace_chosen(&mut prj, &q, "fan", &chosen), Ok(3));
+    let left: BTreeSet<String> = find(&prj, &q).unwrap().into_iter().map(|h| h.key).collect();
+    assert_eq!(left.len(), 6);
+    assert!(left.is_disjoint(&chosen));
+    // Again: nothing is left of them; a released page keeps its texts.
+    assert_eq!(replace_chosen(&mut prj, &q, "fan", &chosen), Ok(0));
+    prj.pages.iter_mut().for_each(|p| p.locked = true);
+    assert_eq!(replace_chosen(&mut prj, &q, "fan", &left), Ok(0));
+    // A hit that is no text to replace has no key.
+    assert!(find(&prj, &Query { kinds: vec![Kind::Device], ..Query::new("M1") }).unwrap().iter().all(|h| h.key.is_empty()));
+}

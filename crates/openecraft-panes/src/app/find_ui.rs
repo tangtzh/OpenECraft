@@ -6,6 +6,8 @@ use super::edit_copy;
 use crate::dock::{LeftTab, Pane, ToolPane};
 use openecraft_core::search::{self, Hit, Kind, Mode, Query};
 use egui::RichText;
+use openecraft_ui::icons::{self, Icon};
+use std::collections::BTreeSet;
 
 #[derive(Default)]
 pub struct FindUi {
@@ -16,6 +18,12 @@ pub struct FindUi {
     /// Revision of the history the hits were found in.
     pub rev: u64,
     pub searched: bool,
+    /// The hits chosen for the replacement ([`Hit::key`]).
+    pub chosen: BTreeSet<String>,
+    /// The hit shown last, for the next and the previous one.
+    pub at: Option<usize>,
+    /// The hit was changed by a command: the list scrolls to it.
+    pub scroll: bool,
     /// Only the page shown when the search starts.
     pub this_page: bool,
 }
@@ -25,6 +33,19 @@ impl FindUi {
         self.hits.clear();
         self.rev = 0;
         self.searched = false;
+        self.chosen.clear();
+        self.at = None;
+    }
+
+    /// The place of the next (or the previous) hit that is on a page of the `pages` of the project, round
+    /// after the last one; none without such a hit.
+    pub fn step(&mut self, forward: bool, pages: usize) -> Option<(usize, u64)> {
+        let n = self.hits.len();
+        let from = self.at.filter(|at| *at < n).unwrap_or(if forward { n.wrapping_sub(1) } else { 0 });
+        let found = (1..=n).map(|k| if forward { (from + k) % n } else { (from + n - k) % n }).find(|&i| self.hits[i].page.is_some_and(|p| p < pages))?;
+        self.at = Some(found);
+        self.scroll = true;
+        self.hits[found].page.map(|p| (p, self.hits[found].item))
     }
 }
 
@@ -79,6 +100,8 @@ pub struct FindOut {
 pub enum Step {
     /// Replaces the text of the query by the second text in the project.
     ReplaceAll(Query, String),
+    /// The same only in these hits.
+    ReplaceChosen(Query, String, BTreeSet<String>),
 }
 
 /// Runs the click `step` as one undo step (an edit still open is committed first); gives how many texts changed. A
@@ -93,17 +116,107 @@ pub fn find_step(session: &mut Session, step: Step) -> Result<usize, String> {
             })?;
             Ok(n)
         }
+        Step::ReplaceChosen(query, with, chosen) => {
+            let mut n = 0;
+            edit_copy(session, "replace_all", |prj| {
+                n = search::replace_chosen(prj, &query, &with, &chosen)?;
+                Ok(())
+            })?;
+            Ok(n)
+        }
     }
+}
+
+/// The hits of the last search with their ticks; gives the item to show and the pane of a hit without a page.
+fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(usize, u64)>, Option<Pane>) {
+    let mut jump = None;
+    let mut show = None;
+    if st.searched && st.rev != session.history.rev {
+        ui.weak(tr("The project changed since the search."));
+    }
+    if st.searched {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(if st.hits.len() == 1 { tr("1 found").to_string() } else { tr_fmt!("{} found", st.hits.len()) });
+            for (icon, tip, forward) in [(Icon::Previous, tr("Previous hit"), false), (Icon::Next, tr("Next hit"), true)] {
+                if ui.add_enabled_ui(!st.hits.is_empty(), |ui| icons::button(ui, icon, tip)).inner.clicked() {
+                    jump = st.step(forward, session.prj.pages.len());
+                }
+            }
+            let keys: BTreeSet<String> = st.hits.iter().map(|h| &h.key).filter(|k| !k.is_empty()).cloned().collect();
+            if !keys.is_empty() {
+                let mut all = st.chosen.len() == keys.len();
+                if ui.checkbox(&mut all, tr("Choose all")).on_hover_text(tr("Every hit whose text can be replaced")).changed() {
+                    st.chosen = if all { keys } else { BTreeSet::new() };
+                }
+            }
+        });
+    }
+    egui::ScrollArea::both().id_salt("find_hits").auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("hits").striped(true).num_columns(4).spacing([12.0, 4.0]).show(ui, |ui| {
+            if !st.hits.is_empty() {
+                ui.label("");
+                ui.label(RichText::new(tr("Type")).strong());
+                ui.label(RichText::new(tr("Page")).strong());
+                ui.label(RichText::new(tr("Text")).strong());
+                ui.end_row();
+            }
+            let mut clicked = None;
+            for (i, h) in st.hits.iter().enumerate() {
+                if h.key.is_empty() {
+                    ui.label("");
+                } else {
+                    let mut on = st.chosen.contains(&h.key);
+                    if ui.checkbox(&mut on, "").on_hover_text(tr("Choose for the replacement")).changed() {
+                        if on {
+                            st.chosen.insert(h.key.clone());
+                        } else {
+                            st.chosen.remove(&h.key);
+                        }
+                    }
+                }
+                ui.weak(kind_title(h.kind));
+                // A page may be gone since the search.
+                let page = h.page.and_then(|p| Some((p, session.prj.pages.get(p)?)));
+                ui.label(RichText::new(page.map(|(_, pg)| openecraft_core::structure::page_full_name(pg)).unwrap_or_default()).monospace());
+                let shown = st.at == Some(i);
+                let text = if shown { RichText::new(&h.text).strong() } else { RichText::new(&h.text) };
+                let row = match (page, h.page, pane_of(h.kind)) {
+                    (Some((p, _)), ..) => {
+                        let link = ui.link(text);
+                        if link.clicked() {
+                            jump = Some((p, h.item));
+                            clicked = Some(i);
+                        }
+                        link
+                    }
+                    (None, None, Some(pane)) => {
+                        let link = ui.link(text).on_hover_text(tr("Not on a page: shows it in its pane"));
+                        if link.clicked() {
+                            show = Some(pane);
+                        }
+                        link
+                    }
+                    _ => ui.label(text).on_hover_text(tr("Not on a page")),
+                };
+                if shown && st.scroll {
+                    row.scroll_to_me(Some(egui::Align::Center));
+                }
+                ui.end_row();
+            }
+            st.scroll = false;
+            if clicked.is_some() {
+                st.at = clicked;
+            }
+        });
+    });
+    (jump, show)
 }
 
 pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> FindOut {
     let mut search_now = false;
-    let mut replace = false;
-    let mut jump = None;
-    let mut show = None;
-    let rev = session.history.rev;
+    let mut replace = None;
     let mut notice = None;
-    ui.scope(|ui| {
+    let (jump, show) = ui.scope(|ui| {
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                 search_now |= ui.button(tr("Find")).clicked();
@@ -148,58 +261,30 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
             });
             openecraft_ui::ui_kit::hairline(ui);
             openecraft_ui::ui_kit::row_from_right(ui, |ui| {
-                replace = ui
+                let all = ui
                     .add_enabled(!st.query.text.is_empty(), egui::Button::new(tr("Replace all")))
-                    .on_hover_text(tr("Replaces in free texts, function texts, page, device and cable descriptions; released pages stay"))
-                    .clicked();
+                    .on_hover_text(tr("Replaces in free texts, function texts, page, device and cable descriptions; released pages stay"));
+                if all.clicked() {
+                    replace = Some(false);
+                }
+                let some = ui.add_enabled(!st.query.text.is_empty() && !st.chosen.is_empty(), egui::Button::new(tr_fmt!("Replace chosen ({})", st.chosen.len())));
+                if some.on_hover_text(tr("Replaces only in the hits ticked in the list")).clicked() {
+                    replace = Some(true);
+                }
                 let w = ui.available_width().max(100.0);
                 ui.add(egui::TextEdit::singleline(&mut st.with).hint_text(tr("Replace with")).desired_width(w));
             });
         });
         ui.add_space(6.0);
-        if st.searched && st.rev != rev {
-            ui.weak(tr("The project changed since the search."));
-        }
-        if st.searched {
-            ui.label(if st.hits.len() == 1 { tr("1 found").to_string() } else { tr_fmt!("{} found", st.hits.len()) });
-        }
-        egui::ScrollArea::both().id_salt("find_hits").auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("hits").striped(true).num_columns(3).spacing([12.0, 4.0]).show(ui, |ui| {
-                if !st.hits.is_empty() {
-                    ui.label(RichText::new(tr("Type")).strong());
-                    ui.label(RichText::new(tr("Page")).strong());
-                    ui.label(RichText::new(tr("Text")).strong());
-                    ui.end_row();
-                }
-                for h in &st.hits {
-                    ui.weak(kind_title(h.kind));
-                    let page = h.page.map(|p| openecraft_core::structure::page_full_name(&session.prj.pages[p])).unwrap_or_default();
-                    ui.label(RichText::new(page).monospace());
-                    match (h.page, pane_of(h.kind)) {
-                        (Some(p), _) => {
-                            if ui.link(&h.text).clicked() {
-                                jump = Some((p, h.item));
-                            }
-                        }
-                        (None, Some(pane)) => {
-                            if ui.link(&h.text).on_hover_text(tr("Not on a page: shows it in its pane")).clicked() {
-                                show = Some(pane);
-                            }
-                        }
-                        (None, None) => {
-                            ui.label(&h.text).on_hover_text(tr("Not on a page"));
-                        }
-                    }
-                    ui.end_row();
-                }
-            });
-        });
-    });
-    if replace || search_now {
+        hits_ui(ui, session, st)
+    }).inner;
+    if replace.is_some() || search_now {
         st.query.pages = if st.this_page { session.prj.pages.get(session.page).map(|p| p.id).into_iter().collect() } else { Vec::new() };
     }
-    if replace {
-        notice = Some(match find_step(session, Step::ReplaceAll(st.query.clone(), st.with.clone())) {
+    if let Some(some) = replace {
+        let (query, with) = (st.query.clone(), st.with.clone());
+        let step = if some { Step::ReplaceChosen(query, with, st.chosen.clone()) } else { Step::ReplaceAll(query, with) };
+        notice = Some(match find_step(session, step) {
             Ok(1) => tr("1 text changed").to_string(),
             Ok(n) => tr_fmt!("{} texts changed", n),
             Err(error) => error,
@@ -213,6 +298,8 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
         });
         st.rev = session.history.rev;
         st.searched = true;
+        st.chosen.clear();
+        st.at = None;
     }
     FindOut { notice, jump, show }
 }

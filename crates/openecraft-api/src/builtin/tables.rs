@@ -10,6 +10,7 @@ use openecraft_core::search::{self, Query};
 use openecraft_core::tables::{self, TableKind};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 pub struct Tables;
 
@@ -77,6 +78,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             FIND_MODE,
             FIND_PAGES,
             FIND_STRUCTURE,
+            optional("hits", Kind::Str, tr_const!("Only these hits: their keys as find gives them, comma-separated")),
         ],
         run: replace_text,
     },
@@ -216,15 +218,22 @@ fn find(prj: &Project, a: &Args) -> Result<Value, String> {
     // The data of a device that is on switched-off content alone: the hit with the place says more.
     hits.retain(|h| h.page.is_some() || !off.iter().any(|o| o.kind == h.kind && o.text == h.text));
     let id = |item: u64| Some(item).filter(|i| *i != 0);
-    let shown = hits.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": id(h.item), "text": h.text }));
+    let shown = hits.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": id(h.item), "text": h.text, "key": Some(h.key).filter(|k| !k.is_empty()) }));
     Ok(Value::Array(shown.chain(off.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page, "id": id(h.item), "text": h.text, "option": h.option }))).collect()))
 }
 
 fn replace_text(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let q = query(prj, a)?;
-        let n = search::replace(prj, &q, a.req("replace"))?;
-        Ok(json!({ "changed": n }))
+        let Some(hits) = a.str("hits") else {
+            return Ok(json!({ "changed": search::replace(prj, &q, a.req("replace"))? }));
+        };
+        let chosen: BTreeSet<String> = hits.split(',').map(str::trim).filter(|k| !k.is_empty()).map(String::from).collect();
+        let known: BTreeSet<String> = search::find(prj, &q)?.into_iter().map(|h| h.key).filter(|k| !k.is_empty()).collect();
+        if let Some(key) = chosen.iter().find(|k| !known.contains(*k)) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No hit {}", key)));
+        }
+        Ok(json!({ "changed": search::replace_chosen(prj, &q, a.req("replace"), &chosen)? }))
     })
 }
 

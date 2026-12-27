@@ -728,6 +728,9 @@ Struktur* (`=A1+L1`: Betriebsmittel, Klemmen und Kabel nach ihrem Kennzeichen, d
 seiner Seite) begrenzen Suche und Ersetzung. Potenziale und platzierte Makros werden nach
 Namen gefunden.
 
+In der Liste angehakte Treffer ersetzt *Ausgewählte ersetzen* allein; *Nächster Treffer* und
+*Vorheriger Treffer* (`Strg+G`, `Strg+Umschalt+G`) gehen durch die Ergebnisse auf ihren Seiten.
+
 ## Navigatoren
 
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der

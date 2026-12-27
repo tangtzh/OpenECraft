@@ -723,6 +723,9 @@ actuelle* et *Dans la structure* (`=A1+L1` : appareils, bornes et câbles selon 
 reste selon sa page) limitent la recherche et le remplacement. Les potentiels et les macros
 placées se trouvent par leur nom.
 
+*Remplacer les choisis* ne remplace que les résultats cochés dans la liste ; *Résultat suivant*
+et *Résultat précédent* (`Ctrl+G`, `Ctrl+Shift+G`) parcourent les résultats sur leurs pages.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la

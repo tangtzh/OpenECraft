@@ -739,6 +739,10 @@ impl App {
                 // Also a Find pane hidden to an edge or in a tab behind another.
                 self.show_pane(Pane::Tool(ToolPane::Find));
             }
+            Cmd::NextHit | Cmd::PreviousHit => match self.find_ui.step(cmd == Cmd::NextHit, self.session.prj.pages.len()) {
+                Some((page, id)) => self.goto(page, id),
+                None => self.notify(ctx, tr("No hits: search with Find first")),
+            },
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll if self.editor.text_mode => self.editor.select_all_texts(),

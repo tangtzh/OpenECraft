@@ -717,6 +717,10 @@ primer grupo es `$1` en el reemplazo. *Solo la página actual* y *En la estructu
 dispositivos, bornes y cables según su identificador, el resto según su página) limitan la
 búsqueda y el reemplazo. Los potenciales y las macros colocadas se encuentran por su nombre.
 
+*Reemplazar los elegidos* reemplaza solo los resultados marcados en la lista; *Resultado
+siguiente* y *Resultado anterior* (`Ctrl+G`, `Ctrl+Shift+G`) recorren los resultados en sus
+páginas.
+
 ## Navegadores
 
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la

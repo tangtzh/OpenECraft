@@ -124,6 +124,9 @@ pub struct Hit {
     pub item: u64,
     /// The text that matched.
     pub text: String,
+    /// Names the text for [`replace_chosen`] (`text:123`, `function_text:55`, `page:7`, `device:-K1`,
+    /// `cable:-W1`), alike after other edits; empty when it is not one to replace.
+    pub key: String,
 }
 
 /// `hay` lower-cased character by character, with the byte offset in `hay` for every
@@ -293,6 +296,17 @@ pub fn check(prj: &Project, q: &Query) -> Result<(), String> {
     Ok(())
 }
 
+/// The key of a text in [`Hit::key`].
+fn key_of(kind: impl std::fmt::Display, id: impl std::fmt::Display) -> String {
+    format!("{kind}:{id}")
+}
+
+impl std::fmt::Display for Kind {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.code())
+    }
+}
+
 /// The part of the project a query looks at.
 struct Scope {
     /// Page indices; `None`: all.
@@ -374,7 +388,7 @@ fn find_properties(prj: &Project, q: &Query, scope: &Scope, out: &mut Vec<Hit>) 
                         None => q.matches(&text)?,
                     };
                     if let Some(at) = hit.then(place).flatten() {
-                        out.push(Hit { kind: Kind::Property, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{}: {} = {}", obj.title(prj), d.title_of(&key), text.replace('\n', " ")) });
+                        out.push(Hit { kind: Kind::Property, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{}: {} = {}", obj.title(prj), d.title_of(&key), text.replace('\n', " ")), key: String::new() });
                     }
                 }
             }
@@ -394,7 +408,16 @@ pub fn find(prj: &Project, q: &Query) -> Result<Vec<Hit>, String> {
     let mut potentials: BTreeSet<String> = BTreeSet::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(i, _)| scope.on(*i)) {
         let here = scope.page(prj, pi);
-        let mut hit = |kind, item, text: String| out.push(Hit { kind, page: Some(pi), item, text });
+        let mut hit = |kind: Kind, item, text: String| {
+            let key = match kind {
+                // Only the description of a page is replaced.
+                Kind::Page if pg.description.is_empty() => String::new(),
+                Kind::Page => key_of(kind, pg.id),
+                Kind::FunctionText | Kind::Text => key_of(kind, item),
+                _ => String::new(),
+            };
+            out.push(Hit { kind, page: Some(pi), item, text, key });
+        };
         if here && q.wants(Kind::Page) && (q.matches(&pg.name)? || q.matches(&pg.description)?) {
             hit(Kind::Page, 0, format!("{} {}", pg.name, pg.description).trim().to_string());
         }
@@ -447,7 +470,7 @@ pub fn find(prj: &Project, q: &Query) -> Result<Vec<Hit>, String> {
             }
         }
     }
-    let everywhere = |kind, item, text| Hit { kind, page: None, item, text };
+    let everywhere = |kind, item, text| Hit { kind, page: None, item, text, key: String::new() };
     if q.wants(Kind::Potential) && scope.whole() {
         for d in &prj.potentials {
             if q.matches(&d.name)? && potentials.insert(d.name.clone()) {
@@ -465,7 +488,7 @@ pub fn find(prj: &Project, q: &Query) -> Result<Vec<Hit>, String> {
             out.push(everywhere(Kind::Cable, c.id, format!("{} {}", c.tag, c.cable_type).trim().to_string()));
         }
         if described {
-            out.push(everywhere(Kind::Description, c.id, format!("{}: {}", c.tag, c.description)));
+            out.push(Hit { key: key_of("cable", &c.tag), ..everywhere(Kind::Description, c.id, format!("{}: {}", c.tag, c.description)) });
         }
     }
     for (tag, d) in &prj.devices {
@@ -484,7 +507,7 @@ pub fn find(prj: &Project, q: &Query) -> Result<Vec<Hit>, String> {
             continue;
         }
         if let Some(at) = scope.device(prj, tag) {
-            out.extend(texts.into_iter().map(|(kind, text)| Hit { kind, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{tag}: {text}") }));
+            out.extend(texts.into_iter().map(|(kind, text)| Hit { kind, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{tag}: {text}"), key: if kind == Kind::Description { key_of("device", tag) } else { String::new() } }));
         }
     }
     if q.wants(Kind::Property) && (!q.text.is_empty() || !q.compare.trim().is_empty()) {
@@ -525,6 +548,15 @@ pub fn find_switched_off(prj: &Project, q: &Query) -> Result<Vec<SwitchedOffHit>
 /// stay as they are). Returns the number of changed texts; a query that cannot be used is an
 /// error, and what was replaced before it has to be taken back by the caller.
 pub fn replace(prj: &mut Project, q: &Query, with: &str) -> Result<usize, String> {
+    replace_in(prj, q, with, None)
+}
+
+/// [`replace`] only in the texts `chosen` names ([`Hit::key`]).
+pub fn replace_chosen(prj: &mut Project, q: &Query, with: &str, chosen: &BTreeSet<String>) -> Result<usize, String> {
+    replace_in(prj, q, with, Some(chosen))
+}
+
+fn replace_in(prj: &mut Project, q: &Query, with: &str, chosen: Option<&BTreeSet<String>>) -> Result<usize, String> {
     check(prj, q)?;
     let scope = Scope::of(prj, q);
     let mut n = 0;
@@ -537,6 +569,7 @@ pub fn replace(prj: &mut Project, q: &Query, with: &str) -> Result<usize, String
         Ok(_) => {}
         Err(e) => failed = Some(e),
     };
+    let wanted = |kind: &dyn std::fmt::Display, id: &dyn std::fmt::Display| chosen.is_none_or(|c| c.contains(&key_of(kind, id)));
     // What is in the scope is looked up before anything changes: symbols, pages, devices and cables.
     let on: BTreeSet<u64> = prj.pages.iter().enumerate().filter(|(i, _)| scope.on(*i)).map(|(_, p)| p.id).collect();
     let here: BTreeSet<u64> = prj.pages.iter().enumerate().filter(|(i, _)| scope.page(prj, *i)).map(|(_, p)| p.id).collect();
@@ -553,23 +586,23 @@ pub fn replace(prj: &mut Project, q: &Query, with: &str) -> Result<usize, String
         if pg.locked || !on.contains(&pg.id) {
             return;
         }
-        if q.wants(Kind::Page) && here.contains(&pg.id) {
+        if q.wants(Kind::Page) && here.contains(&pg.id) && wanted(&Kind::Page, &pg.id) {
             swap(&mut pg.description);
         }
         if q.wants(Kind::FunctionText) {
-            pg.symbols.iter_mut().filter(|s| !outside.contains(&s.id)).for_each(|s| swap(&mut s.function_text));
+            pg.symbols.iter_mut().filter(|s| !outside.contains(&s.id) && wanted(&Kind::FunctionText, &s.id)).for_each(|s| swap(&mut s.function_text));
         }
         if q.wants(Kind::Text) && here.contains(&pg.id) {
-            pg.texts.iter_mut().for_each(|t| swap(&mut t.text));
+            pg.texts.iter_mut().filter(|t| wanted(&Kind::Text, &t.id)).for_each(|t| swap(&mut t.text));
         }
     });
     if described {
         prj.devices.update(|tag, d| {
-            if devices.contains(tag) {
+            if devices.contains(tag) && wanted(&"device", tag) {
                 swap(&mut d.description);
             }
         });
-        prj.cables.iter_mut().filter(|c| cables.contains(&c.tag)).for_each(|c| swap(&mut c.description));
+        prj.cables.iter_mut().filter(|c| cables.contains(&c.tag) && wanted(&"cable", &c.tag)).for_each(|c| swap(&mut c.description));
     }
     failed.map_or(Ok(n), Err)
 }
