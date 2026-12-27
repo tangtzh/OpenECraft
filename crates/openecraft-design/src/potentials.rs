@@ -8,7 +8,7 @@
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-use crate::netlist::{Net, Netlist};
+use crate::netlist::{Net, Netlist, PinRef};
 use std::collections::{HashMap, HashSet};
 pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
 
@@ -261,6 +261,11 @@ pub fn name_at(prj: &Project, nl: &Netlist, i: usize) -> String {
 /// potentials are equally near. A protective conductor is never passed on: the N after
 /// the pole of a residual current device fed from a PEN is no PEN.
 pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<String> {
+    passed_name(prj, nl, start, |n| nl.nets[n].named)
+}
+
+/// [`passed_potential`] with the nets that `names_net` says have a name of their own.
+fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usize) -> bool) -> Option<String> {
     let mut seen = HashSet::from([start]);
     let mut level = vec![start];
     while !level.is_empty() {
@@ -277,7 +282,7 @@ pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<Str
                 }
             }
         }
-        let mut names: Vec<&str> = next.iter().map(|&m| &nl.nets[m]).filter(|n| n.named && !is_protective(prj, &n.name)).map(|n| n.name.as_str()).collect();
+        let mut names: Vec<&str> = next.iter().filter(|&&m| names_net(m)).map(|&m| &nl.nets[m]).filter(|n| !is_protective(prj, &n.name)).map(|n| n.name.as_str()).collect();
         names.sort_unstable();
         names.dedup();
         match names[..] {
@@ -307,6 +312,89 @@ pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<us
         return crate::functions::pair_partner(prj, s, d, pin);
     }
     pole
+}
+
+/// How far a connection is followed over the project ([`track`]), each extent within the next.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Extent {
+    /// The wires joined with it, over interruption points, up to the connection points of
+    /// devices and terminals.
+    Net,
+    /// On through terminals, plugs and protective devices, up to the contacts that switch it
+    /// and the loads.
+    Signal,
+    /// On through the poles of every device that passes its potential on, switching ones too.
+    Potential,
+}
+
+impl Extent {
+    pub const ALL: [Extent; 3] = [Extent::Net, Extent::Signal, Extent::Potential];
+
+    /// Code for commands (`net`, `signal`, `potential`).
+    pub fn code(self) -> &'static str {
+        match self {
+            Extent::Net => "net",
+            Extent::Signal => "signal",
+            Extent::Potential => "potential",
+        }
+    }
+
+    pub fn from_code(s: &str) -> Option<Extent> {
+        Extent::ALL.into_iter().find(|e| e.code() == s.trim().to_ascii_lowercase())
+    }
+}
+
+/// What [`track`] finds.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Tracked {
+    /// The wires (page index, wire id), by page.
+    pub wires: Vec<(usize, u64)>,
+    /// The connection points reached.
+    pub pins: Vec<PinRef>,
+    /// The potential of the connection: its own, else the one passed on to it.
+    pub potential: String,
+}
+
+/// Whether the net `n` has a potential of its own: a potential symbol on it, or the name of a defined
+/// potential. The name of an interruption point alone only says where its wire goes on.
+fn names_potential(prj: &Project, nl: &Netlist, n: usize) -> bool {
+    let net = &nl.nets[n];
+    net.named && (prj.potentials.iter().any(|d| d.name == net.name) || net.pins.iter().any(|q| crate::netlist::on_potential_symbol(prj, *q)))
+}
+
+/// Follows the connection of the wire `wire` as far as `extent` says. It does not run into a
+/// net that names another potential: behind a breaker, `1L1` is one of its own.
+pub fn track(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64, extent: Extent) -> Option<Tracked> {
+    let (net, &start) = (open.net_of_wire(wire)?, nl.wire_net.get(&wire)?);
+    let own = |n: usize| names_potential(prj, nl, n).then(|| nl.nets[n].name.clone());
+    let potential = own(start).or_else(|| passed_name(prj, nl, start, |n| names_potential(prj, nl, n)));
+    let mut out = Tracked { potential: potential.clone().unwrap_or_default(), ..Default::default() };
+    if extent == Extent::Net {
+        (out.wires, out.pins) = (net.wires.clone(), net.pins.clone());
+    } else {
+        let mut seen = HashSet::from([start]);
+        let mut todo = vec![start];
+        while let Some(n) = todo.pop() {
+            out.wires.extend(&nl.nets[n].wires);
+            out.pins.extend(&nl.nets[n].pins);
+            for pin in &nl.nets[n].pins {
+                // Gone when the symbol was deleted since the netlist was built.
+                let Some(s) = prj.pages.get(pin.page).and_then(|page| page.symbols.get(pin.sym)) else { continue };
+                if extent == Extent::Signal && crate::functions::of_symbol(prj, s).is_none_or(|d| crate::functions::switches(d.kind)) {
+                    continue;
+                }
+                let Some(&m) = potential_partner(prj, s, pin.pin).and_then(|other| nl.pin_net.get(&(s.id, other))) else { continue };
+                if own(m).is_none_or(|name| potential.as_ref().is_none_or(|p| *p == name)) && seen.insert(m) {
+                    todo.push(m);
+                }
+            }
+        }
+    }
+    out.wires.sort_unstable();
+    out.wires.dedup();
+    out.pins.sort_unstable_by_key(|q| (q.page, q.sym, q.pin));
+    out.pins.dedup();
+    Some(out)
 }
 
 /// Colour and cross-section of a whole connection (or run), for the checks and the sizing

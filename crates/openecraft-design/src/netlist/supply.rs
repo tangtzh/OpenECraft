@@ -5,15 +5,19 @@ use crate::model::Project;
 use crate::symbols::Func;
 use std::collections::{HashMap, HashSet};
 
+/// Whether `p` is the connection point of a potential symbol.
+pub(crate) fn on_potential_symbol(prj: &Project, p: PinRef) -> bool {
+    // Gone when the symbol was deleted since the netlist was built.
+    let s = prj.pages.get(p.page).and_then(|page| page.symbols.get(p.sym));
+    s.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Potential))
+}
+
 /// The connections from a potential symbol (`a`) to the connection points of devices that no connection of
 /// `conns` ([`super::connections`]) has: a device alone on L2 is still wired to L2. A potential that joins
 /// several devices is their connections already and gives none. In the order of the pages.
 pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Vec<Connection> {
     let connected: HashSet<PinRef> = conns.iter().flat_map(|c| [c.a, c.b]).collect();
-    let is_potential = |p: &PinRef| {
-        let s = &prj.pages[p.page].symbols[p.sym];
-        prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Potential)
-    };
+    let is_potential = |p: &PinRef| on_potential_symbol(prj, *p);
     let mut ends: Vec<(usize, PinRef, PinRef)> = Vec::new();
     for (i, net) in open.nets.iter().enumerate().filter(|(_, n)| !n.fluid) {
         let Some(first) = net.pins.iter().copied().find(is_potential) else { continue };
