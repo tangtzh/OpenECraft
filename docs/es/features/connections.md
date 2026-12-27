@@ -373,6 +373,8 @@ contado por cada valor del resto), dígitos y paso del contador, y tipos de pote
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
 
+La numeración de páginas lista los nombres antiguos y nuevos; un nombre que entonces también tiene otra página de la misma designación, como una liberada o una no elegida, aparece en rojo, y la numeración se rechaza mientras quede alguno.
+
 **Identificadores de los equipos nuevos**: *Dispositivos › Identificadores de los
 equipos…* define cómo recibe su designación un dispositivo al colocarlo. Por defecto
 recibe sus letras de código y el número siguiente de su estructura (`-K1`, `-K2`). Con

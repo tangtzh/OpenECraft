@@ -194,7 +194,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "renumber_pages",
-        help: tr_const!("Numbers the pages with a start value and step; released pages keep their name"),
+        help: tr_const!("Numbers the pages with a start value and step; released pages keep their name. Refused when a page would get a name another page of its designation has"),
         params: &[
             optional("start", Kind::Int, tr_const!("First page number (default 1)")),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
@@ -810,6 +810,16 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         sections: a.flag("sections"),
         pages: crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?,
     };
+    let clashes = numbering::page_clashes(ctx.project(), &opts);
+    if !clashes.is_empty() {
+        const SHOWN: usize = 10;
+        let prj = ctx.project();
+        let mut pages: Vec<String> = clashes.iter().take(SHOWN).map(|&(i, other)| tr_fmt!("{} as page {}", structure::page_full_name(&prj.pages[i]), structure::page_full_name(&prj.pages[other]))).collect();
+        if clashes.len() > SHOWN {
+            pages.push("…".into());
+        }
+        return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("The numbering would give {} pages a name another page has: {}", clashes.len(), pages.join(", "))));
+    }
     let n = ctx.edit(|p| Ok(numbering::renumber_pages(p, &opts)))?;
     let prj = ctx.project();
     let mut out = json!({ "renamed": n, "pages": prj.pages.iter().map(|pg| pg.name.clone()).collect::<Vec<_>>() });

@@ -8,7 +8,7 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{DeviceNumbering, PageNumbering};
 use openecraft_core::structure;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::json;
 
 #[derive(Default)]
@@ -108,6 +108,28 @@ pub fn number_devices(session: &mut Session, plugins: &Plugins, opts: &DeviceNum
     }
     let answer = super::plugins_ui::run_named(session, plugins, "renumber_devices", args)?;
     Ok(answer["renamed"].as_array().map_or(0, Vec::len))
+}
+
+/// The new names of the pages beside the old ones, those another page has then too in red with that page.
+pub fn page_plan(ui: &mut egui::Ui, prj: &Project, plan: &[(usize, String)], clashes: &[(usize, usize)]) {
+    if plan.is_empty() {
+        return;
+    }
+    let red = ui.visuals().error_fg_color;
+    if !clashes.is_empty() {
+        ui.colored_label(red, if clashes.len() == 1 { tr("1 page would get a name another page has. Choose another start, step or all pages.").to_string() } else { tr_fmt!("{} pages would get a name another page has. Choose another start, step or all pages.", clashes.len()) });
+    }
+    let row = ui.text_style_height(&egui::TextStyle::Monospace);
+    egui::ScrollArea::vertical().id_salt("page_plan").max_height(260.0).show_rows(ui, row, plan.len(), |ui, rows| {
+        for (i, name) in &plan[rows] {
+            let page = &prj.pages[*i];
+            let text = egui::RichText::new(format!("{} › {name}   {}", openecraft_core::structure::page_full_name(page), page.description)).monospace();
+            match clashes.iter().find(|(c, _)| c == i) {
+                Some((_, other)) => ui.colored_label(red, text).on_hover_text(tr_fmt!("Page {} has this name then too", openecraft_core::structure::page_full_name(&prj.pages[*other]))),
+                None => ui.label(text),
+            };
+        }
+    });
 }
 
 /// Numbers the pages as `opts` says by the command `renumber_pages` of the pages plugin, as one undo step after an

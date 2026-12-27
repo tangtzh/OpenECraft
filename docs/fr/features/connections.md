@@ -374,6 +374,8 @@ valeur du reste), le nombre de chiffres du compteur et le pas, et les types de p
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
 
+La numérotation des pages liste les anciens et les nouveaux noms ; un nom qu'une autre page de la même désignation a alors aussi, par exemple une page validée ou non choisie, est en rouge, et la numérotation est refusée tant qu'il en reste.
+
 **Repères des nouveaux appareils** : *Appareils › Repères des appareils…* définit
 comment un appareil reçoit son repère quand il est placé. Par défaut, il reçoit ses
 lettres repères et le numéro suivant de sa structure (`-K1`, `-K2`). Avec *Repérer les

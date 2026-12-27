@@ -404,6 +404,8 @@ Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+Die Seitennummerierung führt die alten und neuen Namen auf; ein Name, den dann auch eine andere Seite derselben Kennzeichnung hat, etwa eine freigegebene oder eine nicht gewählte Seite, ist rot, und die Nummerierung wird abgelehnt, bis keiner übrig ist.
+
 **Kennzeichen neuer Betriebsmittel**: *Betriebsmittel › Betriebsmittelkennzeichen…*
 legt fest, wie ein Betriebsmittel beim Platzieren sein Kennzeichen erhält.
 Standardmäßig erhält es seine Kennbuchstaben und die nächste Nummer seiner Struktur

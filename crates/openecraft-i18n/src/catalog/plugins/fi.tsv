@@ -1497,7 +1497,6 @@ Number of the view: 1 is the first one, with the section, the explosion and the 
 Number within the parent (default: the next free one)	Numero yläosion sisällä (oletus: seuraava vapaa)
 Numbering schemes of the library items and the shipped items in number order	Kirjaston nimikkeiden numerointikaaviot ja toimitetut nimikkeet numerojärjestyksessä
 Numbers the individual addresses of the KNX devices of a line in schematic order: the devices without an address, with all also those of the line; power supplies get the line	Numeroi linjan KNX-laitteiden yksilölliset osoitteet piirikaaviojärjestyksessä: osoitteettomat laitteet, ja parametrilla all myös kaikki linjan laitteet; teholähteet saavat linjan
-Numbers the pages with a start value and step; released pages keep their name	Numeroi sivut alkuarvolla ja askeleella; vapautetut sivut säilyttävät nimensä
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeroi riman riviliittimet 1 … n riman järjestyksessä; muut kuin numeeriset nimitykset, kuten PE, säilyvät
 Numbers the wires by the numbering scheme of the project	Numeroi johdot projektin numerointimallin mukaan
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=arvo, OPTION!=arvo, OPTION=a|b yhdistettynä merkillä & (tyhjä: aina)

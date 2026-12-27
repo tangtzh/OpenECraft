@@ -334,6 +334,8 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+The page numbering lists the old and new names; a name another page of the same designation has then too, such as one of a released page or of a page not chosen, is red, and the numbering is refused until none is left.
+
 **Tags of new devices**: *Devices › Device tags…* sets how a device gets its tag when
 it is placed. By default it gets its identifying letters and the next number of its
 structure (`-K1`, `-K2`). With *Tag new devices by format* the tag follows a format

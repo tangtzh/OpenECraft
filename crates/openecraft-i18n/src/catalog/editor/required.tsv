@@ -75,6 +75,7 @@
 1 page gets a new name	1 Seite erhält einen neuen Namen	1 page reçoit un nouveau nom	1 página recibe un nuevo nombre
 1 page pasted	1 Seite eingefügt	1 page collée	1 página pegada
 1 page renamed	1 Seite umbenannt	1 page renommée	1 página renombrada
+1 page would get a name another page has. Choose another start, step or all pages.	1 Seite bekäme einen Namen, den eine andere Seite hat. Anderen Startwert, andere Schrittweite oder alle Seiten wählen.	1 page recevrait un nom qu'une autre page a. Choisir un autre départ, un autre pas ou toutes les pages.	1 página recibiría un nombre que tiene otra página. Elija otro inicio, otro paso o todas las páginas.
 1 project on the server	1 Projekt auf dem Server	1 projet sur le serveur	1 proyecto en el servidor
 1 rail	1 Tragschiene	1 rail	1 carril
 1 reference drawing lost the link to its file: link it again.	1 Referenzzeichnung hat die Verknüpfung mit ihrer Datei verloren: Verknüpfen Sie sie erneut.	1 dessin de référence a perdu le lien vers son fichier : liez-le à nouveau.	1 dibujo de referencia perdió el vínculo con su archivo: vincúlelo de nuevo.
@@ -3117,6 +3118,7 @@ Page {} ({})	Seite {} ({})	Page {} ({})	Página {} ({})
 Page {} added	Seite {} angelegt	Page {} ajoutée	Página {} añadida
 Page {} belongs to option {}, which is switched off.	Seite {} gehört zur Option {}, die ausgeschaltet ist.	La page {} appartient à l'option {}, qui est désactivée.	La página {} pertenece a la opción {}, que está desactivada.
 Page {} cannot be told apart by its name, rename it first	Seite {} lässt sich nicht an ihrem Namen erkennen, benennen Sie sie zuerst um	La page {} ne peut pas être distinguée par son nom, renommez-la d'abord	La página {} no se distingue por su nombre, cámbiele el nombre primero
+Page {} has this name then too	Seite {} hat dann auch diesen Namen	La page {} a alors aussi ce nom	La página {} también tiene entonces este nombre
 Page {} is locked by {}: nothing can be copied onto it.	Seite {} ist von {} gesperrt: Es kann nichts darauf kopiert werden.	La page {} est verrouillée par {} : rien ne peut y être copié.	La página {} está bloqueada por {}: no se puede copiar nada en ella.
 Page {} is now page {}	Seite {} ist jetzt Seite {}	La page {} est maintenant la page {}	La página {} ahora es la página {}
 Page {} locked	Seite {} gesperrt	Page {} verrouillée	Página {} bloqueada
@@ -5795,6 +5797,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} pages pasted	{} Seiten eingefügt	{} pages collées	{} páginas pegadas
 {} pages removed, {} pages generated	{} Seiten entfernt, {} Seiten erzeugt	{} pages supprimées, {} pages générées	{} páginas eliminadas, {} páginas generadas
 {} pages renamed	{} Seiten umbenannt	{} pages renommées	{} páginas renombradas
+{} pages would get a name another page has. Choose another start, step or all pages.	{} Seiten bekämen einen Namen, den eine andere Seite hat. Anderen Startwert, andere Schrittweite oder alle Seiten wählen.	{} pages recevraient un nom qu'une autre page a. Choisir un autre départ, un autre pas ou toutes les pages.	{} páginas recibirían un nombre que tiene otra página. Elija otro inicio, otro paso o todas las páginas.
 {} pages, users: {}	{} Seiten, Benutzer: {}	{} pages, utilisateurs : {}	{} páginas, usuarios: {}
 {} pages; their names start with {}	{} Seiten; ihre Namen beginnen mit {}	{} pages ; leurs noms commencent par {}	{} páginas; sus nombres empiezan por {}
 {} parts added to the database	{} Artikel zur Datenbank hinzugefügt	{} articles ajoutés à la base de données	{} artículos añadidos a la base de datos

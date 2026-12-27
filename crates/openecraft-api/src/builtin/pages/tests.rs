@@ -514,3 +514,20 @@ fn the_text_of_a_plc_module_line_is_set_and_an_empty_one_is_the_default() {
     let reset = step(&p, &after, "set_cross_references", json!({ "module_text": "" }), true, &[]);
     assert_eq!(reset.xref.module_text, openecraft_core::model::DEFAULT_MODULE_TEXT);
 }
+
+/// F02.3: a numbering of some pages that would name two pages alike changes nothing.
+#[test]
+fn renumber_pages_refuses_a_name_another_page_has() {
+    let (p, prj) = setup();
+    let (a, b) = (0, 1);
+    let mut prj = prj;
+    let like = (prj.pages[a].function.clone(), prj.pages[a].location.clone(), prj.pages[a].designation.clone());
+    (prj.pages[b].function, prj.pages[b].location, prj.pages[b].designation) = like;
+    let name = |i: usize| structure::page_full_name(&prj.pages[i]);
+    let start: i64 = prj.pages[a].name.parse().expect("the demo numbers its pages");
+    let mut work = prj.clone();
+    let e = p.run(p.command("renumber_pages").unwrap(), &mut work, json!({ "pages": name(b), "start": start }).as_object().unwrap()).unwrap_err();
+    assert!(e.contains(&name(a)), "{e}");
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::NameConflict);
+    assert_eq!(work.pages[b].name, prj.pages[b].name);
+}
