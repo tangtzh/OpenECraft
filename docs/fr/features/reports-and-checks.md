@@ -408,6 +408,15 @@ soient leurs flèches. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 
+**Boîtes, symboles superposés et formulaires.** *Points d'interruption* (`interruption_points`) avertit d'un
+point sans nom et nomme ceux d'un même nom qui sont tous sur une page. *Boîtes d'appareil* (`device_boxes`)
+avertit d'un composant dans deux boîtes d'appareil dont aucune n'est dans l'autre, et nomme une boîte vide
+sans points de connexion. *Symboles superposés* (`stacked_symbols`) trouve deux symboles avec un même point
+d'insertion, *Fonctions à côté du cadre de plan* (`beside_the_frame`) les fonctions qu'un renvoi ne peut
+nommer que par leur page. *Cadres de plan, cartouches et schémas de rapport des pages* (`missing_forms`)
+avertit d'une page qui en nomme un que le projet n'a pas, et *Plans de perçage des articles*
+(`drilling_patterns`) des plans sans nom ou dont le nom apparaît deux fois.
+
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, cartouches,
 formulaires, schémas et définitions de rapport, macros 3D, modèles de page, sa table de styles de tracé, ses tables de
 remplacement globales, schémas de repérage, schémas d'importation et profils d'exportation dans une liste ordonnée de normes placées

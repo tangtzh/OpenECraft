@@ -471,7 +471,6 @@ Depth of the lines in the floor below its surface in mm	Lattiassa kulkevien linj
 Depth of the slots in the walls for flush-mounted lines in mm	Uppoasennettavien linjojen seinäurien syvyys millimetreinä
 Description of the check scheme	Tarkistuskaavion kuvaus
 Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]	Suunnittelumäärittely: name, description, company, date ja loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (moottorit, enintään 15)}]
-Device boxes	Laitelaatikot
 Device description id (empty: from the parts)	Laitekuvauksen tunniste (tyhjä: osista)
 Device description id of the head (list_device_descriptions)	Pääyksikön laitekuvauksen tunniste (list_device_descriptions)
 Device group {} already exists	Laiteryhmä {} on jo olemassa

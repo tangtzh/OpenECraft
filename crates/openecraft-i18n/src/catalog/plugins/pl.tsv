@@ -298,7 +298,6 @@ Deletes a work area	Usuwa obszar roboczy
 Deletes symbols, wires, texts and shapes	Usuwa symbole, przewody, teksty i kształty
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Usuwa bloki raportów na poziomie struktury i poniżej wraz ze stronami, które wygenerowały; stałe strony z innego projektu pozostają
 Depth in mm	Głębokość w mm
-Device boxes	Skrzynki urządzeń
 Device description id (empty: from the parts)	Identyfikator opisu urządzenia (puste: z artykułów)
 Device description id of the head (list_device_descriptions)	Identyfikator opisu urządzenia głowicy (list_device_descriptions)
 Device group {} already exists	Grupa urządzeń {} już istnieje

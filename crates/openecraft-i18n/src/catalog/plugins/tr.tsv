@@ -301,7 +301,6 @@ Deletes symbols, wires, texts and shapes	Sembolleri, telleri, metinleri ve şeki
 Deletes the items mounted on them too	Üzerlerine monte edilen öğeleri de siler
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Bir yapı seviyesindeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler; başka bir projeden gelen sabit sayfalar kalır
 Depth in mm	mm cinsinden derinlik
-Device boxes	Cihaz kutuları
 Device description id (empty: from the parts)	Cihaz tanımı kimliği (boş: parçalardan)
 Device description id of the head (list_device_descriptions)	Kafa modülünün cihaz tanımı kimliği (list_device_descriptions)
 Device group {} already exists	Cihaz grubu {} zaten var

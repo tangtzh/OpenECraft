@@ -433,6 +433,15 @@ immer ihre Pfeile zeigen.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 
+**Boxen, übereinander liegende Symbole und Formulare.** *Unterbrechungspunkte* (`interruption_points`) warnt
+vor einem Punkt ohne Namen und nennt Punkte eines Namens, die alle auf einer Seite liegen. *Geräteboxen*
+(`device_boxes`) warnt vor einem Bauteil in zwei Geräteboxen, von denen keine in der anderen liegt, und nennt
+eine leere Box ohne Anschlusspunkte. *Übereinander liegende Symbole* (`stacked_symbols`) findet zwei Symbole
+mit einem Einfügepunkt, *Funktionen neben dem Plotrahmen* (`beside_the_frame`) die Funktionen, die ein
+Querverweis nur mit ihrer Seite nennen kann. *Plotrahmen, Schriftfelder und Auswertungsschemata der Seiten*
+(`missing_forms`) warnt vor einer Seite, die etwas nennt, das das Projekt nicht hat, und *Bohrbilder der
+Artikel* (`drilling_patterns`) vor Bohrbildern ohne Namen oder mit einem Namen, der zweimal vorkommt.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
 Ersetzungstabellen, Beschriftungsschemata, Importschemata und Exportprofile in einer geordneten Liste von Normen vor General

@@ -297,7 +297,6 @@ Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Удаляет блоки отчётов на уровне структуры и ниже вместе с созданными ими страницами; фиксированные страницы из другого проекта остаются
 Depth in mm	Глубина в мм
-Device boxes	Блоки устройств
 Device description id (empty: from the parts)	ID описания устройства (пусто: из изделий)
 Device description id of the head (list_device_descriptions)	ID описания устройства головного модуля (list_device_descriptions)
 Device group {} already exists	Группа устройств {} уже существует

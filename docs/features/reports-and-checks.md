@@ -371,6 +371,16 @@ point that comes in (goes out) there; the points of the first page count as goin
 those of the last as coming in, whatever their arrows. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
+**Boxes, stacked symbols and forms.** *Interruption points* (`interruption_points`) warns about a
+point without a name and names those of one name that are all on one page. *Device boxes*
+(`device_boxes`) warns about a component in two device boxes of which neither lies in the other,
+and names an empty box without connection points. *Symbols on each other* (`stacked_symbols`) finds
+two symbols with one insertion point, *Functions beside the plot frame* (`beside_the_frame`) the
+functions a cross reference can only name by their page. *Plot frames, title blocks and report
+schemes of the pages* (`missing_forms`) warns about a page that names one the project does not have,
+and *Drilling patterns of the parts* (`drilling_patterns`) about patterns without a name or with
+one name twice.
+
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report
 forms, report schemes, report definitions, 3D macros, page templates, plot style table, global replacement tables, labeling schemes, import
 schemes and export profiles up in an ordered list of standards in front of General

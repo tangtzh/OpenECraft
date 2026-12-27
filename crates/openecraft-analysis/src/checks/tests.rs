@@ -578,6 +578,11 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "harnesses" => check_harnesses(prj, an),
         "motor_rotation" => check_motor_rotation(prj, &an.netlist),
         "moved_lines" => check_moved_lines(prj),
+        "interruption_points" => classes::interruption_points(prj),
+        "device_boxes" => classes::device_boxes(prj),
+        "stacked_symbols" => classes::stacked_symbols(prj),
+        "beside_the_frame" => classes::beside_the_frame(prj),
+        "missing_forms" => classes::missing_forms(prj),
         _ => unreachable!("{name}"),
     }
 }
@@ -671,7 +676,22 @@ fn projects() -> Vec<(String, Project)> {
     let mut last = demo_project();
     LAST_CHECKS.iter().for_each(|(_, edit)| edit(&mut last));
     all.push(("demo with what the last checks find".into(), last));
+    all.push(("page with what the checks of the message classes find".into(), classes_page()));
     all
+}
+
+/// A page with a finding of each check of `checks::classes` (roadmap F15.7).
+fn classes_page() -> Project {
+    use openecraft_core::geom::p;
+    let mut prj = Project::new_default();
+    openecraft_core::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(120.0, 120.0), "-A1", "").unwrap();
+    for (sym, tag, x, y) in [("coil", "-K1", 160.0, 80.0), ("no", "-K2", 160.0, 80.0), ("coil", "-K3", 1.0, 80.0), ("intr", "", 200.0, 80.0)] {
+        let id = prj.new_id();
+        let pins = prj.symbol(sym).unwrap().pins.iter().map(|pin| pin.label.to_string()).collect();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, y), pins, ..Default::default() });
+    }
+    prj.pages[0].frame = "ZZ frame".into();
+    prj
 }
 
 /// Plan 2.29, PR 2: synced, every sample holds core rows equal to the cores of its wires, and they are no finding.

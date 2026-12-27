@@ -289,7 +289,7 @@ impl PlotFrame {
     }
 
     /// Whether a position lies inside the border of the frame (on it counts as inside).
-    fn inside(&self, pos: P) -> bool {
+    pub fn inside(&self, pos: P) -> bool {
         let b = self.border();
         pos.x >= b.min.x && pos.x <= b.max.x && pos.y >= b.min.y && pos.y <= b.max.y
     }

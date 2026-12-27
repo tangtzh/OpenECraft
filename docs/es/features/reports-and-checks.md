@@ -409,6 +409,15 @@ de un punto definido como entrante en la primera página de su nombre o como sal
 entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
+**Cajas, símbolos superpuestos y formularios.** *Puntos de interrupción* (`interruption_points`) avisa de un
+punto sin nombre y nombra los de un mismo nombre que están todos en una página. *Cajas de dispositivo*
+(`device_boxes`) avisa de un componente en dos cajas de dispositivo de las que ninguna está dentro de la otra,
+y nombra una caja vacía sin puntos de conexión. *Símbolos superpuestos* (`stacked_symbols`) encuentra dos
+símbolos con un mismo punto de inserción, *Funciones junto al marco de plano* (`beside_the_frame`) las
+funciones que una referencia cruzada solo puede nombrar por su página. *Marcos de plano, cajetines y esquemas
+de informe de las páginas* (`missing_forms`) avisa de una página que nombra uno que el proyecto no tiene, y
+*Patrones de taladrado de los artículos* (`drilling_patterns`) de patrones sin nombre o con un nombre repetido.
+
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,
 formularios, esquemas y definiciones de informe, macros 3D, plantillas de página, su tabla de estilos de trazado, tablas de
 sustitución globales, esquemas de marcado, esquemas de importación y perfiles de exportación en una lista ordenada de normas
