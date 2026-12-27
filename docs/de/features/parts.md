@@ -251,6 +251,13 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 
+Der Bereich *Stückliste* listet jeden Artikel mit seiner Menge, wie der Report sie zählt,
+nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betriebsmittel.
+Ein Artikel öffnet sich zu seinen Betriebsmitteln: Dort wird die Menge geändert, der Artikel
+ersetzt, und ein Klick auf das Kennzeichen geht zum Betriebsmittel. Kabel, Gehäuse,
+Verdrahtungs- und Beschriftungsmaterial sind ohne eigene änderbare Menge genannt. Befehl:
+`list_bill_of_materials`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

@@ -70,7 +70,6 @@ Front cutout	Etuaukko
 Front cutouts	Etuaukot
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Osan tarjoamat toiminnot. Käytetään laitevalintaan, kosketinkuvaan (varakoskettimet), projektin tarkistukseen ja liitäntämerkintöjen määrittämiseen. Merkinnät luetellaan symbolin liitäntäjärjestyksessä välilyönneillä erotettuina.
 Generate from function template	Luo toimintomallista
-Group by	Ryhmittelyperuste
 Hides this form and takes a screenshot of the window as it is now	Piilottaa tämän lomakkeen ja ottaa kuvakaappauksen ikkunasta sellaisena kuin se nyt on
 Identifying letter of devices using this part (K, Q, S …)	Tätä osaa käyttävien laitteiden tunnuskirjain (K, Q, S …)
 Import LDT / IES…	Tuo LDT / IES…

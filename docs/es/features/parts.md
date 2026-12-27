@@ -261,6 +261,13 @@ una sala.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 
+El panel *Lista de materiales* lista cada artículo con su cantidad tal como la cuenta el
+informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicación de los
+dispositivos. Un artículo se abre a sus dispositivos: allí se cambia la cantidad, se reemplaza
+el artículo y un clic en el identificador lleva al dispositivo. Los cables, las envolventes y
+el material de cableado y de marcado se nombran sin cantidad propia que editar. Comando:
+`list_bill_of_materials`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

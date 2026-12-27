@@ -261,6 +261,12 @@ pièce.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 
+Le volet *Nomenclature* liste chaque article avec sa quantité telle que le rapport la compte,
+non groupé ou par fabricant, groupe de produits, structure ou emplacement des appareils. Un
+article s'ouvre sur ses appareils : on y change la quantité, on remplace l'article, et un clic
+sur le repère mène à l'appareil. Les câbles, les enveloppes, le matériel de câblage et de
+repérage sont nommés sans quantité modifiable. Commande : `list_bill_of_materials`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

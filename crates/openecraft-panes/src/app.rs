@@ -32,6 +32,7 @@ pub mod bulk_replace;
 pub mod format_ui;
 pub mod released_ui;
 pub mod switched_off_ui;
+pub mod bill_ui;
 pub mod bug_report_ui;
 pub mod parts_import_ui;
 pub mod check_ui;

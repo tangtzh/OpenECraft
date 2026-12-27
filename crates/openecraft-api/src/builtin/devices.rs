@@ -1,7 +1,7 @@
 //! Device commands: list, rename, delete, assign parts, accessories of their parts.
 
 use crate::builtin::common::{int_in, num_in, page_index};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
@@ -71,6 +71,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
             optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
         run:add_device_part,
+    },
+    CtxSpec {
+        name: "list_bill_of_materials",
+        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag and index for set_device_part_quantity and replace_part) and what else needs it"),
+        params: &[
+            optional_values("group_by", tr_const!("none (default), manufacturer, product_group, structure or location of the devices"), &openecraft_analysis::bill::GroupBy::KEYS),
+            optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
+        ],
+        run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
     },
     CtxSpec {
         name:"set_device_part_quantity",
@@ -306,6 +315,27 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     prj.settle_part_refs();
     Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
     })
+}
+
+fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let by = a.str("group_by").and_then(bill::GroupBy::from_key).unwrap_or_default();
+    let text = a.str("part").unwrap_or_default();
+    let line = |l: &bill::Line| {
+        json!({
+            "part": l.part, "quantity": l.quantity, "unit": l.unit, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group,
+            "description": l.description, "part_data": l.known, "others": l.others,
+            "devices": l.uses.iter().map(|u| json!({ "tag": u.tag, "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count })).collect::<Vec<_>>(),
+            "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
+        })
+    };
+    let groups = bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), by);
+    groups
+        .iter()
+        .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
+        .filter(|(_, lines)| !lines.is_empty())
+        .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
+        .collect()
 }
 
 fn set_device_part_quantity(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
