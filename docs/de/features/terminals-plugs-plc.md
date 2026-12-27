@@ -80,7 +80,7 @@ von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht v
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
 Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `number_terminals`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `move_terminals`, `sort_strip`, `number_terminals`, `renumber_strip`, `renumber_jumpers`.
 
 **Klemmenplan: Verdrahtung, Sammelschienen, Farben.** Neben allen Betriebsmitteln seines
 Potentials nennt der Klemmenplan die direkt an jede Seite verdrahteten Betriebsmittel mit
@@ -120,6 +120,8 @@ einer Seite.
 
 **Nummerieren nach Regel** (Leistenfenster und Steckerfenster, *Nach Regel nummerieren…*; `number_terminals`, `number_plug_pins`): Startwert, Schrittweite, Präfix und Suffix, die Reihenfolge (in der angezeigten Reihenfolge, Seite für Seite, Etage für Etage, nach externen Kabeln und ihren Adern) und was mit Bezeichnungen mit Buchstaben geschieht: Sie bleiben, behalten ihre Buchstaben mit einer neuen Nummer oder weichen der Nummer. Eine Nummer je Block macht aus den Etagen `3`, `4+`, `5-` die Bezeichnungen `1`, `1+`, `1-`. N- und PE-Klemmen können bleiben, mit oder ohne eine für sie ausgelassene Nummer. Es lassen sich nur markierte Zeilen oder nur Bezeichnungen mit einem `?` anstelle einer Nummer nummerieren; die Nummern aller anderen werden ausgelassen. Das Fenster zeigt jede Änderung, bevor sie gemacht wird. Brücken und Blöcke bleiben auf ihren Klemmen, alles behält seinen Platz, wenn nicht Sortieren gewählt ist, und die Pins eines gekoppelten Gegensteckers folgen, sodass sie weiter ineinander stecken.
 
+**Verschieben und Sortieren** (Leistenfenster und Steckerfenster): Die Pfeile einer markierten Zeile verschieben alle markierten Zeilen um einen Platz, mit den Lücken dazwischen; *Markierte Zeilen an den Anfang* und *Markierte Zeilen ans Ende* setzen sie zusammen (`move_terminals`, `move_plug_pins`). *Sortieren* ordnet die Leiste oder den Stecker einmal nach Bezeichnung, nach Nummer, alphanumerisch, Seite für Seite, nach den externen Kabeln und ihren Adern oder nach Brücken, sodass die Klemmen einer Brücke nebeneinander stehen (`sort_strip`, `sort_plug_pins`). Die Etagen eines Blocks bleiben zusammen, eine Verschiebung ist ein Schritt zum Rückgängigmachen, und nichts wird umnummeriert.
+
 **SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
 
 **Befunde einer Leiste**: Das Leistenfenster führt auf, was die Projektprüfung über die Klemmen der Leiste gefunden hat, darunter Brücken und Etagen, die nicht passen; ein Klick führt zur Klemme. Solange die Befunde von einem früheren Stand sind, sagt das Fenster es, und *Diese Leiste prüfen* bringt die dieser Leiste auf den neuesten Stand. In der Befehlszeile und über MCP: `check` mit `device` und dem Kennzeichen der Leiste.
@@ -155,7 +157,7 @@ Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
 nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
 der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
-Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `number_plug_pins`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
+Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `move_plug_pins`, `number_plug_pins`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins
 werden als Reserve aufgeführt). Die Prüfung meldet doppelt platzierte Pins und mehr Pins,

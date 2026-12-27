@@ -12,6 +12,7 @@ use openecraft_core::model::*;
 use openecraft_core::ops::Clip;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::marking::{self, Category, Column, Scheme};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_core::{macro_boxes, plc, strips, symbols};
 use egui::{vec2, RichText};
 use std::collections::BTreeMap;
@@ -737,8 +738,13 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.steps.push(Step::Renumber(strip.clone()));
                 }
                 ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, levels, N and PE"));
-                if ui.add_enabled(commands, egui::Button::new(tr("Sort by designation"))).on_disabled_hover_text(&off).clicked() {
-                    out.steps.push(Step::Sort(strip.clone()));
+                ui.add_enabled_ui(commands, |ui| {
+                    if let Some(by) = super::member_numbers_ui::sort_menu(ui, &SortBy::ALL) {
+                        out.steps.push(Step::Sort { strip: strip.clone(), by });
+                    }
+                });
+                if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, commands) {
+                    out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });
                 }
                 ui.separator();
                 let mut auto = !data.manual_accessories;
@@ -895,6 +901,11 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                             moved = Some(false);
                         }
                     });
+                    // A marked row takes the other marked ones along.
+                    if let Some(up) = moved.filter(|_| st.numbering.marked.contains(&t.id)) {
+                        out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to: Move::Steps(if up { -1 } else { 1 }) });
+                        moved = None;
+                    }
                     // Moving through the command, so the step is typed; the designations as they are.
                     if let Some((terminal, before)) = moved.and_then(|up| strips::step(&session.prj, &strip, i, up)) {
                         out.steps.push(Step::Move { strip: strip.clone(), terminal, before });

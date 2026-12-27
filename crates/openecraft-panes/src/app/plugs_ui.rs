@@ -7,6 +7,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use crate::editor::{EguiDraw, Palette};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_core::pinout::{self, Pinout, Side};
 use openecraft_core::plugs;
 use openecraft_core::symbols::PinKind;
@@ -95,6 +96,34 @@ pub struct PlugsOut {
     pub error: Option<String>,
 }
 
+/// The clicks of the pane that change the plug.
+struct Clicks {
+    sort: Option<SortBy>,
+    /// Where the marked pins go.
+    ends: Option<Move>,
+    number: bool,
+    /// The row moved by its arrows, up or down.
+    moved: Option<(usize, bool)>,
+}
+
+/// The command of a click with its parameters, so that the step is typed; the designations as they
+/// are, no `before` for the end.
+fn command_of(session: &Session, plug: &str, st: &super::member_numbers_ui::NumberingUi, clicks: Clicks) -> Option<(&'static str, serde_json::Value)> {
+    use super::member_numbers_ui::{args, move_marked_args};
+    if let Some(by) = clicks.sort {
+        return Some(("sort_plug_pins", serde_json::json!({ "plug": plug, "by": by.key() })));
+    }
+    if let Some(to) = clicks.ends {
+        return Some(("move_plug_pins", move_marked_args("plug", plug, &st.ids(), to)));
+    }
+    if clicks.number {
+        return Some(("number_plug_pins", args("plug", plug, &st.ids(), &st.rule)));
+    }
+    let (i, up) = clicks.moved?;
+    let (pin, before) = plugs::step(&session.prj, plug, i, up)?;
+    Some(("move_plug_pin", super::plugins_ui::move_args(serde_json::json!({ "plug": plug, "pin": pin }), before)))
+}
+
 pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui: &mut egui::Ui) -> PlugsOut {
     let tags = plugs::plug_tags(&session.prj);
     if !tags.contains(&st.plug) {
@@ -108,8 +137,8 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
     let highlight = st.hover.as_ref().and_then(|l| po.pins.iter().position(|p| &p.label == l));
     let ids: Vec<u64> = rows.iter().filter_map(|r| r.pins.first()).map(|p| p.id).collect();
     st.numbering.keep(&ids);
-    let mut number = false;
-    let (mut sort, mut moved, mut jump, mut diagram, mut hover) = (false, None, None, false, None);
+    let (mut number, mut ends) = (false, None);
+    let (mut sort, mut moved, mut jump, mut diagram, mut hover) = (None, None, None, false, None);
     ui.scope(|ui| {
         if tags.is_empty() {
             ui.weak(tr("No plugs: place plug pins (symbol group Plugs) in a schematic first."));
@@ -124,7 +153,8 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
                     }
                 });
                 ui.separator();
-                sort = ui.button(tr("Sort by designation")).clicked();
+                sort = super::member_numbers_ui::sort_menu(ui, &SortBy::PLUG);
+                ends = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, true);
                 ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow"));
                 diagram = icons::text_button(ui, Icon::Report, tr("Plug diagram")).clicked();
             });
@@ -230,17 +260,13 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
         });
     });
     st.hover = hover;
-    // Through the commands, so the steps are typed; the designations as they are, no
-    // `before` for the end.
-    let command = if sort {
-        Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
-    } else if number {
-        Some(("number_plug_pins", super::member_numbers_ui::args("plug", &plug, &st.numbering.ids(), &st.numbering.rule)))
-    } else {
-        moved
-            .and_then(|(i, up)| plugs::step(&session.prj, &plug, i, up))
-            .map(|(pin, before)| ("move_plug_pin", super::plugins_ui::move_args(serde_json::json!({ "plug": plug, "pin": pin }), before)))
-    };
+    // A marked row takes the other marked ones along.
+    if let Some((i, up)) = moved {
+        if rows[i].pins.iter().any(|p| st.numbering.marked.contains(&p.id)) {
+            ends = Some(Move::Steps(if up { -1 } else { 1 }));
+        }
+    }
+    let command = command_of(session, &plug, &st.numbering, Clicks { sort, ends, number, moved });
     let error = command.and_then(|(name, args)| super::plugins_ui::run_named(session, plugins, name, args).err());
     PlugsOut { diagram, jump, error }
 }

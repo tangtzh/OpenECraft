@@ -81,3 +81,21 @@ fn the_number_button_of_the_plug_pane_numbers_both_sides_of_a_coupled_plug() {
     let mates = plugs::designations(&session.prj, "-X3");
     assert!(pins.iter().all(|l| mates.contains(l)), "{mates:?}");
 }
+
+/// Roadmap F08.12: the marked rows go to the end in one step.
+#[test]
+fn the_marked_rows_move_together() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.marked = [ids[0], ids[2]].into();
+    let out = crate::app::testkit::click(&ctx, tr("Marked rows to the end"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, ui));
+    let [step @ Step::MoveMarked { .. }] = out.steps.as_slice() else { panic!("{:?}", out.steps) };
+    let rev = session.history.rev;
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect::<Vec<_>>(), [ids[1], ids[3], ids[0], ids[2]]);
+    assert_eq!(session.history.rev, rev + 1);
+}

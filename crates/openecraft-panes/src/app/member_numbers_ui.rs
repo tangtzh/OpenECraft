@@ -4,6 +4,7 @@
 
 use egui::RichText;
 use openecraft_core::member_numbers::{Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -69,6 +70,48 @@ pub fn args(of: &str, tag: &str, ids: &[u64], rule: &Numbering) -> Value {
         args["ids"] = json!(ids);
     }
     args
+}
+
+/// The parameters of the commands that move the marked symbols `ids` of `tag`, given as the
+/// parameter `of` (`strip`, `plug`).
+pub fn move_marked_args(of: &str, tag: &str, ids: &[u64], to: Move) -> Value {
+    let mut args = json!({ "ids": ids });
+    args[of] = json!(tag);
+    match to {
+        Move::Before(Some(id)) => args["before"] = json!(id),
+        Move::Before(None) => {}
+        Move::Steps(steps) => args["steps"] = json!(steps),
+    }
+    args
+}
+
+/// The menu of the criteria to sort by; the one chosen.
+pub fn sort_menu(ui: &mut egui::Ui, all: &[SortBy]) -> Option<SortBy> {
+    let mut by = None;
+    ui.menu_button(tr("Sort"), |ui| {
+        for b in all {
+            if ui.button(b.title()).clicked() {
+                by = Some(*b);
+                ui.close();
+            }
+        }
+    });
+    by
+}
+
+/// The buttons that put the marked rows at the start or the end of `rows`.
+pub fn ends_buttons(ui: &mut egui::Ui, st: &NumberingUi, rows: &[u64], commands: bool) -> Option<Move> {
+    if st.marked.is_empty() {
+        return None;
+    }
+    let mut to = None;
+    if ui.add_enabled(commands, egui::Button::new(tr("Marked rows to the start"))).clicked() {
+        to = rows.first().map(|id| Move::Before(Some(*id)));
+    }
+    if ui.add_enabled(commands, egui::Button::new(tr("Marked rows to the end"))).clicked() {
+        to = Some(Move::Before(None));
+    }
+    to
 }
 
 /// A choice between `all` by title.
