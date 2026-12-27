@@ -504,7 +504,7 @@ impl PanelUi {
             d.drag.place(e, &project.parts, raw, scale);
             ui.ctx().request_repaint();
             let failed = d.drag.finish(e, &project.parts).err();
-            go_along(prj, an, &d.drag);
+            go_along(prj, an, d.drag.before.as_ref());
             return failed;
         }
         let mut there = e.clone();

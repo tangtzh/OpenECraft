@@ -46,6 +46,11 @@ pub struct UnplacedPane {
     failed: Option<String>,
 }
 
+/// What a click or a drag of the entry places.
+pub fn payload(u: &Unplaced) -> PlacePayload {
+    PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone(), stored: u.id }
+}
+
 impl UnplacedPane {
     /// Whether the rows are those of the project, the parts database and the language of the moment.
     pub fn is_current(&self, session: &Session, db: &PartsDb) -> bool {
@@ -100,14 +105,14 @@ impl UnplacedPane {
         rows.iter().filter(move |u| u.0 == kind).map(|u| &u.1)
     }
 
-    /// The rows as the insert center lists them: functions, PLC channels, potentials.
+    /// The rows as the insert center lists them: functions kept with their data, functions of the parts, PLC channels, potentials.
     pub fn entries(&self) -> impl Iterator<Item = &Unplaced> {
-        [UnplacedKind::Function, UnplacedKind::PlcChannel, UnplacedKind::Potential].into_iter().flat_map(|kind| Self::of(&self.kept, kind))
+        [UnplacedKind::Stored, UnplacedKind::Function, UnplacedKind::PlcChannel, UnplacedKind::Potential].into_iter().flat_map(|kind| Self::of(&self.kept, kind))
     }
 
-    /// The groups of the pane: PLC channels, functions, potentials, each by device.
-    fn groups(rows: &Rows) -> [(&'static str, Devices<&Unplaced>); 3] {
-        [(tr("PLC channels"), UnplacedKind::PlcChannel), (tr("Functions of the parts"), UnplacedKind::Function), (tr("Defined potentials"), UnplacedKind::Potential)]
+    /// The groups of the pane: functions kept with their data, PLC channels, functions, potentials, each by device.
+    fn groups(rows: &Rows) -> [(&'static str, Devices<&Unplaced>); 4] {
+        [(tr("Kept with their data"), UnplacedKind::Stored), (tr("PLC channels"), UnplacedKind::PlcChannel), (tr("Functions of the parts"), UnplacedKind::Function), (tr("Defined potentials"), UnplacedKind::Potential)]
             .map(|(title, kind)| (title, by_tag(Self::of(rows, kind), |u| &u.tag)))
     }
 
@@ -129,11 +134,22 @@ impl UnplacedPane {
                         openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, count)).strong()).default_open(true), title, |ui| {
                             for (tag, items) in &devices {
                                 openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
+                                    if items.len() > 1 && !tag.is_empty() && ui.small_button(tr("Place all in sequence")).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+                                        out.place_all = items.iter().map(|u| payload(u)).collect();
+                                    }
                                     for u in items {
-                                        let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                        let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
+                                        let payload = payload(u);
+                                        let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title, u.id)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
                                         if r.clicked() {
                                             out.place = Some(payload);
+                                        }
+                                        if u.id != 0 {
+                                            r.context_menu(|ui| {
+                                                if ui.button(tr("Delete function")).on_hover_text(tr("Deletes the function with its data; the device stays")).clicked() {
+                                                    out.delete = Some(u.id);
+                                                    ui.close();
+                                                }
+                                            });
                                         }
                                     }
                                 });

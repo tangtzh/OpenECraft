@@ -189,6 +189,10 @@ fn nc_export() {
 fn wire_end_treatment() {
     assert_eq!(cross_section_mm2("1.5 mm²"), Some(1.5));
     assert_eq!(cross_section_mm2("2,5mm2"), Some(2.5));
+    // The cross-section of a conductor, not their number.
+    for (text, mm2) in [("5G1.5", Some(1.5)), ("3x1.5 mm²", Some(1.5)), ("2 x 35 mm²", Some(35.0)), ("4 × 2,5", Some(2.5)), ("3x120+70", None), ("2x3x1.5", None), ("5G", None)] {
+        assert_eq!(cross_section_mm2(text), mm2, "{text}");
+    }
     let t = end_treatment("1.5 mm²", true, FerruleCode::Din).unwrap();
     assert_eq!((t.strip, t.ferrule.unwrap().color, t.ferrule.unwrap().part), (8.0, "black", "GEN.FER-1.5"));
     assert_eq!(end_treatment("6 mm²", false, FerruleCode::Din).unwrap(), EndTreatment { kind: Termination::Bare, strip: 10.0, ferrule: None, crimp: None, shared: false });
@@ -746,4 +750,49 @@ fn the_cutout_of_a_resized_accessory_follows_its_size() {
     assert_eq!(cutout(fan(204.0, 204.0)), (177.0, 177.0));
     let (w, h) = cutout(fan(250.0, 100.0));
     assert!((w - 177.0 * 250.0 / 204.0).abs() < 0.1 && (h - 177.0 * 100.0 / 204.0).abs() < 0.1, "{w} x {h}");
+}
+
+#[test]
+fn an_item_that_is_not_machined_leaves_the_program_but_keeps_its_screws() {
+    use openecraft_core::panel::fastening::fastening_material;
+    let part = Part { number: "BOX".into(), width: 80.0, height: 80.0, tech_data: "Mounting holes: M4: 5,5; 75,75".into(), ..Default::default() };
+    let device = |id: u64, x: f32| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), ..item(id, ItemKind::Device, x, 100.0, 80.0, 80.0) };
+    let mut prj = Project::default();
+    prj.parts.push(part);
+    let items = vec![device(1, 100.0), device(2, 300.0), item(3, ItemKind::Cutout, 100.0, 300.0, 50.0, 50.0)];
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+    let made = |prj: &Project| {
+        let e = &prj.layout.enclosures[0];
+        (holes(e, &prj.parts).len(), openings(e, &prj.parts, Face::Plate).len())
+    };
+    let screws = fastening_material(&prj);
+    assert_eq!(made(&prj), (4, 1));
+    for i in [1, 2] {
+        prj.layout.enclosures[0].items[i].not_machined = true;
+    }
+    assert_eq!(made(&prj), (2, 0));
+    assert!(!screws.is_empty());
+    assert_eq!(fastening_material(&prj), screws);
+    let e = &prj.layout.enclosures[0];
+    assert_eq!(unsure(e, &prj.parts, Face::Plate), Unsure { assumed: vec![], left_out: vec![2, 3] });
+    assert!(!drilling(e, &prj.parts)[0].features.iter().any(|f| f.item != 1));
+}
+
+#[test]
+fn items_without_drilling_data_are_reported() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "BOX".into(), width: 80.0, height: 80.0, ..Default::default() });
+    let device = |id: u64, face: Face| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), face, ..item(id, ItemKind::Device, 100.0 * id as f32, 100.0, 80.0, 80.0) };
+    // Screwed onto the plate, in the door, and one on a rail, which needs no hole.
+    let rail = PanelItem { d: 7.5, ..item(9, ItemKind::Rail, 50.0, 400.0, 400.0, 35.0) };
+    let mut clipped = device(3, Face::Plate);
+    clipped.seat_on(&rail);
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device(1, Face::Plate), device(2, Face::Door), rail, clipped], ..Default::default() });
+    let found: Vec<String> = openecraft_core::panel::drilling_problems(&prj).iter().map(|i| i.message()).collect();
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().any(|m| m.ends_with("-T1")) && found.iter().any(|m| m.ends_with("-T2")), "{found:?}");
+    // The maker's holes, or drilled by hand: nothing is assumed any more.
+    prj.parts[0].tech_data = "Mounting holes: M4: 5,5; 75,75".into();
+    prj.layout.enclosures[0].items[1].not_machined = true;
+    assert!(openecraft_core::panel::drilling_problems(&prj).is_empty());
 }

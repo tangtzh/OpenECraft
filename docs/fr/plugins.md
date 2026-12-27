@@ -232,8 +232,8 @@ qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin int�
 `project_views` apporte `devices_by_structure` et `devices_by_type`, pour les pages
 `pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), ainsi que `connections` et `cables`. La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
-l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points` et
-`wire.name`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
+l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points`,
+`wire.name`, `wire.source`, `wire.target` (les appareils de sa première liaison), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` et `wire.page`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
 leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) et `comments`
 (racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,
@@ -672,6 +672,12 @@ façon. Lire ne demande aucun droit par fonction, sauf `export`. Les annotations
 d'inspection demandent `review` ou un droit de modification, et commencer, diffuser ou supprimer une révision
 (aussi avec `start_revision`) demande `release`.
 
+Quels que soient les droits, une étape d'un plugin n'achève aucune diffusion ni validation de sécurité, même quand une personne lance la commande dans
+l'éditeur ([programmes et agents IA](features/revisions-and-review.md#programmes-et-agents-ia)) : elle est refusée avec le type d'erreur
+`refused`, et ce qu'elle modifie dans les réglages de vérification est enregistré sous l'identifiant du plugin. L'hôte lit les opérations de
+l'étape (`openecraft_core::signoff`), un plugin ne déclare rien pour cela. `agents`, `agent_changes` et `suggestions` de
+`check_settings` dans le projet sont écrits par l'hôte.
+
 `graphics` d'une commande, d'une vérification, d'un rapport, d'un export ou d'un prompt de `describe` vaut `false`
 pour un élément qui ne lit aucun dessin (`document`, `shapes`, `dimensions`, `images` et `ref_drawings` d'une page) :
 ses requêtes reçoivent alors `project` sous la forme d'ingénierie, chaque page sans ces cinq champs, y compris les
@@ -961,7 +967,7 @@ perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par d
 aucune ; un nom inconnu est refusé).
 
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
-des contacts. `list_connections` comprend `route_traced` et `wires` (identifiant de page
+des contacts. `list_connections` comprend `route_traced`, `kind`, `administration`, `part`, `length` et `wires` (identifiant de page
 natif et identifiant de fil). Chaque liaison a aussi une `key`, ses deux points de
 connexion triés, écrite `<id de symbole>:<broche>-<id de symbole>:<broche>` (indice de
 broche à partir de 0) : échanger les extrémités, renommer ou déplacer la conserve, reconnecter
@@ -990,6 +996,9 @@ de raccordement a disparu est signalé par `orphan_definition_point`. Planifier 
 modifie son point ; un point planifié dont la liaison est dessinée est signalé par
 `conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
 une autre liaison.
+`place_definition_points` (`page`, une ligne de deux `points`, non accrochée à la grille) place un point sur chaque fil
+que la ligne croise et répond `ids`, `points` (`id`, `line`, `x`, `y`) et `wires_changed` ; un point
+déjà présent est réutilisé. `update_definition_points` (`page`, `ids`) ne modifie que les valeurs données.
 Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route 2.29) :
 `assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
@@ -1012,7 +1021,20 @@ de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l
 la désignation en prend une libre. `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
-`dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`dry_run` ; le conducteur de protection prend le conducteur `GNYE`, et une ligne de définition de câble est dessinée
+en travers des fils, sauf si `draw` vaut `false`. `pages` le limite aux liaisons de ces pages, `devices` prend toutes
+les liaisons de ces appareils, `per_function` crée un câble par symbole d'un appareil. Une nouvelle exécution remplace
+ce que la précédente a créé (`generated` dans `list_cables`) et en garde le repère, l'article et la longueur ;
+`delete_generated_cables` le supprime et `keep_generated_cables` en fait un câble manuel, qu'aucune exécution ne
+touche. `number_cables` donne aux câbles de nouveaux repères dans l'ordre du dessin, par structure et lettres repères
+(`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters`,
+`manual_first`, `by_ends`, `cables`, `dry_run`). `cable_selection` montre et règle la liste de présélection du projet (`list` d'objets avec `part`
+et `max_voltage`, `spares`, `spares_from`), que `select_line` prend aussi ; `select_cable_parts` y choisit les articles
+des câbles générés (`cables`, `manual` : aussi ceux créés à la main, `dry_run`) et nomme dans `not_verified` ce qui n'a
+pas été comparé faute de données. Un câble avec `manual_part` (`set_cable`) reste tel quel. `reassign_cores` place les liaisons d'un câble sur
+des conducteurs de leur type, couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun
+ne convient. `generate_lines` numérote et
+choisit dans la même étape avec `number` et `select`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de
@@ -1150,7 +1172,8 @@ et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste
 qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
 les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
 d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
-modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+modèle, et fixe son `template` ; `place_open_functions` place toutes les fonctions libres en une
+étape, chacune décalée de `dx` et `dy` par rapport à la précédente. Un projet avec une telle fonction est écrit dans le format de
 fichier le plus récent.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
@@ -1432,6 +1455,17 @@ principales sont signalées par les contrôles. Deux borniers, connecteurs, cart
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
 
+`exchange_device_tags` échange les repères de deux appareils (`tag`, `other`) en une étape : chacun garde son id,
+ses fonctions, articles, données, emplacements et liaisons. Les câbles et faisceaux, ainsi que les appareils ayant
+des fonctions sur des pages validées, sont refusés.
+
+`create_devices` crée des appareils sans symbole, à placer plus tard : `count` appareils (par défaut 1) à
+partir de `tag`, dont le dernier numéro est incrémenté et garde ses zéros de tête, chacun avec
+`description` et l'article principal `part`. Sans `tag`, le prochain repère libre est pris, avec les
+lettres de l'article et dans `structure`. Si l'un des repères existe déjà, rien n'est créé.
+`list_unplaced_devices` liste les appareils qui ont des données, aucun symbole et aucune place dans l'implantation
+d'armoire (`tag`, `description`, `parts`).
+
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).
@@ -1454,6 +1488,10 @@ l'empreinte. `infer_rotation: true` efface l'angle explicite ; fournir les deux 
 erreur. Les interrogations d'éléments renvoient `rotation` et `effective_rotation`.
 `arrange_panel_items(action: "rotate")` fait tourner les éléments sélectionnés de 90 degrés
 autour de leur centre et échange largeur et hauteur, comme l'action Pivoter de l'éditeur.
+
+`move_panel_items(ids, dx, dy)` déplace des éléments sur leur face avec tout ce qui est
+monté dessus et renvoie chaque élément déplacé ; un appareil déplacé sans son rail
+s'enclenche sur le rail où il arrive.
 
 Les paramètres booléens facultatifs proposent dans l'éditeur Utiliser la valeur par défaut
 du plugin, Activé et Désactivé. Le premier omet l'argument, de sorte que les plugins
@@ -1809,7 +1847,7 @@ n'ait pas à les déduire des pages :
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0,
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

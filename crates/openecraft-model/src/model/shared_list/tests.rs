@@ -62,6 +62,84 @@ fn shared_pages_are_equal_without_a_look_at_them() {
     assert!(list != list.iter().take(1).cloned().collect());
 }
 
+/// The list with every page a copy of its own.
+fn apart(list: &PageList) -> PageList {
+    list.iter().cloned().collect()
+}
+
+#[test]
+fn sharing_takes_the_equal_pages_and_reads_the_others_only_once() {
+    let list = pages(6);
+    let mut now = list.clone();
+    now[1] = list[1].clone();
+    now[4].scale = 2.0;
+    assert_eq!(now.share(&list, |_| true), 2, "the pages both share are not looked at");
+    assert_eq!(copied(&list, &now), [4]);
+    // Pages beside those asked for stay as they are.
+    let mut now = apart(&list);
+    assert_eq!(now.share(&list, |id| id == 3), 1);
+    assert_eq!(copied(&list, &now), [0, 1, 3, 4, 5]);
+    // The place of a page in the list does not matter, nor pages one side lacks.
+    let mut now = apart(&list);
+    now.remove(0);
+    now.swap(0, 3);
+    now.push(Page::new(99, "99", "", PageKind::Schematic));
+    now.share(&list, |_| true);
+    assert_eq!(now.iter().map(|pg| pg.id).collect::<Vec<_>>(), [5, 3, 4, 2, 6, 99]);
+    assert!(now.as_arcs()[..5].iter().all(|pg| list.as_arcs().iter().any(|own| Arc::ptr_eq(own, pg))));
+}
+
+#[test]
+fn sharing_leaves_apart_what_equality_does_not_tell() {
+    use crate::model::options::{Item, SwitchedOff};
+    use crate::model::{CableDef, ConnDef, Wire};
+    let off = SwitchedOff { index: 0, item: Item::Symbol(Box::new(SymbolInst { id: 105, tag: "-K9".into(), ..Default::default() })) };
+    let holders = Page { wires: vec![Wire { id: 101, ..Default::default() }], conn_defs: vec![ConnDef { id: 102, ..Default::default() }], cable_defs: vec![CableDef { id: 103, ..Default::default() }], switched_off: vec![off], ..pages(1)[0].clone() };
+    let list: PageList = vec![holders].into();
+    // A page bound to another device or cable is equal and not the same.
+    let binds: [fn(&mut Page); 6] = [
+        |pg| pg.symbols[0].device.0 = 7,
+        |pg| pg.symbols[0].cable_ref.0 = 7,
+        |pg| pg.wires[0].cable_ref.0 = 7,
+        |pg| pg.conn_defs[0].cable_ref.0 = 7,
+        |pg| pg.cable_defs[0].cable_ref.0 = 7,
+        |pg| match &mut pg.switched_off[0].item {
+            Item::Symbol(s) => s.device.0 = 7,
+            _ => unreachable!(),
+        },
+    ];
+    for (i, bind) in binds.into_iter().enumerate() {
+        let mut now = list.clone();
+        bind(&mut now[0]);
+        assert_eq!(now, list);
+        now.share(&list, |_| true);
+        assert_eq!(copied(&list, &now), [0], "holder {i}");
+    }
+}
+
+#[test]
+fn a_page_with_a_value_that_is_not_a_number_is_shared_when_the_rest_is_the_same() {
+    let mut list = pages(2);
+    list[0].scale = f32::NAN;
+    let mut now = apart(&list);
+    now.share(&list, |_| true);
+    assert_eq!(copied(&list, &now), Vec::<usize>::new());
+    now[0].name = "Other".into();
+    now.share(&list, |_| true);
+    assert_eq!(copied(&list, &now), [0]);
+}
+
+#[test]
+fn sharing_pages_with_one_id_keeps_what_each_holds() {
+    let mut list = pages(3);
+    list[1].id = 1;
+    let mut now = apart(&list);
+    now.remove(0);
+    let held = apart(&now);
+    now.share(&list, |_| true);
+    assert_eq!(now, held);
+}
+
 #[test]
 fn the_file_holds_the_pages_as_a_list() {
     let list = pages(3);

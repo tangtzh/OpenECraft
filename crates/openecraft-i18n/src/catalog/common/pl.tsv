@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
 Access token	Token dostępu
 Accessories	Akcesoria
 Accessory	Akcesorium
+Active	Aktywna
 Actuated	Przełączony
 Add	Dodaj
 Add a PDF of all pages	Dodaj PDF wszystkich stron
@@ -57,7 +58,9 @@ Breaking capacity	Zdolność wyłączania
 Breaking capacity of {} below the fault current at the origin	Zdolność wyłączalna {} poniżej prądu zwarciowego w złączu
 Bridge	Mostek
 Building	Budynek
+Building installation	Instalacje w budynkach
 Buildings	Budynki
+Built-in	Wbudowana
 Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Bundles	Wiązki
 Bus coupler	Sprzęgło magistrali
@@ -115,6 +118,8 @@ Coding: {}	Kodowanie: {}
 Coil voltage	Napięcie cewki
 Collision class	Klasa kolizji
 Colour	Kolor
+Column numbering	Numeracja kolumn
+Columns	Kolumny
 Comment	Komentarz
 Commercial data	Dane handlowe
 Compacting the database…	Kompaktowanie bazy danych…
@@ -131,6 +136,7 @@ Connected to	Połączono z
 Connecting…	Łączenie…
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
+Connection definition point	Punkt definicji połączenia
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
@@ -164,6 +170,7 @@ Currency	Waluta
 Current	Prąd
 Current (A)	Prąd (A)
 Custom	Niestandardowy
+Cut threads on the machine	Nacinaj gwinty na maszynie
 Cutout	Wycięcie
 Cutouts	Wycięcia
 DCavg (%)	DCavg (%)
@@ -185,10 +192,12 @@ Depth	Głębokość
 Descending	Malejąco
 Description	Opis
 Description (page macros: default the page description)	Opis (makra stron: domyślnie opis strony)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Opis wygenerowanych stron; {report}, {group}, {from}, {to}, {page}, {pages} i nazwy kolumn w nawiasach klamrowych są zastępowane; puste: tytuł raportu z grupą
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
 Device box	Skrzynka urządzenia
+Device boxes	Skrzynki urządzeń
 Device connection point	Punkt przyłączeniowy urządzenia
 Device description	Opis urządzenia
 Device tag	Oznaczenie urządzenia
@@ -218,6 +227,7 @@ Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
 Drawing	Rysunek
 Drawings	Rysunki
+Drill	Wiertło
 Drilling pattern	Wzór wierceń
 Drilling pattern {}	Wzór wierceń {}
 Drive	Napęd
@@ -230,11 +240,13 @@ Editor	Redaktor
 Electrical engineering	Elektrotechnika
 Electrical separation	Separacja elektryczna
 Electro-fluid cross reference	Odsyłacze elektryczno-płynowe
+Elements	Elementy
 Email	E-mail
 Emergency stop	Zatrzymanie awaryjne
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Puste: wartość domyślna. Ustaw inne wartości tam, gdzie wydanie normy, według której sprawdza się instalację, się różni.
 Enclosure	Obudowa
 Enclosures	Obudowy
+End mill	Frez trzpieniowy
 Engineering	Inżynieria
 Enterprise integration	Integracja przedsiębiorstwa
 Entire project	Cały projekt
@@ -273,7 +285,9 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format projektu mówiący, czy blok obowiązuje, np. project.name = \"Line 1\"; blok, który nie obowiązuje, nie ma stron; puste: obowiązuje
 Frame	Ramka
 Frequency	Częstotliwość
 Frequency converter	Przemiennik częstotliwości
@@ -299,6 +313,7 @@ Glare rating	Wskaźnik olśnienia
 Graphics	Grafika
 Grid	Siatka
 Group	Grupa
+Group by	Grupuj według
 Group the pages by structure	Grupuj strony według struktury
 Groups	Grupy
 Harness	Wiązka przewodów
@@ -360,6 +375,8 @@ Kind	Rodzaj
 Label	Etykieta
 Language	Język
 Languages	Języki
+Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
+Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
 Largest illuminance	Największe natężenie oświetlenia
 Last change	Ostatnia zmiana
@@ -378,6 +395,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Długość w mm liczo
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
+Library	Biblioteka
 Library items	Elementy biblioteki
 Lifecycle	Cykl życia
 Light	Jasny
@@ -462,6 +480,7 @@ Net	Sieć
 Never	Nigdy
 New accessory list	Nowa lista akcesoriów
 New group	Nowa grupa
+New identifier	Nowy identyfikator
 New installation	Nowa instalacja
 New name	Nowa nazwa
 New part number	Nowy numer artykułu
@@ -475,8 +494,10 @@ No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
+No copper bar {}	Brak szyny miedzianej {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
+No enclosure named {}	Brak obudowy o nazwie {}
 No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}
 No fixing {}	Brak mocowania {}
@@ -538,15 +559,18 @@ Not a symbol id: {}	To nie jest identyfikator symbolu: {}
 Not a title block file: {}	To nie jest plik tabliczek rysunkowych: {}
 Not a valid rule set file: {}	To nie jest prawidłowy plik zestawu reguł: {}
 Not applicable	Nie dotyczy
+Not imported	Nie zaimportowano
 Not in the schematic	Nie na schemacie
 Not passed	Negatywny
 Not rated	Nieoceniane
 Not signed	Niepodpisany
 Not tested	Nie badano
+Not verified	Niezweryfikowane
 Note	Uwaga
 Notes	Notatki
 Number	Numer
 Number of cables	Liczba kabli
+Number of devices	Liczba urządzeń
 Number of down conductors (0: as many as the class needs for the walls)	Liczba przewodów odprowadzających (0: tyle, ile klasa wymaga dla ścian)
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeruje oznaczenia urządzeń według struktury i litery kodu w kolejności schematu (strona, kolumna, od góry do dołu)
@@ -556,12 +580,16 @@ Off	Wył.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Tylko grupy pasujące do tych wzorców, np. -X* (rozdzielone przecinkami); puste: wszystkie
+Only the rows that lead to an item of this page	Tylko wiersze prowadzące do elementu tej strony
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Opening	Otwór
 Operating pressure	Ciśnienie robocze
+Operations	Operacje
+Option	Opcja
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
@@ -588,6 +616,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu
 Page	Strona
 Page description	Opis strony
+Page name	Nazwa strony
 Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list_pages
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
 Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
@@ -612,6 +641,7 @@ Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Part {} exists already	Artykuł {} już istnieje
 Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -707,6 +737,7 @@ Rear wall	Ściana tylna
 Reason for the test	Powód badania
 Rectangle	Prostokąt
 Rectangular	Prostokątny
+Rectangular punch	Stempel prostokątny
 Redo	Ponów
 Reference drawings	Rysunki referencyjne
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Oznaczenia (J1) lub prefiksy oznaczeń (J) komponentów, których piny stają się punktami przyłączeniowymi, oddzielone przecinkami (domyślnie: złącza)
@@ -761,12 +792,15 @@ Roles	Role
 Roof	Dach
 Room	Pomieszczenie
 Room (location, e.g. +ROOM1); without: every room	Pomieszczenie (lokalizacja, np. +ROOM1); bez: każde pomieszczenie
+Room for so many rows; more of them are counted below the table	Miejsce na tyle wierszy; kolejne są zliczane pod tabelą
 Rooms	Pomieszczenia
 Rotation	Obrót
 Round	Okrągły
+Round punch	Stempel okrągły
 Route	Prowadź
 Routing	Prowadzenie
 Routing rules	Reguły prowadzenia
+Rows	Rzędy
 Rows of modules (east-west: rows of pairs)	Rzędy modułów (wschód-zachód: rzędy par)
 Rule	Reguła
 Rule set	Zestaw reguł
@@ -801,6 +835,7 @@ Shape	Kształt
 Sheets	Arkusze
 Short-circuit current	Prąd zwarciowy
 Short-circuit voltage	Napięcie zwarcia
+Shortest path between the hits of a tool	Najkrótsza droga między uderzeniami narzędzia
 Show history	Pokaż historię
 Show the logos of the catalogs	Pokaż loga katalogów
 Show the page that was open last in the reopened project	Pokaż ostatnio otwartą stronę w ponownie otwartym projekcie
@@ -868,6 +903,7 @@ T-junction	Trójnik
 Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
+Tap	Gwintownik
 Target	Cel
 Task area	Obszar zadania wzrokowego
 Technical data	Dane techniczne
@@ -892,6 +928,7 @@ The change could not be made an undo step and was not made	Zmiana nie mogła zos
 The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The export profile {} is no scheme of a table	Profil eksportu {} nie jest schematem tabeli
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
@@ -901,6 +938,7 @@ The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rz�
 The macro needs a name	Makro wymaga nazwy
 The month is 1 to 12 and the day one of that month	Miesiąc to 1 do 12, a dzień jest jednym z dni tego miesiąca
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
+The pages of a group take the function and location of its device tag instead of those of the block	Strony grupy przejmują funkcję i lokalizację jej oznaczenia zamiast tych z bloku
 The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The plugin of the lighting calculation is switched off	Wtyczka obliczeń oświetlenia jest wyłączona
@@ -919,9 +957,11 @@ The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 Thermal	Termika
+Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
+Title	Tytuł
 Title block	Tabliczka rysunkowa
 Title blocks	Tabliczki rysunkowe
 To	Do
@@ -962,6 +1002,7 @@ Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}
 Unknown property: {}	Nieznana właściwość: {}
+Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report step: {}	Nieznany krok raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown representation type: {}	Nieznany typ reprezentacji: {}
@@ -971,6 +1012,7 @@ Unknown segment: {}	Nieznany odcinek: {}
 Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
+Unknown table: {}	Nieznana tabela: {}
 Unknown view: {}	Nieznany widok: {}
 Unplaced	Nieumieszczone
 Update	Aktualizuj
@@ -1000,11 +1042,13 @@ Weather file (EPW)	Plik pogodowy (EPW)
 Weight	Masa
 Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width	Szerokość
+Width (mm)	Szerokość (mm)
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
 Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
+Wire list	Lista przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów
 Wired	Podłączone
@@ -1052,6 +1096,7 @@ yes	tak
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
+{} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
 {} is not a number	{} nie jest liczbą

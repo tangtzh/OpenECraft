@@ -77,8 +77,9 @@ fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<
         PageKind::Report(kind) => Some(kind),
         _ => None,
     });
+    let placed = prj.pages.get(page).into_iter().flat_map(|p| &p.texts).filter_map(|t| Some(t.table.as_ref()?.report));
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(shown).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
+    following.chain(shown).chain(placed).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
 }
 
 /// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`
@@ -2375,6 +2376,7 @@ impl Session {
             self.batch_ended(before);
         }
         self.structure_kept.extend(kept);
+        self.structure_kept.extend(value["signature_cleared"].as_str().map(str::to_string));
         self.flush_store();
         Ok(value)
     }
@@ -2590,14 +2592,35 @@ impl Session {
             self.drop_open();
             return Err(reason);
         }
-        let ops = std::mem::take(&mut self.prj.open);
+        let mut ops = std::mem::take(&mut self.prj.open);
+        // A step of an agent or another program ([`Session::edit_ops`]) completes no sign-off, and what it changed of the
+        // check settings is recorded in it. A branch takes the project over with what was signed there.
+        if !update {
+            if let Err(reason) = openecraft_core::signoff::settle_step(&self.history, &mut self.prj.project, &mut ops, self.history.origin, None, None) {
+                self.drop_open();
+                return Err(reason);
+            }
+            if command == "branch_merge" {
+                let brought = openecraft_core::signoff::brought(self.history.committed(), &self.prj, &ops);
+                if !brought.is_empty() {
+                    self.structure_kept.push(openecraft_i18n::tr_fmt!("The branch brought releases or sign-offs, check who made them: {}", brought.join("; ")));
+                }
+            }
+            self.structure_kept.extend(openecraft_core::signoff::signature_cleared(self.history.committed(), &self.prj, &ops));
+        }
         let rev = self.history.rev;
         self.history.set_known(named.is_some());
-        let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
-            // The ops do not fit the committed project (a value that is not equal to itself, a NaN, makes every op on
-            // it stale): an edit kept without a step would be lost by the next undo and never saved, so it is taken back.
-            self.drop_open();
-            return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
+        let changed = match self.history.try_track_ops(&self.prj, ops, command) {
+            Ok(changed) => changed,
+            // The ops do not fit the committed project or bring a value that is not a number (named in the message): an edit
+            // kept without a step would be lost by the next undo and never saved, so it is taken back.
+            Err(e) => {
+                self.drop_open();
+                return Err(match e {
+                    openecraft_core::engine::EngineError::NoNumber(message) => message,
+                    _ => openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string(),
+                });
+            }
         };
         self.ids_synced_rev = (!update).then_some(self.history.rev);
         self.boxless_rev = (!boxed).then_some(self.history.rev);

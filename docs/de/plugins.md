@@ -232,7 +232,7 @@ Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, 
 `pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`) sowie `connections` und `cables`.
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
-`wire.points` und `wire.name`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
+`wire.points`, `wire.name`, `wire.source`, `wire.target` (die Betriebsmittel ihrer ersten Verbindung), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` und `wire.page`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
 Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) und `comments`
 (Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,
@@ -670,6 +670,12 @@ und das Projekt bleibt, wie es war, im Editor, in der Kommandozeile und in MCP g
 Funktion, außer `export`. Prüfvermerke und Prüfergebnisse brauchen `review` oder ein Recht zum Bearbeiten, und eine
 Revision zu beginnen, freizugeben oder zu entfernen (auch mit `start_revision`) braucht `release`.
 
+Gleich welche Rechte gelten: Ein Schritt eines Plugins schließt keine Freigabe und keine sicherheitsrelevante Abnahme ab, auch wenn eine Person den Befehl im
+Editor startet ([Programme und KI-Agenten](features/revisions-and-review.md#programme-und-ki-agenten)): Er wird mit der Fehlerart
+`refused` abgelehnt, und was er an den Prüfeinstellungen ändert, wird unter der ID des Plugins aufgezeichnet. Der Host liest die Operationen
+des Schritts (`openecraft_core::signoff`), ein Plugin deklariert dafür nichts. `agents`, `agent_changes` und `suggestions` von
+`check_settings` im Projekt schreibt der Host.
+
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):
 seine Anfragen erhalten `project` dann in der Engineering-Form, jede Seite ohne diese fünf Felder, auch die Seiten von
@@ -957,7 +963,7 @@ entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
 unbekannter Name wird abgelehnt).
 
 Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
-`list_connections` enthält `route_traced` und `wires` (native Seiten-ID und Leiter-ID).
+`list_connections` enthält `route_traced`, `kind`, `administration`, `part`, `length` und `wires` (native Seiten-ID und Leiter-ID).
 Jede Verbindung hat außerdem einen `key`, ihre beiden Anschlüsse sortiert, geschrieben
 `<Symbol-ID>:<Anschluss>-<Symbol-ID>:<Anschluss>` (Anschlussindex ab 0): Das Tauschen der
 Enden, ein Umbenennen und ein Verschieben behalten ihn, das Umklemmen eines Endes ändert ihn.
@@ -988,6 +994,9 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+`place_definition_points` (`page`, eine Linie aus zwei `points`, nicht am Raster gefangen) setzt einen Punkt auf jeden Leiter,
+den die Linie kreuzt, und antwortet mit `ids`, `points` (`id`, `line`, `x`, `y`) und `wires_changed`; ein Punkt,
+der dort schon liegt, wird wieder verwendet. `update_definition_points` (`page`, `ids`) ändert nur die angegebenen Werte.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
@@ -1009,7 +1018,20 @@ und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
 eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`; der
+Schutzleiter nimmt die Ader `GNYE`, und quer über die Leitungen wird eine Kabeldefinitionslinie gezeichnet, außer
+`draw` ist `false`. `pages` beschränkt es auf Verbindungen dieser Seiten, `devices` nimmt alle Verbindungen dieser
+Geräte, `per_function` erzeugt ein Kabel je Symbol eines Geräts. Ein weiterer Lauf ersetzt, was der Lauf davor
+erzeugt hat (`generated` in `list_cables`), und behält dessen BMK, Artikel und Länge; `delete_generated_cables`
+entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das kein Lauf anfasst.
+`number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`, `manual_first`, `by_ends`, `cables`,
+`dry_run`). `cable_selection` zeigt und setzt die Vorauswahlliste des Projekts (`list` aus Objekten mit `part` und
+`max_voltage`, `spares`, `spares_from`), die auch `select_line` nimmt; `select_cable_parts` wählt daraus die Artikel
+der erzeugten Kabel (`cables`, `manual`: auch von Hand angelegte, `dry_run`) und nennt in `not_verified`, was wegen
+fehlender Daten nicht verglichen wurde. Ein Kabel mit `manual_part` (`set_cable`) bleibt unberührt.
+`reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts (`all`,
+`dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` nummeriert und wählt im selben Schritt mit `number` und `select`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,
@@ -1147,7 +1169,8 @@ setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablone
 Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
 Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
 einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
-Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+Bezeichnungen der Schablone, und setzt ihr `template`; `place_open_functions`
+platziert alle offenen in einem Schritt, jede um `dx` und `dy` weiter als die vorige. Ein Projekt mit einer solchen Funktion
 wird im neuesten Dateiformat geschrieben.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
@@ -1431,6 +1454,17 @@ SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso w
 Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
 
+`exchange_device_tags` tauscht die Kennzeichen zweier Betriebsmittel (`tag`, `other`) in einem Schritt: jedes
+behält ID, Funktionen, Artikel, Daten, Plätze und Verbindungen. Kabel und Kabelbäume sowie Betriebsmittel mit
+Funktionen auf freigegebenen Seiten werden abgelehnt.
+
+`create_devices` legt Betriebsmittel ohne Symbol an, die später platziert werden: `count` Stück (Standard 1)
+ab `tag`, dessen letzte Nummer weitergezählt wird und ihre führenden Nullen behält, jedes mit
+`description` und dem Hauptartikel `part`. Ohne `tag` gilt das nächste freie Kennzeichen, mit den
+Buchstaben des Artikels und in `structure`. Existiert eines der Kennzeichen schon, wird nichts angelegt.
+`list_unplaced_devices` listet die Betriebsmittel mit Daten, ohne Symbol und ohne Platz im Schaltschrankaufbau
+(`tag`, `description`, `parts`).
+
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine
 Betriebsmitteldaten. Seiten, die nicht bearbeitet werden können, behalten ihre Funktionen
@@ -1454,6 +1488,10 @@ Winkel; beides anzugeben ist ein Fehler. Elementabfragen liefern `rotation` und
 `effective_rotation`.
 `arrange_panel_items(action: "rotate")` dreht gewählte Elemente um 90 Grad um ihre
 Mittelpunkte und tauscht Breite und Höhe, passend zur Aktion Drehen des Editors.
+
+`move_panel_items(ids, dx, dy)` verschiebt Elemente auf ihrer Fläche mit allem, was auf
+ihnen montiert ist, und antwortet mit jedem verschobenen Element; ein ohne seine Schiene
+verschobenes Gerät rastet auf der Schiene ein, auf der es zu liegen kommt.
 
 Optionale boolesche Parameter im Editor bieten Plugin-Standard verwenden, Aktiviert und
 Deaktiviert an. Das erste lässt das Argument aus, sodass externe Plugins ihre
@@ -1807,7 +1845,7 @@ Plugin sie nicht aus den Seiten ableiten muss:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0,
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

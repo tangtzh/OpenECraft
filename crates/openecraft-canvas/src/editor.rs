@@ -19,6 +19,7 @@ use egui::emath::Rot2;
 use egui::epaint::{Tessellator, TextShape};
 use egui::Mesh;
 use openecraft_core::analysis::Analysis;
+use openecraft_core::potentials;
 use openecraft_core::review::{Hit, MarkupKind, Pen};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::symbols::{Anchor, Func};
@@ -36,11 +37,15 @@ use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
+pub use macro_insert::MacroInsert;
 
 mod views;
 mod dynamic_input;
+mod macro_insert;
+mod mounting;
 mod text_frame;
 mod text_mode;
+pub use mounting::LayoutItems;
 pub use text_frame::TextFrame;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -186,6 +191,37 @@ enum Drag {
     /// The turning handle of the single selected item: `start` is the direction of the
     /// pointer from its middle when the drag began, `deg` how far it is turned.
     Turn { turning: grips::Turning, start: f32, deg: f32 },
+}
+
+/// A connection followed over the pages of the project from one of its wires.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tracking {
+    pub wire: u64,
+    pub extent: potentials::Extent,
+    /// The wires found (page index, wire id), with the analysis they are of.
+    pub wires: Vec<(usize, u64)>,
+    analysis: Option<u64>,
+}
+
+impl Tracking {
+    pub fn new(prj: &Project, an: &Analysis, wire: u64, extent: potentials::Extent) -> Tracking {
+        let mut t = Tracking { wire, extent, wires: Vec::new(), analysis: None };
+        t.update(prj, an);
+        t
+    }
+
+    /// Follows the connection again when the project was analysed anew.
+    fn update(&mut self, prj: &Project, an: &Analysis) {
+        if self.analysis != Some(an.id) {
+            self.wires = potentials::track(prj, &an.netlist, &an.open, self.wire, self.extent).unwrap_or_default().wires;
+            self.analysis = Some(an.id);
+        }
+    }
+
+    /// The pages it runs over, in their order.
+    pub fn pages(&self) -> BTreeSet<usize> {
+        self.wires.iter().map(|w| w.0).collect()
+    }
 }
 
 type PageIndexKey = (u64, u64, Option<u64>, [usize; 10]);
@@ -650,12 +686,14 @@ pub(crate) fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
 
 /// A function dragged from a navigator onto the page: symbol, device tag, label and
 /// connection point designations.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PlacePayload {
     pub symbol: &'static str,
     pub tag: String,
     pub label: String,
     pub pins: Vec<String>,
+    /// The function the project keeps unplaced; 0: a new one.
+    pub stored: u64,
 }
 
 /// The marker of an object snap at `at`, in the shape CAD programs use for its kind.
@@ -753,9 +791,8 @@ pub struct Editor {
     pub center_on: Option<P>,
     /// Items placed with `Tool::Insert`.
     pub insert: Option<Clip>,
-    /// The window macro (with its placeholder values) `insert` comes from: recorded as
-    /// a macro box when placed.
-    pub insert_macro: Option<(openecraft_core::macros::Macro, std::collections::BTreeMap<String, String>)>,
+    /// The window macro `insert` comes from: recorded as a macro box when placed.
+    pub insert_macro: Option<MacroInsert>,
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
@@ -770,6 +807,10 @@ pub struct Editor {
     /// An unplaced function to place once: label (PLC address) and connection point
     /// designations of the next symbol; the tool returns to Select afterwards.
     pub place_once: Option<(String, Vec<String>)>,
+    /// The unplaced function the next click places with its data (roadmap F04.12): the application runs the command.
+    place_stored: Option<u64>,
+    /// What the next clicks place after it, one after the other ([`Editor::place_in_sequence`]).
+    place_queue: Vec<PlacePayload>,
     /// Connect facing connection points after placing or moving symbols.
     pub autoconnect: bool,
     /// Moving keeps the connections: attached wires stretch, moved wires stay on the
@@ -825,6 +866,8 @@ pub struct Editor {
     /// What is marked on the plan page this frame: its points on the page, the
     /// radius of a symbol on the page, and whether it is selected.
     plan_marks: Vec<(Vec<P>, f32, bool)>,
+    /// What is picked and dragged on a mounting layout page.
+    mounting: mounting::MountingEdit,
     canvas_size: Vec2,
     /// Where the page was drawn last ([`Editor::to_screen`]).
     screen: Rect,
@@ -883,6 +926,8 @@ pub struct Editor {
     /// Symbols of the page that belong to the devices selected in the page worked in (on
     /// a second page): drawn highlighted.
     pub linked: BTreeSet<u64>,
+    /// The connection followed over the pages (View › Track potential), drawn highlighted.
+    pub tracking: Option<Tracking>,
     /// Base point, increment, grid units and the coordinate entry window.
     pub coords: crate::coords::Coords,
     /// The keyboard cursor: the arrow keys move it, Enter clicks there.
@@ -1029,6 +1074,7 @@ impl Default for Editor {
             plan_drag: None,
             plan_selected: None,
             plan_marks: Vec::new(),
+            mounting: Default::default(),
             canvas_size: vec2(800.0, 600.0),
             screen: Rect::NOTHING,
             frame: PlotFrame::default(),
@@ -1052,12 +1098,15 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_queue: Vec::new(),
+            place_stored: None,
             place_function: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
             clip_page: None,
             linked: BTreeSet::new(),
+            tracking: None,
             coords: crate::coords::Coords::default(),
             key_cursor: crate::key_cursor::KeyCursor::default(),
             dynamic: Default::default(),
@@ -1117,6 +1166,10 @@ pub struct CanvasOutput {
     /// A function to draw once more (Place in another representation): the application runs
     /// the command `place_function`.
     pub place_function: Option<PlaceFunction>,
+    /// An unplaced function to place with its data: the application runs the command `place_unplaced_function`.
+    pub place_stored: Option<PlaceFunction>,
+    /// What was picked on a mounting layout page, when it changed or was double-clicked.
+    pub layout_items: Option<LayoutItems>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
 }
@@ -1225,11 +1278,20 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_queue.clear();
+        self.place_stored = None;
         self.place_function = None;
         self.place_part = None;
         self.pts.clear();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
+        if self.tool != Tool::Insert {
+            self.insert = None;
+            // The macro placed last is selected, as anything else inserted is.
+            if let Some(m) = self.insert_macro.take().filter(|_| self.selection.is_empty()) {
+                self.selection = m.placed;
+            }
+        }
         if self.tool != Tool::Select {
             self.selection.clear();
         }
@@ -1274,6 +1336,10 @@ impl Editor {
                 self.cmd_key(Cmd::Mirror)
             ),
             Tool::Place(_) => match &self.place_tag {
+                Some(tag) if !self.place_queue.is_empty() => {
+                    let what = self.place_once.iter().flat_map(|(label, pins)| std::iter::once(label.clone()).chain([pins.join("-")])).find(|t| !t.is_empty()).unwrap_or_default();
+                    tr_fmt!("Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish", what, tag, self.place_queue.len(), self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror))
+                }
                 Some(tag) => tr_fmt!("Click to place for device {} · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
             },
@@ -1291,7 +1357,7 @@ impl Editor {
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
-            Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
+            Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
                 "Click where three wires meet: the T-junction names the device the wires start from and the order of their targets · {} turns it where no wires meet yet · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
@@ -1308,11 +1374,21 @@ impl Editor {
                 "Click where four wires meet: the bridge leads the connection from one side to the three others, the opposite side first · {} turns it · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::Junction(JunctionKind::Break) => tr("Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish").to_string(),
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
-            Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
+            Tool::Insert => match &self.insert_macro {
+                None => tr("Click to insert · Esc cancel").to_string(),
+                Some(m) => {
+                    let hint = match m.variant() {
+                        None => tr_fmt!("Click to insert {} · Esc or right click to finish", m.name()),
+                        Some(variant) => tr_fmt!("Click to insert {} (variant {}) · {} next variant · Esc or right click to finish", m.name(), variant, self.key(Action::NextRouting.id())),
+                    };
+                    if m.keeps_tags() { format!("{hint} · {}", tr("The devices keep their tags")) } else { hint }
+                }
+            },
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
         }
@@ -1373,7 +1449,7 @@ impl Editor {
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
     pub fn busy(&self) -> bool {
-        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None) || self.text_frame.is_some()
+        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None) || self.text_frame.is_some() || self.mounting.dragging()
     }
 
     /// What Esc cancels first, on the page and in the coordinate window: picking the base
@@ -1415,6 +1491,9 @@ impl Editor {
     /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
         self.stop();
+        if let Some(m) = &mut self.insert_macro {
+            m.placed.clear();
+        }
         self.selection.clear();
         self.key_cursor.hide();
         self.snap_found = None;
@@ -1600,6 +1679,7 @@ impl Editor {
         self.clip = from.clip.clone();
         self.clip_text = from.clip_text.clone();
         self.clip_page = from.clip_page;
+        self.tracking.clone_from(&from.tracking);
         self.coords.take_settings(&from.coords);
         self.dynamic.on = from.dynamic.on;
     }
@@ -1623,8 +1703,13 @@ impl Editor {
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
+        if let Some(m) = &mut to.insert_macro {
+            m.placed.clear();
+        }
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
+        to.place_queue = std::mem::take(&mut self.place_queue);
+        to.place_stored = self.place_stored.take();
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
         to.place_part = self.place_part.take();
@@ -1851,7 +1936,7 @@ impl Editor {
                 .map(|d| (0..d.pins.len()).any(|i| d.pin_world(i, s.pos, s.rot, s.mirror).same(q)))
                 .unwrap_or(false)
         });
-        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
+        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(q))
     }
 
     /// The connection symbol the tool would place at `q`: a T-junction or a corner
@@ -1941,6 +2026,7 @@ impl Editor {
         let dark = ui.visuals().dark_mode;
         let pal = Palette::new(dark);
         self.coords.inches = openecraft_core::us::inches(prj);
+        self.follow_page_kind(prj, page_i);
         self.track_first_selected();
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         take_keys(ui, &resp);
@@ -2022,6 +2108,7 @@ impl Editor {
         let world = key_at.or(mouse_at);
         if pointer_tools {
             self.plan_page(ui, &resp, rect, prj, an, page_i, mouse_at, &mut out);
+            self.mounting_page(ui, &resp, rect, prj, an, page_i, mouse_at, kb, &mut out);
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
@@ -2197,6 +2284,10 @@ impl Editor {
                 opts.highlight_wires = net.wires.iter().map(|w| w.1).collect::<HashSet<u64>>();
             }
         }
+        if let Some(t) = &mut self.tracking {
+            t.update(prj, an);
+            opts.highlight_wires.extend(t.wires.iter().filter(|w| w.0 == page_i).map(|w| w.1));
+        }
         for id in self.linked.iter().filter(|id| !opts.selected.contains(id)) {
             opts.symbol_inks.insert(*id, Ink::Highlight);
         }
@@ -2249,6 +2340,7 @@ impl Editor {
         self.page_links = links;
         self.page_links_of = Some(prj.pages[page_i].id);
         self.paint_plan_marks(&painter, rect, &pal);
+        self.paint_mounting_marks(&painter, rect, &pal);
 
         // Previews
         if let (Tool::Markup(kind, _), Some(&a), Some(b)) = (&self.tool, self.pts.first(), world) {
@@ -2453,6 +2545,8 @@ impl Editor {
                 self.read_only_reason.as_str()
             } else if matches!(prj.pages[page_i].kind, PageKind::InstallationPlan(_)) && !self.read_only {
                 tr("Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties")
+            } else if matches!(prj.pages[page_i].kind, PageKind::Mounting(_)) && !self.read_only {
+                tr("Mounting layout – drag devices, rails and ducts to move them in the enclosure; double-click one for its properties")
             } else {
                 tr("Generated page – edit via page properties")
             };
@@ -2534,8 +2628,8 @@ impl Editor {
                     let r = Rect::from_two_pos(g.w2s(b.min), g.w2s(b.max)).expand(3.0);
                     g.painter.rect_filled(r, 2.0, g.pal.ghost.gamma_multiply(0.18));
                     render::draw_symbol(g, &def, &inst, Ink::Ghost);
-                    // The command `place_function` draws no wires.
-                    if self.place_function.is_none() {
+                    // The commands `place_function` and `place_unplaced_function` draw no wires.
+                    if self.place_function.is_none() && self.place_stored.is_none() {
                         self.autoconnect_hints(g, prj, page, inst);
                     }
                 }
@@ -2616,7 +2710,14 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
-                if let Some(q) = self.wire_point(page, world, sn) {
+                let places: Vec<P> = match self.pts.first() {
+                    Some(&a) => {
+                        g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
+                        conndef::crossings(page, &an.open, a, sn).into_iter().map(|c| c.1).collect()
+                    }
+                    None => self.wire_point(page, world, sn).into_iter().collect(),
+                };
+                for q in places {
                     let r = 0.9;
                     g.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, render::SYMBOL_W, Ink::Ghost, true);
                 }
@@ -2865,6 +2966,7 @@ impl Editor {
         }
         if next {
             self.next_routing();
+            self.next_variant(prj, page_i);
         }
         if r {
             if matches!(self.tool, Tool::Place(_)) {
@@ -2949,7 +3051,7 @@ impl Editor {
         let size = p(self.frame.width(), self.frame.height());
         let inc = self.coords.increment(self.grid);
         let shown = self.key_cursor.on(page).is_some();
-        let route = kc::arrows(shown, !self.selection.is_empty());
+        let route = kc::arrows(shown, !self.selection.is_empty() || !self.mounted_selection(prj, page_i).is_empty());
         let sc = &self.shortcuts;
         let (steps, jumps, enter) = if keys {
             ui.input_mut(|i| {
@@ -3120,7 +3222,7 @@ impl Editor {
     /// names the part to assign to it.
     pub fn place_part_at(&mut self, prj: &mut Project, page_i: usize, symbol: &'static str, pins: Vec<String>, number: &str, at: P) -> CanvasOutput {
         let mut out = CanvasOutput::default();
-        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins };
+        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins, stored: 0 };
         self.drop_at(prj, page_i, &payload, Some(number), at, &mut out);
         out
     }
@@ -3131,8 +3233,10 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        let queue = std::mem::take(&mut self.place_queue);
         // A drop places what is dropped, never the function armed by Place in another representation.
         let armed = self.place_function.take();
+        let stored = std::mem::replace(&mut self.place_stored, (pl.stored != 0).then_some(pl.stored));
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -3142,6 +3246,8 @@ impl Editor {
         self.place_at(prj, page_i, pl.symbol, at, out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
         self.place_function = armed;
+        self.place_stored = stored;
+        self.place_queue = queue;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
@@ -3149,10 +3255,36 @@ impl Editor {
         }
     }
 
+    /// Each of the next clicks places one of `items` (functions of a device), in their order; another tool ends it.
+    pub fn place_in_sequence(&mut self, mut items: Vec<PlacePayload>) {
+        if items.is_empty() {
+            return;
+        }
+        let first = items.remove(0);
+        self.set_tool(Tool::Place(first.symbol));
+        self.place_tag = (!first.tag.is_empty()).then_some(first.tag);
+        self.place_once = Some((first.label, first.pins));
+        self.place_stored = (first.stored != 0).then_some(first.stored);
+        self.place_queue = items;
+    }
+
+    /// How many functions the clicks after the next one place.
+    pub fn queued(&self) -> usize {
+        self.place_queue.len()
+    }
+
     fn place_at(&mut self, prj: &mut Project, page_i: usize, key: &str, sn: P, out: &mut CanvasOutput) {
         let Some(def) = prj.symbol(key) else { return };
         if let Some(function) = self.place_function {
             return self.place_placement(prj, page_i, function, def.key, sn, out);
+        }
+        if let Some(function) = self.place_stored {
+            let rot = self.place_rotation(prj, &prj.pages[page_i], &def, sn);
+            out.place_stored = Some(PlaceFunction { function, page: page_i, symbol: key.to_string(), at: sn, rot, mirror: self.place_mirror });
+            let queue = std::mem::take(&mut self.place_queue);
+            self.place_tag = None;
+            self.set_tool(Tool::Select);
+            return self.place_in_sequence(queue);
         }
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
@@ -3191,9 +3323,14 @@ impl Editor {
             }
         }
         if once.is_some() {
+            let queue = std::mem::take(&mut self.place_queue);
             self.place_tag = None;
             self.set_tool(Tool::Select);
-            self.selection.insert(id);
+            if queue.is_empty() {
+                self.selection.insert(id);
+            } else {
+                self.place_in_sequence(queue);
+            }
         } else if out.placed_part.is_none() && def.plc_channel.is_some() {
             if let Some(next) = prj.next_picker_symbol(key) {
                 self.tool = Tool::Place(next);
@@ -3296,11 +3433,29 @@ impl Editor {
         }
     }
 
+    /// Places a connection definition point on every wire the line `a`–`b` crosses and selects them.
+    fn define_across(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, a: P, b: P, an: &Analysis, out: &mut CanvasOutput) {
+        if conndef::crossings(&prj.pages[page_i], &an.open, a, b).is_empty() {
+            out.message = Some(tr("The line crosses no wire").to_string());
+            return;
+        }
+        let (ids, _) = conndef::place_across(prj.write(), &an.open, page_i, a, b, &conndef::Change::default());
+        self.selection = ids.into_iter().collect();
+        out.open_properties = true;
+    }
+
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
         if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
             out.message = Some(tr("There is a connection symbol at this point already").to_string());
+            return;
+        }
+        if kind == JunctionKind::Break {
+            let removed = routing::break_wires(prj, page_i, sn);
+            let id = prj.new_id();
+            prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
+            out.message = (removed > 0).then(|| tr("The connection was removed at the break point").to_string());
             return;
         }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
@@ -3319,6 +3474,7 @@ impl Editor {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
+                JunctionKind::Break => String::new(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })
@@ -3403,15 +3559,8 @@ impl Editor {
                 self.select_mouse(ui, resp, prj, idx, page_i, rect, world, true, out);
             }
             Tool::Insert => {
-                if let (Some(sn), Some(clip)) = (click, click.and_then(|_| self.insert.take())) {
-                    let prj = prj.write();
-                    let ids = ops::paste(prj, page_i, &clip, sn);
-                    if let Some((m, values)) = self.insert_macro.take() {
-                        let id = openecraft_core::macro_boxes::record(prj, page_i, &m, &values, &ids);
-                        openecraft_core::macro_boxes::connect(prj, page_i, id, &m, &ids, self.autoconnect);
-                    }
-                    self.set_tool(Tool::Select);
-                    self.selection = ids;
+                if let Some(sn) = click.filter(|_| self.insert.is_some()) {
+                    self.place_insert(prj.write(), page_i, sn);
                 }
             }
             Tool::Place(key) => {
@@ -3459,6 +3608,16 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
+                if resp.drag_started_by(PointerButton::Primary) {
+                    let pressed = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s).snap(self.grid));
+                    self.pts = pressed.into_iter().collect();
+                }
+                if resp.drag_stopped_by(PointerButton::Primary) {
+                    if let (Some(a), Some(b)) = (self.pts.pop(), snapped) {
+                        self.define_across(prj, page_i, a, b, an, out);
+                    }
+                    self.pts.clear();
+                }
                 let target = match resp.clicked_by(PointerButton::Primary) {
                     true => world.zip(snapped),
                     false => click.map(|q| (q, q)),
@@ -3640,7 +3799,7 @@ impl Editor {
                 let points = snap_lines::points_of(prj, page, &items);
                 let lines = snap_lines::SnapLines::without(prj, page, self.grid, &points);
                 self.drag = Drag::Move { start: ow, applied: p(0.0, 0.0), moving, items, points, lines };
-            } else if self.plan_drag.is_none() {
+            } else if self.plan_drag.is_none() && !self.mounting.dragging() {
                 self.drag = Drag::Box { start: origin };
             }
         }

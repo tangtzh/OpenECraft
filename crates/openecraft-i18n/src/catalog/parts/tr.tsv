@@ -57,7 +57,6 @@ Block ball valves	Blok küresel vanalar
 Body	Gövde
 Brake motor	Frenli motor
 Built into the part	Parçaya yerleşik
-Built-in	Yerleşik
 Bundled catalogs	Birlikte gelen kataloglar
 Bunker	Bunker
 Busbar cover	Bara kapağı
@@ -278,7 +277,6 @@ Measurement system	Ölçüm sistemi
 Measuring connection points	Ölçüm bağlantı noktaları
 Measuring couplings	Ölçüm kaplinleri
 Measuring instruments, test devices	Ölçü aletleri, test cihazları
-Mechanics	Mekanik
 Members	Üyeler
 Metering hopper	Dozaj haznesi
 Miscellaneous	Çeşitli
@@ -358,7 +356,6 @@ PV rail connector	PV ray bağlantısı
 Part (source)	Parça (kaynak)
 Part (target)	Parça (hedef)
 Part files (documents, images, models, macros)	Parça dosyaları (belgeler, görüntüler, modeller, makrolar)
-Part {} exists already	{} parçası zaten var
 Part {} not found	{} parçası bulunamadı
 Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
 Parts per catalog	Kataloğa göre parçalar

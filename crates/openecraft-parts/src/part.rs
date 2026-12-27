@@ -766,6 +766,19 @@ impl Part {
         self.text_fields().iter().copied().chain(name).any(|s| s.to_lowercase().contains(&f))
     }
 
+    /// Whether a search finds the part: a word or quoted text as [`Part::matches_text`] looks for it, `*` and `?` in a
+    /// word as placeholders within one field.
+    pub fn matches_query(&self, q: &crate::search::Query) -> bool {
+        q.matches(|t| {
+            if t.quoted || !t.text.contains(['*', '?']) {
+                return self.matches_text(&t.text);
+            }
+            let pattern = format!("*{}*", t.text.to_lowercase());
+            let name = crate::tidy::manufacturer_name(&self.manufacturer);
+            self.text_fields().iter().copied().chain(name).any(|s| crate::text::wildcard(&pattern, &s.to_lowercase()))
+        })
+    }
+
     /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named
     /// by [`TEXT_FIELDS`].
     pub fn text_fields(&self) -> [&str; TEXT_FIELDS.len()] {

@@ -28,7 +28,59 @@ réseau d'un appareil est celui tourné vers l'alimentation : les repères impai
 interrupteur-sectionneur à fusibles monté à l'envers. Un
 conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
 jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
-(IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
+(IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur que ne
+suit aucun relais de surcharge.
+
+**Les projets selon une norme américaine** sont dimensionnés avec les tables de NFPA
+79:2024 (jeu de règles *NFPA 79* ou *UL 508A*, ou un nouveau projet avec les conventions
+américaines) ou de NFPA 70:2026 (jeu de règles *NFPA 70 (NEC)*) ; *Tables de
+dimensionnement* dans les conditions de pose en choisit d'autres. Chaque résultat nomme sa
+table, sa colonne et ses facteurs. Un logiciel a lu ces valeurs dans les normes ; aucune
+personne ne les a comparées aux normes.
+- Les sections sont en AWG et kcmil ; un fil en mm² compte pour la section inférieure la
+  plus proche. Le dimensionnement des fils écrit des AWG et des kcmil.
+- Le courant admissible dépend de la température assignée de l'isolant (60, 75 ou 90 °C)
+  et des bornes (NFPA 70, 110.14(C)), de la température ambiante et du nombre de
+  conducteurs actifs. Sans isolant indiqué, la colonne 60 °C compte ; ce que seule une
+  colonne supérieure permettrait est *non vérifié*.
+- Un fil doit supporter le courant de son dispositif de protection ; le calibre
+  normalisé suivant au-dessus de son courant admissible est permis (240.4(B)), dans les limites des petits conducteurs (240.4(D)). Dans un circuit
+  de moteur, le dispositif peut être plus grand (NFPA 79, table 7.2.10.1.1 ; NFPA 70, table
+  430.52(C)(1)) si un relais de surcharge protège le moteur ; les fils supportent alors
+  125 % du plus grand moteur et les autres charges.
+- Le courant du moteur vient des tables 430.248 et 430.250 si l'article donne la puissance
+  en hp (`10 hp`) et la tension, sinon de son `Current`. Les fusibles indiquent leur classe
+  dans les données techniques `Fuse class` (`J time-delay`).
+- Une chute de tension supérieure à 3 % est un avertissement : le NEC le recommande, il ne
+  l'exige pas.
+- Pas encore couverts, et *non vérifiés* : conducteurs des variateurs (430.122), protection
+  des transformateurs (450.5) et, là où ils décident, dérivations, moteurs CC et conducteurs
+  étoile-triangle.
+- Chaque fil est jugé d'après ce qui se trouve au-delà : un tronc d'après toutes les charges,
+  une branche d'après les siennes. Des branches plus fines vers des dispositifs de protection
+  ou des moteurs sont *non vérifiées*, car les règles des dérivations ne sont pas contrôlées.
+  En dessous de 14 AWG, un dispositif de calibre supérieur est *non vérifié* sauf s'il est
+  un disjoncteur électronique dont l'article l'indique (`Trip type: electronic`) avec un
+  `Current limit`.
+- Un relais de surcharge ou un disjoncteur-moteur peut être réglé à 115 % du courant de la
+  plaque du moteur (430.32), 125 % pour certains moteurs : son `Current` (plage de réglage) ou
+  son réglage de courant est comparé. Sa `Trip class` compte pour les moteurs en 16 et 18 AWG ;
+  le dispositif de protection y indique les sections pour lesquelles il est marqué (`Marked for`).
+- Ce que le schéma laisse ouvert est *non vérifié*, jamais « aucune charge » : anneaux, fils
+  parallèles, deuxième chemin ou autre alimentation. Le neutre et les autres conducteurs de
+  retour ne sont pas contrôlés, ni les fils à la sortie d'une alimentation sans dispositif de
+  protection.
+- Une bobine ne compte pas comme charge ; le courant de son article est celui des contacts.
+- Sans nombre de conducteurs indiqué, les conducteurs du câble comptent.
+- Des moteurs peuvent être verrouillés entre eux, ce que le schéma ne dit pas. La propriété
+  *Les moteurs en aval fonctionnent ensemble* du dispositif de protection l'indique ; qu'ils
+  le font, celle du projet aussi, pour tous. Sans elle, un dispositif admis seulement si tous
+  fonctionnent ensemble est *non vérifié*. Des moteurs qu'aucun contacteur ne sépare comptent
+  ensemble, un moteur derrière deux contacteurs compte une fois.
+- Le service de démarrage AC-3 est supposé. Un disjoncteur indique son déclenchement dans les
+  données techniques `Trip type` (`inverse time` ou `instantaneous`) ; un disjoncteur à
+  déclenchement instantané n'est admis que dans un démarreur combiné listé et est *non
+  vérifié*.
 
 **Valeurs assignées définies pour un appareil** : *Courant assigné* et *Puissance
 assignée* dans les propriétés d'un appareil passent avant les données de son article –
@@ -44,6 +96,43 @@ contrôle signale un appareil dessiné comme appareil de protection dont aucun a
 n'en est un avec un courant assigné.
 
 ## Calculs électriques et vérification
+
+Les contrôles du court-circuit, du dimensionnement des fils et des câbles, de la protection
+des moteurs contre les surcharges et de la sécurité fonctionnelle ont l'un de trois
+résultats : *OK*, *Non conforme* ou *Non vérifié*. *Non vérifié* nomme l'appareil et ce qui
+manque (`-Q3 : non vérifié, pouvoir de coupure manquant`). C'est une erreur pour la sécurité
+fonctionnelle et pour le court-circuit (pouvoir de coupure, énergie passante, tenue des jeux
+de barres, longueur et section des câbles) et un avertissement pour le dimensionnement. Le
+bilan de puissance, le bilan des alimentations et les caractéristiques des ensembles ne
+l'ont pas encore : ils omettent ce dont les données manquent, comme un moteur sans puissance
+ni courant.
+
+Les valeurs par défaut sur lesquelles repose un résultat sont indiquées comme hypothèses
+(message du niveau information) : caractéristique C, courant différentiel assigné de 30 mA,
+pouvoir de fermeture déduit du pouvoir de coupure, 10 kA et R/X prédéfinis au point
+d'alimentation, courant de défaut minimal déduit du maximal, conducteurs de protection de
+même section que les conducteurs de phase, 40 °C et un seul circuit.
+
+Chaque fil compte avec sa propre section, un conducteur de câble avec celle qu'indique sa
+ligne dans le câble, sinon avec celle du câble ; une section supérieure à 120 mm² compte
+avec le courant de 120 mm² et n'est pas vérifiée lorsque celui-ci ne suffit pas. Des
+conducteurs en parallèle entre les deux mêmes points de connexion comptent ensemble s'ils
+sont identiques, sinon ils ne sont pas vérifiés. Les câbles en série derrière un appareil de
+protection s'additionnent, et chacun doit supporter l'énergie passante à son début ; là où
+le dessin n'indique pas l'ordre (en parallèle, en boucle), ils ne sont pas vérifiés.
+Derrière un relais de surcharge, c'est son réglage qui compte ; les fils placés devant lui
+peuvent aussi être dimensionnés selon ce réglage, mais doivent supporter l'énergie que
+laisse passer l'appareil placé devant eux. Un relais ou un disjoncteur moteur qui ne peut
+être réglé qu'à plus de 1,2 fois le courant de ses moteurs est une erreur (une limite
+d'OpenECraft, pas d'une norme), à partir de 1,05 fois un avertissement. Le
+courant d'un moteur est celui de son article ou le *Courant assigné* saisi sur l'appareil. La commande
+`size_wires` remplace une section trop faible, même saisie à la main, et n'indique pas les
+fils qu'il ne peut pas dimensionner.
+
+Un sous-système redondant (catégorie 3 ou 4) nomme les appareils de son deuxième canal ou
+indique par *Identique* que ses appareils sont installés en double ; un nouveau sous-système
+commence sans catégorie, sans DCavg et sans mesures contre les défaillances de cause
+commune. L'équipement de test de la catégorie 2 n'est pas contrôlé.
 
 **Calculs électriques et vérification** (*Outils › Calculs électriques…*) :
 - *Approvisionnement* : tension, schéma de liaison à la terre (TN-S, TN-C, TN-C-S, TT,
@@ -87,7 +176,7 @@ n'en est un avec un courant assigné.
   l'alimentation) avec son `Rated short-time withstand current: 25 kA 1 s` (`Icw` ;
   au-delà, l'énergie que laisse passer l'appareil en amont compte) et son `Rated peak
   withstand current: 52.5 kA` (`Ipk`), et les courants assignés des appareils qu'il
-  alimente avec le facteur de diversité face à son `Rated current` ;
+  alimente avec le facteur de simultanéité face à son `Rated current` ;
 - *Caractéristiques assignées de l'ensemble (IEC 61439)* (CEI 61439-1, -2) : chaque
   ensemble de l'implantation d'armoire (une juxtaposition ou une armoire seule) avec
   les caractéristiques assignées déclarées dans ses propriétés (courant assigné InA,
@@ -140,7 +229,7 @@ n'en est un avec un courant assigné.
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,
   `Current`, `Power factor`, `Efficiency` ; une alimentation dont la puissance est
   donnée en VA comme puissance apparente), la charge (sa phase la plus chargée,
-  chaque phase avec le facteur de diversité de ses propres charges ; une charge
+  chaque phase avec le facteur de simultanéité de ses propres charges ; une charge
   entre deux phases compte sur les deux, à la tension entre phases, aussi dans les
   courants de phase et le déséquilibre) de chaque appareil de protection, la
   demande avec le facteur de diversité assigné de l'IEC 61439-1
@@ -160,7 +249,7 @@ n'en est un avec un courant assigné.
   T10d tombe dans la durée de mission de 20 ans sont nommés pour remplacement ;
   rapport *Fonctions de sécurité* ;
 - *Jeux de règles* : bibliothèques intégrées (IEC 60204-1, IEC 61439-1,
-  UL 508A / NFPA 79, ISO 13849-1, CEM) et jeux de règles client (import / export
+  NFPA 79, UL 508A, NFPA 70, ISO 13849-1, CEM) et jeux de règles client (import / export
   JSON) qui resserrent les limites (chute de tension, temps de coupure, sections
   minimales, réserve de charge, déséquilibre de phases, sélectivité totale, blindage,
   protection contre les surtensions) et ajoutent des contrôles

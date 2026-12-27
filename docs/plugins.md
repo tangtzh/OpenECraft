@@ -242,7 +242,7 @@ order, and each of the `inputs` is a text that keeps the objects where one of it
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
 `page_tree` and `panel_layout`), and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
-formats read `wire.number`, `wire.points` and `wire.name`. The views `messages` (root `issue`: the messages of the check by the category of their
+formats read `wire.number`, `wire.points`, `wire.name`, `wire.source`, `wire.target` (the devices of its first connection), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` and `wire.page`. The views `messages` (root `issue`: the messages of the check by the category of their
 check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
 `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) and `comments` (root `comment`:
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
@@ -661,6 +661,12 @@ stays as it was, in the editor, on the command line and in MCP alike. Reading ne
 `export`. Review records and inspection results need `review` or a right to edit, and starting, releasing
 or removing a revision (also with `start_revision`) needs `release`.
 
+Whatever the rights, a step of a plugin completes no release and no safety sign-off, also when a person starts the command in the
+editor ([programs and AI agents](features/revisions-and-review.md#programs-and-ai-agents)): it is refused with the error kind
+`refused`, and what it changes of the check settings is recorded under the id of the plugin. The host reads the ops of the
+step (`openecraft_core::signoff`), so a plugin declares nothing for it. `agents`, `agent_changes` and `suggestions` of
+`check_settings` in the project are written by the host.
+
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
 in the engineering form, every page without these five fields, also the pages of `revisions` and of their `project` and
@@ -922,7 +928,7 @@ lose the class and take their values from the potential or the default again
 none; an unknown name is refused).
 
 The `physical_wire_routes` feature advertises contact-aware conductor tracing.
-`list_connections` includes `route_traced` and `wires` (native page ID and wire ID).
+`list_connections` includes `route_traced`, `kind`, `administration`, `part`, `length` and `wires` (native page ID and wire ID).
 Each connection also has a `key`, its two connection points sorted, written
 `<symbol id>:<pin>-<symbol id>:<pin>` (pin index from 0): exchanging the ends, a
 rename and a move keep it, reconnecting an end changes it. The points of a net of three or
@@ -948,6 +954,9 @@ is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
 `conflicting_definition_points`. Automatic numbering does not give its number to
 another connection.
+`place_definition_points` (`page`, a line of two `points`, not snapped to the grid) places a point on every wire
+the line crosses and answers `ids`, `points` (`id`, `line`, `x`, `y`) and `wires_changed`; a point
+already there is used again. `update_definition_points` (`page`, `ids`) changes only the values given.
 The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
 `connection` as the `key` of `list_connections`; without it the core is freed) refuses a
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
@@ -967,7 +976,19 @@ with at least the cross-section of the cable, the nearest one and then the fewes
 core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`dry_run`; the protective conductor takes the core `GNYE`, and a cable definition line is drawn across the wires
+unless `draw` is `false`. `pages` limits it to connections on these pages, `devices` takes all connections of these
+devices, `per_function` makes a cable for each symbol of a device. A further run replaces what the run before
+made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_generated_cables` removes it and
+`keep_generated_cables` makes it a manual cable, which no run touches.
+`number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
+(`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`, `manual_first`, `by_ends`,
+`cables`, `dry_run`). `cable_selection` shows and sets the preselection list of the project (`list` of objects with
+`part` and `max_voltage`, `spares`, `spares_from`), which `select_line` takes too; `select_cable_parts` chooses the
+parts of the generated cables from it (`cables`, `manual`: those made by hand too, `dry_run`) and names in
+`not_verified` what missing data left uncompared. A cable with `manual_part` (`set_cable`) is left alone.
+`reassign_cores` puts the connections of a cable on cores of their kind, colour and cross-section (`all`,
+`dry_run`) and names in `not_fitting` those no core fits. `generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
@@ -1094,7 +1115,8 @@ The pairing takes it before the connection point designations, and `select_part`
 the functions it pairs. `open_templates` lists the templates no function fills, each with its
 `template` number; `unpaired_functions` lists the functions no template provides;
 `place_open_template` places a function from an open template (without `template` the first
-one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`;
+`place_open_functions` places all open ones in one step, each `dx` and `dy` further than the one before. A
 project with such a function is written in the newest file format.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
@@ -1341,6 +1363,16 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
+functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
+pages, are refused.
+
+`create_devices` makes devices without a symbol, to be placed later: `count` devices (default 1) from `tag` on,
+whose last number is counted on and keeps its leading zeros, each with `description` and the main part
+`part`. Without `tag` the next free one is taken, by the letters of the part and in `structure`. When one of
+the tags exists already nothing is created. `list_unplaced_devices` lists the devices with data, no symbol
+and no place in the panel layout (`tag`, `description`, `parts`).
+
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor
@@ -1361,6 +1393,10 @@ footprint. `infer_rotation: true` clears the explicit angle; supplying both is a
 error. Item queries return `rotation` and `effective_rotation`.
 `arrange_panel_items(action: "rotate")` turns selected items 90 degrees around their
 centres and swaps width and height, matching the editor Rotate action.
+
+`move_panel_items(ids, dx, dy)` moves items on their face with everything mounted on them
+and answers every item that moved; a device moved without its rail snaps onto the rail it
+comes to lie on.
 
 Optional boolean parameters in the editor offer Use plugin default, Enabled and
 Disabled. The first omits the argument so external plugins retain their documented
@@ -1696,7 +1732,7 @@ derive them from the pages:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0,
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

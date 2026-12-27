@@ -586,10 +586,13 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
         "knx" => openecraft_core::knx::problems(prj),
         "page_numbers" => check_page_numbers(prj),
+        "open_tags" => check_open_tags(prj),
+        "bill_numbers" => check_bill_numbers(prj, &an.index, &an.wiring, &an.connections),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
         "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring, &an.routing),
         "door_crossings" => openecraft_core::panel::crossings::problems(prj),
+        "drilling_data" => openecraft_core::panel::drilling_problems(prj),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         "mounting_pages" => check_layout(prj),
         "duct_fill" => check_duct_fill(prj, &an.duct_fill),
@@ -606,6 +609,11 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "routing_3d" => check_routing(&an.routing),
         "harnesses" => check_harnesses(prj, an),
         "moved_lines" => check_moved_lines(prj),
+        "interruption_points" => classes::interruption_points(prj),
+        "device_boxes" => classes::device_boxes(prj),
+        "stacked_symbols" => classes::stacked_symbols(prj),
+        "beside_the_frame" => classes::beside_the_frame(prj),
+        "missing_forms" => classes::missing_forms(prj),
         _ => unreachable!("{name}"),
     }
 }
@@ -622,8 +630,13 @@ fn odd_demo() -> Project {
     let an = Analysis::build(&odd);
     let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
     odd.layout.ferrules = true;
+    // One part has an position number of the bill of materials, the others have none.
+    odd.cables.push(openecraft_core::model::Cable { id: 999_003, tag: "-W99?".into(), ..Default::default() });
+    odd.bill_numbers.numbers.insert(odd.parts[0].number.clone(), 1);
     let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
     odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
+    // Screwed onto the plate, without a part that says where.
+    odd.layout.enclosures[0].items.push(openecraft_core::panel::PanelItem { id: 999_003, tag: "-ZZ1".into(), x: 10.0, y: 10.0, w: 40.0, h: 40.0, ..Default::default() });
     odd.layout.enclosures[0].door_crossings.push(openecraft_core::routing3d::DoorCrossing { id: 999_002, name: "C1".into(), leaf: 9, ..Default::default() });
     let to = an.ends.wires_at(&at)[0].0.clone();
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
@@ -701,7 +714,22 @@ fn projects() -> Vec<(String, Project)> {
     let mut last = demo_project();
     LAST_CHECKS.iter().for_each(|(_, edit)| edit(&mut last));
     all.push(("demo with what the last checks find".into(), last));
+    all.push(("page with what the checks of the message classes find".into(), classes_page()));
     all
+}
+
+/// A page with a finding of each check of `checks::classes` (roadmap F15.7).
+fn classes_page() -> Project {
+    use openecraft_core::geom::p;
+    let mut prj = Project::new_default();
+    openecraft_core::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(120.0, 120.0), "-A1", "").unwrap();
+    for (sym, tag, x, y) in [("coil", "-K1", 160.0, 80.0), ("no", "-K2", 160.0, 80.0), ("coil", "-K3", 1.0, 80.0), ("intr", "", 200.0, 80.0)] {
+        let id = prj.new_id();
+        let pins = prj.symbol(sym).unwrap().pins.iter().map(|pin| pin.label.to_string()).collect();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, y), pins, ..Default::default() });
+    }
+    prj.pages[0].frame = "ZZ frame".into();
+    prj
 }
 
 /// Plan 2.29, PR 2: synced, every sample holds core rows equal to the cores of its wires, and they are no finding.
@@ -905,7 +933,7 @@ fn the_samples_load_the_same_with_the_shields_of_their_cables_on_the_rows() {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "bill_numbers", "open_tags", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -929,7 +957,9 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 type Edit = fn(&mut Project);
 
 /// The checks that were the last to read everything, each with an edit of what it reads that changes its issues.
-const LAST_CHECKS: [(&str, Edit); 15] = [
+const LAST_CHECKS: [(&str, Edit); 16] = [
+    // Two windings of the motor exchanged: it turns backwards.
+    ("motor_rotation", |prj| prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1" && s.sym == "motor3").expect("the motor").pins.swap(1, 2)),
     ("harnesses", |prj| {
         let id = prj.new_id();
         prj.harnesses.push(openecraft_core::model::harness::Harness { id, tag: "-WH99".into(), ..Default::default() });
@@ -1836,6 +1866,35 @@ fn a_record_that_names_a_deleted_object_is_reported() {
     let issues = check_record_references(&records_without_object(&prj));
     assert_eq!(issues.len(), 1);
     assert!(issues[0].message().contains("Measuring point"), "{}", issues[0].message());
+}
+
+/// The one list of the checks whose findings only a person accepts (`signoff::SAFETY_CHECKS`) follows the registry: every
+/// check that runs the functional safety, the short-circuit calculation or the ratings against it is on it, and so is one
+/// whose name or title says it. The registry has no mark of its own to hang it on.
+#[test]
+fn the_safety_checks_are_all_on_the_list_of_the_sign_offs() {
+    use openecraft_core::signoff::{SAFETY_CHECKS, SAFETY_TRADE};
+    let source = include_str!("../checks.rs");
+    let body = &source[source.find("pub fn builtin()").unwrap()..];
+    let body = &body[..body.find("\n}\n").unwrap()];
+    let checks = builtin();
+    let place = |name: &str| ["reading(", "Check::declared("].iter().find_map(|f| body.find(&format!("{f}\"{name}\"")));
+    let mut starts: Vec<usize> = checks.iter().filter_map(|c| place(&c.name)).collect();
+    starts.sort_unstable();
+    let mut found = Vec::new();
+    for c in &checks {
+        let entry = place(&c.name).map_or("", |at| &body[at..starts.iter().copied().find(|s| *s > at).unwrap_or(body.len())]);
+        let runs = ["::safety::", "::shortcircuit::", "::assembly::"].iter().any(|m| entry.contains(m));
+        let said = format!("{} {}", c.name, c.title).to_lowercase();
+        if runs || ["safety", "short circuit", "short_circuit", "short-circuit", "sccr"].iter().any(|w| said.contains(w)) {
+            found.push(c.name.as_str());
+        }
+    }
+    found.sort_unstable();
+    let mut listed = SAFETY_CHECKS.to_vec();
+    listed.sort_unstable();
+    assert_eq!(found, listed, "add the check to openecraft_core::signoff::SAFETY_CHECKS");
+    assert!(SAFETY_CHECKS.iter().all(|c| trade_of(c) == SAFETY_TRADE));
 }
 
 /// The messages of the errors of the checks with these names.

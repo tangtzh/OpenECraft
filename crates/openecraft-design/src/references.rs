@@ -1,9 +1,10 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
 use crate::index::{DeviceEntry, Index, Loc};
-use crate::model::{ContactImageForm, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
+use crate::model::{ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
+use openecraft_i18n::{tr, tr_fmt};
 use crate::symbols::{BlockRow, ContactKind, Func, Prim, SymbolDef};
 use std::cell::OnceCell;
 
@@ -29,6 +30,46 @@ pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {
         Some(false)
     } else {
         None
+    }
+}
+
+/// Puts the interruption points `ids`, all of one name, in this order for the pairs, the star
+/// and the chain of [`crate::model::InterruptionMode`], the other points of the name after them.
+/// An empty list of a name takes the order by hand away ([`clear_order`]).
+pub fn set_order(prj: &mut Project, ids: &[u64]) -> Result<(), String> {
+    let key = |id: u64| {
+        let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id)?;
+        let def = prj.symbol(&s.sym)?;
+        (s.func(&def) == Func::Interruption).then(|| s.interruption_key())
+    };
+    let mut name = None;
+    for &id in ids {
+        let of = key(id).ok_or_else(|| tr_fmt!("No interruption point with id {}", id))?;
+        if name.get_or_insert_with(|| of.clone()) != &of {
+            return Err(tr("The interruption points do not have the same name").to_string());
+        }
+    }
+    let Some(name) = name else { return Ok(()) };
+    if ids.iter().collect::<std::collections::HashSet<_>>().len() != ids.len() {
+        return Err(tr("An interruption point is named twice").to_string());
+    }
+    clear_order(prj, &name);
+    let keys = openecraft_model::sort_key::spread(ids.len());
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols) {
+        if let Some(i) = ids.iter().position(|id| *id == s.id) {
+            s.sort_key.clone_from(&keys[i]);
+        }
+    }
+    Ok(())
+}
+
+/// Takes the order by hand of the interruption points of a name away: schematic order again.
+pub fn clear_order(prj: &mut Project, name: &str) {
+    let symbols = prj.symbol_table();
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| !s.sort_key.is_empty()) {
+        if symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption) && s.interruption_key() == name {
+            s.sort_key.clear();
+        }
     }
 }
 
@@ -315,7 +356,8 @@ pub fn in_tag_block(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
     if has_field(def, symbol) || symbol.func(def) == Func::Interruption || display(prj, symbol) == Display::Never {
         return Vec::new();
     }
-    let contacts = !matches!(symbol.func(def), Func::Main { mirror: true });
+    // A device whose contact image is switched off lists its contacts instead.
+    let contacts = !matches!(symbol.func(def), Func::Main { mirror: true }) || symbol.contact_image_place == Some(ContactImagePlace::None);
     let located = located_points(prj, idx, def, symbol);
     let mut refs = references(prj, idx, page_i, def, symbol, contacts);
     refs.retain(|r| !located.contains(&r.sym_id));
@@ -330,6 +372,20 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
 /// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts
 /// and the other functions its contact image shows ([`in_contact_image`]), keeping the rest, PLC points and boxes.
 fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
+    let mut refs = all_references(prj, idx, page_i, def, symbol, contacts);
+    // Only functions are chosen by their representation types: an interruption point refers to its counterparts.
+    if !prj.xref.unreferred.is_empty() && !symbol.func(def).is_interruption() {
+        let own = representation::placed_type(prj, page_i, symbol);
+        refs.retain(|r| {
+            let target = r.page.and_then(|page| Some((page, prj.pages.get(page)?.symbols.iter().find(|s| s.id == r.sym_id)?)));
+            target.is_none_or(|(page, s)| representation::refers(prj, own, representation::placed_type(prj, page, s)))
+        });
+    }
+    refs
+}
+
+/// [`references`] between all representation types.
+fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
     let mut refs = Vec::new();
     let mut add = |loc: &Loc| {
         if loc.sym_id != symbol.id { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }); }
@@ -356,7 +412,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         Func::Main { .. } => {
             if let Some(device) = device {
                 for loc in &main_auxs(prj, &symbol.tag, device) {
-                    if contacts || !image_shows(prj, loc) {
+                    if contacts || !image_shows(prj, symbol, loc) {
                         add(loc);
                     }
                 }
@@ -381,17 +437,34 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
     refs
 }
 
-/// Whether the contact image of a main function with one (`mirror`) has a row for the auxiliary function `symbol`: for
+/// Can the symbol draw a contact image, whatever the project and the device say: a main function of a device.
+pub fn may_show_contact_image(def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    matches!(symbol.func(def), Func::Main { .. }) && symbol.box_role.is_device()
+}
+
+/// Does the symbol draw a contact image: where the device has a place of its own by that one, else coils and overload
+/// relays (symbols with a contact image) and, if the project says so, every other main function of a device.
+pub fn shows_contact_image(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    let Func::Main { mirror } = symbol.func(def) else { return false };
+    let wanted = match symbol.contact_image_place {
+        Some(place) => place != ContactImagePlace::None,
+        None => !prj.xref.hide_contact_image && (mirror || prj.xref.contact_image_devices),
+    };
+    wanted && may_show_contact_image(def, symbol) && display(prj, symbol) != Display::Never
+}
+
+/// Whether the contact image of the main function `main` with one (`mirror`) has a row for the auxiliary function `symbol`: for
 /// each contact, and for a function that is none (a shunt trip, a motor operator) in the form that has room for its own
 /// symbol. The others are in the tag block of the main function.
-pub fn in_contact_image(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> bool {
-    let own_symbol = || !symbol.auxiliary && !prj.xref.hide_contact_image && prj.xref.contact_image_form == ContactImageForm::Mirror;
+pub fn in_contact_image(prj: &Project, main: &SymbolInst, def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    let drawn = || prj.symbol(&main.sym).is_some_and(|def| shows_contact_image(prj, &def, main));
+    let own_symbol = || !symbol.auxiliary && main.contact_image_form(prj) == ContactImageForm::Mirror && drawn();
     def.contact_kind().is_some() || own_symbol()
 }
 
-fn image_shows(prj: &Project, loc: &Loc) -> bool {
+fn image_shows(prj: &Project, main: &SymbolInst, loc: &Loc) -> bool {
     let symbol = prj.pages.get(loc.page).and_then(|p| p.symbols.iter().find(|s| s.id == loc.sym_id));
-    symbol.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|def| in_contact_image(prj, &def, s)))
+    symbol.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|def| in_contact_image(prj, main, &def, s)))
 }
 
 pub fn text(refs: &[Reference]) -> String {

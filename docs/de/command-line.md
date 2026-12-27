@@ -59,6 +59,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Antwort, mit dem, was es mit `console.log` geschrieben hat. `--dry_run` nimmt die Änderungen zurück
   und antwortet mit ihnen, wie bei `batch`. `describe_tool` zeigt die TypeScript-Signatur jedes
   Befehls (`tsSignature`).
+  Im Editor bewahrt *Plugins › Skripte* solche Programme auf, zeigt ihre Vorschau und führt sie aus.
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -788,6 +789,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Ablehnung nennt, werden entsperrt) und der Befehl läuft erneut, ein Rückgängig-Schritt. Ohne ihn
   wird der Befehl mit den Namen der Seiten und dem Parameter abgelehnt. Seiten, die ein Teilprojekt
   hält, werden nie entsperrt.
+- Freigaben und sicherheitsrelevante Abnahmen bleiben einer Person vorbehalten ([Programme und KI-Agenten](features/revisions-and-review.md#programme-und-ki-agenten)).
+  An einem Terminal zeigt die Befehlszeile, was der Befehl abschließen würde, und führt ihn erst aus, wenn Sie `yes` eingeben; unterschrieben wird mit dem Namen Ihrer Einstellungen, gleich was die Parameter sagen. Ohne
+  Terminal (ein Skript, eine Pipe, ein geplanter Lauf) und in MCP wird der Befehl mit der Fehlerart `refused` abgelehnt. Das gilt auch für
+  `start_revision` in einem Projekt ohne freigegebene Revision, das zuerst eine freigeben würde.
 - Seit früheren Versionen umbenannte Parameter werden weiterhin unter ihren alten Namen
   angenommen: `rename_device` `old` / `new` (jetzt `tag` / `new_tag`), `rename` von
   `set_potential`, `set_fluid_group` und `set_pct_loop` (jetzt `new_name`),

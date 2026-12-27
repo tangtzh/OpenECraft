@@ -34,6 +34,7 @@
 0 = not limited	0 = korlátlan
 0 = rated diversity factor of IEC 61439-1, table 101	0 = az IEC 61439-1 101. táblázata szerinti névleges egyidejűségi tényező
 0 = typical value of the rated power	0 = a névleges teljesítményhez tartozó tipikus érték
+0: all labels on one page	0: minden címke egy oldalon
 0: by the size of the room	0: a helyiség mérete szerint
 0: no wrapping	0: nincs tördelés
 0: that of the use	0: a használatnak megfelelő érték
@@ -71,6 +72,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
+A change of this column in the file is not applied	Az oszlop fájlbeli módosítása nem érvényesül
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Az ellenőrzőpont a teljes projektet megőrzi (oldalak, készülékek, alkatrészek, beállítások) revízió kiadása nélkül. Egy revízió kiadása is megőrzi.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Az összehasonlítási séma a közös előzmény nélküli projektek objektumait név és tulajdonságok szerint párosítja. Ilyenkor semmi sem vehető át.
@@ -89,6 +91,7 @@ A format that gives true for the objects listed; empty: all of them	Formátum, a
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
 A further view of the model beside the others, at the same scale	A modell egy további nézete a többi mellett, azonos léptékben
 A grid size the page keeps as its own; (your grid size): the page uses yours	Az oldal által sajátként megtartott rácsméret; (az Ön rácsmérete): az oldal az Önét használja
+A heading cannot contain {}: {}	A fejléc nem tartalmazhat ilyet: {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Nagy szöveg minden oldalon keresztben, pl. TERVEZET, amíg egy revízió készül; a szövegek helyőrzőket fogadnak, üres: nincs bélyegző.
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
@@ -142,7 +145,6 @@ Above the project name	A projekt neve fölött
 Accept as checked	Elfogadás ellenőrzöttként
 Accepted messages ({})	Elfogadott üzenetek ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	A már nem található elfogadott üzenetek eltűnnek; a többi üzenet változatlan marad
-Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
 Add a command	Parancs hozzáadása
@@ -156,6 +158,7 @@ Add filter	Szűrő hozzáadása
 Add folder…	Mappa hozzáadása…
 Add furniture	Bútor hozzáadása
 Add group	Csoport hozzáadása
+Add heading	Fejléc hozzáadása
 Add missing parts of the example catalog	A példakatalógus hiányzó alkatrészeinek hozzáadása
 Add observer	Megfigyelő hozzáadása
 Add pane	Panel hozzáadása
@@ -196,6 +199,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
+After this row	E sor után
 Agent	Ügynök
 Agents set up with the old token lose access	A régi tokennel beállított ügynökök elveszítik a hozzáférést
 Agents that start a program (Claude Desktop)	Programot indító ügynökök (Claude Desktop)
@@ -424,6 +428,7 @@ Calling {}…	{} hívása…
 Cancel / select tool / clear selection	Mégse / eszköz kiválasztása / kijelölés megszüntetése
 Cannot be recovered	Nem állítható helyre
 Cards without station: {}	Állomás nélküli kártyák: {}
+Carry the sums over to the next page	Összegek átvitele a következő oldalra
 Cell temperatures of the strings	A stringek cellahőmérsékletei
 Centre	Közép
 Centre on horizontal axis	Középre igazítás a vízszintes tengelyhez
@@ -596,9 +601,7 @@ Colours	Színek
 Column	Oszlop
 Column / row strips	Oszlop- / sorsávok
 Column labels	Oszlopfeliratok
-Column numbering	Oszlopszámozás
 Column {}  Row {}	Oszlop {}  Sor {}
-Columns	Oszlopok
 Columns / rows	Oszlopok / sorok
 Columns × rows	Oszlopok × sorok
 Columns, filter, sort order and rows of the report pages	A kimutatásoldalak oszlopai, szűrője, rendezése és sorai
@@ -629,7 +632,6 @@ Connect an AI service…	MI-szolgáltatás csatlakoztatása…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected to:	Csatlakoztatva ehhez:
 Connection classes	Összeköttetési osztályok
-Connection definition point	Összeköttetés-definíciós pont
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
 Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont belül össze van kötve
@@ -839,9 +841,10 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	A készülékek visszakerülnek az elhelyezendő készülékek közé
 Devices in the box: {}	Készülékek a keretben: {}
 Devices of a channel	Egy csatorna készülékei
-Devices of the second channel; empty = like the first	A második csatorna készülékei; üres = mint az első
 Devices of {}	{} eszközei
 Devices placed on the page get its structure; their tags are shown without it.	Az oldalon elhelyezett készülékek megkapják annak struktúráját; azonosítóik nélküle jelennek meg.
+Devices placed: {}	Elhelyezett készülékek: {}
+Devices placed: {}, no room here for {}	Elhelyezett készülékek: {}, itt nincs hely ennyinek: {}
 Devices to place	Elhelyezendő készülékek
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Azok a készülékek, amelyek főfunkciója a keretben van, az itt megadott azonosítókat kapják; az üres aspektusok az oldaltól vagy egy befoglaló kerettől öröklődnek.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Készülékek, összeköttetések és sorkapcsok: szűrés, kitöltés, keresés és csere, CSV
@@ -865,6 +868,7 @@ Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
+Distance from the last page before the block; 1: the next number	Távolság a blokk előtti utolsó oldaltól; 1: a következő szám
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
 Distance of the opening from the left end of the wall, seen from inside the room	A nyílás távolsága a fal bal végétől, a helyiség belsejéből nézve
 Distance of the points	A pontok távolsága
@@ -884,6 +888,7 @@ Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
 Dock pane	Panel rögzítése
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
+Does not apply to this project	Nem vonatkozik erre a projektre
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
 Done ones too	A befejezettek is
@@ -1006,7 +1011,6 @@ Electrical calculations	Villamos számítások
 Electrical devices	Villamos készülékek
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Fluidkészüléket működtető vagy felügyelő villamos készülékek (mágnestekercsek, helyzet- és nyomáskapcsolók); mindkét kapcsolási rajz kereszthivatkozásokat mutat a másikra.
 Electro-fluid	Elektro-fluid
-Elements	Elemek
 Ellipse	Ellipszis
 Embed as document page	Beágyazás dokumentumlapként
 Embeds a file (PDF, Word, Excel, image …) as a page	Fájlt (PDF, Word, Excel, kép …) ágyaz be oldalként
@@ -1014,6 +1018,7 @@ Embeds the file in the project (replaces the current one)	Beágyazza a fájlt a 
 Emergency	Biztonsági üzem
 Emergency lighting	Biztonsági világítás
 Emergency unit	Biztonsági egység
+Empty: the title of the report	Üres: a kimutatás címe
 Enclosure system	Szekrényrendszer
 Enclosure {} added	{} szekrény hozzáadva
 Enclosure {} added in room {}	{} szekrény hozzáadva a(z) {} helyiségben
@@ -1044,6 +1049,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	A javítás minden fájlt, amelyet módosít, először a projektmappa mellé másol. Az összes többi fájl változatlan marad.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every library item that can be judged is used.	Minden megítélhető könyvtári elem használatban van.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Az oszlop minden új értéke fejlécben áll a sorai fölött, az első oszlop a legkülső; a sorok ezek szerint vannak rendezve
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Minden indítás projekt nélkül kezdődik: legutóbbi projektek, a bemutató- és mintaprojektek és az oktatóanyag
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
@@ -1081,6 +1087,7 @@ Export symbol table (CSV)…	Szimbólumtábla exportálása (CSV)…
 Export the messages as CSV	Az üzenetek exportálása CSV-be
 Export this workspace	A munkaterület exportálása
 Export workspaces…	Munkaterületek exportálása…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Exportálás › Feliratfájl e szövegek szerint írja a címkéket; {…} egy oszlopot vagy a projekt egy értékét jelöli
 Exported {}	{} exportálva
 Exporting {}	{} exportálása
 Export…	Exportálás…
@@ -1148,6 +1155,7 @@ Fluid and process	Fluid- és folyamattechnika
 Follows its condition: use Apply conditions	A feltételét követi: használja a Feltételek alkalmazása parancsot
 Font	Betűtípus
 Foot	Indulás
+Footer area	Láblécterület
 For	Ehhez
 For pages that choose none; before the plot frame's title block and the project default.	Azokhoz az oldalakhoz, amelyek nem választanak; a rajzkeret szövegmezője és a projekt alapértelmezése előtt.
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
@@ -1207,6 +1215,7 @@ Furniture	Bútor
 Furniture and task areas	Bútorok és látási feladatok területei
 Furniture, task areas and observers	Bútorok, látási feladatok területei és megfigyelők
 Further devices	További készülékek
+Further pages of a group as subpages (60.1, 60.2)	A csoport további oldalai aloldalként (60.1, 60.2)
 Further placement of the function on page {}	A(z) {} oldalon lévő funkció további elhelyezése
 Further project settings	További projektbeállítások
 Gap	Hézag
@@ -1270,7 +1279,11 @@ Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelk
 Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölése körül szóközök vannak: távolítsa el őket
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
+Header area	Fejlécterület
 Header row	Fejlécsor
+Heading in the file	Fejléc a fájlban
+Heading {}	Fejléc {}
+Headings	Fejlécek
 Heat map	Hőtérkép
 Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett
 Heating elements, heating circuit manifolds and control boxes	Fűtőelemek, fűtőköri osztók és szabályozódobozok
@@ -1305,6 +1318,7 @@ Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes and cutouts by machine	Furatok és kivágások géppel
 Home	Kezdőlap
 Hook distance	Kampótávolság
 Horizontal	Vízszintes
@@ -1327,6 +1341,7 @@ How far outside the outer walls	Mennyivel a külső falakon kívül
 How far the blind is lowered from the upper edge of the window	Milyen messze van leengedve az árnyékoló az ablak felső szélétől
 How far the enclosure door opens in the 3D view of the panel layout	Milyen szélesre nyílik a szekrény ajtaja a szekrényelrendezés 3D nézetében
 How fast the time of the simulation runs: slower to watch relays and timers	Milyen gyorsan telik a szimuláció ideje: lassabban a relék és időrelék megfigyeléséhez
+How often every label is written	Hányszor íródik ki minden címke
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hogyan nyílik a szárny: a bal vagy jobb élén zsanérral (a helyiség belsejéből nézve), a helyiség felé vagy kifelé, vagy a fal mentén tolva
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hogyan van a vezeték ezen a végén lezárva; alapértelmezés szerint a csatlakozási ponthoz vagy eszközéhez választott módon, egyébként az elrendezés érvéghüvely-beállítása szerint
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Milyen vastagok a helyiség külső falai: ablakainak nyílásai ilyen mélyek, és eltakarják az ég egy részét
@@ -1398,7 +1413,6 @@ In the middle of the first wire	Az első vezeték közepén
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Az első vagy jobb tetősík közepén, lapostetőn előre döntve; mozgassa a helyére
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
-Include manually set numbers	Kézzel megadott számok bevonása
 Incoming point	Bejövő pont
 Increment	Lépésköz
 Index	Index
@@ -1449,6 +1463,7 @@ Items copied: {}	Másolt elemek: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Másolt elemek: {} (kihagyott készülékek: {}, egy készüléket csak egyszer lehet elhelyezni)
 Items cut: {}	Kivágott elemek: {}
 Items cut: {} (devices back to the devices to place: {})	Kivágott elemek: {} (az elhelyezendő készülékek közé visszakerült készülékek: {})
+Items numbered: {}	Számozott elemek: {}
 Items on the layer	A réteg elemei
 Items pasted: {}	Beillesztett elemek: {}
 Items with an anchor keep it; the others are inserted relative to the click.	A horgonnyal rendelkező elemek megtartják azt; a többi a kattintáshoz képest kerül beszúrásra.
@@ -1498,7 +1513,9 @@ KiCad netlist	KiCad hálózati lista
 LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
+Labeling file	Feliratfájl
 Labeling scheme	Feliratozási séma
+Labels side by side	Címkék egymás mellett
 Landscape	Fekvő
 Large dot	Nagy pont
 Larger texts and buttons for a touch screen at the workbench	Nagyobb szövegek és gombok a munkapad érintőképernyőjéhez
@@ -1531,6 +1548,8 @@ Left edges	Bal élek
 Left leaf	Bal szárny
 Left or top end	Bal vagy felső vég
 Left out when it is empty in every row	Kimarad, ha minden sorban üres
+Legend number	Jelmagyarázat száma
+Legend numbers	Jelmagyarázat számai
 Legend plates (door devices)	Feliratos táblák (ajtókészülékek)
 Length from the node to the device	Hossz a csomóponttól a készülékig
 Length inside an enclosure	Hossz a szekrényen belül
@@ -1551,7 +1570,6 @@ Level on top	Szint felül
 Level {} added to building {}; new rooms go onto it	A(z) {0} szint hozzáadva a(z) {1} épülethez; az új helyiségek erre kerülnek
 Level {} of building {}	{1} épület {0} szintje
 Levels	Szintek
-Library	Könyvtár
 Library files changed by another program were applied ({}): {}	Egy másik program által módosított könyvtárfájlok alkalmazva ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Világításszámítás: egy szint helyiségei a lámpatesteikkel és a számított megvilágítás térképként
 Lighting data	Világítási adatok
@@ -1612,6 +1630,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Lámp
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Lámpatestek: {} ({} × {}), átlagosan {} lx, egyenletesség {}
 Luminance of the background	A háttér luminanciája
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fényáram, amelyet ez a lámpatest biztonsági üzemben saját biztonsági egységgel ad, bármit is mond az alkatrésze; 0: ahogy az alkatrésze mondja
+Machining	Megmunkálás
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved to the library	Makró mentve a könyvtárba
@@ -1657,6 +1676,7 @@ Measure	Mérés
 Measure in the site plan: click two points for the distance, how far east and north and the direction from north	Mérés a helyszínrajzon: kattintson két pontra a távolsághoz, a keleti és északi eltéréshez és az északtól mért irányhoz
 Measured	Mért
 Measures against common cause failure (at least 65 points)	Közös okú meghibásodás elleni intézkedések (legalább 65 pont)
+Mechanics	Mechanika
 Median illuminance outside	A kinti megvilágítás mediánja
 Merge a symbol library file	Szimbólumkönyvtár-fájl egyesítése
 Merge devices	Készülékek összevonása
@@ -1695,6 +1715,7 @@ Mounted on	Szerelve erre
 Mounting assistant: the panel items in mounting order with their place and part	Szerelési asszisztens: az elrendezési elemek szerelési sorrendben, helyükkel és alkatrészükkel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Szerelési szabad tér egymás mellett; az alkatrészek hozzáadják a sajátjukat (Clearance left / right)
 Mounting height: {}	Szerelési magasság: {}
+Mounting layout – drag devices, rails and ducts to move them in the enclosure; double-click one for its properties	Szerelési terv – a készülékek, sínek és csatornák húzásával mozgathatók a szekrényben; dupla kattintás a tulajdonságokhoz
 Mounting planes	Szerelősíkok
 Mounting plate: {} holes, {} cutouts	Szerelőlap: {} furat, {} kivágás
 Mounting point	Szerelési pont
@@ -1825,6 +1846,7 @@ Newer version: {}	Újabb verzió: {}
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
 Next item	Következő elem
+Next multiple of	Következő többszöröse
 Next open pane	Következő nyitott panel
 Next page tab	Következő oldallap
 Next pane	Következő panel
@@ -1950,10 +1972,11 @@ Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
 Number prefix	Számelőtag
+Number the legend	Jelmagyarázat számozása
+Number the pages with every generation	Oldalak számozása minden létrehozáskor
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
 Numbering	Számozás
-Numbers removed from {} wires	Számok eltávolítva {} vezetékről
 Numeric	Szám
 Observer	Megfigyelő
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
@@ -1961,6 +1984,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	A 
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás
+Offset for every group	Eltolás minden csoportnál
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
 Ollama (on this computer)	Ollama (ezen a számítógépen)
@@ -1982,7 +2006,9 @@ Only a join has separators	Csak a join tartalmaz elválasztót
 Only a project folder (.oecproj) has a project ID	Csak projektmappának (.oecproj) van projektazonosítója
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
+Only informs	Csak tájékoztató
 Only messages of the current page	Csak az aktuális oldal üzenetei
+Only of this page	Csak erről az oldalról
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
@@ -2056,7 +2082,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Megnyitás…
 Operate	Működtetés
 Operations / year	Kapcsolások / év
-Option	Opció
 Option {}	Opció {}
 Optional	Választható
 Options	Opciók
@@ -2108,6 +2133,7 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Page 47 and an offset of 10 give 60 for 10; 0: any number	A 47. oldal és a 10-es eltolás 10-nél 60-at ad; 0: bármely szám
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
@@ -2120,6 +2146,7 @@ Page macro	Oldalmakró
 Page macro {} inserted as page {}	A(z) {} oldalmakró beszúrva {}. oldalként
 Page macro: {}	Oldalmakró: {}
 Page name / number	Oldalnév / -szám
+Page numbers	Oldalszámok
 Page numbers count	Oldalszámozás
 Page of the target	A cél oldala
 Page properties…	Oldaltulajdonságok…
@@ -2134,6 +2161,7 @@ Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárol
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
+Pages in the structure of their group	Oldalak a csoportjuk struktúrájában
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the panel layout and of buildings stay in their project	A szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Pages of the selected block	A kijelölt blokk oldalai
@@ -2219,6 +2247,7 @@ Place in the site plan	Elhelyezés a helyszínrajzon
 Place text	Szöveg elhelyezése
 Place the georeferenced point everything is measured from	A georeferált pont elhelyezése, amelytől minden mérés indul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
+Place {} devices in a row	{} készülék elhelyezése egy sorban
 Placed	Elhelyezve
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
@@ -2235,8 +2264,11 @@ Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Egyszerre helyezi el a lista összes készülékét, mindegyiket az előző mellé. Ctrl+kattintás vagy Shift+kattintás a listában néhányat választ ki.
+Places the table of a report on the page; it follows the project	Egy kimutatás táblázatát helyezi az oldalra; követi a projektet
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
+Placing {} devices in a row	{} készülék elhelyezése sorban
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Készülékek tervezése az egyvonalas rajzon, a kapcsolási rajz generálása és a kettő szinkronban tartása
 Plant layout	Létesítmény-elrendezés
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Létesítmény-elrendezés, nyomvonalhálózat, terepi kábeltervezés, potenciálkiegyenlítés és kábeltartozékok
@@ -2440,6 +2472,7 @@ Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
+Remove the numbers	Számok eltávolítása
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása
@@ -2453,6 +2486,7 @@ Removes the definitions no page or device uses	Eltávolítja azokat a definíci�
 Removes the list of this kind: its items are looked up in the project's list again	Eltávolítja ennek a fajtának a listáját: elemeit újra a projekt listájában keresik
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
+Removes this drawing and those of the levels below it	Eltávolítja ezt a rajzot és az alatta lévő szintekét
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2461,7 +2495,6 @@ Rename in the whole project	Átnevezés a teljes projektben
 Rename property	Tulajdonság átnevezése
 Renames the code on all pages	Átnevezi a kódot az összes oldalon
 Renames the devices (all their functions, also on other pages)	Átnevezi a készülékeket (az összes funkciójukat, más oldalakon is)
-Renames the identifier and the levels below it on all pages and in all device tags	Átnevezi az azonosítót és az alatta lévő szinteket az összes oldalon és az összes készülékazonosítóban
 Rename…	Átnevezés…
 Renumber 1 … n	Újraszámozás 1 … n
 Renumber contact	Érintkező újraszámozása
@@ -2472,6 +2505,7 @@ Repair project folder	Projektmappa javítása
 Repair {} findings	{} eltérés javítása
 Repairing the project folder	A projektmappa javítása folyamatban
 Repeat	Ismétlés
+Repetitions	Ismétlések
 Replace	Csere
 Replace all	Az összes cseréje
 Replace part…	Alkatrész cseréje…
@@ -2501,6 +2535,7 @@ Report blocks updated: {} pages	Kimutatásblokkok frissítve: {} oldal
 Report blocks…	Kimutatásblokkok…
 Report designer	Kimutatástervező
 Report name (page heading)	A kimutatás neve (oldalcímsor)
+Report table	Kimutatástáblázat
 Report with all harness wires	Kimutatás a kábelköteg összes vezetékével
 Representation	Ábrázolás
 Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makróhoz
@@ -2590,7 +2625,6 @@ Row	Sor
 Row distance	Sortávolság
 Row drawing	Sorrajz
 Row labels	Sorfeliratok
-Rows	Sorok
 Rows of tables behind each other	Egymás mögötti asztalsorok
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Döntött asztalok sorai oszlopokon a létesítményben állók előtt, előre nézve; helyezze a helyére
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	A kiadott oldalakon lévő sorok nem módosíthatók. A szövegben a sortörést \\n jelöli.
@@ -2609,6 +2643,7 @@ Run the simulation to watch the inputs, outputs and variables of the PLC and to 
 Runs through {} points	{} ponton halad át
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
+Same number for the same part	Azonos szám az azonos cikkhez
 Save a selection under this name with another variant to add one.	Változat hozzáadásához mentsen egy kijelölést ezen a néven egy másik változattal.
 Save access	Hozzáférés mentése
 Save and release	Mentés és zárolás feloldása
@@ -2922,6 +2957,7 @@ Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
 Start of the arc	Az ív kezdete
 Start point	Kezdőpont
+Start value	Kezdőérték
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
@@ -2963,9 +2999,11 @@ Subproject saved as {}: its pages are locked until it is inserted	Alprojekt ment
 Subproject {} inserted: {} pages replaced by {}	A(z) {} alprojekt beillesztve: {} oldal lecserélve erre: {}
 Subprojects	Alprojektek
 Subsystem {}	{} alrendszer
+Subtotals	Részösszegek
 Suggested texts	Javasolt szövegek
 Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
+Sums {}	Összegek {}
 Sun	Nap
 Sun in the room on this day	Nap a helyiségben ezen a napon
 Sun on the working plane	Nap a munkasíkon
@@ -2999,7 +3037,6 @@ Symbols using it keep their placed properties	Az azt használó szimbólumok meg
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Szimbólumok, makrók, készülékek és el nem helyezett funkciók: keresés, kedvencek, legutóbb használt
 Synchronize	Szinkronizálás
 Synchronize function texts	Funkciószövegek szinkronizálása
-Synchronize project parts from database	Projektalkatrészek szinkronizálása az adatbázisból
 T-connections	T-csatlakozások
 Tab	Tabulátor
 Table import failed: {}	Sikertelen táblázatimportálás: {}
@@ -3051,6 +3088,9 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
+Text height of the rows	A sorok szövegmagassága
+Text of a line	Egy sor szövege
+Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
@@ -3077,6 +3117,7 @@ The check warns about cable ducts filled above this level	Az ellenőrzés figyel
 The checkpoints changed meanwhile	Az ellenőrzőpontok időközben megváltoztak
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The column holds device tags	Az oszlop készülékazonosítókat tartalmaz
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	A megjelenített és fájlba írt oszlopok, sorrendjük és a fájl nyelve; a fájl azzal a sémával olvasható vissza, amellyel készült
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
 The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
@@ -3105,6 +3146,8 @@ The disk image could not be opened	A lemezképet nem sikerült megnyitni
 The distance must be a finite number	A távolságnak véges számnak kell lennie
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
+The drawing of the headings of this level; {heading} is their text. The first click adds it	E szint fejléceinek rajza; {heading} a szövegük. Az első kattintás hozzáadja
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	E szint részösszegeinek rajza; az első a végösszegé és az átvitt összegeké is. Az első kattintás hozzáadja
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Ennek az oldalnak a rajza nem olvasható, és nem lesz mentve, amíg a fájl nincs kijavítva: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	A megjelenített szekrény vagy helyiség (a neve) és a nézete: egy oldal, az alaprajz vagy a 3D
@@ -3261,6 +3304,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Egy szint helyiségei a lámpatesteikkel és a számított megvilágítás térképként; a mennyezeti lámpatestek itt mozgathatók
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	A helyiségek az előírt és elért megvilágítással és egyenletességgel; egy kattintás megmutatja a helyiséget
+The scheme needs a column	A sémához kell egy oszlop
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől
@@ -3291,6 +3335,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The status bar counts the coordinates in steps of the grid instead of mm	Az állapotsor mm helyett rácslépésekben számolja a koordinátákat
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	A kijelölést vagy a billentyűzetkurzort mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
+The sums of the total row below the rows of every heading	Az összegsor összegei minden fejléc sorai alatt
+The sums so far below the last row of a page that continues and above the first row of the next one	Az addigi összegek a folytatódó oldal utolsó sora alatt és a következő első sora fölött
 The sun does not rise or set on this day	A nap ezen a napon nem kel és nem nyugszik
 The sun is below the horizon	A nap a horizont alatt van
 The sun is seen from a seat	A nap látható egy ülésről
@@ -3353,7 +3399,6 @@ Time zone	Időzóna
 Time: {} s	Idő: {} s
 Timing diagram	Idődiagram
 Timing diagram (SVG)	Idődiagram (SVG)
-Title	Cím
 Title block by page type	Szövegmező oldaltípus szerint
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Az e kerettel rendelkező, saját szövegmezőt nem választó oldalak szövegmezője, pl. keskenyebb A4 állóhoz
 Title blocks and report schemes (JSON, DXF, DWG)	Szövegmezők és jelentéssémák (JSON, DXF, DWG)
@@ -3420,7 +3465,6 @@ Update report blocks	Kimutatásblokkok frissítése
 Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
 Updates are looked for at every start of this installation ({})	A frissítéseket e telepítés minden indításakor keresi ({})
-Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
 Upgrade	Átalakítás
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.
@@ -3581,6 +3625,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül
 Without it, a report with no rows has no page. A block without groups always has one.	Enélkül a sorok nélküli jelentésnek nincs oldala. A csoportok nélküli blokknak mindig van.
+Without it, pages keep the names they have	Enélkül az oldalak megtartják a nevüket
 Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
 Work area	Munkaterület
@@ -3627,6 +3672,7 @@ along z	z mentén
 always	mindig
 always last	mindig az utolsó
 any	bármennyi
+automatic, or e.g. {report} {from} – {to}	automatikus vagy pl. {report} {from} – {to}
 both ends	mindkét vég
 built-in	beépített
 by hand	kézzel
@@ -3634,6 +3680,7 @@ changed in the library	módosult a könyvtárban
 computed	számított
 connection point	csatlakozási pont
 connection point (generated)	csatlakozási pont (generált)
+counted	számolt
 current	aktuális
 description	leírás
 device centre	készülék közepe
@@ -3797,6 +3844,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cannot be repaired from its backup.	{} nem javítható a biztonsági mentéséből.
 {} catalog parts added	{} katalógusalkatrész hozzáadva
 {} cells changed	{} cella módosítva
+{} cells changed, new: {}	{} cella módosítva, új: {}
+{} cells changed, new: {}, {} problems: {}	{} cella módosítva, új: {}, {} probléma: {}
 {} cells changed, {} problems: {}	{} cella módosítva, {} probléma: {}
 {} change requests added, {} updated	{} módosítási kérelem hozzáadva, {} frissítve
 {} changed since mounted · {} problems	{} módosult a szerelés óta · {} probléma

@@ -52,6 +52,34 @@ sous-projet détient sont verrouillées pour une autre raison et ne sont jamais 
 ainsi. En ligne de commande et dans MCP, chaque commande qui modifie le projet accepte le
 paramètre `start_revision` pour ce oui ; sans lui, le refus nomme les pages et le paramètre.
 
+## Programmes et agents IA
+
+Les diffusions et les validations de sécurité reviennent à une personne. Un script, un plugin ou un agent IA les prépare et
+est refusé quand une étape en achèverait une, quelle que soit la commande :
+
+- diffuser une révision, modifier ou supprimer une révision diffusée, les approbations et les approbateurs ;
+- accepter un message d'une vérification de sécurité (fonctions de sécurité, court-circuit, valeurs assignées des jeux de
+  barres et de l'ensemble) ;
+- le vérificateur, le testeur, les réponses OK et Non conforme, les limites et la signature du rapport de vérification, et
+  toute modification d'un rapport signé ;
+- retirer une protection, et déverrouiller des pages diffusées sans commencer la révision suivante ;
+- reprendre une branche qui en apporte.
+
+Un programme peut commencer la révision suivante comme brouillon quand une révision est diffusée, saisir les valeurs mesurées et
+proposer une modification des réglages de vérification ou l'acceptation d'un message avec `suggest_check_change`. Une personne
+confirme ou rejette la proposition dans les *Réglages de vérification*.
+
+*Réglages de vérification › Programmes et agents IA* fixe ce que les programmes peuvent modifier dans les réglages de
+vérification : tout (par défaut), seulement des propositions pour les vérifications de sécurité, un niveau de performance requis plus bas ou une fonction de
+sécurité supprimée et les jeux de règles, ou seulement des propositions. Quand un programme abaisse un tel niveau, les messages acceptés de cette fonction comptent de nouveau. Un programme ne peut pas modifier ce réglage. Chaque modification d'un programme est enregistrée avec la date, le
+programme et la valeur précédente ; le volet *Révisions* liste celles faites depuis la dernière diffusion à côté du bouton qui diffuse
+et montre toujours le réglage en vigueur. Il est enregistré dans le projet ; une version plus ancienne d'OpenECraft qui enregistre le
+projet le remet à sa valeur par défaut.
+
+Une modification dans l'éditeur compte comme celle d'une personne, sauf si un plugin ou un script enregistré l'a faite. La
+question dans un terminal protège des erreurs et des agents ordinaires, pas de quelqu'un qui a son propre terminal. Le programme ne
+peut pas non plus savoir qui commande la souris ou a modifié un fichier du projet en dehors de lui.
+
 ## Processus de diffusion
 
 Lorsque des approbateurs sont définis (*Données de projet › Révisions… › Circuit

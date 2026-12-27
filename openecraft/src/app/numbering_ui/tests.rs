@@ -208,3 +208,23 @@ fn examples_of_tag_formats() {
     assert_eq!(tag_example("letter & pad(n, 3)").as_deref(), Ok("-K001"));
     assert!(tag_example("{page}").is_err());
 }
+
+/// F02.3: a page numbering with a clash is refused, the dialog that shows it changes nothing.
+#[test]
+fn a_page_numbering_with_a_clash_is_refused() {
+    let (ctx, mut app) = opened_demo();
+    let mut prj = openecraft_core::sample::demo_project();
+    for pg in prj.pages.iter_mut().take(2) {
+        openecraft_core::structure::Dt::default().apply_to(pg);
+        pg.designation.clear();
+    }
+    let start: u32 = prj.pages[0].name.parse().expect("the demo numbers its pages");
+    app.replace_project(prj, None);
+    let before = Project::clone(&app.session.prj);
+    let opts = PageNumbering { start, pages: vec![1], ..Default::default() };
+    assert_eq!(openecraft_core::numbering::page_clashes(&app.session.prj, &opts), [(1, 0)]);
+    (app.numbering_ui.show_pages, app.numbering_ui.pages) = (true, opts.clone());
+    ctx.run_ui(egui::RawInput::default(), |ui| app.numbering_windows(&ui.ctx().clone())).drop_without_applying_deltas();
+    assert!(number_pages(&mut app.session, &app.plugins, &opts).is_err());
+    assert_eq!(Project::clone(&app.session.prj), before);
+}

@@ -53,8 +53,12 @@ fn exports_say_what_they_lack_and_name_their_language() {
     let an = Analysis::build(&prj);
     let all = builtin();
     let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt"] {
+    for name in ["kbl", "kbl_zip", "harness_json", "harness_gltf", "harness_jt"] {
         assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
+    }
+    // The wire machines also take the wires of the panel layout: neither is there.
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(run(name).err().is_some_and(|e| e.starts_with("No single wire is routed in the panel layout")), "{name}");
     }
     let html = run("html").unwrap().text().unwrap();
     assert!(html.starts_with("<!DOCTYPE html><html lang=\"en\">"), "{}", &html[..60]);
@@ -314,4 +318,22 @@ fn a_pdf_is_scaled_to_a_paper_format_on_request() {
     for paper in e.params.iter().find(|p| p.name == "paper").unwrap().values.as_ref().unwrap().list() {
         assert!(run(json!({ "paper": paper, "pages": "1" })).is_ok(), "{paper}");
     }
+}
+
+#[test]
+fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
+    let prj = demo_project();
+    // With the reports: their rows link to places on the pages.
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+    };
+    assert!(run(json!({ "zoom": "150" })).unwrap().contains(" 1.5000] >>"));
+    let top = |pdf: &str| pdf.matches("/Parent 4 0 R").count();
+    assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
+    assert!(run(json!({ "zoom": "huge" })).is_err());
+    assert!(run(json!({ "bookmarks": "colour" })).is_err());
 }

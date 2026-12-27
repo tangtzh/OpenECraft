@@ -1,12 +1,18 @@
 use openecraft_core::ops::ClipExt;
 use openecraft_core::macro_boxes::*;
 // uses of the module
-use openecraft_core::geom::p;
-use openecraft_core::macros::{Macro, MacroLibrary};
-use openecraft_core::model::Project;
-use openecraft_core::ops::{self, Clip};
-
-
+use openecraft_core::geom::p;
+
+use openecraft_core::macros::{Macro, MacroLibrary};
+
+use openecraft_core::model::Project;
+
+use openecraft_core::ops::{self, Clip};
+
+
+
+
+
 use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::macros::from_selection;
 use openecraft_core::sample::demo_project;
@@ -125,6 +131,31 @@ fn renamed_devices_keep_their_tags_when_updated() {
     assert_eq!(update(&mut prj, &lib).updated, 2);
     let b = prj.pages[pi].macro_boxes[1].clone();
     assert_eq!(tag_of(&prj, &b.items), renamed, "the renamed tag stays");
+}
+
+#[test]
+fn functions_placed_with_their_tags_stay_on_the_device_when_updated() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    // The coil: a second main function of its device.
+    let (src, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil")?.id))).unwrap();
+    let m = from_selection(&prj.pages[src], &[coil].into(), "Coil");
+    lib.upsert(m.clone());
+    let tag = m.clip.symbols[0].tag.clone();
+    let clip = m.placed(&prj, &BTreeMap::new()).unwrap().clip;
+    let ids = openecraft_core::ops::paste_as(&mut prj, pi, &clip, p(50.0, 50.0), openecraft_core::ops::PasteTags::Keep).items;
+    record(&mut prj, pi, &m, &BTreeMap::new(), &ids);
+    let drawn = |prj: &Project| {
+        let b = prj.pages[pi].macro_boxes.last().unwrap();
+        prj.pages[pi].symbols.iter().filter(|s| b.items.contains(&s.id)).map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>()
+    };
+    let before = drawn(&prj);
+    assert!(before.contains(&(tag, true)), "joined as an auxiliary function: {before:?}");
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(changed);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    assert_eq!(drawn(&prj), before);
 }
 
 #[test]

@@ -33,6 +33,7 @@ pub mod props;
 pub mod representation;
 pub mod schema;
 pub mod sections;
+pub mod subpages;
 pub mod settings;
 pub mod settings_scheme;
 pub mod snap_lines;

@@ -77,6 +77,12 @@ los muestran.
   la vista frontal y en la vista 3D, donde el elemento seleccionado se arrastra en su cara y
   un dispositivo por colocar va a la cara en la que se hace clic. Las propiedades muestran y
   cambian *Punto de agarre* y *Punto de montaje*; elegir un punto mueve el elemento allí.
+- Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
+  aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
+  primero y cada uno de los demás junto al anterior: en la dirección y a la *Distancia*
+  ajustadas sobre la vista (`R` gira la dirección), en el carril donde está el primero o en
+  la cara, saltando los aparatos que ya hay. Los que no caben en el carril o la cara quedan
+  para el siguiente clic. Comando: `place_devices_in_row`.
 - Cortar, copiar y pegar en la vista frontal: haga clic con el botón derecho en un
   elemento para *Cortar*, *Copiar*, *Pegar*, *Propiedades* y *Quitar* (los dispositivos
   vuelven a los dispositivos por colocar), o `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Los
@@ -216,6 +222,23 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Números de posición de la leyenda: los elementos cuentan desde 1 hasta que se dan números.
+  *Números de leyenda* en las propiedades de un armario numera sus aparatos, carriles,
+  canaletas y sistemas de barras desde un valor inicial y con un paso, fila por fila,
+  columna por columna o por identificador de aparato, y da si se desea un mismo número a los
+  artículos iguales; *Número de leyenda* en las propiedades de un elemento cambia uno solo.
+  Los números se conservan al mover o añadir elementos (uno nuevo recibe el siguiente), y
+  las páginas de distribución de montaje nombran los aparatos cuyo identificador no cabe con
+  el mismo número que la leyenda del armario. Comandos: `number_panel_legend`,
+  `set_panel_item` con `legend_number`.
+- Los elementos también se editan en la página de distribución de montaje: con la
+  herramienta de selección arrastre un aparato, un carril o una canaleta para moverlo en
+  pasos de 5 mm (lo montado en él lo acompaña, un aparato encaja en el carril sobre el que
+  queda), muévalo con las teclas de flecha, gírelo o bórrelo. La página no guarda copia: la
+  vista 3D y las demás páginas del armario muestran el cambio al instante. Un clic
+  selecciona el elemento también en el diseño del armario, donde se ven sus
+  propiedades; un doble clic lo abre allí. Una página liberada queda como está. Comandos:
+  `move_panel_items`, `delete_panel_items`.
 - Una página de distribución de montaje puede mostrar una sola cara
   (`set_page --mounting_face door`, `all` para todas de nuevo): solo la parte de la cara
   que ocupan sus aparatos, con 40 mm alrededor, en trazos y a la mayor escala que cabe,
@@ -337,6 +360,14 @@ de artículo (`Mounting holes: M5: 9,12; 69,72`) o dos taladros predeterminados;
 de taladro, recortes, los girados o redondeados como su contorno) o CSV (con el giro y el
 radio de esquina de cada recorte).
 
+Un artículo sin taladros de fijación, o sin recorte para la puerta, se taladra por
+suposición: dos taladros en esquinas opuestas, un recorte según su contorno. La comprobación
+*Datos de taladrado* nombra estos elementos, y `machining_plan` y `cnc_program` los enumeran
+(`assumed`). *Mecanizado* en las propiedades de un elemento, desactivado
+(`set_panel_item machining=false`), omite sus taladros y recortes del patrón de taladrado y
+de los programas, para lo que se hace a mano o ya existe; sus tornillos siguen en la lista de
+materiales (`left_out` enumera el elemento).
+
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
 espárrago soldado; `set_panel_item fastening=rivet`): sus puntos de fijación están en los
@@ -362,6 +393,15 @@ hoja bajo su centro y se hace a mano. La configuración para el fabricante de la
 envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y, para
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
+
+*Espacio de montaje › Mecanizado* abre el mecanizado de una envolvente: cada cara mecanizada
+con su máquina, sus operaciones, su tiempo y su programa, y debajo lo que se omite o se
+supone, con el motivo. Allí se eligen la máquina de una cara y la estrategia, y *Máquinas y
+herramientas* cambia las herramientas, el área de trabajo y el formato de programa de una
+máquina o la copia como una del proyecto. *Guardar programas…* escribe todos los programas
+de la envolvente en un archivo ZIP, un clic en un programa solo ese; *Entregar como orden*
+los registra, y la comprobación nombra los programas que cambian después. Las órdenes son
+`machining_strategy`, `set_cnc_machine` y `manufacturing_handoff`.
 
 ## Cableado virtual y grados de llenado de las canaletas
 

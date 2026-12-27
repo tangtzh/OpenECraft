@@ -23,6 +23,9 @@ pub mod arrange_ui;
 pub mod arrangement_ui;
 pub mod assistant_ui;
 pub mod backstage;
+pub mod cable_numbering_ui;
+pub mod cable_selection_ui;
+pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
 pub mod connections_pane;
@@ -32,6 +35,7 @@ pub mod bulk_replace;
 pub mod format_ui;
 pub mod released_ui;
 pub mod switched_off_ui;
+pub mod bill_ui;
 pub mod bug_report_ui;
 pub mod parts_import_ui;
 pub mod check_ui;
@@ -45,6 +49,7 @@ pub mod monitors_ui;
 pub mod page_views_ui;
 pub mod pane_windows_ui;
 pub mod project_windows_ui;
+pub mod fault_marks;
 pub mod files;
 pub mod find_ui;
 pub mod help_pane;
@@ -56,6 +61,7 @@ pub mod strips_pane;
 pub mod pane_views;
 pub mod unplaced_pane;
 pub mod devices_pane;
+pub mod adapt_ui;
 pub mod numbering_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;
@@ -92,8 +98,10 @@ pub mod inspection_ui;
 pub mod plc_ui;
 pub mod plugins_ui;
 pub mod records_ui;
+pub mod machining_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
+pub mod page_filter_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod sections_ui;
@@ -102,10 +110,12 @@ pub mod potentials_ui;
 pub mod connection_classes_ui;
 pub mod projects_ui;
 pub mod properties_ui;
+pub mod structure_bulk_ui;
 pub mod structure_ui;
 pub mod preplanning_ui;
 pub mod window_frame_ui;
 pub mod process_ui;
+pub mod programs_ui;
 pub mod typed_text;
 pub mod simulation_ui;
 pub mod singleline_ui;
@@ -124,6 +134,7 @@ pub mod symbol_editor;
 pub mod symbol_inputs_ui;
 pub mod update_ui;
 pub mod vault_ui;
+pub mod view_filter_ui;
 pub mod whats_new;
 
 /// Storage keys of the shell.
@@ -192,6 +203,10 @@ pub struct ShellState {
     pub frame_stats: bool,
     /// How cross references of new projects name the target page.
     pub xref_page: openecraft_core::model::XrefPage,
+    /// The switches of the Messages pane.
+    pub message_filter: check_ui::MessageFilter,
+    /// The name of the working section the page list is limited to; empty: all pages.
+    pub page_filter: String,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Lengths and angles are shown and typed at the cursor (Edit › Coordinates › Dynamic input).
@@ -279,6 +294,8 @@ impl Default for ShellState {
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
+            message_filter: Default::default(),
+            page_filter: String::new(),
             full_crosshair: false,
             dynamic_input: true,
             hide_switched_off: false,

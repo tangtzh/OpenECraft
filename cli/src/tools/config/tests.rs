@@ -245,6 +245,32 @@ fn a_library_macro_names_its_representation_types_and_reaches_a_segment() {
     assert!(run(&mut s, "insert_library_macro", json!({ "macros": path })).is_err(), "neither a page nor a segment");
 }
 
+/// The tool that reads a check scheme is held to the setting of the project like the commands, and recorded.
+#[test]
+fn an_imported_check_scheme_is_held_to_the_setting_for_programs() {
+    use openecraft_core::model::checks::AgentPolicy;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("check-scheme-agents").join("scheme.json");
+    std::fs::write(&file, r#"{ "disabled": ["safety"] }"#).unwrap();
+    let import = json!({ "path": file.to_str().unwrap() });
+    for origin in [openecraft_core::engine::Origin::Cli, openecraft_core::engine::Origin::Mcp] {
+        for policy in [AgentPolicy::SuggestSafety, AgentPolicy::None] {
+            s.origin = openecraft_core::engine::Origin::Editor;
+            s.edit("", |p| p.check_settings.agents = policy).unwrap();
+            s.origin = origin;
+            assert!(run(&mut s, "import_check_scheme", import.clone()).is_err(), "{origin:?} {policy:?}");
+            assert!(s.project().unwrap().checks().is_enabled("safety"));
+        }
+    }
+    s.origin = openecraft_core::engine::Origin::Editor;
+    s.edit("", |p| p.check_settings.agents = AgentPolicy::All).unwrap();
+    s.origin = openecraft_core::engine::Origin::Cli;
+    run(&mut s, "import_check_scheme", import).unwrap();
+    let c = &s.project().unwrap().check_settings.agent_changes;
+    assert!(c.iter().any(|c| c.setting == "check" && c.by.starts_with("command line")), "{c:?}");
+}
+
 #[test]
 fn settings_are_taken_without_the_checks_a_standard_sets() {
     let mut s = session();

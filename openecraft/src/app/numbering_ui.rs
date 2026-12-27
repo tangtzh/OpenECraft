@@ -60,7 +60,8 @@ impl App {
                 ui.end_row();
             });
             ui.checkbox(&mut st.current_page, tr("Only devices on the current page"));
-            ui.checkbox(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags"));
+            ui.checkbox(&mut st.devices.only_open, tr("Only tags with a question mark (pasted to number later)"));
+            ui.add_enabled(!st.devices.only_open, egui::Checkbox::new(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags")));
             ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
             ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());
             ui.separator();
@@ -105,7 +106,9 @@ impl App {
         let can = self.plugins.command("renumber_pages").is_some();
         let st = &mut self.numbering_ui;
         let plan = numbering::plan_pages(&self.session.prj, &st.pages);
-        let sectioned = !self.session.prj.sections.is_empty();
+        let clashes = numbering::page_clashes(&self.session.prj, &st.pages);
+        let prj = &self.session.prj;
+        let sectioned = !prj.sections.is_empty();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("pagenum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Start at"));
@@ -124,8 +127,9 @@ impl App {
             ui.label(RichText::new(tr("Released pages keep their name.")).weak());
             ui.separator();
             ui.label(if plan.len() == 1 { tr("1 page gets a new name").to_string() } else { tr_fmt!("{} pages get a new name", plan.len()) });
+            page_plan(ui, prj, &plan, &clashes);
             ui.horizontal(|ui| {
-                let button = ui.add_enabled(can && !plan.is_empty(), egui::Button::new(tr("Renumber pages")));
+                let button = ui.add_enabled(can && !plan.is_empty() && clashes.is_empty(), egui::Button::new(tr("Renumber pages")));
                 apply = if can { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Pages"))) }.clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });

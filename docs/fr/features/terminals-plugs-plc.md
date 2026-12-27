@@ -117,6 +117,10 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
+
+**Constats d'un bornier** : la fenêtre des borniers liste ce que le contrôle du projet a trouvé sur les bornes du bornier, dont les ponts et les étages qui ne conviennent pas ; un clic mène à la borne. Tant que les constats sont d'un état antérieur, la fenêtre le dit, et *Contrôler ce bornier* met à jour ceux de ce bornier. En ligne de commande et via MCP : `check` avec `device` et le repère du bornier.
+
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
 les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
 numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,
@@ -270,3 +274,14 @@ du programme), les schémas personnels sont enregistrés dans le projet ; celui 
 `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, exporteurs `marking` / `marking_xlsx` avec
 `scheme`).
+**Fichiers d'étiquetage** : un schéma peut aussi écrire un fichier d'après ses propres textes
+(*Fichier d'étiquetage* dans le volet de repérage, export `labeling`, `set_marking_scheme`
+avec `file`) : un en-tête, une étiquette et un pied avec des paramètres pour les colonnes
+(`{Text}`, `{Enclosure}` …), le projet (`{project}`, `{date}`), le nombre d'étiquettes
+(`{labels}`) et la page du fichier (`{file.page}`, `{file.pages}`). Les étiquettes sont les
+repères ou les lignes d'un rapport quelconque, filtrées et triées par un schéma de rapport
+(`{Device tag}`, `{Function text}` …) ; elles se suivent l'une sous l'autre ou côte à côte,
+en pages limitées en lignes, chacune aussi souvent que voulu (`repeat` de l'export a la
+priorité). Le fichier est en texte ou en XML, en UTF-8, UTF-16 ou Windows-1252 ; un
+caractère absent du jeu arrête l'export et est nommé. La langue est celle de l'export
+(`language`). Les schémas intégrés *XML* et *Text, 4 x 10* sont des exemples à copier.

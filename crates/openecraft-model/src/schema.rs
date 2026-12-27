@@ -175,6 +175,12 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     prj.each_symbol_mut(&mut |s| s.props.iter_mut().for_each(|pp| names.placed(pp)));
     rename_in_texts_and_rules(prj, names);
     rename_in_items(prj, names);
+    set_formats(prj, renamed, texts);
+    Ok(n)
+}
+
+/// Writes the formats a rename changed: those of the block properties by their index, and the `texts` of [`report_texts`].
+fn set_formats(prj: &mut Project, renamed: Vec<(usize, crate::model::properties::FormatDef)>, texts: Vec<(Defined, usize, String)>) {
     for (i, f) in renamed {
         prj.property_db.properties[i].format = f;
     }
@@ -195,7 +201,6 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
             *f = text;
         }
     }
-    Ok(n)
 }
 
 /// The new key of a property that is renamed, for everything that names the old one.
@@ -257,7 +262,7 @@ fn rename_in_texts_and_rules(prj: &mut Project, names: NewKey) {
     let reads = |pg: &crate::model::Page| pg.texts.iter().any(|x| names.filled(&x.text).is_some());
     prj.whole_pages_mut_if(reads).flat_map(|pg| pg.texts.iter_mut()).for_each(refilled);
     prj.each_switched_off_mut(&mut |item| {
-        if let crate::options::Item::Text(x) = item {
+        if let crate::model::options::Item::Text(x) = item {
             refilled(x);
         }
     });

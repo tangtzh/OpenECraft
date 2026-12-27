@@ -42,6 +42,17 @@ fills one in. **➕ Insert (click into the page)** places a window macro with th
 **➕ Insert as new page** inserts a page macro after the open page, and **Delete macro**
 removes the macro from the library.
 
+A window macro stays on the cursor after a click, so that it can be placed several times: every placement is a macro box
+with device tags and an undo step of its own. Tab (*Settings › Keyboard shortcuts*) changes the preview to the next variant, with the
+name of the variant in the hint; variants that do not take the values given are passed over. Esc or a right click finishes
+and selects the macro placed last.
+
+**Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
+its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
+parts and data. Cables get tags of their own either way. The choice is beside *➕ Insert* in the Macros pane, goes back to
+new tags with another macro and applies to window and page macros on pages of the schematic; the Insert center always
+gives new tags. Commands: `insert_macro` and `insert_library_macro` with `tags` (`new` or `keep`).
+
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
 or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every
@@ -144,6 +155,15 @@ stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);
+A **new row** makes a new object: a row without a key, or a copied row with a new tag, name
+or number, becomes a device without a symbol (it stays in the table and can be placed
+later), a cable, a page after the page of the row before it, or a part, with the values of
+its cells; a row whose object was deleted meanwhile is reported and not applied. All of it is one undo step.
+A **scheme** (*Scheme* in the table) chooses the columns shown and written to a file, their order, headings of
+their own, a filter and the language of the file; columns that *only inform* are written, but a change of them in the
+file is not applied. The file is read back with the scheme it was written with. A text the file has in a translation is
+not changed by it: that is done in the dictionary. A scheme is an export profile of the exports `table` (Excel) and
+`table_csv`: `export --profile List --path list.xlsx`, then `table_import --table devices --path list.xlsx --scheme List`.
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

@@ -2,6 +2,7 @@
 //! macros) and generating pages from them.
 
 use super::{common, edit_copy, optional, param, Args, Kind, Tool};
+use openecraft_api::params::optional_values;
 use crate::session::Session;
 use openecraft_core::config::{self};
 use openecraft_core::preplanning;
@@ -120,6 +121,7 @@ pub static TOOLS: &[Tool] = &[
             optional("preset", Kind::Str, tr_const!("Value set of the macro; values given too come first")),
             optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
             optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
+            optional_values("tags", tr_const!("Devices the project has already: new (default; the macro brings devices with tags of their own) or keep (its functions join the device of the same tag); on pages of the schematic"), &openecraft_core::ops::PasteTags::KEYS),
         ],
         needs_project: true,
         run: insert_library_macro,

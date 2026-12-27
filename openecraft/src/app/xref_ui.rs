@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{ContactImageForm, ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::model::{ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
 use openecraft_core::references;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::xref_ui::*;
@@ -94,15 +94,11 @@ impl App {
                     ui.checkbox(&mut x.contact_image_devices, tr("Also for other devices with auxiliary contacts"))
                         .on_hover_text(tr("Motor protection switches, circuit breakers and other main functions list their auxiliary contacts"));
                     ui.horizontal_wrapped(|ui| {
-                        for p in ContactImagePlace::ALL {
+                        for p in ContactImagePlace::PROJECT {
                             ui.radio_value(&mut x.contact_image_place, p, contact_image_place_title(p));
                         }
                     });
-                    ui.horizontal_wrapped(|ui| {
-                        for f in ContactImageForm::ALL {
-                            ui.radio_value(&mut x.contact_image_form, f, contact_image_form_title(f));
-                        }
-                    });
+                    contact_image_style_ui(ui, "project", &mut x.contact_image_form, &mut x.contact_image_options);
                     ui.label(RichText::new(tr("Drag the contact image of a selected symbol to place it by hand.")).small().weak());
                 });
             });

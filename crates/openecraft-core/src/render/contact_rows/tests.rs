@@ -1,0 +1,198 @@
+use super::*;
+use crate::model::PartRef;
+use crate::parts::{FunctionTemplate, Part};
+use crate::text::TextStyle;
+
+#[derive(Default)]
+struct Rec {
+    lines: Vec<(P, P)>,
+    texts: Vec<(P, String, TextStyle)>,
+    links: Vec<usize>,
+}
+
+impl Draw for Rec {
+    fn line(&mut self, a: P, b: P, _: f32, _: Ink, _: bool) {
+        self.lines.push((a, b));
+    }
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, _: Ink) {
+        self.texts.push((pos, text.into(), TextStyle::plain(size, h, v)));
+    }
+    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, _: Ink) {
+        self.texts.push((pos, text.into(), *style));
+    }
+    fn link(&mut self, _: P, _: P, page: usize) {
+        self.links.push(page);
+    }
+}
+
+/// Coil -K1 at (200, 100) with a normally open 13/14 in column 1 and a normally closed
+/// contact 21/22 in column 3 placed, and a normally open contact 33/34 of its part that is not.
+fn contactor(set: impl Fn(&mut ContactImageOptions)) -> Project {
+    let mut prj = Project::default();
+    set(&mut prj.xref.contact_image_options);
+    let sym = |id: u64, key: &str, pos: P, pins: &[&str]| SymbolInst { id, sym: key.into(), pos, tag: "-K1".into(), pins: pins.iter().map(|s| s.to_string()).collect(), ..Default::default() };
+    prj.pages[0].symbols.push(sym(1, "coil", p(200.0, 100.0), &["A1", "A2"]));
+    prj.pages[0].symbols.push(sym(2, "no", p(40.0, 60.0), &["13", "14"]));
+    prj.pages[0].symbols.push(sym(3, "nc", p(120.0, 60.0), &["21", "22"]));
+    let functions = vec![FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22"), FunctionTemplate::new(FnKind::No, "33 34")];
+    prj.parts.push(Part { number: "K".into(), functions, ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "K".into(), count: 1, ..Default::default() });
+    prj
+}
+
+fn image(prj: &Project) -> ContactImage {
+    let an = crate::analysis::Analysis::build(prj);
+    let s = &prj.pages[0].symbols[0];
+    contact_image(prj, &an.index, 0, &prj.symbol(&s.sym).unwrap(), s).unwrap()
+}
+
+/// What the contact image of the coil draws.
+fn drawn(prj: &Project) -> Rec {
+    let mut d = Rec::default();
+    draw_contact_image(&mut d, prj, false, prj.pages[0].symbols[0].contact_text.as_ref(), &image(prj), Ink::Text);
+    d
+}
+
+impl Rec {
+    fn at(&self, text: &str) -> P {
+        self.texts.iter().find(|t| t.1 == text).unwrap_or_else(|| panic!("{text}: {:?}", self.words())).0
+    }
+    fn words(&self) -> Vec<&str> {
+        self.texts.iter().map(|t| t.1.as_str()).collect()
+    }
+    /// The texts of cross references.
+    fn references(&self) -> Vec<&(P, String, TextStyle)> {
+        self.texts.iter().filter(|t| t.1.starts_with('/')).collect()
+    }
+}
+
+#[test]
+fn without_options_the_image_is_drawn_as_before() {
+    let d = drawn(&contactor(|_| {}));
+    let words = d.words();
+    assert_eq!((words[0], words[1], words[3], words[4]), ("13", "14", "21", "22"));
+    assert!(words[6..] == ["33", "34", "reserve"], "{words:?}");
+    let c = image(&contactor(|_| {})).row_at(0);
+    assert_eq!((d.at("13"), d.at("14"), d.references()[0].0), (c - p(3.6, 0.0), c + p(3.6, 0.0), c + p(7.5, 0.0)));
+}
+
+#[test]
+fn references_can_stand_left_of_the_contacts_and_stay_clear_of_the_wires() {
+    let prj = contactor(|o| o.references_left = true);
+    let (d, image) = (drawn(&prj), image(&prj));
+    for (reference, text) in d.references().iter().zip(["13", "21"]) {
+        assert_eq!((reference.2.h, reference.0.y), (Anchor::Right, d.at(text).y));
+        assert!(reference.0.x < d.at(text).x);
+    }
+    assert!(image.bounds().min.x > 200.0, "right of the wire at x = 200: {:?}", image.bounds());
+}
+
+#[test]
+fn upright_contacts_stand_side_by_side_with_their_texts_in_a_column() {
+    let prj = contactor(|o| o.upright = true);
+    let (d, image) = (drawn(&prj), image(&prj));
+    let (a, b, reference) = (d.at("13"), d.at("14"), d.references()[0].0);
+    assert!(a.x == b.x && a.x == reference.x && a.y < b.y && b.y < reference.y, "{a:?} {b:?} {reference:?}");
+    assert!(d.at("21").x > a.x && d.at("21").y == a.y);
+    // Neighbouring references keep clear of each other, and all lies in the area to grab it.
+    let gap = d.references()[1].0.x - reference.x;
+    assert!(gap >= row_text_width(&d.references()[0].1), "{gap}");
+    assert!(d.texts.iter().all(|t| image.bounds().contains(t.0)));
+    assert!(d.lines.iter().all(|l| image.bounds().contains(l.0) && image.bounds().contains(l.1)));
+    // The references above, the designations below.
+    let above = drawn(&contactor(|o| (o.upright, o.references_left) = (true, true)));
+    assert!(above.references()[0].0.y < above.at("13").y);
+}
+
+#[test]
+fn references_of_contacts_that_open_are_underlined() {
+    let d = drawn(&contactor(|o| o.underline_nc = true));
+    assert_eq!(d.references().iter().map(|t| t.2.underline).collect::<Vec<_>>(), [false, true]);
+    assert!(d.texts.iter().filter(|t| !t.1.starts_with('/')).all(|t| !t.2.underline));
+}
+
+#[test]
+fn small_texts_scale_the_usual_height_and_that_of_the_arrangement_entry() {
+    let mut prj = contactor(|o| o.small_texts = true);
+    assert!(drawn(&prj).texts.iter().all(|t| t.2.size == SMALL_SIZE * ContactImageOptions::SMALL));
+    prj.pages[0].symbols[0].contact_text = Some(ArrangedText { size: 4.0, ..Default::default() });
+    assert!(drawn(&prj).texts.iter().all(|t| t.2.size == 4.0 * ContactImageOptions::SMALL));
+}
+
+#[test]
+fn designations_and_contacts_not_placed_can_be_left_out() {
+    let words = |set: fn(&mut ContactImageOptions)| drawn(&contactor(set)).texts.iter().map(|t| t.1.clone()).collect::<Vec<_>>();
+    let has = |words: &[String], t: &str| words.iter().any(|w| w == t);
+    let first = words(|o| o.hide_first_pin = true);
+    assert!(!has(&first, "13") && has(&first, "14") && !has(&first, "33"));
+    let second = words(|o| o.hide_second_pin = true);
+    assert!(has(&second, "13") && !has(&second, "14"));
+    let placed = words(|o| o.placed_only = true);
+    assert!(has(&placed, "21") && !has(&placed, "33") && !has(&placed, "reserve"));
+}
+
+#[test]
+fn a_table_has_a_column_per_kind_with_references_and_contacts_not_placed() {
+    let mut prj = contactor(|_| {});
+    prj.xref.contact_image_form = ContactImageForm::Table;
+    let (plain, area) = (drawn(&prj), image(&prj).bounds());
+    let (no, nc, reserve) = (plain.references()[0].0, plain.references()[1].0, plain.at("33/34"));
+    assert!(no.x == reserve.x && reserve.y > no.y && nc.x > no.x && nc.y == no.y);
+    assert_eq!(plain.links.len(), 2);
+    assert!(plain.texts.iter().all(|t| area.contains(t.0)) && area.min.x > 200.0);
+    // Headings in place of the contacts.
+    (prj.xref.contact_image_options.no_heading, prj.xref.contact_image_options.nc_heading) = ("NO".into(), "NC".into());
+    let named = drawn(&prj);
+    assert_eq!((named.at("NO").x, named.at("NC").x), (no.x, nc.x));
+    assert!(named.lines.len() < plain.lines.len());
+    // Turned: a line per kind.
+    prj.xref.contact_image_options.upright = true;
+    let turned = drawn(&prj);
+    assert!(turned.at("NO").x == turned.at("NC").x && turned.at("NO").y == turned.references()[0].0.y);
+    // At the bottom of the page.
+    prj.xref.contact_image_place = ContactImagePlace::PageBottom;
+    let (bottom, area) = (crate::frame::of_page(&prj, 0).area().max.y, image(&prj).bounds());
+    assert!((bottom - 1.0 - area.max.y).abs() < 0.01 && (area.center().x - 200.0).abs() < 0.01, "{area:?}");
+}
+
+#[test]
+fn the_style_of_a_device_wins_over_that_of_the_project() {
+    let mut prj = contactor(|o| o.references_left = true);
+    prj.pages[0].symbols[0].contact_image_style = Some(ContactImageStyle { form: ContactImageForm::Cross, ..Default::default() });
+    let own = image(&prj);
+    assert!(own.style.form == ContactImageForm::Cross && !own.style.options.references_left);
+    prj.pages[0].symbols[0].contact_image_style = None;
+    assert!(image(&prj).style.options.references_left);
+}
+
+#[test]
+fn a_device_can_draw_no_image_or_one_although_the_project_draws_none() {
+    let mut prj = contactor(|_| {});
+    let state = |prj: &Project| {
+        let (an, s) = (crate::analysis::Analysis::build(prj), &prj.pages[0].symbols[0]);
+        let def = prj.symbol(&s.sym).unwrap();
+        (contact_image(prj, &an.index, 0, &def, s).is_some(), references::in_tag_block(prj, &an.index, 0, &def, s).len())
+    };
+    assert_eq!(state(&prj), (true, 0));
+    // Without an image the tag block lists the contacts.
+    prj.pages[0].symbols[0].contact_image_place = Some(ContactImagePlace::None);
+    assert_eq!(state(&prj), (false, 2));
+    prj.xref.hide_contact_image = true;
+    prj.pages[0].symbols[0].contact_image_place = None;
+    assert!(!state(&prj).0);
+    prj.pages[0].symbols[0].contact_image_place = Some(ContactImagePlace::PageBottom);
+    assert_eq!(state(&prj), (true, 0));
+}
+
+#[test]
+fn style_and_options_survive_the_file_and_old_files_have_none() {
+    assert!(!serde_json::to_string(&Project::default().xref).unwrap().contains("contact_image_options"));
+    let mut prj = contactor(|o| (o.upright, o.nc_heading) = (true, "NC".into()));
+    prj.pages[0].symbols[0].contact_image_style = Some(ContactImageStyle { form: ContactImageForm::Table, options: ContactImageOptions { small_texts: true, ..Default::default() } });
+    let xref: CrossRefs = serde_json::from_value(serde_json::to_value(&prj.xref).unwrap()).unwrap();
+    assert_eq!(xref, prj.xref);
+    let symbol: SymbolInst = serde_json::from_value(serde_json::to_value(&prj.pages[0].symbols[0]).unwrap()).unwrap();
+    assert_eq!(symbol.contact_image_style, prj.pages[0].symbols[0].contact_image_style);
+}

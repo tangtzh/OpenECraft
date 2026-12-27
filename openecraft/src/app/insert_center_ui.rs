@@ -18,11 +18,7 @@ impl App {
                 self.named_step(ctx, "move_symbol", super::plugins_ui::move_args(serde_json::json!({ "symbol": key }), before));
             }
             Some(Pick::Variant(number, key)) => self.arm_part(ctx, &number, Some(&key)),
-            Some(Pick::Unplaced(u)) => {
-                self.set_tool(Tool::Place(u.symbol));
-                self.editor.place_tag = Some(u.tag.clone());
-                self.editor.place_once = Some((u.label, u.pins));
-            }
+            Some(Pick::Unplaced(u)) => self.editor.place_in_sequence(vec![openecraft_panes::app::unplaced_pane::payload(&u)]),
             Some(Pick::Favorite(_) | Pick::MoveFavorite(..)) | None => {}
         }
     }
@@ -41,7 +37,7 @@ impl App {
                 let Some(m) = self.macro_lib.get(n).cloned() else { return };
                 let values = Default::default();
                 let page = self.session.page;
-                match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), BTreeMap::clone(&values))) {
+                match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), BTreeMap::clone(&values), Default::default())) {
                     Err(e) => {
                         self.notify_warning(ctx, e);
                         return;
@@ -51,20 +47,11 @@ impl App {
                     Ok(Done::Page(at)) => self.goto_page(at, 0),
                     Ok(_) if self.place_on_mounting(ctx, &m, &values) => {}
                     Ok(_) => {
-                        let m = match self.session.prj.pages.get(page) {
-                            Some(page) => m.for_page(page),
-                            None => m,
-                        };
-                        let placed = match m.placed(&self.session.prj, &values) {
-                            Ok(placed) => placed,
-                            Err(e) => {
-                                self.notify_warning(ctx, e);
-                                return;
-                            }
-                        };
+                        if let Err(e) = self.editor.start_macro(&self.session.prj, page, m, "", values, Default::default()) {
+                            self.notify_warning(ctx, e);
+                            return;
+                        }
                         self.set_tool(Tool::Insert);
-                        self.editor.insert = Some(placed.clip);
-                        self.editor.insert_macro = Some((m, values));
                     }
                 }
             }
@@ -103,10 +90,10 @@ impl App {
                     return;
                 }
             }
-            let values = Default::default();
-            self.set_tool(Tool::Insert);
-            self.editor.insert = Some(m.resolve(&values));
-            self.editor.insert_macro = Some((m, values));
+            match self.editor.start_macro(&self.session.prj, self.session.page, m, "", Default::default(), Default::default()) {
+                Ok(()) => self.set_tool(Tool::Insert),
+                Err(e) => self.notify_warning(ctx, e),
+            }
             return;
         }
         // Only a definition to put in is a step; the project is not copied for a symbol it has.

@@ -60,6 +60,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and at the *Distance*
+  set above the view (`R` turns the direction), on the rail the first one lies on or on the
+  face, past devices already there. Those that find no room on the rail or face stay to be
+  placed with the next click. Command: `place_devices_in_row`.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes of its part. `A` takes the next
@@ -188,6 +194,21 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   count the material once); enclosures per piece. The panel legend lists every rail,
   duct and busbar system after the devices with its part number, cross-section
   (width × height) and cut length.
+- Position numbers of the legend: the items count from 1 until numbers are given. *Legend
+  numbers* in the properties of an enclosure numbers its devices, rails, ducts and busbar
+  systems from a start value in steps, row by row, column by column or by device tag, and
+  gives equal parts one number if wanted; *Legend number* in the properties of an item
+  changes a single one. The numbers are kept when items move or are added (a new one gets
+  the next number), and the mounting layout pages name the devices whose tag does not fit
+  by the same number as the panel legend. Commands: `number_panel_legend`,
+  `set_panel_item` with `legend_number`.
+- The items are edited on the mounting layout page too: with the select tool drag a
+  device, rail or duct to move it in steps of 5 mm (what is mounted on it goes along, a
+  device snaps onto the rail it comes to lie on), move it with the arrow keys, turn or
+  delete it. The page keeps no copy: the 3D view and every other page of the enclosure
+  show the change at once. A click selects the item in the panel layout too, so its
+  properties show there; a double-click opens it in the panel layout. A released page
+  stays as it is. Commands: `move_panel_items`, `delete_panel_items`.
 - A mounting layout page can show one face alone (`set_page --mounting_face door`,
   `all` for every face again): only the part of the face its devices take, with 40 mm
   around them, drawn dashed and at the larger scale that fits, and under each device
@@ -296,6 +317,13 @@ default holes; **NC export** per enclosure and face as DXF or DWG (outline, one 
 per hole diameter, cutouts, turned or rounded ones as their outline) or CSV (with the
 turn and corner radius of each cutout).
 
+A part without mounting holes, or without a cutout for the door, is drilled by assumption:
+two holes in opposite corners, a cutout of its outline. The check *Drilling data* names
+these items, and `machining_plan` and `cnc_program` list them (`assumed`). *Machining* in
+the properties of an item, switched off (`set_panel_item machining=false`), leaves its holes
+and cutouts out of the drilling pattern and the programs, for what is made by hand or is
+there already; its screws stay in the bill of materials (`left_out` lists the item).
+
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
 `set_panel_item fastening=rivet`): its fixing points lie in the slots of a perforated
@@ -318,6 +346,15 @@ is left to the hand. The configuration for the enclosure maker
 (`export_enclosure_configuration`) lists the leaves (`door_leaves`) and, for everything
 on the door, its leaf and its place across it (`leaf`, `leaf_x`); the import reads them
 back.
+
+*Layout space › Machining* opens the machining of an enclosure: every machined face with
+the machine that makes it, its operations, its time and its program, and below it what is
+left out or assumed, with the reason. The machine of a face and the strategy are chosen
+there, and *Machines and tools* changes the tools, the working area and the program format
+of a machine or copies it as one of the project. *Save programs…* writes all programs of the
+enclosure into one ZIP file, a click on a program only that one; *Hand off as a job* records
+them, and the check names programs that change afterwards. The commands are
+`machining_strategy`, `set_cnc_machine` and `manufacturing_handoff`.
 
 ## Virtual wiring and duct fill levels
 

@@ -1341,17 +1341,17 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness", "route_traced",
+                "harness", "route_traced", "kind", "administration", "part", "length",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
-            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met", "missing", "verdict"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             // The cells of the report in its order (the tests by the keys of their fields), then the data behind them.
             DerivedKind::InspectionCircuit => &[
@@ -2384,6 +2384,38 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     out
 }
 
+/// A property several objects have in common ([`shared`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<'a> {
+    pub key: String,
+    pub def: &'a PropDef,
+    /// The value all of them have (empty: none has one); `None` when it differs.
+    pub value: Option<String>,
+}
+
+/// Values that name one object, so that several never take the same.
+const NAMING: [&str; 3] = ["function.label", "terminal.number", "terminal.level"];
+
+/// The properties that all of `objects` have and that can be changed there, in the order of the
+/// definitions, with the value they share. Lists and what names an object ([`NAMING`]) are left out.
+pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
+    let Some((first, rest)) = objects.split_first() else { return Vec::new() };
+    let _kept = keep_device_symbols(prj);
+    let others: Vec<std::collections::HashSet<String>> = rest.iter().map(|o| keys_of(prj, o, true, false).into_iter().map(|k| k.0).collect()).collect();
+    let fits = |k: &str, d: &PropDef| {
+        d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) && !NAMING.contains(&k) && others.iter().all(|o| o.contains(k))
+    };
+    keys_of(prj, first, true, false)
+        .into_iter()
+        .filter(|(k, d)| fits(k, d))
+        .map(|(key, def)| {
+            let value = get(prj, first, &key);
+            let same = rest.iter().all(|o| get(prj, o, &key) == value);
+            Shared { value: same.then_some(value), key, def }
+        })
+        .collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
@@ -2629,8 +2661,8 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
-                "page.designation" => crate::structure::page_designation(pg),
+                "page.full_name" => format!("{}/{}", prj.page_designation(pg), pg.name),
+                "page.designation" => prj.page_designation(pg),
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
@@ -2871,13 +2903,18 @@ pub fn position_from(prj: &Project, page: usize, pos: crate::geom::P, from: usiz
     let full = match prj.xref.structure {
         XrefStructure::Always => true,
         XrefStructure::Never => false,
-        XrefStructure::Different => crate::structure::page_designation(there) != crate::structure::page_designation(here),
+        XrefStructure::Different => prj.page_designation(there) != prj.page_designation(here),
     };
     let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, from))
         .then(|| crate::sections::local_name(prj, page))
         .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
-    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos);
-    if full { format!("{}{reference}", crate::structure::page_designation(there)) } else { reference }
+    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos, page == from);
+    let text = match (full, prj.xref.format.differing_aspects) {
+        (false, _) => reference,
+        (true, false) => format!("{}{reference}", prj.page_designation(there)),
+        (true, true) => format!("{}{reference}", prj.differing_designation(there, here)),
+    };
+    if prj.xref.format.parentheses { format!("({text})") } else { text }
 }
 
 /// The position of a function as a cross reference on the page it is shown on; in full where there is none, as in a report.
@@ -2889,7 +2926,7 @@ fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", prj.page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {

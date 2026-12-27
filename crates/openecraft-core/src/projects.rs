@@ -393,6 +393,8 @@ pub struct Batch {
     pub replace: Vec<(String, String, String)>,
     /// Property renames (old → new name).
     pub rename: Vec<(String, String)>,
+    /// Made by a program: it writes no revision index of a released project ([`crate::signoff`]).
+    pub by_program: bool,
 }
 
 /// A changed value.
@@ -410,6 +412,16 @@ impl Batch {
 
     /// Applies the changes to a project. Returns the changed values.
     pub fn apply(&self, prj: &mut Project) -> Result<Vec<Change>, String> {
+        let index = prj.info.revision.clone();
+        let changes = self.applied(prj)?;
+        // The one guarded value a batch can write.
+        if self.by_program && index != prj.info.revision && crate::revision::last_released(prj).is_some() {
+            return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::Refused, crate::signoff::set_by_release().to_string()));
+        }
+        Ok(changes)
+    }
+
+    fn applied(&self, prj: &mut Project) -> Result<Vec<Change>, String> {
         let mut changes = Vec::new();
         for (from, to) in &self.rename {
             if FIELDS.contains(&from.as_str()) || FIELDS.contains(&to.as_str()) {

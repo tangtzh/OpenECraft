@@ -214,9 +214,11 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 ## Artikel im Projekt
 
-- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert; Projekt ←
-  Datenbank synchronisieren, Projekt → Datenbank übernehmen, nicht verwendete
-  Projektartikel entfernen.
+- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert;
+  *Extras › Projektartikel mit der Datenbank vergleichen…* listet die Unterschiede Feld für
+  Feld und übernimmt die angehakten Felder (Befehle `list_project_part_differences`,
+  `sync_project_parts`); Projekt → Datenbank übernehmen, nicht verwendete Projektartikel
+  entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).
@@ -260,6 +262,25 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Schaltplanreihenfolge.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
+
+Der Bereich *Stückliste* listet jeden Artikel mit seiner Menge, wie der Report sie zählt,
+nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betriebsmittel.
+Ein Artikel öffnet sich zu seinen Betriebsmitteln: Dort wird die Menge geändert, der Artikel
+ersetzt, und ein Klick auf das Kennzeichen geht zum Betriebsmittel. Kabel, Gehäuse,
+Verdrahtungs- und Beschriftungsmaterial sind ohne eigene änderbare Menge genannt. Befehl:
+`list_bill_of_materials`.
+
+*Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
+hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
+Hersteller oder Produktgruppe neu beginnt. *Vergebene Nummern behalten* nummeriert nur die
+Artikel ohne Nummer, eine einzelne Nummer wird an ihrem Artikel geändert. Der Report zeigt die
+Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die Prüfung
+`bill_numbers` nennt ihn, ebenso eine doppelt vergebene Nummer. Befehle:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Artikel ohne Betriebsmittel* am Ende des Bereichs listet, was das Projekt enthält, ohne es zu
+verwenden. Auf eine Schaltplanseite gezogen wird ein Artikel dort zum Betriebsmittel. Befehle:
+`list_parts_without_device`, `place_part`.
 
 ## Import und Export
 

@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
 Access token	Přístupový token
 Accessories	Příslušenství
 Accessory	Příslušenství
+Active	Aktivní
 Actuated	Aktivováno
 Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
@@ -57,7 +58,9 @@ Breaking capacity	Vypínací schopnost
 Breaking capacity of {} below the fault current at the origin	Vypínací schopnost {} pod poruchovým proudem v předávacím místě
 Bridge	Most
 Building	Budova
+Building installation	Elektroinstalace budov
 Buildings	Budovy
+Built-in	Vestavěná
 Built-in scheme: copy it to change it.	Vestavěné schéma: chcete-li jej změnit, zkopírujte jej.
 Bundles	Svazky
 Bus coupler	Sběrnicový modul
@@ -115,6 +118,8 @@ Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
 Collision class	Třída kolize
 Colour	Barva
+Column numbering	Číslování sloupců
+Columns	Sloupce
 Comment	Komentář
 Commercial data	Obchodní údaje
 Compacting the database…	Komprimace databáze…
@@ -131,6 +136,7 @@ Connected to	Připojeno k
 Connecting…	Připojování…
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
+Connection definition point	Bod definice spojení
 Connection point	Přípojný bod
 Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
@@ -163,6 +169,7 @@ Currency	Měna
 Current	Proud
 Current (A)	Proud (A)
 Custom	Vlastní
+Cut threads on the machine	Řezat závity na stroji
 Cutout	Výřez
 Cutouts	Výřezy
 DCavg (%)	DCavg (%)
@@ -184,10 +191,12 @@ Depth	Hloubka
 Descending	Sestupně
 Description	Popis
 Description (page macros: default the page description)	Popis (makra stránek: výchozí je popis stránky)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Popis vytvořených stránek; {report}, {group}, {from}, {to}, {page}, {pages} a názvy sloupců ve složených závorkách se nahradí; prázdné: název výkazu se skupinou
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
 Device box	Box zařízení
+Device boxes	Boxy zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -217,6 +226,7 @@ Downloading {}…	Stahování {}…
 Drag to turn the model	Tažením model otočíte
 Drawing	Výkres
 Drawings	Výkresy
+Drill	Vrták
 Drive	Pohon
 Drives	Pohony
 EMC clearance	Odstup EMC
@@ -227,11 +237,13 @@ Editor	Editor
 Electrical engineering	Elektrotechnika
 Electrical separation	Elektrické oddělení
 Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
+Elements	Prvky
 Email	E-mail
 Emergency stop	Nouzové zastavení
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Prázdné: výchozí hodnota. Nastavte jiné hodnoty tam, kde se vydání normy, podle které se instalace ověřuje, liší.
 Enclosure	Skříň
 Enclosures	Skříně
+End mill	Stopková fréza
 Engineering	Inženýring
 Enterprise integration	Podniková integrace
 Entire project	Celý projekt
@@ -269,7 +281,9 @@ Floor plan	Půdorys
 Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
+Fluid power	Tekutinová technika
 Format	Formát
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Frame	Rámeček
 Frequency	Kmitočet
 Frequency converter	Frekvenční měnič
@@ -295,6 +309,7 @@ Glare rating	Hodnocení oslnění
 Graphics	Grafika
 Grid	Rastr
 Group	Skupina
+Group by	Seskupit podle
 Group the pages by structure	Seskupit stránky podle struktury
 Groups	Skupiny
 Harness	Kabelový svazek
@@ -356,6 +371,8 @@ Kind	Druh
 Label	Popisek
 Language	Jazyk
 Languages	Jazyky
+Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
+Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
 Largest illuminance	Největší osvětlenost
 Last change	Poslední změna
@@ -374,6 +391,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Délka v mm počítan
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
+Library	Knihovna
 Library items	Položky knihovny
 Lifecycle	Životní cyklus
 Light	Světlý
@@ -458,6 +476,7 @@ Net	Síť
 Never	Nikdy
 New accessory list	Nový seznam příslušenství
 New group	Nová skupina
+New identifier	Nový identifikátor
 New installation	Nová instalace
 New name	Nový název
 New part number	Nové číslo artiklu
@@ -471,8 +490,10 @@ No circuit {}	Žádný obvod {}
 No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
 No connection {}	Žádné spojení {}
+No copper bar {}	Žádná měděná přípojnice {}
 No core {} on cable {}	Žádná žíla {} na kabelu {}
 No device {}	Přístroj {} neexistuje
+No enclosure named {}	Žádná skříň s názvem {}
 No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
 No fixing {}	Žádné upevnění {}
@@ -534,15 +555,18 @@ Not a symbol id: {}	Není ID symbolu: {}
 Not a title block file: {}	Nejde o soubor rohových razítek: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
 Not applicable	Nehodí se
+Not imported	Neimportováno
 Not in the schematic	Není ve schématu
 Not passed	Nevyhovuje
 Not rated	Nehodnoceno
 Not signed	Nepodepsáno
 Not tested	Nezkoušeno
+Not verified	Neověřeno
 Note	Poznámka
 Notes	Poznámky
 Number	Číslo
 Number of cables	Počet kabelů
+Number of devices	Počet přístrojů
 Number of down conductors (0: as many as the class needs for the walls)	Počet svodů (0: tolik, kolik třída vyžaduje pro zdi)
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Očísluje označení přístrojů podle struktury a identifikačního písmene v pořadí schématu (stránka, sloupec, shora dolů)
@@ -552,12 +576,16 @@ Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Jen skupiny odpovídající těmto vzorům, např. -X* (oddělené čárkami); prázdné: všechny
+Only the rows that lead to an item of this page	Jen řádky vedoucí k položce této stránky
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
 Opening	Otvor
 Operating pressure	Provozní tlak
+Operations	Operace
+Option	Volba
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
@@ -584,6 +612,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
+Page name	Název stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
@@ -608,6 +637,7 @@ Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Part {} exists already	Artikl {} již existuje
 Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -703,6 +733,7 @@ Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
 Rectangular	Obdélníkový
+Rectangular punch	Obdélníkový razník
 Redo	Znovu
 Reference drawings	Referenční výkresy
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Reference (J1) nebo předpony referencí (J) součástek, jejichž piny se stanou připojovacími body, oddělené čárkami (výchozí: konektory)
@@ -757,12 +788,15 @@ Roles	Role
 Roof	Střecha
 Room	Místnost
 Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např. +ROOM1); bez zadání: každá místnost
+Room for so many rows; more of them are counted below the table	Místo pro tolik řádků; další se počítají pod tabulkou
 Rooms	Místnosti
 Rotation	Otočení
 Round	Kruhový
+Round punch	Kruhový razník
 Route	Vést
 Routing	Vedení
 Routing rules	Pravidla vedení
+Rows	Řady
 Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
 Rule	Pravidlo
 Rule set	Sada pravidel
@@ -797,6 +831,7 @@ Shape	Tvar
 Sheets	Listy
 Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
+Shortest path between the hits of a tool	Nejkratší dráha mezi zdvihy nástroje
 Show history	Zobrazit historii
 Show the logos of the catalogs	Zobrazit loga katalogů
 Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
@@ -864,6 +899,7 @@ T-junction	T-kus
 Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
+Tap	Závitník
 Target	Cíl
 Task area	Oblast zrakového úkolu
 Technical data	Technické údaje
@@ -888,6 +924,7 @@ The change could not be made an undo step and was not made	Změna se nemohla st�
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The export profile {} is no scheme of a table	Profil exportu {} není schématem tabulky
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
@@ -897,6 +934,7 @@ The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The pages of a group take the function and location of its device tag instead of those of the block	Stránky skupiny převezmou funkci a umístění jejího označení místo těch z bloku
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
 The plugin of the lighting calculation is switched off	Plugin výpočtu osvětlení je vypnutý
@@ -915,9 +953,11 @@ The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
+Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
+Title	Název
 Title block	Rohové razítko
 Title blocks	Rohová razítka
 To	Do
@@ -958,6 +998,7 @@ Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
+Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}
@@ -967,6 +1008,7 @@ Unknown segment: {}	Neznámý úsek: {}
 Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
+Unknown table: {}	Neznámá tabulka: {}
 Unknown view: {}	Neznámý pohled: {}
 Unplaced	Neumístěné
 Update	Aktualizovat
@@ -996,11 +1038,13 @@ Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
+Width (mm)	Šířka (mm)
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Window	Okno
 Wire	Vodič
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
 Wire colours	Barvy vodičů
+Wire list	Seznam vodičů
 Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů
 Wired	Zapojeno
@@ -1048,6 +1092,7 @@ yes	ano
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
+{} has nothing to manufacture	{} nemá nic k výrobě
 {} is missing at this revision	{} v této revizi chybí
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
 {} is not a number	{} není číslo

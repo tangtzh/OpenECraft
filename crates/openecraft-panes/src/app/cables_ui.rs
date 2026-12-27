@@ -10,7 +10,9 @@ use openecraft_api::Plugins;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::model::*;
-use openecraft_core::{ops, parts::{self, PartsDb}, structure, wirenum};
+use openecraft_core::wirenum::{Overwrite, Remove};
+use openecraft_core::{ops, parts::{self, PartsDb}, structure};
+use serde_json::{json, Value};
 use std::sync::Arc;
 
 /// Example format of the wire numbering (a format, not a text to translate).
@@ -241,20 +243,162 @@ pub fn open_numbering(session: &mut Session, after: WireNumbering) -> Result<(),
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
-/// Numbers the wires by the command `renumber_wires` of the wiring plugin, as one undo step after an edit still
-/// open. Gives how many connections or wires were numbered.
-pub fn number_wires(session: &mut Session, plugins: &Plugins, overwrite: bool) -> Result<usize, String> {
-    let answer = super::plugins_ui::run_named(session, plugins, "renumber_wires", serde_json::json!({ "overwrite_fixed": overwrite }))?;
-    Ok(answer["renumbered"].as_u64().unwrap_or(0) as usize)
+/// Which connections a numbering run is for.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum RunFor {
+    #[default]
+    Project,
+    Page,
+    Selection,
 }
 
-/// Removes the wire numbers (with `include_fixed` those set by hand too) as one undo step. Gives how many wires lost
-/// theirs. No command of the plugin removes them: like the settings, a step of the pane.
-pub fn remove_numbers(session: &mut Session, include_fixed: bool) -> Result<usize, String> {
-    let mut n = 0;
-    edit_copy(session, "remove_wire_numbers", |prj| {
-        n = wirenum::clear(prj, include_fixed);
-        Ok(())
-    })?;
-    Ok(n)
+/// The settings of a numbering run in the wire numbering, with the preview asked for last.
+#[derive(Default)]
+pub struct WireRun {
+    pub scope: RunFor,
+    pub overwrite: Overwrite,
+    /// Counts from `start` instead of the start of the project's settings.
+    pub own_start: bool,
+    pub start: u32,
+    /// The arguments and the state of the project (`Prj::generation`) the preview is of, and its lines.
+    pub preview_of: Option<(Value, u64, Vec<String>)>,
+}
+
+/// What the user asked the numbering run for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RunStep {
+    Preview,
+    Number,
+    Remove(Remove),
+}
+
+/// The wires a run on the selection `selected` of page `page` is for: the selected ones and those under the
+/// selected definition points.
+pub fn wires_of_selection(prj: &Project, page: usize, selected: &std::collections::BTreeSet<u64>) -> Vec<u64> {
+    let Some(pg) = prj.pages.get(page) else { return Vec::new() };
+    let mut wires: Vec<u64> = pg.wires.iter().map(|w| w.id).filter(|id| selected.contains(id)).chain(pg.conn_defs.iter().filter(|c| selected.contains(&c.id) && c.line != 0).map(|c| c.line)).collect();
+    wires.sort_unstable();
+    wires.dedup();
+    wires
+}
+
+impl WireRun {
+    /// The scope as parameters of the commands; a page or a selection without wires is an error, not the whole project.
+    fn scope_args(&self, prj: &Project, page: usize, selected: &[u64]) -> Result<Value, String> {
+        match self.scope {
+            RunFor::Project => Ok(json!({})),
+            RunFor::Page if prj.pages.get(page).is_none_or(|p| p.wires.is_empty()) => Err(tr("The page has no wires").into()),
+            RunFor::Page => Ok(json!({ "pages": super::numbering_ui::page_name(prj, page)? })),
+            RunFor::Selection if selected.is_empty() => Err(tr("No wires are selected").into()),
+            RunFor::Selection => Ok(json!({ "wires": selected.iter().map(u64::to_string).collect::<Vec<_>>().join(",") })),
+        }
+    }
+
+    /// The parameters of `renumber_wires`.
+    pub fn args(&self, prj: &Project, page: usize, selected: &[u64]) -> Result<Value, String> {
+        let mut args = self.scope_args(prj, page, selected)?;
+        args["overwrite"] = self.overwrite.key().into();
+        if self.own_start {
+            args["start"] = self.start.into();
+        }
+        Ok(args)
+    }
+
+    /// The lines of the preview while it is of the project and the settings as they are.
+    pub fn preview(&self, session: &Session, selected: &[u64]) -> Option<&[String]> {
+        let (args, generation, lines) = self.preview_of.as_ref()?;
+        (*generation == session.prj.generation() && self.args(&session.prj, session.page, selected).as_ref() == Ok(args)).then_some(lines)
+    }
+
+    /// Does `step` by the commands of the wiring plugin: numbering and removing are one undo step after an edit still
+    /// open, the preview is their dry run. Gives how many connections or wires it was for.
+    pub fn step(&mut self, session: &mut Session, plugins: &Plugins, selected: &[u64], step: RunStep) -> Result<usize, String> {
+        let page = session.page;
+        match step {
+            RunStep::Preview => {
+                let args = self.args(&session.prj, page, selected)?;
+                let mut dry = args.clone();
+                dry["dry_run"] = true.into();
+                let command = plugins.command("renumber_wires").ok_or_else(|| tr_fmt!("Unknown command: {}", "renumber_wires"))?;
+                let answer = plugins.run_read(command, &session.prj, dry.as_object().expect("an object"))?;
+                let text = |c: &Value, key: &str| c[key].as_str().filter(|t| !t.is_empty()).unwrap_or("–").to_string();
+                let lines: Vec<String> = answer["changes"].as_array().into_iter().flatten().map(|c| format!("{:<12} {:>10} › {}", text(c, "page"), text(c, "old"), text(c, "new"))).collect();
+                let n = lines.len();
+                self.preview_of = Some((args, session.prj.generation(), lines));
+                Ok(n)
+            }
+            RunStep::Number => {
+                let args = self.args(&session.prj, page, selected)?;
+                let answer = super::plugins_ui::run_named(session, plugins, "renumber_wires", args)?;
+                Ok(answer["renumbered"].as_u64().unwrap_or(0) as usize)
+            }
+            RunStep::Remove(which) => {
+                let mut args = self.scope_args(&session.prj, page, selected)?;
+                args["which"] = which.key().into();
+                let answer = super::plugins_ui::run_named(session, plugins, "remove_wire_numbers", args)?;
+                Ok(answer["removed"].as_u64().unwrap_or(0) as usize)
+            }
+        }
+    }
+
+    /// Draws the run: scope, what is replaced, start, the buttons and the preview. `can`: the wiring plugin is on.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, selected: &[u64], can: bool) -> Option<RunStep> {
+        let mut step = None;
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Numbers for"));
+            ui.radio_value(&mut self.scope, RunFor::Project, tr("Whole project"));
+            ui.radio_value(&mut self.scope, RunFor::Page, tr("The current page"));
+            ui.radio_value(&mut self.scope, RunFor::Selection, tr_fmt!("Selected wires ({})", selected.len()));
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Replace"));
+            ui.radio_value(&mut self.overwrite, Overwrite::Automatic, tr("Automatic numbers"));
+            ui.radio_value(&mut self.overwrite, Overwrite::All, tr("All numbers"));
+            ui.radio_value(&mut self.overwrite, Overwrite::None, tr("None, only fill the gaps")).on_hover_text(tr("Only connections without a number get one; every number there is stays"));
+        });
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut self.own_start, tr("Start this run at")).changed() && self.start == 0 {
+                self.start = session.prj.wire_numbering.start;
+            }
+            ui.add_enabled(self.own_start, egui::DragValue::new(&mut self.start).range(0..=1_000_000).clamp_existing_to_range(false));
+        });
+        ui.label(egui::RichText::new(tr("Connections on released pages keep their numbers.")).weak());
+        let args = self.args(&session.prj, session.page, selected);
+        let why = match &args {
+            _ if !can => tr("The plugin of wiring is switched off").to_string(),
+            Err(e) => e.clone(),
+            Ok(_) => String::new(),
+        };
+        ui.horizontal_wrapped(|ui| {
+            for (title, does) in [(tr("Preview"), RunStep::Preview), (tr("Number wires"), RunStep::Number)] {
+                if ui.add_enabled(why.is_empty(), egui::Button::new(title)).on_disabled_hover_text(&why).clicked() {
+                    step = Some(does);
+                }
+            }
+            ui.add_enabled_ui(why.is_empty(), |ui| {
+                ui.menu_button(tr("Remove numbers"), |ui| {
+                    for (title, which) in [(tr("Automatic numbers"), Remove::Automatic), (tr("Numbers set by hand"), Remove::Manual), (tr("All numbers"), Remove::All)] {
+                        if ui.button(title).clicked() {
+                            step = Some(RunStep::Remove(which));
+                            ui.close();
+                        }
+                    }
+                });
+            });
+        });
+        if let Some(lines) = self.preview(session, selected) {
+            if lines.is_empty() {
+                ui.label(tr("No number changes."));
+            } else {
+                ui.label(tr_fmt!("Numbers that change: {}", lines.len()));
+                let height = ui.text_style_height(&egui::TextStyle::Monospace);
+                egui::ScrollArea::vertical().id_salt("wire_run").max_height(220.0).auto_shrink([false, true]).show_rows(ui, height, lines.len(), |ui, rows| {
+                    for line in &lines[rows] {
+                        ui.monospace(line);
+                    }
+                });
+            }
+        }
+        step
+    }
 }

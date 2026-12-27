@@ -36,6 +36,13 @@ accepted wherever a wire colour is (wires, potentials, the default, two colours 
 as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
 that wires or potentials use cannot be deleted.
 
+**Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
+turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
+the next connection points of devices and terminals, *Track signal* goes on through terminals, plugs and protective
+devices (fuses, circuit breakers) up to the main contacts that switch it and the loads, *Track potential* through the
+main contacts and main switches too. Tracking stops where a wire has a potential name of its own (`1L1` behind a breaker). The command
+`track_connection` (`wire`, `extent` net, signal or potential) lists the pages, wires and connection points reached.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are
@@ -67,6 +74,38 @@ in the wire properties (or `update_wire` with an empty `core_offset` / `cable_of
 places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
+
+**Generate cables…** in *Connections › Cables* makes cables for the connections that have none:
+those between devices of different locations (`+`) in the whole project or on the current page, or
+all connections of the devices selected. Each pair of devices gets one cable with a core per
+connection, or each symbol of a device its own (the motor and its brake); the protective conductor
+takes the green-yellow core. The dialog lists the cables before anything changes, and a cable
+definition line is drawn across the wires that run side by side. A cross-section no connection gives
+stays empty. A further run, also with other settings, replaces the cables generated before; a cable
+that still carries a connection keeps its tag, part and length. Cables made by hand are never
+changed: *Keep as manual cables* turns generated ones into such cables, *Delete generated cables*
+removes them. Cables shown on released pages stay as they are.
+
+**Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
+drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
+existing cable tags* numbers only the cables whose tag has a question mark (`-?W`).
+
+**Select cable parts…** in *Connections › Cables* gives the generated cables (or all of them) a part:
+the first of the preselection list with enough cores for the connections and the spare cores. A
+protective conductor needs a green-yellow core, and no other conductor is put on one. A part is never
+thinner than the cable planned, nor for a lower voltage than its potentials state; of several
+voltages the lowest that suffices is taken. What cannot be compared because the data is missing is
+listed as *Not verified*. The list, the spare cores and the voltage of each entry belong to the
+project; without a list every cable part is a candidate. *Choose the part by hand only* in the cable
+navigator keeps a cable out of the selection. *Generate cables…* can number the cables and choose
+their parts in the same step.
+
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
 
 ## Connection and cable definitions
 
@@ -158,10 +197,23 @@ each other* (`conflicting_definition_points`) reports the connection once. The w
 properties show where the number and the values of
 the points come from. A point placed on no line by the command
 `place_definition_point` plans a connection between two connection points before it is
-drawn; the command `list_connections` lists it with the values of the point. Once the connection is drawn, the check reports
-the planned point, which it no longer reads. The check reports
+drawn; the command `list_connections` lists it with the values of the point. The connection drawn between them takes over the
+point with its values; the check reports a planned point it could not take over, as on a released page. The check reports
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
+
+Drag the tool *Connection definition point* across several wires to place a point on each of
+them. The points are selected then: colour, cross-section, connection class and description
+typed in the properties go onto all of them, and *Align* and *Distribute* slide the points along their wires.
+The commands `place_definition_points` (a line of two `points`) and
+`update_definition_points` (`ids` and the values) do the same.
+
+A definition point also sets the **wire type**, the **part** (the part number of the wire) and the **length** in
+metres of its connection. The wire type goes onto the wires like the colour; the part and the length are read from
+the point. The length counts for one connection: on wires that several connections share it is not used, and the
+lists leave the length empty. The commands that place or change definition points and `update_connections` take
+`wire_type`, `part` and `length`; `list_connections` and the report formats `connection.wire_type`,
+`connection.part` and `connection.length` give them.
 
 ## Connection symbols: T-junctions, corners, crossings and bridges
 
@@ -235,12 +287,25 @@ dot, keep their routing then, and turn with the drawing. Every symbol is a list 
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
 
+A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
+apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next
+connection point or branch on both sides. It is drawn as a small cross on the screen only, not in prints and
+exports, and joins no wires; the check reports one with a wire through it. Without the break point, *Auto-connect* draws the
+connection again. Break points of EPLAN macros and project exports are placed as well.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all
-with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
+with `autoconnect` to draw the wires to facing connection points, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
+
+## Cutting a section
+
+*Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
+interruption point with the next free number, and the section takes along a point of the same number on a short wire. Pasted on
+another page, it is connected as before, and each point refers to its counterpart. The command `move_circuit_section` does both in
+one step, with a `prefix` for the numbers.
 
 ## Source and target
 
@@ -273,6 +338,13 @@ set numbers are kept. Shown on the schematic, in the connection list and the pan
 wire list; checks for conflicting and duplicate numbers. A project with connection numbers
 is written in file format 2026.12.20, which version 0.1.6 and older refuse to open.
 
+A numbering run is for the whole project, the current page or the selected wires, and
+replaces the automatic numbers, all of them, or none: then only connections without a
+number get one, the next free. It can start at a number of its own. *Preview* lists the
+old and new numbers first; *Remove numbers* takes away the automatic ones, those set by
+hand or all. Connections on released pages keep their numbers. On the command line:
+`renumber_wires --pages 7 --overwrite none --dry_run` and `remove_wire_numbers`.
+
 For pre-cut wires the project can number every wire instead (*One number per wire*
 in the wire numbering, `set_wire_numbering --per wire`): a connection is split into
 its wires as drawn between device connection points, so a connection looped from A
@@ -281,6 +353,18 @@ do not split a wire, nor do interruption points (the wire goes on on another pag
 The wire list takes the number of the wire between its two connection points, and a
 number typed into a wire's properties or set by a connection definition point holds
 for that wire alone.
+
+The button behind the field *Wire number* gives the next free number: the last digits of the number counted on past every
+number in use, or for an empty field the first free one of the numbering (command `next_wire_number`). The *Connections* pane lists the
+connections by number; *Choose view* in its menu (`⋯`) groups them by source and target, potential, class, cable or page.
+A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section and class above
+the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
+gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+**Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
+`add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
+points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
+keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
+connection points are refused.
 
 ## Numbering
 
@@ -293,7 +377,10 @@ preview of the new tags; everything that refers to a tag follows (parts, strips,
 plugs, PLC data, panel layout, harnesses); tags of devices that are not placed
 (device list, panel layout) are not given to others. *Home › Renumber pages…* numbers pages
 with start and step, restarting per structure and keeping sub-pages (`3.a`; *Home › New page › New
-sub-page* inserts `3.1`, `3.2`, … after the current page). Page sections hold pages
+sub-page* inserts `3.1`, `3.2`, … after the current page). How sub-pages are named is a setting of the project
+(*Structure management › Sub-pages*, `set_subpages`): lower-case letters (`3.a`), upper-case letters (`3.A`), numbers (`3.1`) or no
+sub-pages; without a choice they are numbers, and letters once there are sections. A change renames the sub-pages there are, their order and
+the references to them stay; it is refused while two pages would get one name. Page sections hold pages
 and subsections like directories (*Home › New section*, drag pages onto them in the
 *Pages* navigator); the page names carry the section numbers (`2.3.1`), follow when a
 section is renumbered or moved, and renumbering counts per section. *Section properties* sets what stands between the section and the page number in the names of all sections: `.` (`C.1`, the default), nothing (`C1`) or another character (`C-1`); a page moved to another section keeps its number (`C3` becomes `D3`; `set_section_separator`). The wire
@@ -301,6 +388,8 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, counter `{n}` counted per
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+The page numbering lists the old and new names; a name another page of the same designation has then too, such as one of a released page or of a page not chosen, is red, and the numbering is refused until none is left.
 
 **Tags of new devices**: *Devices › Device tags…* sets how a device gets its tag when
 it is placed. By default it gets its identifying letters and the next number of its

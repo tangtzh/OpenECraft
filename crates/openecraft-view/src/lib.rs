@@ -5,6 +5,7 @@
 //! [`tree()`], [`shipped()`]). No UI: the editor draws the views with egui, the project
 //! server sends them to its web page as JSON ([`ProjectView`]).
 
+pub mod criteria;
 mod messages;
 mod places;
 mod project;

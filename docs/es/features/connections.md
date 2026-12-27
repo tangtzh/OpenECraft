@@ -38,6 +38,13 @@ defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilo
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
 se puede eliminar.
 
+**Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
+páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los
+siguientes puntos de conexión de dispositivos y bornes, *Seguir la señal* continúa a través de bornes, conectores y
+dispositivos de protección (fusibles, interruptores automáticos) hasta los contactos principales que la conmutan y las cargas, *Seguir el potencial*
+también a través de los contactos e interruptores principales. El seguimiento termina donde un hilo tiene un nombre de potencial propio (`1L1` tras un interruptor automático). El comando
+`track_connection` (`wire`, `extent` net, signal o potential) lista las páginas, hilos y puntos de conexión alcanzados.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que
@@ -72,6 +79,41 @@ seleccionado se pueden arrastrar a su sitio y conservan su desplazamiento desde 
 cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
+
+**Generar cables…** en *Conexiones › Cables* crea cables para las conexiones que no tienen:
+las que unen dispositivos de ubicaciones distintas (`+`) en todo el proyecto o en la página actual,
+o todas las conexiones de los dispositivos seleccionados. Cada par de dispositivos recibe un cable
+con un conductor por conexión, o cada símbolo de un dispositivo el suyo (el motor y su freno); el
+conductor de protección toma el conductor verde-amarillo. El diálogo muestra los cables antes de
+cambiar nada, y se dibuja una línea de definición de cable sobre los hilos que van uno junto a otro.
+Una sección que ninguna conexión indica queda vacía. Una nueva ejecución, también con otros ajustes,
+sustituye los cables generados antes; un cable que aún lleva una conexión conserva su identificador,
+artículo y longitud. Los cables creados a mano no se cambian nunca: *Conservar como cables manuales*
+convierte en tales los generados, *Eliminar los cables generados* los quita. Los cables que se
+muestran en páginas liberadas quedan como están.
+
+**Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
+del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
+y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
+signo de interrogación en su identificador (`-?W`).
+
+**Elegir artículos de cable…** en *Conexiones › Cables* da a los cables generados (o a todos) un
+artículo: el primero de la lista de preselección con conductores suficientes para las conexiones y los
+conductores de reserva. Un conductor de protección necesita un conductor verde-amarillo, y ningún otro
+se pone en él. Un artículo nunca es más fino que el cable previsto ni para una tensión menor que la de
+sus potenciales; de varias tensiones se toma la más baja que basta. Lo que no se puede comparar por
+falta de datos aparece como *No verificado*. La lista, los conductores de reserva y la tensión de cada
+entrada pertenecen al proyecto; sin lista, todo cable es candidato. *Elegir el artículo solo a mano*
+en el navegador de cables excluye un cable de la selección. *Generar cables…* puede numerar los
+cables y elegir sus artículos en el mismo paso.
+
+**Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
+conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
+pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
+un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
+conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
+toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+conductores de reserva quedan libres.
 
 ## Definiciones de conexión y de cable
 
@@ -178,11 +220,24 @@ notifica la conexión una vez. Las propiedades del hilo muestran de dónde viene
 de los puntos. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
-los valores del punto. Una vez dibujada la conexión, la comprobación
-notifica el punto planificado, que ya no lee. La
+los valores del punto. La conexión dibujada entre ellos toma
+el punto con sus valores; la comprobación notifica un punto planificado que no pudo tomar, como en una página liberada. La
 comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
+
+Arrastrar la herramienta *Punto de definición de conexión* a través de varios hilos coloca un
+punto en cada uno. Los puntos quedan seleccionados: el color, la sección, la clase de conexión y la
+descripción escritos en las propiedades van a todos, y *Alinear* y *Distribuir* deslizan los puntos
+por sus hilos. Los comandos `place_definition_points` (una línea de dos `points`) y
+`update_definition_points` (`ids` y los valores) hacen lo mismo.
+
+Un punto de definición fija también el **tipo de conductor**, el **artículo** (la referencia del hilo) y la **longitud**
+en metros de su conexión. El tipo de conductor pasa a los hilos como el color; el artículo y la longitud se leen del
+punto. La longitud vale para una sola conexión: en hilos que comparten varias conexiones no se usa, y las listas
+dejan la longitud vacía. Los comandos que colocan o cambian puntos de definición y `update_connections` admiten
+`wire_type`, `part` y `length`; `list_connections` y los formatos de informe `connection.wire_type`,
+`connection.part` y `connection.length` los dan.
 
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 
@@ -263,13 +318,26 @@ punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbol
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
 
+Un **punto de corte** (*Insertar › Conexiones › Punto de corte*) mantiene separados dos puntos de conexión
+enfrentados: las conexiones automáticas no lo atraviesan. Colocado sobre un hilo, elimina la conexión hasta el siguiente
+punto de conexión o derivación a ambos lados. Se dibuja como una pequeña cruz solo en la pantalla, no en impresiones ni
+exportaciones, y no une hilos; la comprobación notifica el que atraviesa un hilo. Sin el punto de corte, *Autoconexión*
+vuelve a dibujar la conexión. Los puntos de corte de macros y exportaciones de proyecto de EPLAN también se colocan.
+
 Comandos: `add_t_junction` (la dirección se toma de los hilos que hay allí cuando no se
 indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left`),
 `add_crossing` (`line` vertical u horizontal, `variant` 1 o 2), `add_bridge`
 (`direction` por la que llega la conexión), todos con `autoconnect` para dibujar los
-hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
+hilos hacia los puntos de conexión enfrentados, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
+
+## Cortar una sección
+
+*Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
+punto de interrupción con el siguiente número libre, y la sección se lleva un punto del mismo número en un hilo corto. Pegada en
+otra página está conectada como antes, y cada punto remite a su contraparte. El comando `move_circuit_section` hace ambas cosas en
+un paso, con un `prefix` para los números.
 
 ## Origen y destino
 
@@ -304,6 +372,14 @@ conexiones y en la lista de hilos del armario; comprobaciones de números en con
 duplicados. Un proyecto con números de conexión se escribe en el formato de archivo 2026.12.20,
 que la versión 0.1.6 y las anteriores no abren.
 
+Una numeración abarca todo el proyecto, la página actual o los hilos seleccionados, y
+reemplaza los números automáticos, todos o ninguno: entonces solo las conexiones sin
+número reciben uno, el siguiente libre. Puede empezar en un número propio. *Vista previa*
+lista primero los números antiguos y nuevos; *Quitar números* elimina los automáticos,
+los definidos a mano o todos. Las conexiones en páginas liberadas conservan sus números.
+En la línea de comandos: `renumber_wires --pages 7 --overwrite none --dry_run` y
+`remove_wire_numbers`.
+
 Para hilos precortados, el proyecto puede numerar en su lugar cada hilo (*Un número
 por hilo* en la numeración de hilos, `set_wire_numbering --per wire`): una conexión se
 divide en sus hilos tal como están dibujados entre los puntos de conexión de los
@@ -313,6 +389,18 @@ tampoco los puntos de interrupción (el hilo sigue en otra página). La lista de
 toma el número del hilo entre sus dos puntos de conexión, y un número escrito en las
 propiedades de un hilo o fijado por un punto de definición de conexión vale solo para
 ese hilo.
+
+El botón detrás del campo *Número de hilo* da el siguiente número libre: las últimas cifras del número contadas en adelante más allá de
+todos los números en uso, o con el campo vacío el primero libre de la numeración (comando `next_wire_number`). El panel *Conexiones* lista las
+conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen y destino, potencial, clase, cable o página.
+Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección y clase sobre la
+lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
+recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
+`add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
+puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
+la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
+puntos de conexión se rechazan.
 
 ## Numeración
 
@@ -328,7 +416,10 @@ identificadores de los dispositivos que no están colocados (lista de dispositiv
 diseño del armario) no se dan a otros. *Inicio › Renumerar páginas…* numera las páginas
 con inicio y paso, reiniciando por estructura y conservando las subpáginas (`3.a`;
 *Inicio › Nueva página › Nueva subpágina* inserta `3.1`, `3.2`, … después de la página
-actual). Las secciones de páginas contienen páginas y subsecciones como directorios
+actual). La forma del nombre de las subpáginas es un ajuste del proyecto
+(*Gestión de identificadores de estructura › Subpáginas*, `set_subpages`): minúsculas (`3.a`), mayúsculas (`3.A`), números (`3.1`) o ninguna
+subpágina; sin elección son números, y letras en cuanto hay secciones. Un cambio renombra las subpáginas existentes, su orden
+y las referencias a ellas se mantienen; se rechaza mientras dos páginas tuvieran el mismo nombre. Las secciones de páginas contienen páginas y subsecciones como directorios
 (*Inicio › Nueva sección*, arrastre páginas sobre ellas en el navegador *Páginas*); los
 nombres de las páginas llevan los números de sección (`2.3.1`), siguen cuando una
 sección se renumera o se mueve, y la renumeración cuenta por sección. *Propiedades de la sección* define lo que hay entre la sección y el número de página en los nombres de todas las secciones: `.` (`C.1`, el predeterminado), nada (`C1`) u otro carácter (`C-1`); una página movida a otra sección conserva su número (`C3` pasa a ser `D3`; `set_section_separator`). La numeración de
@@ -337,6 +428,8 @@ hilos recibe un esquema de *Formato* con marcadores de posición (`{page}`, `{co
 contado por cada valor del resto), dígitos y paso del contador, y tipos de potencial que
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
+
+La numeración de páginas lista los nombres antiguos y nuevos; un nombre que entonces también tiene otra página de la misma designación, como una liberada o una no elegida, aparece en rojo, y la numeración se rechaza mientras quede alguno.
 
 **Identificadores de los equipos nuevos**: *Dispositivos › Identificadores de los
 equipos…* define cómo recibe su designación un dispositivo al colocarlo. Por defecto

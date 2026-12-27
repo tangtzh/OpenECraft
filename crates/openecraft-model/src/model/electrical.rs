@@ -66,6 +66,37 @@ pub struct Conditions {
     pub grouped: u32,
     pub material: Material,
     pub insulation: Insulation,
+    /// The tables the conductors are sized with, and what the NFPA tables ask for.
+    #[serde(skip_serializing_if = "Nfpa::is_default")]
+    pub nfpa: Nfpa,
+}
+
+/// Which sizing tables the project takes and the conditions only those of the NFPA know
+/// (`openecraft_design::conductors`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct Nfpa {
+    /// Id of the sizing tables; empty: by the standard of the project.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub tables: String,
+    /// Temperature rating of the insulation: 60, 75 or 90 °C.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub insulation: Option<u32>,
+    /// Temperature rating of the terminals in °C; none: by the size of the conductor (NFPA 70, 110.14(C)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub terminals: Option<u32>,
+    /// Current-carrying conductors in a raceway, cable or bundle; none: three for each bunched circuit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conductors: Option<u32>,
+    /// Single conductors in free air (NFPA 70, table 310.17).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub free_air: bool,
+}
+
+impl Nfpa {
+    pub fn is_default(&self) -> bool {
+        *self == Nfpa::default()
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -101,6 +132,10 @@ pub struct Supply {
     pub rated_current: f32,
     /// R/X ratio of the supply impedance behind `ik_max`.
     pub rx: f32,
+    /// TT system: resistance of the earth electrode and the protective conductor to the exposed parts (RA), Ω;
+    /// 0: not given.
+    #[serde(skip_serializing_if = "no_resistance")]
+    pub earth_resistance: f32,
     /// Transformer feeding the supply: its impedances replace `ik_max` and `ik_min`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transformer: Option<Transformer>,
@@ -110,6 +145,10 @@ pub struct Supply {
     /// IT system with a distributed neutral: the second fault is checked at the
     /// line-to-earth voltage.
     pub neutral: bool,
+}
+
+fn no_resistance(r: &f32) -> bool {
+    *r == 0.0
 }
 
 /// Earthing system of the supply (IEC 60364-1).
@@ -125,7 +164,7 @@ pub enum Earthing {
 
 impl Default for Conditions {
     fn default() -> Self {
-        Conditions { ambient: 40.0, grouped: 1, material: Material::Copper, insulation: Insulation::Pvc }
+        Conditions { ambient: 40.0, grouped: 1, material: Material::Copper, insulation: Insulation::Pvc, nfpa: Nfpa::default() }
     }
 }
 
@@ -145,6 +184,7 @@ impl Default for Supply {
             ik_min: 0.0,
             rated_current: 0.0,
             rx: 0.1,
+            earth_resistance: 0.0,
             transformer: None,
             motors: true,
             neutral: false,

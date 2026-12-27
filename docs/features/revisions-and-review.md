@@ -47,6 +47,32 @@ for another reason and are never unlocked this way. On the command line and in M
 that changes the project takes the parameter `start_revision` for that yes; without it the
 refusal names the pages and the parameter.
 
+## Programs and AI agents
+
+Releases and safety sign-offs are left to a person. A script, a plugin or an AI agent prepares them and is refused when a
+step would complete one, by whatever command:
+
+- releasing a revision, changing or deleting a released one, approvals and approvers;
+- accepting a finding of a safety check (safety functions, short circuit, busbar and assembly ratings);
+- the inspector, the tester, the answers OK and Not OK, the limits and the signature of the inspection report, and any
+  change of a signed report;
+- taking a protection off, and unlocking released pages without starting the next revision;
+- taking over a branch that brings one of these.
+
+A program can start the next revision as a draft when one is released, fill in measured values, and suggest a change
+of the check settings or an acceptance with `suggest_check_change`. A person confirms or dismisses it in the *Check settings*.
+
+*Check settings › Programs and AI agents* sets what programs may change of the check settings: everything (the default),
+only suggestions for the safety checks, for a lower required performance level or a safety function removed and for the rule sets, or only
+suggestions. Where a program lowers such a level, the accepted messages of that safety function count again. A program cannot change this setting. Each
+change a program makes is recorded with its date, the program and the value before; the *Revisions* pane lists those since the last
+release beside the button that releases, and always shows the setting in force. The setting is saved in the project; an older version
+of OpenECraft that saves the project resets it to the default.
+
+The program takes an edit in the editor as made by a person, unless a plugin or a stored script made it. The question
+at a terminal protects against accidents and ordinary agents, not against somebody with a terminal of their own. Nor can the
+program tell who controls the mouse or changed a project file outside it.
+
 ## Release workflow
 
 With approvers defined (*Project data › Revisions… › Approval

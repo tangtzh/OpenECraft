@@ -56,7 +56,6 @@ Bind name of a user without service account; {user} is replaced	サービスア�
 Block ball valves	ブロックボールバルブ
 Body	本体
 Brake motor	ブレーキ付きモーター
-Built-in	組み込み
 Bundled catalogs	付属のカタログ
 Bunker	バンカー
 Busbar cover	ブスバーカバー
@@ -277,7 +276,6 @@ Measurement system	計測システム
 Measuring connection points	測定用接続ポイント
 Measuring couplings	測定用カップリング
 Measuring instruments, test devices	計測機器、試験装置
-Mechanics	機械
 Members	メンバー
 Metering hopper	定量供給機
 Miscellaneous	その他
@@ -357,7 +355,6 @@ PV rail connector	PVレール連結金具
 Part (source)	部品 (ソース)
 Part (target)	部品 (ターゲット)
 Part files (documents, images, models, macros)	部品ファイル (ドキュメント、画像、モデル、マクロ)
-Part {} exists already	部品 {} は既に存在します
 Part {} not found	部品 {} が見つかりません
 Parts import failed: {}	部品のインポートに失敗しました: {}
 Parts per catalog	カタログ別の部品

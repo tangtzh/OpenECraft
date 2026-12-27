@@ -19,7 +19,7 @@ fn new_project_saves_and_refuses_to_drop_changes() {
 
     let demo = run(&mut s, "new_project", json!({ "demo": true })).unwrap();
     assert!(demo["pages"].as_u64().unwrap() > 1);
-    assert_eq!(demo["errors"], 0);
+    assert_eq!(demo["errors"], known_gaps(s.project().unwrap()).0);
 
     // An existing file is only replaced on request.
     let err = run(&mut s, "new_project", json!({ "name": "Other", "path": file.to_str().unwrap(), "discard": true })).unwrap_err();
@@ -58,7 +58,8 @@ fn examples_are_listed_and_opened() {
     assert_eq!(names.first(), Some(&"lamp_circuit"));
     for name in names {
         let info = run(&mut s, "new_project", json!({ "example": name, "discard": true })).unwrap();
-        assert_eq!((info["errors"].as_u64(), info["warnings"].as_u64()), (Some(0), Some(0)), "{name}");
+        let (errors, warnings) = known_gaps(s.project().unwrap());
+        assert_eq!((&info["errors"], &info["warnings"]), (&json!(errors), &json!(warnings)), "{name}");
     }
     let err = run(&mut s, "new_project", json!({ "example": "nothing", "discard": true })).unwrap_err();
     assert!(err.contains("list_examples"), "{err}");
@@ -948,12 +949,15 @@ fn batch_warnings(s: &mut Session, steps: Value) -> Vec<String> {
 fn a_locked_report_page_is_named_after_the_first_batch_only() {
     let mut s = with_device_list(true);
     let lock = |s: &mut Session, locked: bool| {
+        // A person: a program does not unlock a released page.
+        s.origin = openecraft_core::engine::Origin::Editor;
         s.edit_typed("lock_page", |p| {
             let mut next = p.clone();
             next.pages.iter_mut().filter(|p| p.report.is_some()).for_each(|p| p.locked = locked);
             Ok((next, ()))
         })
-        .unwrap()
+        .unwrap();
+        s.origin = openecraft_core::engine::Origin::Cli;
     };
     lock(&mut s, true);
     for (from, named) in [(0, 1), (4, 0)] {

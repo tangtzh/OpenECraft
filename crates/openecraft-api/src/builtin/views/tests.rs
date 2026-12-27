@@ -34,7 +34,7 @@ fn tool(p: &Plugins, prj: &Project, name: &str, args: Value) -> Value {
 fn a_defined_view_is_stored_listed_run_and_undone() {
     let (p, prj) = setup();
     let names = |prj: &Project| tool(&p, prj, "list_views", json!({})).as_array().unwrap().iter().map(|v| (v["name"].as_str().unwrap().to_string(), v["project"] == true)).collect::<Vec<_>>();
-    let shipped = ["devices_by_structure", "devices_by_type", "pages", "pages_by_structure", "connections", "cables", "messages", "comments", "plc", "terminal_strips", "plugs", "unplaced"].map(|n| (n.to_string(), false));
+    let shipped = ["devices_by_structure", "devices_by_type", "pages", "pages_by_structure", "connections", "connections_by_device", "connections_by_potential", "connections_by_class", "connections_by_cable", "connections_by_page", "cables", "messages", "comments", "plc", "terminal_strips", "plugs", "unplaced"].map(|n| (n.to_string(), false));
     assert_eq!(names(&prj), shipped);
 
     // `step` also undoes and redoes the command.
@@ -103,4 +103,22 @@ fn the_context_commands_of_the_area_are_typed() {
     for c in CTX_COMMANDS {
         assert!(crate::builtin::TYPED.contains(&c.name), "{}", c.name);
     }
+}
+
+#[test]
+fn a_filter_of_lines_is_stored_with_a_view_and_keeps_what_it_says() {
+    let (p, prj) = setup();
+    let lines = json!([{ "property": "device.tag", "operator": "is", "value": "-K*; -Q1" }, { "property": "device.tag", "operator": "contains", "value": "2", "not": true }]);
+    let after = step(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "relays", "title": "Relays", "criteria": lines }), true, &[]);
+    let def = after.forms.view_defs.iter().find(|d| d.name == "relays").unwrap();
+    assert_eq!((def.title.as_ref(), def.levels.len()), ("Relays", 1), "the levels of the built-in view");
+    let found = openecraft_view::rows(&after, &Index::build(&after), def).unwrap();
+    assert!(!found.rows.is_empty() && found.error.is_none());
+    assert_eq!(openecraft_view::criteria::Criteria::read(&def.filter).unwrap().lines.len(), 2);
+    // The view of the project itself is changed without another name.
+    let again = step(&p, &after, "set_view_filter", json!({ "name": "relays", "filter": "" }), true, &[]);
+    assert!(again.forms.view_defs.iter().any(|d| d.name == "relays" && d.filter.is_empty()));
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "filter": "" })).contains("devices_by_type"), "a built-in view stays");
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "nope", "filter": "" })).contains("nope"));
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "x", "criteria": [{ "propertie": "a" }] })).contains("Invalid criteria"));
 }

@@ -1,0 +1,146 @@
+use super::*;
+use crate::session::Session;
+use openecraft_api::Plugins;
+use openecraft_core::manufacturing::handoff;
+use openecraft_core::manufacturing::machines::{self, Tool, ToolKind};
+use openecraft_core::sample::demo_project;
+use openecraft_panes::app::plugins_ui::run_named;
+use openecraft_panes::test_steps::{click, no_step, one_step, refused};
+use serde_json::json;
+
+fn plugins() -> Plugins {
+    Plugins::new(Vec::<String>::new())
+}
+
+/// All texts of the pane drawn once.
+fn texts(ctx: &egui::Context, f: impl FnMut(&mut egui::Ui)) -> Vec<String> {
+    fn walk(shape: &egui::Shape, v: &mut Vec<String>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, v)),
+            egui::Shape::Text(t) => v.push(t.galley.text().to_string()),
+            _ => {}
+        }
+    }
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 3000.))), ..Default::default() };
+    let egui::FullOutput { shapes, mut textures_delta, .. } = ctx.run_ui(input, f);
+    textures_delta.clear();
+    let mut v = Vec::new();
+    shapes.iter().for_each(|s| walk(&s.shape, &mut v));
+    v
+}
+
+#[test]
+fn the_sheets_and_the_zip_hold_the_programs_of_the_hand_off() {
+    let prj = demo_project();
+    let list = handoff::programs(&prj, 0).unwrap();
+    assert!(list.len() >= 3);
+    let shown: Vec<(String, String)> = sheet_rows(&prj, 0).into_iter().filter_map(|r| r.program).collect();
+    let made: Vec<(String, String)> = list.iter().filter(|p| p.face.is_some()).map(|p| (p.name.clone(), p.content.clone())).collect();
+    assert_eq!(shown, made);
+    let (name, zip) = programs_zip(&prj, 0).unwrap();
+    assert_eq!(name, "CAB1_programs.zip");
+    let files = openecraft_core::zip::read_zip(&zip).unwrap();
+    assert_eq!(files, list.into_iter().map(|p| (p.name, p.content.into_bytes())).collect::<Vec<_>>());
+}
+
+#[test]
+fn drawing_writes_nothing_and_a_switched_off_item_is_named() {
+    let mut prj = demo_project();
+    let item = prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-S1").unwrap();
+    item.not_machined = true;
+    let mut session = Session::new(prj, None);
+    let (plugins, mut st) = (plugins(), MachiningUi::default());
+    let ctx = egui::Context::default();
+    let mut texts_of = || no_step(&mut session, |s| texts(&ctx, |ui| assert_eq!(machining_pane(s, &plugins, &mut st, 0, ui), MachiningOut::default())));
+    // The first frame gives the grids and the scroll areas their size.
+    texts_of();
+    let texts = texts_of();
+    assert!(texts.iter().any(|t| t.contains("-S1") && t.contains("switched off at the item")), "{texts:?}");
+    assert!(texts.iter().any(|t| t == "CAB1_plate.nc"));
+}
+
+#[test]
+fn a_tool_added_to_the_machine_takes_its_problem_away() {
+    let mut session = Session::new(demo_project(), None);
+    let plugins = plugins();
+    let ctx = egui::Context::default();
+    // Without an end mill the holes of the command devices in the door cannot be made.
+    let mut machine = machines::get(&session.prj, "drill_mill_iso").unwrap();
+    machine.tools.retain(|t| t.kind != ToolKind::Mill);
+    run_named(&mut session, &plugins, "set_cnc_machine", machine_args(&machine)).unwrap();
+    let problems = |s: &Session| sheet_rows(&s.prj, 0).iter().map(|r| r.problems.len()).sum::<usize>();
+    assert!(problems(&session) > 0);
+    machine.tools.push(Tool { number: 40, kind: ToolKind::Mill, diameter: 6.0, height: 0.0 });
+    let mut st = MachiningUi { machine: machine.id.clone(), draft: Some(machine.clone()), ..Default::default() };
+    let out = one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.error, None);
+    assert_eq!(problems(&session), 0);
+    assert_eq!(machines::get(&session.prj, "drill_mill_iso").unwrap(), machine);
+    assert!(st.draft.is_none());
+}
+
+#[test]
+fn a_tool_number_used_twice_is_not_stored() {
+    let mut session = Session::new(demo_project(), None);
+    let plugins = plugins();
+    let ctx = egui::Context::default();
+    let mut machine = machines::get(&session.prj, "drill_mill_iso").unwrap();
+    machine.tools[1].number = machine.tools[0].number;
+    assert!(machine_problem(&machine).unwrap().contains("used twice"));
+    let mut st = MachiningUi { machine: machine.id.clone(), draft: Some(machine), ..Default::default() };
+    no_step(&mut session, |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert!(st.draft.is_some());
+}
+
+#[test]
+fn the_hand_off_records_a_job_and_a_changed_built_in_machine_goes_back() {
+    let mut session = Session::new(demo_project(), None);
+    let (plugins, mut st) = (plugins(), MachiningUi::default());
+    let ctx = egui::Context::default();
+    let out = one_step(&mut session, "manufacturing_handoff", |s| click(&ctx, "Hand off as a job", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.note.as_deref(), Some("Handed off as job CAB1-1"));
+    assert_eq!(session.prj.layout.manufacturing.jobs.len(), 1);
+    // The machine of the sheets, changed in the project: removed, the built-in one is there again.
+    run_named(&mut session, &plugins, "set_cnc_machine", json!({ "id": "drill_mill_iso", "feed": 900 })).unwrap();
+    one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Remove from the project", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(machines::get(&session.prj, "drill_mill_iso").unwrap().feed, 600.0);
+    // A machine only the project has stays while a face is made on it.
+    run_named(&mut session, &plugins, "set_cnc_machine", json!({ "id": "own_mill", "tools": "F6 T1" })).unwrap();
+    run_named(&mut session, &plugins, "machining_strategy", json!({ "face": "door", "machine": "own_mill" })).unwrap();
+    let e = refused(&mut session, |s| run_named(s, &plugins, "set_cnc_machine", json!({ "id": "own_mill", "remove": true })));
+    assert!(e.contains("in use"), "{e}");
+}
+
+/// Refreshes until the project is analysed and its wires are routed, as the window does.
+fn analysed(session: &mut Session, plugins: &Plugins) {
+    session.wait_opened(plugins);
+    while !session.analysis_current() || session.analysis.routes_pending {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        session.refresh_analysis(plugins);
+    }
+}
+
+#[test]
+fn only_a_saved_wire_list_counts_as_exported() {
+    let mut prj = demo_project();
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let plugins = plugins();
+    let mut session = Session::new(prj, None);
+    let mut st = MachiningUi::default();
+    let ctx = egui::Context::default();
+    // While the project is analysed there is no list: wires without a length yet would be missing.
+    let early = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert!(early.save.is_none() && !early.record_wires);
+    analysed(&mut session, &plugins);
+    // The click hands the list over; nothing is recorded before it is saved.
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!((out.error, out.record_wires), (None, true), "{:?}, analysed: {}", st.wires, session.analysis_current());
+    let (name, ext, content) = out.save.expect("a list");
+    assert_eq!((name.as_str(), ext), ("harness_processing.csv", "csv"));
+    let wires = String::from_utf8(content).unwrap().lines().count() - 1;
+    let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
+    assert_eq!(note, format!("{wires} wires recorded as exported"));
+    analysed(&mut session, &plugins);
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!((out.save, st.wires.unwrap().1), (None, WireCounts { exported: wires, ..Default::default() }), "nothing is new");
+}

@@ -81,3 +81,25 @@ fn no_channel_of_a_plc_card_walks_the_project_while_its_symbols_are_kept() {
     let _kept = keep_device_symbols(&prj);
     assert_eq!(read(), (plain, 0));
 }
+
+#[test]
+fn shared_properties_are_those_of_every_kind_with_the_value_all_have() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![
+        SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), ..Default::default() },
+        SymbolInst { id: 2, sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() },
+    ];
+    let def = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, ..Default::default() };
+    define(&mut prj, def("user.bay", ObjectClass::Function)).unwrap();
+    define(&mut prj, def("user.clamp", ObjectClass::Terminal)).unwrap();
+    let objects = [Object::Function(1), Object::Function(2)];
+    let value = |prj: &Project, key: &str| shared(prj, &objects).into_iter().find(|s| s.key == key).map(|s| s.value);
+    assert_eq!(value(&prj, "user.bay"), Some(Some(String::new())), "none has one yet");
+    assert_eq!(value(&prj, "user.clamp"), None, "only terminals have it");
+    assert_eq!(value(&prj, "function.label"), None, "it names one of them");
+    set(&mut prj, &objects[0], "user.bay", "B1").unwrap();
+    assert_eq!(value(&prj, "user.bay"), Some(None), "it differs");
+    set(&mut prj, &objects[1], "user.bay", "B1").unwrap();
+    assert_eq!(value(&prj, "user.bay"), Some(Some("B1".into())));
+    assert!(shared(&prj, &[]).is_empty());
+}

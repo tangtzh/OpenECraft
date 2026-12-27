@@ -137,7 +137,8 @@ production wire list, which a core exporter writes.
 `openecraft-formats` holds the output and exchange formats with heavy dependencies:
 `pdf` (with the fonts it embeds and the PNG decoder), `dwg` (`acadrust`), `export3d` (glTF,
 STEP, IGES, IFC, JT, Parasolid XT; the 3D scene they write stays in core as
-`openecraft_core::export3d`) and `exporters` (their registry entries; `exporters::builtin()`
+`openecraft_core::export3d`), `ifc_properties` (the properties of an IFC file onto devices)
+and `exporters` (their registry entries; `exporters::builtin()`
 is the list of core with these inserted at their places in File › Export, and the plugin
 `project_exports` of `openecraft-api` registers it). It reads core (project, analysis,
 drawing code) and core never refers back, so a crate that draws nothing (the servers, the
@@ -214,7 +215,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
-   `report_blocks`, `item_numbers` (roadmap 3.7: the item numbers of the shipped library items of every kind, derived and never stored), `revision`, `review`, `compare`, `object_history` (roadmap 3.29: the lines of `history/` about one page or device, with the device tags as they were at each line), `transfer` (pages and objects copied
+   `report_blocks`, `item_numbers` (roadmap 3.7: the item numbers of the shipped library items of every kind, derived and never stored), `revision`, `signoff` (what stays with a person, whichever way a step is made: `docs/architecture/automation.md`), `review`, `compare`, `object_history` (roadmap 3.29: the lines of `history/` about one page or device, with the device tags as they were at each line), `transfer` (pages and objects copied
    into another project with new ids, drawn in the target's standard: its library items
    of the same key are used, only those it lacks are copied), `simulation` (the circuits of the
    project simulated: `Circuit` with the nets as nodes and the paths through the symbols
@@ -811,7 +812,9 @@ runs only that part (a few minutes at all three sizes), `forms` only the forms.
   changed. The committed project, `Session::snapshot`, the inputs of the queries and the project a
   declared check or report gets (`Reader::view`) hold the same rows. A walk with `iter_mut` copies every
   shared row it is handed: pick the rows first (`iter_mut().filter(…)`, `.find(…)`,
-  `Project::whole_pages_mut_if`), or use `SharedList::update` when only the change itself tells. Derived state is written in one of four places, each
+  `Project::whole_pages_mut_if`), or use `SharedList::update` when only the change itself tells. A step shares the
+  pages it left alone again (`PageList::share`: `Ctx::edit` with the project before it, the engine with the working project),
+  and a comparison takes a page both sides share as unchanged without reading it (`stats::Counts::pages_read` counts the others). Derived state is written in one of four places, each
   before the history starts or inside a step: `Project::normalize` and the working copy of a
   project folder run on the project before `History::new` / `History::replace`; the client
   number a project takes when it becomes a working copy later (`Session::work_on_copy`) is

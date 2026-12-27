@@ -56,6 +56,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   its last expression is the answer, with what it wrote with `console.log`. `--dry_run` takes the
   changes back and answers with them, as for `batch`. `describe_tool` shows the TypeScript
   signature of each command (`tsSignature`).
+  In the editor *Plugins › Scripts* keeps such programs, previews and runs them.
 - **Unattended runs:** `run_script` runs the same steps on several projects one after
   another: `--files "a.oec;b.oecproj"` or `--folder <folder>` (with its subfolders) chooses
   them, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -694,6 +695,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   keeps what the released pages look like, as a draft; only the pages the refusal names are
   unlocked) and the command runs again, one undo step. Without it the command is refused with
   the names of the pages and the parameter. Pages a subproject holds are never unlocked.
+- Releases and safety sign-offs are left to a person ([programs and AI agents](features/revisions-and-review.md#programs-and-ai-agents)).
+  At a terminal the command line shows what the command would complete and runs it only after you type `yes`; it signs with the name of your settings, whatever the parameters say. Without a terminal
+  (a script, a pipe, a scheduled run) and in MCP the command is refused with the error kind `refused`. This includes
+  `start_revision` in a project without a released revision, which would release one first.
 - Parameters renamed since earlier versions are still taken under their old names:
   `rename_device` `old` / `new` (now `tag` / `new_tag`), `rename` of `set_potential`,
   `set_fluid_group` and `set_pct_loop` (now `new_name`), `replace_text` `text` / `with`

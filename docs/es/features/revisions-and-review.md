@@ -50,6 +50,34 @@ por otra razón y nunca se desbloquean así. En la línea de comandos y en MCP, 
 cambia el proyecto admite el parámetro `start_revision` para ese sí; sin él, el rechazo nombra
 las páginas y el parámetro.
 
+## Programas y agentes de IA
+
+Las liberaciones y las aprobaciones de seguridad corresponden a una persona. Un script, un plugin o un agente de IA las prepara y
+se rechaza cuando un paso completaría una, sea cual sea el comando:
+
+- liberar una revisión, cambiar o eliminar una liberada, las aprobaciones y los aprobadores;
+- aceptar un mensaje de una comprobación de seguridad (funciones de seguridad, cortocircuito, valores asignados de los
+  embarrados y del conjunto);
+- el inspector, quien ensaya, las respuestas OK y No conforme, los límites y la firma del informe de inspección, y
+  cualquier cambio de un informe firmado;
+- quitar una protección, y desbloquear páginas liberadas sin iniciar la revisión siguiente;
+- incorporar una rama que traiga algo de esto.
+
+Un programa puede iniciar la revisión siguiente como borrador cuando hay una liberada, rellenar los valores medidos y proponer un
+cambio de los ajustes de comprobación o la aceptación de un mensaje con `suggest_check_change`. Una persona confirma o descarta la
+propuesta en los *Ajustes de comprobación*.
+
+*Ajustes de comprobación › Programas y agentes de IA* fija lo que los programas pueden cambiar en los ajustes de comprobación: todo
+(lo predeterminado), solo propuestas para las comprobaciones de seguridad, un nivel de prestaciones requerido más bajo o una función de seguridad eliminada
+y los conjuntos de reglas, o solo propuestas. Cuando un programa baja ese nivel, los mensajes aceptados de esa función vuelven a contar. Un programa no
+puede cambiar este ajuste. Cada cambio de un programa queda registrado con la fecha, el programa y el valor anterior; el panel
+*Revisiones* enumera los hechos desde la última liberación junto al botón que libera y muestra siempre el ajuste vigente. Se guarda en el
+proyecto; una versión anterior de OpenECraft que guarda el proyecto lo restablece al valor predeterminado.
+
+Una edición en el editor cuenta como de una persona, salvo que la haga un plugin o un script guardado. La pregunta en
+un terminal protege de descuidos y de agentes corrientes, no de alguien con un terminal propio. El programa tampoco puede saber
+quién maneja el ratón o cambió un archivo del proyecto fuera de él.
+
 ## Flujo de liberación
 
 Con aprobadores definidos (*Datos de proyecto › Revisiones… › Flujo de

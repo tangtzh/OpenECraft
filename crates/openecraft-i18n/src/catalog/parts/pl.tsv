@@ -57,7 +57,6 @@ Block ball valves	Blokowe zawory kulowe
 Body	Korpus
 Brake motor	Silnik z hamulcem
 Built into the part	Wbudowane w artykuł
-Built-in	Wbudowana
 Bundled catalogs	Dołączone katalogi
 Bunker	Bunkier
 Busbar cover	Osłona szyn zbiorczych
@@ -278,7 +277,6 @@ Measurement system	Układ pomiarowy
 Measuring connection points	Przyłącza pomiarowe
 Measuring couplings	Złącza pomiarowe
 Measuring instruments, test devices	Przyrządy pomiarowe, urządzenia probiercze
-Mechanics	Mechanika
 Members	Członkowie
 Metering hopper	Dozownik
 Miscellaneous	Różne
@@ -358,7 +356,6 @@ PV rail connector	Łącznik szyn PV
 Part (source)	Artykuł (źródło)
 Part (target)	Artykuł (cel)
 Part files (documents, images, models, macros)	Pliki artykułów (dokumenty, obrazy, modele, makra)
-Part {} exists already	Artykuł {} już istnieje
 Part {} not found	Nie znaleziono artykułu {}
 Parts import failed: {}	Import artykułów nie powiódł się: {}
 Parts per catalog	Artykuły według katalogu

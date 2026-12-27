@@ -10,7 +10,9 @@ Seite im Druckdialog des Systems an, im Browser in dessen Druckdialog) mit Lesez
 Querverweisen und Auswertungszeilen (Links auf ausgelassene Seiten entfallen); Texte jenseits von Latin-1 wie Polnisch, Tschechisch, Türkisch,
 Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift Ubuntu
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
-`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), **DXF** und **DWG**
+`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), mit Links, die mit
+einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezeichen nach dem Seitenbaum oder je Seitentyp
+(`bookmarks`), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
@@ -210,6 +212,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Eigenschaften einer IFC-Datei
+
+Die Eigenschaftssätze einer IFC-Datei (`.ifc`, IFC2x3 bis IFC4.3), etwa eines Gebäudemodells eines anderen
+Gewerks, werden auf die Betriebsmittel des offenen Projekts gelesen: *Datei › Import › In offenes Projekt importieren*, auf der
+Befehlszeile und über MCP `import_into --merger ifc_properties`. Die Importvorschau zeigt zuerst jede
+Änderung; angewendet wird sie als ein Schritt, der sich rückgängig machen lässt.
+
+- **Welches Betriebsmittel:** Ein Element wird über seine GlobalId gefunden, die eines Exports von OpenECraft oder die, die ein
+  früherer Import behalten hat, sodass ein inzwischen umbenanntes Betriebsmittel wiedergefunden wird. Nur eine unbekannte ID wird über das
+  Kennzeichen oder den Namen des Elements zugeordnet (oder über die Eigenschaft, die der Parameter `tag` nennt); ihre ID wird dann behalten. Es wird kein Betriebsmittel angelegt:
+  Ein Element mit einem Kennzeichen, das das Projekt nicht hat, wird aufgeführt, andere werden nur gezählt.
+- **Welche Eigenschaft:** Eine der Datei füllt die im Projekt definierte Eigenschaft gleichen Namens. Der
+  Parameter `map` ordnet andere zu: `Pset_Motor.Efficiency=user.class`, mehrere durch Semikolons getrennt.
+- **Werte:** Einzelwerte des Elements und seines Typs mit ihren Einheiten. Eine Zahl, deren Einheit die Datei nicht
+  nennt oder die keine SI-Einheit ist, und ein Wert, den die Eigenschaft nicht annimmt, werden aufgeführt und nicht übernommen. Listen,
+  Tabellen und Mengensätze werden nicht gelesen, ebenso wenig Geometrie, Räume und Kabelwege.
+
 ## Projekte von Elektroplanung
 
 Projekte des Freeware-Programms *Elektroplanung* (`.epr`) werden als eigenes Projekt
@@ -297,6 +316,13 @@ nennt, was er ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen 
 fehlerhafte Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen
 kann, Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht
 verstanden hat. Potenziale werden noch nicht importiert.
+
+Der Bericht *Importbericht* (*Berichte*, `report --kind import_report` auf der Befehlszeile) führt
+alles einzeln auf und bleibt im Projekt: jede ausgelassene Seite, jedes Symbol, Gerät und Kabel und
+jeden Verbindungs- oder Potenzialpunkt mit Seite und ID in der Datei, jede Eigenschaft, die der Import
+nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass ein verlorener Funktionstext
+auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
+ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
 
 Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
 Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:

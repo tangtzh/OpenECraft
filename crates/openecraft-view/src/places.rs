@@ -230,6 +230,8 @@ pub fn plug_contacts(prj: &Project, an: &Analysis) -> Vec<PlugContact> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnplacedKind {
     PlcChannel,
+    /// A function the project keeps unplaced with its data.
+    Stored,
     /// A function of a part of a device.
     Function,
     Potential,
@@ -240,6 +242,7 @@ impl UnplacedKind {
     pub fn key(self) -> &'static str {
         match self {
             UnplacedKind::PlcChannel => "plc_channel",
+            UnplacedKind::Stored => "stored",
             UnplacedKind::Function => "function",
             UnplacedKind::Potential => "potential",
         }
@@ -253,7 +256,7 @@ pub struct UnplacedRow {
     pub item: Unplaced,
 }
 
-/// The names a view of what is not placed reads: kind (`plc_channel`, `function`, `potential`),
+/// The names a view of what is not placed reads: kind (`plc_channel`, `stored`, `function`, `potential`),
 /// device, title, label (address, potential) and symbol.
 pub const UNPLACED_NAMES: [&str; 5] = ["unplaced.kind", "unplaced.device", "unplaced.title", "unplaced.label", "unplaced.symbol"];
 
@@ -270,6 +273,7 @@ impl UnplacedRow {
         let u = &self.item;
         match self.kind {
             UnplacedKind::PlcChannel => keys.object("plc", &u.tag, &u.label),
+            UnplacedKind::Stored => keys.object("stored", &u.tag, &u.id.to_string()),
             UnplacedKind::Function => keys.object("function", &u.tag, &format!("{} {}", u.symbol, u.pins.join("-"))),
             UnplacedKind::Potential => keys.object("potential", &u.tag, &u.label),
         }
@@ -282,7 +286,7 @@ pub fn unplaced_rows(prj: &Project, db: Option<&PartsDb>) -> Vec<UnplacedRow> {
     // Linked channels are read by the ids and tags of their symbols.
     let _kept = keep_device_symbols(prj);
     let of = |kind, items: Vec<Unplaced>| items.into_iter().map(move |item| UnplacedRow { kind, item });
-    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
+    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Stored, unplaced::stored(prj))).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
 }
 
 /// Gives the objects of the rows of places by their keys ([`Object::Place`]); the second place of

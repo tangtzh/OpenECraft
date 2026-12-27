@@ -8,7 +8,7 @@ use crate::ops::ClipExt;
 use openecraft_i18n::tr_fmt;
 use crate::model::macro_class::{Binding, Children, Combination, Parameter};
 use crate::model::*;
-use crate::ops::{self, Clip};
+use crate::ops::{self, Clip, PasteTags};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -194,6 +194,8 @@ fn window_of(v: &crate::symlib::ema::Variant, base: &crate::symlib::UserSymbol) 
         clip.symbols.push(SymbolInst { id: clip.symbols.len() as u64 + 1, ..s.clone() });
     }
     clip.junctions.clone_from(&c.junctions);
+    let breaks = v.connection_markers.iter().filter(|m| m.kind == crate::symlib::ema::BREAK_POINT);
+    clip.junctions.extend(breaks.map(|m| Junction::new(JunctionKind::Break, m.position)));
     clip.conn_defs.clone_from(&c.conn_defs);
     clip.structure_boxes.clone_from(&c.structure_boxes);
     Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, autoconnect: true, ..Default::default() }
@@ -800,28 +802,37 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
 /// as the macro's own type, becomes an overview page (roadmap 4.2). Returns the index
 /// of the new page; refused for values the macro does not take ([`Macro::placed`]).
 pub fn insert_page(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>) -> Result<usize, String> {
+    insert_page_as(prj, after, m, values, PasteTags::New)
+}
+
+/// [`insert_page`] with the tags of the devices the project has already as `tags` says.
+pub fn insert_page_as(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, tags: PasteTags) -> Result<usize, String> {
     let after_overview = prj.pages.get(after).is_some_and(|p| p.kind == PageKind::Overview);
-    insert_drawing(prj, after, m, values, after_overview)
+    insert_drawing(prj, after, m, values, after_overview, tags)
 }
 
 /// Adds a page macro as a new last page, for pages that are generated: whatever page is the last
 /// one now, the macro's own type decides the kind of the new one. Returns its index.
 pub fn append_page(prj: &mut Project, m: &Macro, values: &BTreeMap<String, String>) -> Result<usize, String> {
     let last = prj.pages.len().saturating_sub(1);
-    insert_drawing(prj, last, m, values, false)
+    insert_drawing(prj, last, m, values, false, PasteTags::New)
 }
 
 /// [`insert_page`] with the single-line drawing of the macro if it has one and `overview` asks for it.
-fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool) -> Result<usize, String> {
+fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool, tags: PasteTags) -> Result<usize, String> {
     let single = (overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
     let kind = if single.is_some() { PageKind::Overview } else { PageKind::Schematic };
     let m = single.as_ref().unwrap_or(m);
     let crate::macro_class::Placed { clip, page_description, .. } = m.placed(prj, values)?;
-    Ok(insert_clip_page(prj, after, &clip, &page_description, kind))
+    Ok(clip_page(prj, after, &clip, &page_description, kind, tags))
 }
 
 /// [`insert_page`] with the items `clip` as they are, on a page of the kind `kind`.
 pub fn insert_clip_page(prj: &mut Project, after: usize, clip: &Clip, page_description: &str, kind: PageKind) -> usize {
+    clip_page(prj, after, clip, page_description, kind, PasteTags::New)
+}
+
+fn clip_page(prj: &mut Project, after: usize, clip: &Clip, page_description: &str, kind: PageKind, tags: PasteTags) -> usize {
     let at = (after + 1).min(prj.pages.len());
     let id = prj.new_id();
     let mut page = Page::new(id, &ops::next_page_name(prj, at), page_description, kind);
@@ -830,6 +841,6 @@ pub fn insert_clip_page(prj: &mut Project, after: usize, clip: &Clip, page_descr
     prj.page_number_given(at);
     // Items keep their position on the page.
     let origin = clip.bounds().min;
-    ops::paste(prj, at, clip, origin);
+    ops::paste_as(prj, at, clip, origin, tags);
     at
 }

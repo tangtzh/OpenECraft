@@ -378,6 +378,10 @@ impl App {
                 if let Some((name, bytes)) = out.xlsx {
                     self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
                 }
+                if let Some(p) = out.profile {
+                    let e = self.plugins.exporter(&p.exporter).cloned();
+                    self.run_profile(&ctx, &p, e.as_ref());
+                }
                 if let Some(kind) = out.import {
                     self.io.open(&ctx, Purpose::Table(kind));
                 }
@@ -424,6 +428,22 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::BillOfMaterials => {
+                let out = openecraft_panes::app::bill_ui::bill_pane(&mut self.session, &self.plugins, &mut self.bill_ui, ui);
+                if let Some(e) = out.error {
+                    self.notify_error(&ui.ctx().clone(), e);
+                }
+                if let Some((tag, part)) = out.replace {
+                    self.parts_ui.replace_for(&tag, &part);
+                }
+                if let Some(tag) = out.jump {
+                    let at = self.session.analysis.index.devices.get(&tag).and_then(|d| d.mains.first().or_else(|| d.others.first())).map(|l| (l.page, l.sym_id));
+                    match at {
+                        Some((page, id)) => self.goto(page, id),
+                        None => self.notify(&ui.ctx().clone(), tr_fmt!("{} is on no page", tag)),
+                    }
+                }
+            }
             T::ConnectionClasses => {
                 use openecraft_panes::app::connection_classes_ui as classes;
                 if let Some(asked) = classes::connection_classes_pane(&mut self.session, ui) {
@@ -446,6 +466,33 @@ impl App {
                 }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
+                }
+            }
+            T::Machining => {
+                let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(n) = out.note {
+                    self.notify_ok(&ctx, n);
+                }
+                match out.save {
+                    // Only a list that was saved counts as exported.
+                    Some((name, ext, content)) if out.record_wires => {
+                        if self.may_export(&ctx) {
+                            match self.io.save_bytes_as(&name, (tr("Wire list"), ext), &content) {
+                                Ok(Some(_)) => match super::machining_ui::record_wires(&mut self.session, &self.plugins) {
+                                    Ok(n) => self.notify_ok(&ctx, n),
+                                    Err(e) => self.notify_error(&ctx, e),
+                                },
+                                Ok(None) => {}
+                                Err(e) => self.notify_error(&ctx, tr_fmt!("Export failed: {}", e)),
+                            }
+                        }
+                    }
+                    Some((name, ext, content)) => self.export_bytes(&ctx, name, (tr("Production files"), ext), &content),
+                    None => {}
                 }
             }
             T::Plugs => {
@@ -904,6 +951,12 @@ impl App {
                 }
                 self.tell_trust_error(ui.ctx());
             }
+            T::Scripts => {
+                let running = self.assistant.programs.of_user();
+                if let Some(ask) = openecraft_panes::app::programs_ui::programs_pane(&self.plugins, &mut self.programs_ui, running, ui) {
+                    self.script_asked(ui.ctx(), ask);
+                }
+            }
             T::PluginCommands => {
                 if let Some(c) = super::plugins_ui::plugin_commands_pane(&self.session.prj, &self.plugins, &mut self.plugin_cmds, self.closed, ui) {
                     self.start_plugin_command(c);
@@ -1027,6 +1080,9 @@ impl App {
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
             self.open_properties(&ctx);
         }
+        if let Some(items) = out.layout_items {
+            self.picked_on_mounting_page(items);
+        }
         if let Some(url) = out.open_url {
             ctx.open_url(egui::OpenUrl::new_tab(url));
         }
@@ -1043,6 +1099,11 @@ impl App {
             self.placed(&ctx, page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
                 self.arm_part(&ctx, &part, None);
+            } else if self.insert_center.all_functions {
+                let tag = self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone());
+                if let Some(tag) = tag.filter(|t| !t.is_empty()) {
+                    self.place_open_functions(&tag);
+                }
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);
@@ -1050,6 +1111,9 @@ impl App {
         }
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
+        }
+        if let Some(req) = out.place_stored {
+            self.place_stored(&ctx, req);
         }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
@@ -1192,6 +1256,16 @@ impl App {
     /// Right click on the page: the commands for the selection or the page.
     /// On a page that cannot be edited only the entries that change nothing are shown.
     fn page_context_menu(&mut self, ui: &mut egui::Ui) {
+        if self.mounted_picked() {
+            for c in [Cmd::Rotate, Cmd::Delete, Cmd::DeleteCompletely] {
+                self.cmd_button(ui, c);
+            }
+            ui.separator();
+            for c in [Cmd::ShowInLayout, Cmd::ShowIn3d, Cmd::ShowInSchematic] {
+                self.cmd_button(ui, c);
+            }
+            return;
+        }
         let has_sel = !self.editor.selection.is_empty();
         let editable = self.page_editable();
         let shown = |c: Cmd| editable || !crate::commands::changes_page(c);
@@ -1203,7 +1277,7 @@ impl App {
                 ui.separator();
             }
             if self.selected_tag().is_some() {
-                for c in [Cmd::Properties, Cmd::RenameDevice, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
+                for c in [Cmd::Properties, Cmd::RenameDevice, Cmd::ExchangeDeviceTags, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
                     self.cmd_button(ui, c);
                 }
                 // A device placed in a cabinet or room: there in the layout or in 3D.
@@ -1213,7 +1287,7 @@ impl App {
                 }
             }
             // The definition of the placed symbol, in the symbol editor; another symbol for it.
-            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation, Cmd::UnplaceFunction].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
             for c in &symbol {
                 self.cmd_button(ui, *c);
             }

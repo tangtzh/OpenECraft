@@ -4309,3 +4309,36 @@ fn a_standard_another_program_added_stays_named_in_the_manifest() {
     let next = ProjectFolder::open_in(&fs, &manifest).unwrap().load().unwrap().project;
     assert_eq!(next.standards.libraries["acme"].title_block[0].name, "Pulled");
 }
+
+/// `layout_30.json` holds the files of a folder master wrote (#1893), with comparison schemes and symbols both in
+/// General and in the standard IEC: the folder and the archive of them open with the same meaning, and a save changes nothing.
+#[test]
+fn a_folder_of_layout_30_opens_with_its_comparison_schemes_and_symbols_of_standards() {
+    let files: BTreeMap<String, String> = serde_json::from_str(include_str!("tests/layout_30.json")).unwrap();
+    let fs: Fs = fsys::MemoryFs::shared();
+    let dir = PathBuf::from("/mem/layout-30");
+    for (rel, text) in &files {
+        let path = dir.join(rel);
+        fs.create_dir_all(path.parent().unwrap()).unwrap();
+        fs.write(&path, text.as_bytes()).unwrap();
+    }
+    let folder = ProjectFolder::open_in(&fs, &dir.join("Plant.oecproj")).unwrap();
+    assert_eq!((folder.manifest.layout, FOLDER_LAYOUT, archive::ARCHIVE_VERSION), (30, 30, 21));
+    let read = folder.load().unwrap().project;
+    let check = |prj: &Project| {
+        let schemes = |list: &[crate::model::comparison::ComparisonScheme]| list.iter().map(|s| (s.name.clone(), s.kinds.len(), s.kinds[0].added_removed)).collect::<Vec<_>>();
+        let symbols = |list: &[crate::model::symlib::UserSymbol]| list.iter().map(|s| (s.key.clone(), s.name.clone())).collect::<Vec<_>>();
+        assert_eq!(schemes(&prj.comparison_schemes), [("Retrofit".to_string(), 1, true)]);
+        assert_eq!(symbols(&prj.symbols), [("user:own".to_string(), "Own".to_string())]);
+        assert_eq!(prj.standards.order, ["iec"]);
+        let iec = &prj.standards.libraries["iec"];
+        assert_eq!(schemes(&iec.comparison_scheme), [("Client".to_string(), 1, false)]);
+        assert_eq!(symbols(&iec.symbol), [("user:acme".to_string(), "Acme lamp".to_string())]);
+    };
+    check(&read);
+    assert_eq!(folder.save(&read).unwrap().changed, 0);
+    let saved = memory_files(&fs, &dir);
+    assert!(files.iter().all(|(rel, text)| saved[rel] == text.as_bytes()) && saved.len() == files.len());
+    let bytes = folder.archive_with(&read, &ArchiveOptions::default(), Vec::new()).unwrap();
+    check(&archive::read_project(&bytes).unwrap().0);
+}

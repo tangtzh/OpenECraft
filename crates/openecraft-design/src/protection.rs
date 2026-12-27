@@ -317,8 +317,8 @@ impl Protection {
         b
     }
 
-    /// Energy let through at the current `i` in A²s; `None` in the instantaneous range
-    /// of a circuit breaker without data from the manufacturer.
+    /// Energy let through at the current `i` in A²s; `None` in the instantaneous range of a circuit breaker
+    /// and beyond the curve of a fuse without data from the manufacturer.
     pub fn energy(&self, i: f32) -> Option<f32> {
         // Within the currents of the manufacturer's curve.
         if let Some(e) = interpolate(&self.energy_curve, i).filter(|_| self.energy_curve.last().is_some_and(|l| i <= l.0)) {
@@ -329,7 +329,8 @@ impl Protection {
             return None;
         }
         if self.characteristic.is_fuse() {
-            return Some(i * i * t.max(FUSE_MIN_TIME));
+            // Beyond its curve a fuse limits the current: only its maker knows the energy.
+            return if self.beyond_curve(i) { self.let_through } else { Some(i * i * t) };
         }
         if t >= 0.1 && i < self.instantaneous.1 * self.rated {
             Some(i * i * t)

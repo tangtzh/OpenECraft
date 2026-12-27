@@ -642,4 +642,7 @@ pub(super) const ROWS: &[Row] = &[
     r("project.regenerate_report_blocks", tr_const!("Generate report blocks that are out of date again after a batch"), Project, General, Bool, "").setting(),
     // The channel designation of a PLC point (F10.2, E-10-011); without one the point shows that of its template.
     r("plc.channel_designation", tr_const!("Channel designation"), PlcPoint, Plc, Text, ""),
+    // Read by the sizing after the NFPA (`sizing::together`): the netlist does not tell whether motors are interlocked.
+    r("device.motors_together", tr_const!("The motors behind it run together"), Device, Protection, Bool, ""),
+    r("project.motors_together", tr_const!("The motors behind a protective device run together"), Project, Electrical, Bool, ""),
 ];

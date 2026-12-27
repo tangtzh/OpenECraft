@@ -78,6 +78,12 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   et dans la vue 3D, où l'élément sélectionné est glissé sur sa face et où un appareil à
   placer va sur la face cliquée. Les propriétés affichent et modifient *Point d'accroche* et
   *Point de montage* ; choisir un point y déplace l'élément.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et à la *Distance*
+  réglées au-dessus de la vue (`R` tourne la direction), sur le rail où se trouve le premier
+  ou sur la face, au-delà des appareils déjà là. Ceux qui ne trouvent pas de place sur le
+  rail ou la face restent à placer au clic suivant. Commande : `place_devices_in_row`.
 - Couper, copier et coller dans la vue de face : cliquez du bouton droit sur un élément
   pour *Couper*, *Copier*, *Coller*, *Propriétés* et *Retirer* (les appareils
   retournent dans les appareils à placer), ou `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Les
@@ -219,6 +225,23 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Numéros de position de la légende : les éléments comptent à partir de 1 tant qu'aucun
+  numéro n'est donné. *Numéros de légende* dans les propriétés d'une armoire numérote ses
+  appareils, rails, goulottes et jeux de barres à partir d'une valeur de départ et d'un pas,
+  rangée par rangée, colonne par colonne ou par repère d'appareil, et donne au besoin un
+  même numéro aux mêmes articles ; *Numéro de légende* dans les propriétés d'un élément en
+  change un seul. Les numéros restent quand des éléments sont déplacés ou ajoutés (un
+  nouveau reçoit le suivant), et les pages d'implantation nomment les appareils dont le
+  repère ne tient pas par le même numéro que la légende de l'armoire. Commandes :
+  `number_panel_legend`, `set_panel_item` avec `legend_number`.
+- Les éléments se modifient aussi sur la page d'implantation : avec l'outil de sélection,
+  faites glisser un appareil, un rail ou une goulotte pour le déplacer par pas de 5 mm (ce
+  qui est monté dessus suit, un appareil s'enclenche sur le rail où il arrive),
+  déplacez-le avec les touches fléchées, pivotez-le ou supprimez-le. La page ne garde pas
+  de copie : la vue 3D et toutes les autres pages de l'armoire montrent aussitôt la
+  modification. Un clic sélectionne aussi l'élément dans l'implantation d'armoire, où s'affichent ses
+  propriétés ; un double-clic l'y ouvre. Une page validée reste telle quelle. Commandes :
+  `move_panel_items`, `delete_panel_items`.
 - Une page d'implantation peut montrer une seule face (`set_page --mounting_face door`,
   `all` pour toutes les faces) : seulement la partie de la face qu'occupent ses
   appareils, avec 40 mm autour, tracée en tirets à la plus grande échelle qui tient, et
@@ -342,6 +365,13 @@ par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
 
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par supposition :
+deux trous dans des coins opposés, une découpe selon son contour. Le contrôle *Données de
+perçage* nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent ; ses vis restent dans la nomenclature (`left_out` liste l'élément).
+
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
 `set_panel_item fastening=rivet`) : ses points de fixation se trouvent dans les trous
@@ -365,6 +395,15 @@ ronde ou tournée reste sur le vantail sous son milieu et est faite à la main. 
 configuration pour le fabricant de l'armoire (`export_enclosure_configuration`) liste
 les vantaux (`door_leaves`) et, pour tout ce qui est sur la porte, son vantail et sa
 place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
+
+*Espace de montage › Usinage* ouvre l'usinage d'une enveloppe : chaque face usinée avec sa
+machine, ses opérations, son temps et son programme, et dessous ce qui est omis ou supposé,
+avec la raison. La machine d'une face et la stratégie s'y choisissent, et *Machines et
+outils* modifie les outils, la zone de travail et le format de programme d'une machine ou
+la copie comme machine du projet. *Enregistrer les programmes…* écrit tous les programmes de
+l'enveloppe dans un fichier ZIP, un clic sur un programme seulement celui-ci ; *Transmettre
+comme ordre* les enregistre, et le contrôle nomme les programmes modifiés ensuite. Les
+commandes sont `machining_strategy`, `set_cnc_machine` et `manufacturing_handoff`.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 

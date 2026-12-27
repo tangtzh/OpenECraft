@@ -57,6 +57,7 @@ pub fn as_template(prj: &Project) -> Project {
     t.preplanning.segments.clear();
     t.subprojects = Default::default();
     t.check_settings.accepted.clear();
+    t.check_settings.suggestions.clear();
     for pg in t.pages.iter_mut().filter(|pg| pg.locked) {
         pg.locked = false;
     }

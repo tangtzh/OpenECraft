@@ -25,7 +25,54 @@ designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as
 fuse switch turned over. A conductor that ends at a smaller protective device – a tap
 from a
 busbar to a circuit breaker – is protected against overload by that device
-(IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
+(IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too that no overload
+relay follows.
+
+**Projects of a US standard** are sized with the tables of NFPA 79:2024 (rule set *NFPA
+79* or *UL 508A*, or a new project with the US conventions) or of NFPA 70:2026 (rule
+set *NFPA 70 (NEC)*); *Sizing tables* in the installation conditions chooses others.
+Every result names its table, column and factors. Software read these values from the
+standards; no person has checked them against the standards.
+- Sizes are AWG and kcmil; a wire in mm² counts as the next smaller size. *Size wires*
+  writes AWG and kcmil.
+- The capacity depends on the temperature rating of the insulation (60, 75 or 90 °C),
+  that of the terminals (NFPA 70, 110.14(C)), the ambient temperature and the number of
+  current-carrying conductors. Without a stated insulation the 60 °C column counts; a
+  wire that only a higher one would allow is *not verified*.
+- A wire must carry the rating of its protective device; a device up to the next standard
+  rating above the capacity is allowed (240.4(B)), within the limits for small conductors
+  (240.4(D)). In a motor circuit the device may
+  be larger (NFPA 79, table 7.2.10.1.1; NFPA 70, table 430.52(C)(1)) where an overload
+  relay protects the motor; the wires then carry 125 % of the largest motor and the
+  other loads.
+- The motor current comes from tables 430.248 and 430.250 if the part gives the power in
+  hp (`10 hp`) and the voltage, otherwise from its `Current`. Fuses state their class in
+  the tech data `Fuse class` (`J time-delay`).
+- A voltage drop above 3 % is a warning: the NEC recommends it, it does not require it.
+- Not covered yet, and *not verified*: conductors of drives (430.122), the protection of
+  transformers (450.5), and where they decide taps, DC motors and wye-delta conductors.
+- Every wire is judged by what lies beyond it: a trunk by all loads, a branch by its own.
+  Thinner branches to protective devices or motors are *not verified*, as the rules for taps
+  are not checked. Below 14 AWG a device with a higher rating is *not verified* unless it is
+  an electronic circuit breaker whose part states so (`Trip type: electronic`) and a
+  `Current limit`.
+- An overload relay or motor protection switch may be set to 115 % of the motor's nameplate
+  current (430.32), for some motors 125 %: its `Current` (setting range) or *Current setting*
+  is compared. Its `Trip class` counts for motors on 16 and 18 AWG, and there the protective
+  device states the sizes it is `Marked for`.
+- What the schematic leaves open is *not verified*, never taken as no load: rings, parallel
+  wires, a second way or another feed. Neutral and other return conductors are not checked,
+  nor are the wires on the output of a power supply without a protective device.
+- A coil counts as no load; the current of its part is that of the contacts.
+- Without a stated number of conductors the cores of a cable count.
+- Motors may be interlocked, which the schematic does not tell. The property *The motors
+  behind it run together* of the protective device states it, and that they do, also the one of
+  the project for all devices. Without it, a feeder device within the limit only if all run
+  together is *not verified*. Motors that no contactor separates count together, a motor
+  behind two contactors counts once.
+- The starting duty AC-3 is assumed. A circuit breaker states how it trips in the tech data
+  `Trip type` (`inverse time` or `instantaneous`); one that trips instantaneously is only
+  allowed in a listed combination controller and is *not verified*.
 
 **Ratings set for a device**: *Rated current* and *Rated power* in the properties of a
 device come before the data of its part – in the electrical sizing, the load
@@ -39,6 +86,41 @@ whose parts have no function templates its main part protects; the check reports
 device drawn as a protective device none of whose parts is one with a rated current.
 
 ## Electrical calculations and verification
+
+The checks of short circuit, of the sizing of wires and cables, of the overload protection
+of motors and of functional safety have one of three results: *OK*, *Not OK* or *Not
+verified*. *Not verified* names the device and what is missing (`-Q3: not verified, breaking
+capacity missing`). It is an error for functional safety and for short circuit (breaking
+capacity, let-through energy, busbar withstand data, length and cross-section of the cables)
+and a warning for the sizing. The load calculation, the budget of the power supplies and the
+assembly ratings do not have it yet: they leave out what lacks data, such as a motor without
+a power and a current.
+
+Defaults a result rests on are listed as assumptions (a message of the level information):
+characteristic C, a rated residual current of 30 mA, a making capacity derived from the
+breaking capacity, the preset 10 kA and R/X at the supply point, a lowest fault current
+derived from the highest, protective conductors as thick as the phase conductors, 40 °C and
+one circuit alone.
+
+Each wire counts with its own cross-section, a core of a cable with the one its row in the
+cable states, else with that of the cable; a cross-section above 120 mm² counts with the
+current of 120 mm² and is not verified where that is too little. Conductors in parallel
+between the same two connection points count together when they are alike, otherwise they
+are not verified. Cables in series behind a protective device add up, and each has to
+withstand the energy let through at its start; where the drawing does not tell the order (in
+parallel, in a ring) they are not verified. Behind an overload relay its setting counts; the
+wires in front of it may be sized for the setting too, but have to withstand the energy the
+device in front of them lets through. A relay or motor protection switch that can only be
+set to more than 1.2 times the current of its motors is an error (a limit of OpenECraft, not
+of a standard), from 1.05 times on a warning. The current of a motor is that of its part or
+the *Rated current* entered at the device. The command `size_wires` replaces a
+cross-section that is too small, one typed by hand too, and does not say which wires it
+cannot size.
+
+A redundant safety subsystem (category 3 or 4) names the devices of its second channel or
+states with *Identical* that its devices are installed twice; a new subsystem starts without
+a category, a DCavg and the measures against common cause failure. The test equipment of
+category 2 is not checked.
 
 **Electrical calculations and verification** (*Tools › Electrical calculations…*):
 - *Supply*: voltage, earthing system (TN-S, TN-C, TN-C-S, TT, IT), highest and lowest
@@ -141,7 +223,7 @@ device drawn as a protective device none of whose parts is one with a rated curr
   `DC` of the devices when the subsystem gives none (annex E), devices whose T10d
   falls within the mission time of 20 years are named for replacement; report
   *Safety functions*;
-- *Rule sets*: built-in libraries (IEC 60204-1, IEC 61439-1, UL 508A / NFPA 79,
+- *Rule sets*: built-in libraries (IEC 60204-1, IEC 61439-1, NFPA 79, UL 508A, NFPA 70,
   ISO 13849-1, EMC) and customer rule sets (JSON import / export) that tighten the
   limits (voltage drop, disconnection times, minimum cross-sections, load reserve,
   phase unbalance, total selectivity, shielding, surge protection) and add checks

@@ -16,6 +16,7 @@ use openecraft_visio::visio;
 
 pub mod export3d;
 pub mod exporters;
+pub mod ifc_properties;
 pub mod importers;
 mod page_files;
 pub mod page_image;

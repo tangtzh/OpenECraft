@@ -340,7 +340,7 @@ fn moved_by(pp: &PlacedProp, reference: P) -> P {
 pub fn capture(symbols: &Symbols, s: &SymbolInst, name: &str) -> Scheme {
     let r = reference(symbols, s);
     let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), local: false, ..pp.clone() }).collect();
-    Scheme { name: name.trim().into(), entries, pin_labels: s.pin_text.clone(), contact_image: s.contact_text.clone(), ..Default::default() }
+    Scheme { name: name.trim().into(), entries, pin_labels: s.pin_text.clone(), contact_image: s.contact_text.clone(), contact_image_style: s.contact_image_style.clone(), ..Default::default() }
 }
 
 /// Places the properties of a scheme at a symbol (replacing the ones placed so far); the
@@ -350,6 +350,9 @@ pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: 
     s.props = scheme.entries.iter().map(|e| placed(e, r)).collect();
     s.pin_text = scheme.pin_labels.clone();
     s.contact_text = scheme.contact_image.clone();
+    if scheme.contact_image_style.is_some() {
+        s.contact_image_style = scheme.contact_image_style.clone();
+    }
     s.scheme = id.into();
 }
 

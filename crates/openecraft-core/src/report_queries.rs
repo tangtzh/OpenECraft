@@ -72,6 +72,8 @@ pub enum Area {
     OpenWires,
     /// `Analysis::duct_fill`: the fill levels of the cable ducts.
     DuctFill,
+    /// What importers kept of their files (`Project::import_sources`), not part of [`Area::Rest`].
+    Sources,
     /// `Analysis::issues`: what the checks found, for a report. The host sets it after the analysis was built, so it
     /// is compared each time a report that declares it is asked for.
     Issues,
@@ -207,6 +209,7 @@ impl<'a> Reader<'a> {
                 Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
+                Area::Sources => view.import_sources = self.prj.import_sources.clone(),
                 Area::Printing => {
                     (view.layers, view.default_layers, view.revisions) = (self.prj.layers.clone(), self.prj.default_layers.clone(), self.prj.revisions.clone());
                     view.revision_marking = self.prj.revision_marking.clone();
@@ -395,6 +398,7 @@ struct Copies {
     forms: Option<Arc<(Forms, Standards)>>,
     template: Option<Arc<TemplateDefinition>>,
     info: Option<Arc<ProjectInfo>>,
+    sources: Option<Arc<Sources>>,
     printing: Option<Arc<Printing>>,
     routing: Option<Arc<crate::routing3d::Routing>>,
     field: Option<Arc<crate::field::Plan>>,
@@ -405,6 +409,9 @@ struct Copies {
     sent_connections: Option<Arc<Vec<sent::Connection>>>,
     sent_nets: Option<Arc<Vec<sent::Net>>>,
 }
+
+/// What [`Area::Sources`] holds.
+type Sources = BTreeMap<String, crate::parts::Shared<serde_json::Value>>;
 
 /// What [`Area::Printing`] holds: the layers, the default layers, the revisions and their marking.
 type Printing = (Vec<Layer>, DefaultLayers, Vec<Revision>, RevisionMarking, Standards);
@@ -470,6 +477,7 @@ impl Areas {
                 Area::Index => keep(&mut c.index, |v| *v == an.index, || an.index.clone()),
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
                 Area::Info => keep(&mut c.info, |i| *i == prj.info, || prj.info.clone()),
+                Area::Sources => keep(&mut c.sources, |v| *v == prj.import_sources, || prj.import_sources.clone()),
                 Area::Printing => keep(
                     &mut c.printing,
                     |(l, d, r, m, s)| *l == prj.layers && *d == prj.default_layers && *r == prj.revisions && *m == prj.revision_marking && *s == prj.standards,

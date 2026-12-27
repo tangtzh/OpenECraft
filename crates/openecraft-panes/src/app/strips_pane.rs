@@ -101,7 +101,7 @@ impl StripsPane {
                         let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", terminals.len())).monospace()), ("strip_nav", tag), |ui| {
                             for t in terminals {
                                 if t.spare {
-                                    let payload = PlacePayload { symbol: "term", tag: tag.clone(), label: t.label.clone(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol: "term", tag: tag.clone(), label: t.label.clone(), pins: Vec::new(), stored: 0 };
                                     if free_entry(ui, ("strip_free", tag, &t.label), payload.clone(), t.title()) {
                                         places.place = Some(payload);
                                     }
@@ -132,7 +132,7 @@ impl StripsPane {
                         openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{plug}  ({})", pins.len())).monospace()), ("plug_nav", plug), |ui| {
                             for p in pins {
                                 if p.place.is_none() {
-                                    let payload = PlacePayload { symbol: "plug_pair", tag: plug.clone(), label: p.label.clone(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol: "plug_pair", tag: plug.clone(), label: p.label.clone(), pins: Vec::new(), stored: 0 };
                                     if free_entry(ui, ("plug_free", plug, &p.label), payload.clone(), p.title()) {
                                         places.place = Some(payload);
                                     }

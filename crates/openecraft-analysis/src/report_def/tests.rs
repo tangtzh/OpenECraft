@@ -684,7 +684,7 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
 // The old functions of the safety functions and the verification, as they were.
 
 fn safety_table(prj: &Project) -> Table {
-    use crate::reports::electrical_reports::{num, ok};
+    use crate::reports::electrical_reports::num;
     let mut t = Table::with_widths(&[
         ("Safety function", 1.0),
         ("Subsystem", 0.9),
@@ -694,8 +694,10 @@ fn safety_table(prj: &Project) -> Table {
         ("PFHd (1/h)", 0.6),
         ("PL", 0.6),
         ("Required", 0.6),
-        ("Result", 0.5),
+        ("Result", 0.7),
+        ("Missing data", 1.8),
     ]);
+    let missing = |r: &openecraft_core::safety::SubsystemResult| r.missing.iter().map(|t| t.text()).collect::<Vec<_>>().join("; ");
     let pfh = |p: Option<f32>| p.map(|p| format!("{p:.2e}")).unwrap_or_else(|| "–".into());
     for f in &prj.electrical.safety {
         let e = openecraft_core::safety::evaluate(prj, f);
@@ -704,19 +706,20 @@ fn safety_table(prj: &Project) -> Table {
                 vec![
                     f.name.clone(),
                     s.name.clone(),
-                    s.category.title().into(),
+                    s.category.map_or("–", |c| c.title()).into(),
                     num(r.dc, 0),
                     r.mttfd.map(|m| num(m, 1)).unwrap_or_else(|| "–".into()),
                     pfh(r.pfh),
-                    openecraft_core::safety::pl_text(r.pl),
+                    r.pl_text(),
                     String::new(),
                     String::new(),
+                    missing(r),
                 ],
                 None,
             );
         }
         t.push(
-            vec![f.name.clone(), tr("Safety function").into(), String::new(), String::new(), String::new(), pfh(e.pfh), openecraft_core::safety::pl_text(e.achieved), openecraft_core::safety::pl_text(Some(f.required)), ok(e.is_met())],
+            vec![f.name.clone(), tr("Safety function").into(), String::new(), String::new(), String::new(), pfh(e.pfh), e.pl_text(), openecraft_core::safety::pl_text(Some(f.required)), e.verdict().title().into(), String::new()],
             None,
         );
     }
@@ -756,7 +759,7 @@ fn load_table(prj: &Project, nl: &Netlist) -> Table {
         t.push(vec![l.device.clone(), l.kind.title().into(), l.feeder.clone(), phases, num(l.power, 2), num(l.apparent, 2), num(l.current, 2)], Some(l.target));
     }
     for f in &c.feeders {
-        t.push(vec![f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
+        t.push(vec![f.device.clone(), if f.diversity < 1.0 { tr_fmt!("Loads behind it: {} (diversity factor {})", f.loads, num(f.diversity, 2)) } else { tr_fmt!("Loads behind it: {}", f.loads) }, String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
     }
     let mut row = |label: String, kw: String, kva: String, a: String| t.push(vec![label, String::new(), String::new(), String::new(), kw, kva, a], None);
     row(tr("Installed").into(), num(c.installed.0, 2), num(c.installed.1, 2), String::new());
@@ -1436,7 +1439,8 @@ fn safety_values() -> Project {
     let sub = |name: &str, devices: &[&str], category: Category, dc: f32, mttfd: f32| Subsystem {
         name: name.into(),
         devices: devices.iter().map(|d| (*d).into()).collect(),
-        category,
+        category: Some(category),
+        identical: true,
         dc,
         mttfd,
         ccf: true,
@@ -1490,7 +1494,7 @@ fn the_values_of_a_subsystem_filter_and_sort_as_numbers() {
         let number = format!("SAFE{tag}");
         prj.parts.push(openecraft_core::parts::Part { number: number.clone(), tech_data: data.into(), ..Default::default() });
         prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number, count: 1, ..Default::default() }], ..Default::default() });
-        subsystems.push(Subsystem { name: tag.into(), devices: vec![tag.into()], category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+        subsystems.push(Subsystem { name: tag.into(), devices: vec![tag.into()], category: Some(Category::Three), identical: true, dc: 90.0, ccf: true, ..Default::default() });
     }
     prj.electrical.safety = vec![SafetyFunction { name: "SF1".into(), subsystems, ..Default::default() }];
     let an = Analysis::build(&prj);
@@ -1774,7 +1778,7 @@ fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_wh
             without_rows.push(k);
         }
     }
-    assert_eq!(without_rows, [ReportKind::InstallationCircuits], "the others have rows on some project");
+    assert_eq!(without_rows, [ReportKind::InstallationCircuits, ReportKind::OptionsOverview], "the others have rows on some project");
 }
 
 /// The demo with a copper bar and two KNX devices, which no example has.
@@ -2431,6 +2435,41 @@ fn a_grouped_row_lists_its_values_with_their_links() {
     let cell = &t.parts_of(i)[0];
     assert_eq!(cell.rich.text(), t.rows[i][1]);
     assert!(cell.targets.len() > 1);
+}
+
+/// F06.3: what joins the ends of a connection and how the project holds it, as columns and filters.
+#[test]
+fn connections_are_filtered_by_kind_and_administration() {
+    use openecraft_core::model::connection::PinKey;
+    use openecraft_core::model::{ConnDef, JumperKind};
+    use openecraft_core::netlist::Connection;
+    let mut prj = demo_project();
+    let ends: Vec<u64> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.id).take(2).collect();
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(ends[0], 0)), to: Some(PinKey(ends[1], 1)), number: "U1".into(), part: "LAPP.4520".into(), length: 2.5, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let list = |filter: &str| {
+        let def = ReportDef { filter: filter.into(), columns: ["number", "connection.kind", "administration"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+        run(&prj, &an, &def).unwrap().rows
+    };
+    assert_eq!(list("administration = \"unplaced\""), [["U1", "wire", "unplaced"]]);
+    let def = ReportDef { filter: "length > 2 m".into(), columns: ["number", "connection.part", "connection.length"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    assert_eq!(run(&prj, &an, &def).unwrap().rows, [["U1", "LAPP.4520", "2.5 m"]]);
+    let cores = list("kind = \"cable\"");
+    assert_eq!(cores.len(), an.connections.iter().filter(|c| c.joint.is_empty() && !c.cable.is_empty()).count());
+    assert!(!cores.is_empty());
+    // One of each value.
+    let c = |joint: &'static str, cable: &str, wires: &[(usize, u64)], planned: bool| {
+        let c = Connection { joint, cable: cable.into(), wires: wires.into(), planned, ..an.connections[0].clone() };
+        (c.kind(), c.administration())
+    };
+    assert_eq!(c("", "", &[(0, 1)], false), ("wire", "placed"));
+    assert_eq!(c("", "-W1", &[(0, 1)], false), ("cable", "placed"));
+    assert_eq!(c("", "", &[], false), ("wire", "direct"));
+    assert_eq!(c("", "", &[], true), ("wire", "unplaced"));
+    for (kind, name) in [(JumperKind::PlugIn, "jumper"), (JumperKind::Saddle, "saddle_jumper"), (JumperKind::Wire, "wire_jumper"), (JumperKind::Busbar, "busbar")] {
+        assert_eq!(c(kind.code(), "", &[], false), (name, "jumper"));
+    }
+    assert_eq!(c(JumperKind::RAIL, "", &[], false), ("rail", "jumper"));
 }
 
 /// Roadmap F13.4: an accessory list is stored among the parts, but a report about the parts does not list it.

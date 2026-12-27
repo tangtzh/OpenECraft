@@ -453,7 +453,10 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let id = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB2").unwrap().items.last().unwrap().id;
     c.step("set_panel_item", json!({ "enclosure": "+CAB2", "id": id, "rotation": -90 }));
     c.step("arrange_panel_items", json!({ "enclosure": "+CAB2", "ids": [id], "action": "rotate" }));
+    c.step("move_panel_items", json!({ "enclosure": "+CAB2", "ids": [id], "dx": 5, "dy": 10 }));
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
+    c.step("place_devices_in_row", json!({ "enclosure": "+CAB2", "tags": ["-K1"], "x": 200, "y": 300, "direction": "down" }));
+    c.step("number_panel_legend", json!({ "enclosure": "+CAB2", "start": 5 }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
     let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
@@ -754,6 +757,74 @@ fn terminals_lose_their_power_once_and_a_device_is_placed_once() {
     for x in [10, 60] {
         run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "", "width": 40, "height": 50, "x": x })).unwrap();
     }
+}
+
+#[test]
+fn the_legend_is_numbered_and_an_item_gets_a_number_of_its_own() {
+    let mut s = demo();
+    let enclosure = s.project().unwrap().layout.enclosures[0].name.clone();
+    let out = run(&mut s, "number_panel_legend", json!({ "enclosure": enclosure, "start": 10, "step": 2 })).unwrap();
+    let rows = out["legend"].as_array().unwrap().clone();
+    assert_eq!(rows.iter().map(|r| r["number"].as_u64().unwrap()).collect::<Vec<_>>(), (0..rows.len() as u64).map(|n| 10 + 2 * n).collect::<Vec<_>>());
+    let changed = run(&mut s, "set_panel_item", json!({ "enclosure": enclosure, "id": rows[0]["id"], "legend_number": 7 })).unwrap();
+    assert_eq!(changed["legend_number"], 7);
+    let before = s.project().unwrap().to_json();
+    for args in [json!({ "order": "sideways" }), json!({ "start": 0 }), json!({ "step": -1 })] {
+        let mut args = args;
+        args["enclosure"] = json!(enclosure);
+        assert!(run(&mut s, "number_panel_legend", args.clone()).is_err(), "{args}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    let out = run(&mut s, "number_panel_legend", json!({ "enclosure": enclosure, "clear": true })).unwrap();
+    assert_eq!(out["legend"][0]["number"], 1);
+    assert!(s.project().unwrap().layout.enclosures[0].items.iter().all(|i| i.legend_number == 0));
+}
+
+#[test]
+fn devices_are_placed_in_a_row_on_a_rail() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+NEW1", "width": 600, "height": 800, "depth": 250 })).unwrap();
+    let rail = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 50, "y": 200, "length": 400 })).unwrap();
+    // The devices of the demo move over in a row.
+    let tags: Vec<String> = s.project().unwrap().layout.enclosures[0].items.iter().filter(|i| i.kind == panel::ItemKind::Device && i.face == Face::Plate && i.terminal.is_empty()).map(|i| i.tag.clone()).take(3).collect();
+    assert!(tags.len() == 3);
+    let out = run(&mut s, "place_devices_in_row", json!({ "enclosure": "+NEW1", "tags": tags, "x": 60, "y": 180, "distance": 5 })).unwrap();
+    let items = out["items"].as_array().unwrap();
+    assert_eq!((items.len(), &out["left"]), (3, &json!([])));
+    for pair in items.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        assert!((b["x"].as_f64().unwrap() - a["x"].as_f64().unwrap() - a["w"].as_f64().unwrap() - 5.0).abs() < 0.01, "{a} {b}");
+        assert_eq!(b["mounted_on"], rail["id"]);
+    }
+    assert!(run(&mut s, "place_devices_in_row", json!({ "enclosure": "+NEW1", "tags": ["-NONE9"] })).is_err());
+    assert!(run(&mut s, "place_devices_in_row", json!({ "enclosure": "+NEW1", "tags": tags, "direction": "inwards" })).is_err());
+}
+
+#[test]
+fn items_are_moved_with_what_is_mounted_on_them_and_deleted() {
+    let mut s = demo();
+    let (enclosure, rail, device, tag) = {
+        let prj = s.project().unwrap();
+        prj.layout.enclosures.iter().find_map(|e| {
+            let on = |r: &PanelItem| e.items.iter().find(|i| i.kind == panel::ItemKind::Device && i.seated_on(r)).map(|i| (i.id, i.tag.clone()));
+            e.items.iter().filter(|i| i.kind == panel::ItemKind::Rail).find_map(|r| on(r).map(|(d, t)| (e.name.clone(), r.id, d, t)))
+        }).unwrap()
+    };
+    let at = |s: &Session, id: u64| { let e = s.project().unwrap(); let e = e.layout.enclosures.iter().find(|e| e.name == enclosure).unwrap(); e.item(id).map(|i| (i.x, i.y)) };
+    let (r0, d0) = (at(&s, rail).unwrap(), at(&s, device).unwrap());
+    let out = run(&mut s, "move_panel_items", json!({ "enclosure": enclosure, "ids": [rail], "dx": 5, "dy": 20 })).unwrap();
+    assert!(out["items"].as_array().unwrap().iter().any(|i| i["id"] == device));
+    assert_eq!((at(&s, rail).unwrap(), at(&s, device).unwrap()), ((r0.0 + 5.0, r0.1 + 20.0), (d0.0 + 5.0, d0.1 + 20.0)));
+    // An item that is not there: nothing changes.
+    let before = s.project().unwrap().to_json();
+    for command in ["move_panel_items", "delete_panel_items"] {
+        assert!(run(&mut s, command, json!({ "enclosure": enclosure, "ids": [device, 987_654_321u64], "dx": 5 })).is_err());
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    let out = run(&mut s, "delete_panel_items", json!({ "enclosure": enclosure, "ids": [device] })).unwrap();
+    assert_eq!(out["deleted"], 1);
+    assert!(at(&s, device).is_none() && at(&s, rail).is_some());
+    assert!(panel::devices_to_place(s.project().unwrap()).iter().any(|d| d.tag == tag));
 }
 
 #[test]

@@ -191,8 +191,10 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 ## Parts in the project
 
-- **Project parts**: parts are copied into the project when assigned; synchronize
-  project ← database, transfer project → database, remove unused project parts.
+- **Project parts**: parts are copied into the project when assigned;
+  *Extras › Compare project parts with the database…* lists what differs field by field and
+  takes over the fields you tick (commands `list_project_part_differences`,
+  `sync_project_parts`); transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block).
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
@@ -234,6 +236,23 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   schematic order.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
+
+The pane *Bill of materials* lists every part with its quantity as the report counts it, not
+grouped or by manufacturer, product group, structure or location of the devices. A part
+opens to its devices: their quantity is changed there, the part replaced, and a click on the
+tag goes to the device. Cables, enclosures, wiring and marking material are named without a
+quantity of their own to edit. Command: `list_bill_of_materials`.
+
+*Position numbers* in that pane gives every part a number that stays when parts are added or
+removed: with start, step, order and a count that begins again per manufacturer or product
+group. *Keep the numbers given* numbers only the parts without one, a single number is changed at
+its part. The report shows the numbers as position. A part without one has no position there,
+and the check `bill_numbers` names it, as well as a number given twice. Commands:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Parts without a device* at the end of the pane lists what the project holds without using it.
+Dragged onto a schematic page, a part becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
 
 ## Import and export
 

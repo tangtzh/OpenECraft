@@ -21,6 +21,7 @@ Above {} V: no SELV or PELV	{} V felett: sem SELV, sem PELV
 Access token	Hozzáférési token
 Accessories	Tartozékok
 Accessory	Tartozék
+Active	Aktív
 Actuated	Működtetve
 Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
@@ -58,7 +59,9 @@ Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
 Building	Épület
+Building installation	Épületinstalláció
 Buildings	Épületek
+Built-in	Beépített
 Built-in scheme: copy it to change it.	Beépített séma: a módosításhoz másolja le.
 Bundles	Kötegek
 Bus coupler	Buszcsatoló
@@ -116,6 +119,8 @@ Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
 Colour	Szín
+Column numbering	Oszlopszámozás
+Columns	Oszlopok
 Comment	Megjegyzés
 Commercial data	Kereskedelmi adatok
 Compacting the database…	Az adatbázis tömörítése…
@@ -132,6 +137,7 @@ Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
+Connection definition point	Összeköttetés-definíciós pont
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
@@ -164,6 +170,7 @@ Currency	Pénznem
 Current	Áram
 Current (A)	Áram (A)
 Custom	Egyéni
+Cut threads on the machine	Menetvágás a gépen
 Cutout	Kivágás
 Cutouts	Kivágások
 DCavg (%)	DCavg (%)
@@ -185,10 +192,12 @@ Depth	Mélység
 Descending	Csökkenő
 Description	Leírás
 Description (page macros: default the page description)	Leírás (oldalmakrók: alapértelmezés az oldalleírás)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
 Device box	Eszközdoboz
+Device boxes	Eszközdobozok
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -218,6 +227,7 @@ Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
 Drawing	Rajz
 Drawings	Rajzok
+Drill	Fúró
 Drive	Hajtás
 Drives	Hajtások
 EMC clearance	EMC-távolság
@@ -229,11 +239,13 @@ Editor	Szerkesztő
 Electrical engineering	Villamosmérnöki terület
 Electrical separation	Villamos elválasztás
 Electro-fluid cross reference	Elektro-fluid kereszthivatkozások
+Elements	Elemek
 Email	E-mail
 Emergency stop	Vészleállítás
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Üres: az alapértelmezés. Adjon meg más értékeket, ahol a szabványnak az a kiadása, amely szerint a létesítményt ellenőrzik, eltér.
 Enclosure	Szekrény
 Enclosures	Szekrények
+End mill	Ujjmaró
 Engineering	Mérnöki tervezés
 Enterprise integration	Vállalati integráció
 Entire project	Teljes projekt
@@ -271,7 +283,9 @@ Floor plan	Alaprajz
 Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
+Fluid power	Fluidtechnika
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Frame	Keret
 Frequency	Frekvencia
 Frequency converter	Frekvenciaváltó
@@ -297,6 +311,7 @@ Glare rating	Káprázási érték
 Graphics	Grafika
 Grid	Rács
 Group	Csoport
+Group by	Csoportosítás e szerint
 Group the pages by structure	Oldalak csoportosítása struktúra szerint
 Groups	Csoportok
 Harness	Kábelköteg
@@ -358,6 +373,8 @@ Kind	Fajta
 Label	Felirat
 Language	Nyelv
 Languages	Nyelvek
+Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
+Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
 Largest illuminance	Legnagyobb megvilágítás
 Last change	Utolsó módosítás
@@ -376,6 +393,7 @@ Length counted for what runs along it, in mm (0: as drawn)	A rajta haladó össz
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
+Library	Könyvtár
 Library items	Könyvtárelemek
 Lifecycle	Életciklus
 Light	Világos
@@ -460,6 +478,7 @@ Net	Hálózat
 Never	Soha
 New accessory list	Új tartozéklista
 New group	Új csoport
+New identifier	Új azonosító
 New installation	Új létesítés
 New name	Új név
 New part number	Új cikkszám
@@ -473,8 +492,10 @@ No circuit {}	Nincs {} áramkör
 No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No connection {}	Nincs {} összeköttetés
+No copper bar {}	Nincs ilyen rézsín: {}
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
+No enclosure named {}	Nincs {} nevű szekrény
 No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}
 No fixing {}	Nincs rögzítés: {}
@@ -536,15 +557,18 @@ Not a symbol id: {}	Nem szimbólumazonosító: {}
 Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
+Not imported	Nem importálva
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
 Not rated	Nincs értékelve
 Not signed	Nincs aláírva
 Not tested	Nincs vizsgálva
+Not verified	Nem igazolt
 Note	Megjegyzés
 Notes	Megjegyzések
 Number	Szám
 Number of cables	Kábelek száma
+Number of devices	Készülékek száma
 Number of down conductors (0: as many as the class needs for the walls)	A levezetők száma (0: annyi, amennyit az osztály a falakhoz megkövetel)
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Számozza a készülékazonosítókat struktúránként és kódbetűnként, a kapcsolási rajz sorrendjében (oldal, oszlop, fentről lefelé)
@@ -554,12 +578,16 @@ Off	Ki
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Csak az ezekre a mintákra illeszkedő csoportok, pl. -X* (vesszővel elválasztva); üres: mind
+Only the rows that lead to an item of this page	Csak azok a sorok, amelyek ezen oldal egy elemére vezetnek
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
 Opening	Nyílás
 Operating pressure	Üzemi nyomás
+Operations	Műveletek
+Option	Opció
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Orientation	Tájolás
@@ -586,6 +614,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
+Page name	Oldalnév
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
 Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
@@ -610,6 +639,7 @@ Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Part {} exists already	A(z) {} alkatrész már létezik
 Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -705,6 +735,7 @@ Rear wall	Hátfal
 Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
 Rectangular	Téglalap alakú
+Rectangular punch	Négyszögletes lyukasztó
 Redo	Mégis
 Reference drawings	Referenciarajzok
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Azon alkatrészek referenciái (J1) vagy referencia-előtagjai (J), amelyek érintkezői csatlakozási pontokká válnak, vesszővel elválasztva (alapértelmezett: a csatlakozók)
@@ -759,12 +790,15 @@ Roles	Szerepkörök
 Roof	Tető
 Room	Helyiség
 Room (location, e.g. +ROOM1); without: every room	Helyiség (hely, pl. +ROOM1); megadás nélkül: minden helyiség
+Room for so many rows; more of them are counted below the table	Ennyi sornak van hely; a többit a táblázat alatt számolja
 Rooms	Helyiségek
 Rotation	Elforgatás
 Round	Kerek
+Round punch	Kerek lyukasztó
 Route	Elvezetés
 Routing	Nyomvonalvezetés
 Routing rules	Nyomvonalvezetési szabályok
+Rows	Sorok
 Rows of modules (east-west: rows of pairs)	Modulsorok (kelet-nyugat: párok sorai)
 Rule	Szabály
 Rule set	Szabálykészlet
@@ -800,6 +834,7 @@ Shape	Alak
 Sheets	Rajzlapok
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
+Shortest path between the hits of a tool	Egy szerszám ütései közötti legrövidebb út
 Show history	Előzmények megjelenítése
 Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
@@ -867,6 +902,7 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
+Tap	Menetfúró
 Target	Cél
 Task area	Látási feladat területe
 Technical data	Műszaki adatok
@@ -891,6 +927,7 @@ The change could not be made an undo step and was not made	A módosításból ne
 The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
+The export profile {} is no scheme of a table	A(z) {} exportprofil nem táblázatséma
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
@@ -900,6 +937,7 @@ The long side of the modules along the rows	A modulok hosszabb oldala a sorok me
 The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The pages of a group take the function and location of its device tag instead of those of the block	A csoport oldalai a csoport tervjelének funkcióját és helyét kapják a blokké helyett
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The plugin of the lighting calculation is switched off	A világításszámítás bővítménye ki van kapcsolva
@@ -918,9 +956,11 @@ The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
+Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
 Time	Idő
+Title	Cím
 Title block	Szövegmező
 Title blocks	Szövegmezők
 To	Cél
@@ -961,6 +1001,7 @@ Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
+Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
@@ -970,6 +1011,7 @@ Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
+Unknown table: {}	Ismeretlen táblázat: {}
 Unknown view: {}	Ismeretlen nézet: {}
 Unplaced	Nincs elhelyezve
 Update	Frissítés
@@ -999,11 +1041,13 @@ Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
+Width (mm)	Szélesség (mm)
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
 Window	Ablak
 Wire	Vezeték
 Wire colour code {} is used {} times (wires, potentials, wire default)	A(z) {} érszínkód {} alkalommal használt (vezetékek, potenciálok, alapértelmezés)
 Wire colours	Érszínek
+Wire list	Vezetéklista
 Wire number	Vezetékszám
 Wire numbering	Vezetékszámozás
 Wired	Bekötve
@@ -1051,6 +1095,7 @@ yes	igen
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
+{} has nothing to manufacture	{} esetén nincs mit gyártani
 {} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
 {} is not a number	A(z) {} nem szám

@@ -119,3 +119,19 @@ fn a_replaced_symbol_keeps_its_wires_at_the_points_of_the_same_designation() {
     replace_symbol(&mut prj, 0, 1, "user:b").unwrap();
     assert_eq!(prj.pages[0].symbols[0].pins, ["1", "2"]);
 }
+
+#[test]
+fn the_same_type_is_the_symbol_definition_the_form_of_a_shape_or_the_kind() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.symbols = [(1, "no"), (2, "nc"), (3, "no")].map(|(id, sym)| SymbolInst { id, sym: sym.into(), tag: format!("-K{id}"), ..Default::default() }).to_vec();
+    for id in [10, 11] {
+        pg.wires.push(Wire { id, a: crate::geom::p(0., id as f32), b: crate::geom::p(50., id as f32), ..Default::default() });
+    }
+    pg.texts = vec![TextItem { id: 20, text: "a".into(), ..Default::default() }];
+    let of = |sel: &[u64]| same_type(&prj.pages[0], &sel.iter().copied().collect()).into_iter().collect::<Vec<_>>();
+    assert_eq!(of(&[1]), [1, 3]);
+    assert_eq!(of(&[2, 10]), [2, 10, 11]);
+    assert_eq!(of(&[20]), [20]);
+    assert!(of(&[]).is_empty());
+}

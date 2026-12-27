@@ -17,9 +17,9 @@ use crate::index::{Index, Loc};
 use crate::model::Project;
 use crate::ops;
 use crate::sections;
-use crate::structure::{self, Dt};
+use crate::structure::Dt;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Formats offered for device tags: (format, example).
 pub const DEVICE_FORMATS: [(&str, &str); 5] = [
@@ -48,11 +48,15 @@ pub struct DeviceNumbering {
     pub letters: Vec<String>,
     /// Terminal strips, plugs and PLC cards keep their tags.
     pub skip_terminals: bool,
+    /// Only the devices whose tag is to be numbered later (`-K1?`), terminal strips, plugs and PLC cards too; all
+    /// others keep their tags.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub only_open: bool,
 }
 
 impl Default for DeviceNumbering {
     fn default() -> Self {
-        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true }
+        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true, only_open: false }
     }
 }
 
@@ -96,7 +100,8 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
             letters_of(&dt.name).is_some_and(|l| opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(&l)))
                 && (opts.pages.is_empty() || opts.pages.contains(&l.page))
                 && !locked.contains(tag.as_str())
-                && !(opts.skip_terminals && terminal(tag))
+                && (!opts.only_open || crate::structure::is_open_tag(tag))
+                && !(opts.skip_terminals && !opts.only_open && terminal(tag))
         });
         match covered {
             Some(l) => todo.push((key(prj, &l), tag.clone(), l)),
@@ -154,6 +159,16 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
     out
 }
 
+/// The devices and cables whose tags are still to be numbered, in natural order, each with the page and the id of its
+/// first symbol.
+pub fn open_tags(prj: &Project) -> Vec<(String, Option<(usize, u64)>)> {
+    let places: BTreeMap<&str, (usize, u64)> = prj.pages.iter().enumerate().rev().flat_map(|(i, pg)| pg.symbols.iter().rev().map(move |s| (s.tag.as_str(), (i, s.id)))).collect();
+    let mut tags: Vec<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from)).chain(prj.cables.iter().map(|c| c.tag.clone())).filter(|t| crate::structure::is_open_tag(t)).collect();
+    tags.sort_by(|a, b| crate::model::natural_cmp(a, b));
+    tags.dedup();
+    tags.into_iter().map(|tag| (tag.clone(), places.get(tag.as_str()).copied())).collect()
+}
+
 /// Renumbers the devices (see [`plan_devices`]); returns the renamed ones. Every new tag is
 /// marked as given automatically.
 pub fn renumber_devices(prj: &mut Project, opts: &DeviceNumbering) -> Vec<(String, String)> {
@@ -207,7 +222,7 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         if !opts.pages.is_empty() && !opts.pages.contains(&i) {
             continue;
         }
-        let s = structure::page_designation(pg);
+        let s = prj.page_designation(pg);
         let section = sections::of_page(prj, i);
         if (opts.per_structure && structure_before.as_ref().is_some_and(|b| *b != s)) || section_before.is_some_and(|b| b != section) {
             n = None;
@@ -235,6 +250,32 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         }
     }
     out
+}
+
+/// The pages a numbering would give a full name (designation and name) another page has then too: the page that
+/// gets the name and the first other one that has it, one released or not chosen, or renamed as well. Pages that share
+/// a full name already and keep it are no clash of the numbering.
+pub fn page_clashes(prj: &Project, opts: &PageNumbering) -> Vec<(usize, usize)> {
+    let mut names: Vec<String> = if opts.sections {
+        // The sections rename the pages that are not chosen as well.
+        let mut trial = prj.clone();
+        sections::renumber(&mut trial);
+        trial.pages.iter().map(|p| p.name.clone()).collect()
+    } else {
+        prj.pages.iter().map(|p| p.name.clone()).collect()
+    };
+    for (i, name) in plan_pages(prj, opts) {
+        names[i] = name;
+    }
+    let mut at: HashMap<(String, &str), Vec<usize>> = HashMap::new();
+    for (i, (pg, name)) in prj.pages.iter().zip(&names).enumerate() {
+        at.entry((prj.page_designation(pg), name.as_str())).or_default().push(i);
+    }
+    let mut clashes: Vec<(usize, usize)> = at.values().filter(|same| same.len() > 1)
+        .flat_map(|same| same.iter().filter(|&&i| names[i] != prj.pages[i].name).map(|&i| (i, *same.iter().find(|&&j| j != i).expect("more than one"))))
+        .collect();
+    clashes.sort_unstable();
+    clashes
 }
 
 /// Renumbers the pages (and the sections, see [`sections::renumber`]); returns how

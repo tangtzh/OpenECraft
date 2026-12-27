@@ -27,7 +27,60 @@ die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines u
 eingebauten Sicherungslasttrennschalters. Eine Leitung, die
 an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
 einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
-(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter.
+(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter, dem
+kein Überlastrelais folgt.
+
+**Projekte nach einer US-Norm** werden nach den Tabellen der NFPA 79:2024 bemessen
+(Regelwerk *NFPA 79* oder *UL 508A*, oder ein neues Projekt mit den US-Konventionen)
+oder nach denen der NFPA 70:2026 (Regelwerk *NFPA 70 (NEC)*); *Bemessungstabellen* in den
+Verlegebedingungen wählt andere. Jedes Ergebnis nennt Tabelle, Spalte und Faktoren.
+Software hat diese Werte aus den Normen gelesen; kein Mensch hat sie mit den Normen
+verglichen.
+- Größen sind AWG und kcmil; eine Leitung in mm² zählt als die nächstkleinere Größe. Das
+  Bemessen der Leitungen schreibt AWG und kcmil.
+- Die Belastbarkeit hängt ab von der Temperaturbeständigkeit der Isolierung (60, 75 oder
+  90 °C) und der Anschlussklemmen (NFPA 70, 110.14(C)), der Umgebungstemperatur und der
+  Zahl der stromführenden Leiter. Ohne Angabe der Isolierung zählt die Spalte 60 °C; was
+  nur eine höhere zuließe, ist *nicht nachgewiesen*.
+- Eine Leitung muss den Strom ihrer Schutzeinrichtung führen; erlaubt ist
+  der nächste Normwert über ihrer Belastbarkeit (240.4(B)), in den Grenzen für kleine Leiter (240.4(D)). In einem
+  Motorstromkreis darf die Schutzeinrichtung größer sein (NFPA 79, Tabelle 7.2.10.1.1;
+  NFPA 70, Tabelle 430.52(C)(1)), wenn ein Überlastrelais den Motor schützt; die
+  Leitungen führen dann 125 % des größten Motors und die übrigen Lasten.
+- Der Motorstrom kommt aus den Tabellen 430.248 und 430.250, wenn der Artikel die
+  Leistung in hp (`10 hp`) und die Spannung nennt, sonst aus seinem `Current`.
+  Sicherungen nennen ihre Klasse in den technischen Daten `Fuse class` (`J time-delay`).
+- Ein Spannungsfall über 3 % ist eine Warnung: Der NEC empfiehlt es, er fordert es nicht.
+- Noch nicht abgedeckt, und *nicht nachgewiesen*: Leiter von Antrieben (430.122), der Schutz
+  von Transformatoren (450.5) und, wo es davon abhängt, Abzweige, DC-Motoren und Leiter der
+  Stern-Dreieck-Schaltung.
+- Jede Leitung wird nach dem beurteilt, was hinter ihr liegt: ein Stamm nach allen Lasten,
+  ein Abzweig nach den eigenen. Dünnere Abzweige zu Schutzeinrichtungen oder Motoren sind
+  *nicht nachgewiesen*, weil die Regeln für Abzweige nicht geprüft werden. Unter 14 AWG ist
+  eine Schutzeinrichtung mit höherem Bemessungsstrom *nicht nachgewiesen*, außer sie ist
+  ein elektronischer Schutzschalter, dessen Artikel das (`Trip type: electronic`) und ein
+  `Current limit` nennt.
+- Ein Überlastrelais oder Motorschutzschalter darf auf 115 % des Typenschildstroms des Motors
+  eingestellt sein (430.32), bei manchen Motoren auf 125 %: Verglichen wird sein `Current`
+  (Einstellbereich) oder die Stromeinstellung. Seine `Trip class` zählt für Motoren an 16 und
+  18 AWG; dort nennt die Schutzeinrichtung die Größen, für die sie gekennzeichnet ist
+  (`Marked for`).
+- Was der Schaltplan offen lässt, ist *nicht nachgewiesen*, nie keine Last: Ringe, parallele
+  Leitungen, ein zweiter Weg oder eine weitere Einspeisung. Neutral- und andere Rückleiter
+  werden nicht geprüft, ebenso die Leitungen am Ausgang eines Netzteils ohne
+  Schutzeinrichtung.
+- Eine Spule zählt nicht als Last; der Strom ihres Artikels ist der der Kontakte.
+- Ohne Angabe der Leiterzahl zählen die Adern eines Kabels.
+- Motoren können gegeneinander verriegelt sein, was der Schaltplan nicht sagt. Die
+  Eigenschaft *Die Motoren dahinter laufen zusammen* der Schutzeinrichtung gibt es an,
+  und dass sie es tun, auch die des Projekts für alle. Ohne sie ist eine
+  Schutzeinrichtung, die nur zulässig ist, wenn alle zusammen laufen, *nicht nachgewiesen*.
+  Motoren, die kein Schütz trennt, zählen zusammen, ein Motor hinter zwei Schützen zählt
+  einmal.
+- Die Anlaufart AC-3 ist angenommen. Ein Leistungsschalter nennt seine Auslösung in den
+  technischen Daten `Trip type` (`inverse time` oder `instantaneous`); ein unverzögert
+  auslösender ist nur in einer gelisteten Starterkombination zulässig und *nicht
+  nachgewiesen*.
 
 **Am Gerät gesetzte Bemessungswerte**: *Bemessungsstrom* und *Bemessungsleistung* in den
 Eigenschaften eines Geräts gehen den Daten seines Artikels vor – in der elektrischen
@@ -42,6 +95,43 @@ Funktionsvorlagen, schützt sein Hauptartikel; die Prüfung meldet ein als Schut
 gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
 
 ## Elektrische Berechnungen und Nachweise
+
+Die Prüfungen des Kurzschlusses, der Dimensionierung von Drähten und Kabeln, des
+Überlastschutzes der Motoren und der funktionalen Sicherheit haben eines von drei
+Ergebnissen: *OK*, *Nicht OK* oder *Nicht nachgewiesen*. *Nicht nachgewiesen* nennt das
+Betriebsmittel und was fehlt (`-Q3: nicht nachgewiesen, Ausschaltvermögen fehlt`). Es ist
+ein Fehler bei der funktionalen Sicherheit und beim Kurzschluss (Ausschaltvermögen,
+Durchlassenergie, Kurzschlussfestigkeit der Sammelschienen, Länge und Querschnitt der Kabel)
+und eine Warnung bei der Dimensionierung. Die Lastberechnung, die Lastbilanz der Netzgeräte
+und die Bemessungswerte der Schaltgerätekombinationen haben es noch nicht: Sie lassen aus,
+wozu Daten fehlen, etwa einen Motor ohne Leistung und Strom.
+
+Voreinstellungen, auf denen ein Ergebnis beruht, werden als Annahmen aufgeführt (Meldung der
+Stufe Information): Charakteristik C, ein Bemessungsdifferenzstrom von 30 mA, ein aus dem
+Ausschaltvermögen abgeleitetes Einschaltvermögen, die voreingestellten 10 kA und das R/X am
+Einspeisepunkt, ein aus dem größten abgeleiteter kleinster Fehlerstrom, Schutzleiter so dick
+wie die Außenleiter, 40 °C und ein Stromkreis allein.
+
+Jeder Draht zählt mit seinem eigenen Querschnitt, die Ader eines Kabels mit dem, den ihre
+Zeile im Kabel angibt, sonst mit dem des Kabels; ein Querschnitt über 120 mm² zählt mit dem
+Strom von 120 mm² und ist nicht nachgewiesen, wo dieser nicht genügt. Parallele Leiter
+zwischen denselben zwei Anschlusspunkten zählen zusammen, wenn sie gleich sind, sonst sind
+sie nicht nachgewiesen. Kabel in Reihe hinter einer Schutzeinrichtung werden addiert, und
+jedes muss der Energie standhalten, die an seinem Anfang durchgelassen wird; wo die
+Zeichnung die Reihenfolge nicht zeigt (parallel, im Ring), sind sie nicht nachgewiesen.
+Hinter einem Überlastrelais zählt dessen Einstellung; auch die Drähte davor dürfen nach der
+Einstellung bemessen sein, müssen aber der Energie standhalten, die die Schutzeinrichtung
+vor ihnen durchlässt. Ein Relais oder Motorschutzschalter, der sich nur auf mehr als das
+1,2-Fache des Stroms seiner Motoren einstellen lässt, ist ein Fehler (eine Grenze von
+OpenECraft, nicht einer Norm), ab dem 1,05-Fachen eine Warnung. Der Strom eines
+Motors ist der seines Artikels oder der am Betriebsmittel eingetragene *Bemessungsstrom*. Der Befehl `size_wires`
+ersetzt einen zu kleinen Querschnitt, auch einen von Hand eingegebenen, und nennt die Drähte
+nicht, die es nicht dimensionieren kann.
+
+Ein redundantes Teilsystem (Kategorie 3 oder 4) nennt die Betriebsmittel seines zweiten
+Kanals oder gibt mit *Identisch* an, dass seine Betriebsmittel doppelt eingebaut sind; ein
+neues Teilsystem beginnt ohne Kategorie, ohne DCavg und ohne Maßnahmen gegen Ausfälle
+gemeinsamer Ursache. Die Testeinrichtung der Kategorie 2 wird nicht geprüft.
 
 **Elektrische Berechnungen und Nachweise** (*Werkzeuge › Elektrische Berechnungen…*):
 - *Versorgung*: Spannung, Netzform (TN-S, TN-C, TN-C-S, TT, IT), größter und kleinster
@@ -83,7 +173,7 @@ gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
   Einspeisung) mit seinem `Rated short-time withstand current: 25 kA 1 s` (`Icw`;
   darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
   peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
-  Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
+  Betriebsmittel mit dem Gleichzeitigkeitsfaktor gegen seinen `Rated current`;
 - *Bemessungswerte der Schaltgerätekombination (IEC 61439)* (IEC 61439-1, -2): jede
   Schaltgerätekombination des Schaltschrankaufbaus (eine Anreihung oder ein einzelner
   Schrank) mit den in ihren Eigenschaften angegebenen Bemessungswerten
@@ -136,7 +226,7 @@ gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`; ein Netzgerät mit einer Bemessung in VA als Scheinleistung),
   die Last jeder Schutzeinrichtung (ihr am stärksten belasteter Außenleiter,
-  jeder mit dem Belastungsfaktor seiner eigenen Lasten; eine Last zwischen
+  jeder mit dem Gleichzeitigkeitsfaktor seiner eigenen Lasten; eine Last zwischen
   zwei Außenleitern zählt auf beiden, mit der Außenleiterspannung, auch in
   den Außenleiterströmen und der Unsymmetrie), Bedarf mit dem
   Bemessungsbelastungsfaktor der IEC 61439-1 (Tabelle 101) oder einem eingestellten
@@ -155,7 +245,7 @@ gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
   Geräte, wenn das Teilsystem keinen angibt (Anhang E), Geräte, deren T10d innerhalb
   der Gebrauchsdauer von 20 Jahren liegt, werden zum Austausch genannt; Auswertung
   *Sicherheitsfunktionen*;
-- *Regelwerke*: eingebaute Bibliotheken (IEC 60204-1, IEC 61439-1, UL 508A / NFPA 79,
+- *Regelwerke*: eingebaute Bibliotheken (IEC 60204-1, IEC 61439-1, NFPA 79, UL 508A, NFPA 70,
   ISO 13849-1, EMV) und Kundenregelwerke (JSON-Import / -Export), die die Grenzwerte
   verschärfen (Spannungsfall, Abschaltzeiten, Mindestquerschnitte, Lastreserve,
   Unsymmetrie der Außenleiter, volle Selektivität, Schirmung, Überspannungsschutz) und

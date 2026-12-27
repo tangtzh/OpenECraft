@@ -209,12 +209,14 @@ impl Structures {
             v
         }
         self.aspects == other.aspects
+            && self.describing == other.describing
             && self.work_areas == other.work_areas
             && self.letters == other.letters
             && self.page_aspects == other.page_aspects
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
             && self.page_separator == other.page_separator
+            && self.subpages == other.subpages
             && self.notation == other.notation
             && defined(self, other) == defined(other, self)
     }

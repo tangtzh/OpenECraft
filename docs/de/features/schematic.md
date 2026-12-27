@@ -217,6 +217,21 @@ je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Se
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
+Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
+gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange
+zwei Seiten danach einen vollen Namen hätten, wird die Änderung abgelehnt und nennt sie, höchstens zehn. Befehl:
+`set_structure_aspects --describing`.
+
+**Mehrere Kennzeichen auf einmal.** *Mehrere Kennzeichen bearbeiten* in der Strukturverwaltung ersetzt einen
+Text in den Kennzeichen und ihren Beschreibungen, wandelt Kennzeichen in Großbuchstaben um oder definiert die
+kopierten Zeilen einer Tabellenkalkulation (Kennzeichen, Beschreibung). Es zeigt vorher, was sich ändert; ein
+nicht erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text werden nur eins, wenn
+*Kennzeichen mit gleichem neuen Text zusammenführen* eingeschaltet ist. Eine Umbenennung fragt, ob die Ebenen
+darunter folgen (`A1.1` mit `A1`). Eine Umbenennung, nach der zwei Seiten einen vollen Namen hätten, wird
+abgelehnt und nennt sie. Befehle: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+
 ## Mitlaufende Querverweise
 
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen
@@ -259,6 +274,17 @@ Geräts (die Eigenschaften `function.xref_display` und
 Querverweis eines Unterbrechungspunkts weg. Befehle: `set_cross_references --first_only`,
 `set_properties`.
 
+*Welche Darstellungsarten aufeinander verweisen* ist eine Tabelle der Arten, wie eine Funktion gezeichnet ist: Ein
+leeres Kästchen schaltet die Querverweise von Funktionen in der Art seiner Zeile (etwa einpolig) auf solche in der
+Art seiner Spalte (mehrpolig) ab, nur in dieser Richtung. Befehl:
+`set_cross_references --no_references single_line>multi_line`.
+
+Weitere Schalter schreiben Querverweise *In Klammern* (`(/3.4)`), mit der *Zeile vor der Spalte* (`/3.B.4`),
+*Ohne die Seite auf derselben Seite* (`.4`) oder mit *Nur die abweichenden Aspekte einer anderen Seite*: Auf einer
+Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach der Art der Zielseite* gibt
+Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Alle ändern jeden
+Querverweis des Projekts auf einmal.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit
@@ -276,6 +302,18 @@ gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsle
 beiden. Befehle:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Tabelle mit Querverweisen* ist eine linierte Tabelle mit einer Spalte je Kontaktart; ihre
+Überschriften sind die Kontakte selbst oder eigene Texte, und ein noch nicht platzierter
+Kontakt des Artikels steht dort mit seinen Anschlusspunkten. Weitere Optionen setzen die
+Querverweise nach links, ordnen die Kontakte senkrecht nebeneinander an, unterstreichen die
+Querverweise der öffnenden Kontakte, verkleinern die Texte, blenden die erste oder zweite
+Bezeichnung aus und lassen nicht platzierte Kontakte weg. *Kontaktspiegel mit eigenen
+Einstellungen* in der *Eigenschaftsplatzierung* gibt einem Gerät eine eigene Form und eigene
+Optionen, die vor denen des Projekts gelten; *Kein Kontaktspiegel* als Platz führt seine
+Kontakte stattdessen als Querverweise beim Kennzeichen auf, und jeder andere Platz zeichnet
+einen, auch wenn das Projekt keine zeichnet. Ein vom Symbol gespeichertes Platzierungsschema
+trägt diese Einstellungen. Befehl: `set_contact_image` (mit `id` für ein Gerät).
+
 Neben dem Unterbrechungspunkt mit offenem Pfeil hat die Bibliothek einen kompakten (*Unterbrechungspunkt, kompakt*, `intr_compact`): ein kurzer Stiel mit einem kleinen gefüllten Pfeil und dem Namen neben der Spitze, für dichte Verteilerzeichnungen. Er verhält sich in allem wie der andere: Richtung, Ketten und Querverweise kommen aus seiner Funktion, nicht aus seiner Zeichnung, und das Ersetzen des einen durch den anderen behält sie.
 
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
@@ -285,6 +323,12 @@ solchen Seite: ein `+24V` über viele Seiten zeigt die nächste und die vorige S
 einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten an, nennt
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
+
+*Punkte mit diesem Namen* im Reiter *Darstellung* eines Unterbrechungspunkts listet die Punkte seines Namens in ihrer Reihenfolge,
+zeigt einen mit einem Klick und verschiebt sie nach oben und unten: Die Reihenfolge entscheidet über die Paare, die Quelle des Sterns und
+den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltplanreihenfolge* kehrt zu ihr zurück); ein später
+gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
+`list_interruption_points`, `sort_interruption_points`.
 
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}` und `{column}` des
@@ -459,6 +503,25 @@ wenn er den Seitenbereich verlässt. Die Maus über der Seite zu bewegen oder zu
 gibt die Seite an den Mauszeiger zurück; F9 zeigt oder verbirgt den Cursor. Die Tasten
 bleiben bei einem Textfeld, das die Tastatur hat; sie lassen sich unter *Datei ›
 Einstellungen › Tasten und Gesten* ändern.
+
+Sind mehrere Symbole ausgewählt, listet der Bereich *Eigenschaften* die Eigenschaften, die
+ihre Betriebsmittel und ihre Funktionen gemeinsam haben. Ein gemeinsamer Wert wird gezeigt,
+*(mehrere)* steht, wo sie sich unterscheiden, und eine Eingabe gilt als ein Schritt für alle
+oder, wenn eines sie ablehnt, für keines. *Start › Suchen › Gleichen Typ auswählen* erweitert
+die Auswahl um die gleichen Symbole, Leitungen, Texte oder Formen der Seite. Befehl:
+`set_properties` mit `objects`.
+
+*Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
+*Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die
+Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere Hauptfunktion
+als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
+mit `tags` und `to_page`.
+
+*Einfügen, später nummerieren* gibt den eingefügten Betriebsmitteln Kennzeichen mit Fragezeichen
+(`-K1?`) und verbraucht keine Nummer. Die Betriebsmittelnummerierung mit *Nur Kennzeichen mit
+Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. Bis dahin nennt
+sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
+mit `tags` `later`, `renumber_devices` mit `only_open`.
 
 ## Texte
 
@@ -721,11 +784,25 @@ für Groß-/Kleinschreibung und ganze Wörter, springt zu den Treffern und erset
 freien Texten, Funktionstexten und Beschreibungen
 (freigegebene Seiten bleiben). Befehle: `find`, `replace_text`.
 
+Der Text wird gelesen, wie er geschrieben ist, mit Platzhaltern (`*` beliebige Zeichen außer
+Leerzeichen, `?` eines davon: `M1*` findet `-M1` und `-M12`, nicht `-KM1`) oder als regulärer
+Ausdruck, dessen erste Gruppe in der Ersetzung `$1` ist. *Nur die aktuelle Seite* und *In der
+Struktur* (`=A1+L1`: Betriebsmittel, Klemmen und Kabel nach ihrem Kennzeichen, der Rest nach
+seiner Seite) begrenzen Suche und Ersetzung. Potenziale und platzierte Makros werden nach
+Namen gefunden.
+
+In der Liste angehakte Treffer ersetzt *Ausgewählte ersetzen* allein; *Nächster Treffer* und
+*Vorheriger Treffer* (`Strg+G`, `Strg+Umschalt+G`) gehen durch die Ergebnisse auf ihren Seiten.
+
+*Gespeicherte Suchen* behält eine Suche mit allen Einstellungen unter einem Namen und führt sie
+mit einem Klick wieder aus, in jedem Projekt; die Suchen liegen in den Einstellungen des
+Benutzers.
+
 ## Navigatoren
 
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der
 Strukturkennzeichenverwaltung), Betriebsmittel (auf der Seite auswählen, weitere
-Funktionen platzieren, umbenennen), Verbindungen (filtern, zeigen, auswählen, eine
+Funktionen platzieren, umbenennen, einen Artikel wählen), Verbindungen (filtern, zeigen, auswählen, eine
 Verbindungsdefinition hinzufügen), Kabel (Adern in ihrer Reihenfolge mit ihren Leitungen, *Nach oben* / *Nach unten*,
 Kabeldefinitionen, eine Kabeldefinition zeichnen), Ebenen und die Prüfung.
 Die Registerkarte *Nicht platziert* listet, was die Projektdaten haben, der Schaltplan
@@ -736,6 +813,27 @@ definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davo
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
+
+Die Registerkarte *Betriebsmittel* listet auch die Betriebsmittel ohne Symbol, gekennzeichnet mit
+*(kein Symbol)*: die vorab geplanten und die, deren Symbole gelöscht wurden, während ihre Daten
+blieben. *Neues Betriebsmittel…* (die Schaltfläche der Registerkarte und *Betriebsmittel › Betriebsmittel* im Menüband) legt sie
+mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzte Nummer weitergezählt wird (`-K08`, `-K09`,
+`-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit dem Symbol seines Artikels, wählt einen
+Artikel oder löscht das Betriebsmittel mit seinen Daten.
+Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
+Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
+Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion
+wieder. Klemmen, Steckerstifte und SPS-Punkte bleiben bei ihrer Leiste, ihrem Stecker oder ihrer
+Karte. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
+
+*Alle offenen Funktionen nacheinander platzieren* (Kontextmenü eines Betriebsmittels) und *Alle
+nacheinander platzieren* (an einem Betriebsmittel der Registerkarte *Nicht platziert*, auch für die freien
+Kanäle einer SPS-Karte) platzieren mit jedem Klick eine Funktion mit Kennzeichen und Bezeichnungen;
+Esc beendet es, der Rest bleibt nicht platziert. Mit *Alle Funktionen eines Betriebsmittels platzieren*
+im Menü des Einfügezentrums geht ein von dort platziertes Betriebsmittel mit seinen weiteren Funktionen weiter.
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart

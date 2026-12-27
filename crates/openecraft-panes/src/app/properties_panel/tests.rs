@@ -193,3 +193,40 @@ fn the_page_asks_for_its_properties_and_a_locked_page_is_not_edited() {
     click(&ctx, "Mirror", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
     assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false));
 }
+
+#[test]
+fn a_property_of_several_devices_is_one_step_and_shows_where_they_differ() {
+    let prj = openecraft_core::sample::demo_project();
+    let (pi, ids, tags) = prj.pages.iter().enumerate().find_map(|(i, pg)| {
+        let mut seen: Vec<(u64, String)> = Vec::new();
+        for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
+            if seen.iter().all(|(_, t)| *t != s.tag) {
+                seen.push((s.id, s.tag.clone()));
+            }
+        }
+        (seen.len() > 1).then(|| (i, [seen[0].0, seen[1].0], [seen[0].1.clone(), seen[1].1.clone()]))
+    }).expect("a page with two devices");
+    let mut kit = PropertiesKit::new(prj, pi);
+    kit.editor.selection = ids.into();
+    let ctx = egui::Context::default();
+    let rev = kit.session.history.rev;
+    for _ in 0..2 {
+        frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    }
+    assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false), "drawing writes nothing");
+    let key = "device.rated_voltage";
+    let row = |kit: &PropertiesKit| kit.grids.device_grid.shared.as_ref().unwrap().2.iter().find(|r| r.key == key).unwrap().value.clone();
+    let objects = tags.iter().map(|t| format!("device:{t}")).collect::<Vec<_>>();
+    let set = |kit: &mut PropertiesKit, objects: Vec<String>, value: &str| {
+        let edits = Edits { steps: vec![Step::Shared { objects, key: key.into(), value: value.into() }], ..Default::default() };
+        let done = steps::apply(&mut kit.session, &kit.plugins, &kit.parts_db, edits);
+        assert!(done.errors.is_empty(), "{:?}", done.errors);
+    };
+    set(&mut kit, objects.clone(), "123");
+    assert_eq!(kit.session.history.rev, rev + 1);
+    frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(row(&kit).is_some_and(|v| !v.is_empty()));
+    set(&mut kit, vec![objects[0].clone()], "48");
+    frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert_eq!(row(&kit), None, "they differ");
+}

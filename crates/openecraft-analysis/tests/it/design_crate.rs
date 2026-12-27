@@ -1,7 +1,11 @@
 //! Tests of `openecraft-design` that need the rest of core (the sample project, edits, the analysis).
 
+mod cable_numbering;
+mod cable_selection;
+mod cablegen;
 mod climate;
 mod conndef;
+mod core_rules;
 pub(crate) mod device_boxes;
 mod electrical;
 mod harness;

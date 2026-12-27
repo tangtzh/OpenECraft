@@ -537,3 +537,5 @@
 537	function.short_position
 538	project.regenerate_report_blocks
 539	plc.channel_designation
+540	device.motors_together
+541	project.motors_together

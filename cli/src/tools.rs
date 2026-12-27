@@ -218,6 +218,7 @@ fn run_entry(session: &mut Session, entry: Entry, values: &Map<String, Value>) -
     let values = &openecraft_api::builtin::current_names(entry.name(), values);
     params::check(entry.params(), values)?;
     session.take_warnings();
+    session.name_program();
     let before = match &entry {
         Entry::Tool(t) if t.needs_project => Some((session.state(), session.project()?.clone())),
         _ => None,

@@ -38,6 +38,13 @@ Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Marki
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
 verwenden, kann nicht gelöscht werden.
 
+**Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
+Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
+nächsten Anschlüssen von Betriebsmitteln und Klemmen, *Signal verfolgen* geht weiter durch Klemmen, Stecker und
+Schutzgeräte (Sicherungen, Leitungsschutzschalter) bis zu den Hauptkontakten, die es schalten, und den Verbrauchern, *Potenzial verfolgen* auch
+durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung einen eigenen Potenzialnamen hat (`1L1` hinter einem Schutzschalter). Der Befehl
+`track_connection` (`wire`, `extent` net, signal oder potential) listet die erreichten Seiten, Leitungen und Anschlüsse.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die
@@ -74,6 +81,41 @@ in den Leitungseigenschaften (oder `update_wire` mit leerem `core_offset` /
 platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
+
+**Kabel erzeugen…** in *Verbindungen › Kabel* erzeugt Kabel für die Verbindungen ohne Kabel:
+die zwischen Geräten verschiedener Einbauorte (`+`) im ganzen Projekt oder auf der aktuellen Seite
+oder alle Verbindungen der ausgewählten Geräte. Jedes Gerätepaar erhält ein Kabel mit einer Ader je
+Verbindung, oder jedes Symbol eines Geräts sein eigenes (der Motor und seine Bremse); der
+Schutzleiter nimmt die grün-gelbe Ader. Der Dialog listet die Kabel, bevor sich etwas ändert, und
+quer über die nebeneinander laufenden Leitungen wird eine Kabeldefinitionslinie gezeichnet. Ein
+Querschnitt, den keine Verbindung nennt, bleibt leer. Ein weiterer Lauf, auch mit anderen
+Einstellungen, ersetzt die zuvor erzeugten Kabel; ein Kabel, das noch eine Verbindung führt, behält
+Kennzeichen, Artikel und Länge. Von Hand angelegte Kabel werden nie geändert: *Als manuelle Kabel
+behalten* macht erzeugte zu solchen, *Erzeugte Kabel löschen* entfernt sie. Kabel auf
+freigegebenen Seiten bleiben, wie sie sind.
+
+**Kabel nummerieren…** in *Verbindungen › Nummerierung* gibt den Kabeln neue Kennzeichen in der
+Reihenfolge der Zeichnung, gezählt je Struktur und Kennbuchstaben, zuerst mit einer Liste der alten
+und neuen Kennzeichen. *Vorhandene Kabelkennzeichen behalten* nummeriert nur die Kabel mit einem
+Fragezeichen im Kennzeichen (`-?W`).
+
+**Kabelartikel wählen…** in *Verbindungen › Kabel* gibt den erzeugten Kabeln (oder allen) einen
+Artikel: den ersten der Vorauswahlliste mit genug Adern für die Verbindungen und die Reserveadern.
+Ein Schutzleiter braucht eine grün-gelbe Ader, und kein anderer Leiter kommt auf eine solche. Ein
+Artikel ist nie dünner als das geplante Kabel und nie für eine niedrigere Spannung, als seine
+Potenziale angeben; von mehreren Spannungen wird die niedrigste genommen, die reicht. Was wegen
+fehlender Daten nicht verglichen werden kann, steht unter *Nicht geprüft*. Die Liste, die
+Reserveadern und die Spannung jedes Eintrags gehören zum Projekt; ohne Liste kommt jeder Kabelartikel
+in Frage. *Artikel nur von Hand wählen* im Kabel-Navigator nimmt ein Kabel von der Auswahl aus.
+*Kabel erzeugen…* kann die Kabel im selben Schritt nummerieren und ihre Artikel wählen.
+
+**Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
+passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
+Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
+auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort auf eine Verbindung,
+die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
+Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
+bleiben frei.
 
 ## Verbindungs- und Kabeldefinitionen
 
@@ -188,11 +230,24 @@ der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 Leitung zeigen, woher die Nummer und die Werte der
 Punkte kommen. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
-ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
-geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet
+ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Die dazwischen gezeichnete Verbindung übernimmt den
+Punkt mit seinen Werten; die Prüfung meldet einen geplanten Punkt, den sie nicht übernehmen konnte, etwa auf einer freigegebenen Seite. Die Prüfung meldet
 Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
+
+Mit dem Werkzeug *Verbindungsdefinitionspunkt* über mehrere Leitungen ziehen setzt einen Punkt
+auf jede davon. Die Punkte sind danach ausgewählt: Farbe, Querschnitt, Verbindungsklasse und Beschreibung,
+die in den Eigenschaften eingegeben werden, gelten für alle, und *Ausrichten* und *Verteilen* schieben die
+Punkte auf ihren Leitungen. Die Befehle `place_definition_points` (eine Linie aus zwei
+`points`) und `update_definition_points` (`ids` und die Werte) tun dasselbe.
+
+Ein Definitionspunkt legt auch den **Leitertyp**, den **Artikel** (die Artikelnummer der Leitung) und die **Länge** in
+Metern seiner Verbindung fest. Der Leitertyp geht wie die Farbe auf die Leitungen; Artikel und Länge werden vom
+Punkt gelesen. Die Länge gilt für eine Verbindung: Auf Leitungen, die sich mehrere Verbindungen teilen, wird sie nicht
+verwendet, und die Listen lassen die Länge leer. Die Befehle, die Definitionspunkte setzen oder ändern, und
+`update_connections` nehmen `wire_type`, `part` und `length`; `list_connections` und die Auswertungsformate
+`connection.wire_type`, `connection.part` und `connection.length` geben sie aus.
 
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
@@ -287,15 +342,28 @@ Verknüpfungen zwischen seinen Armen; wo eine Leitung ein anderes Symbol erreich
 dieses Symbol die
 Betriebsmittel der Arme weiter, die mit dem verknüpft sind, an dem die Leitung ankommt.
 
+Ein **Trennpunkt** (*Einfügen › Verbindungen › Trennpunkt*) hält zwei einander zugewandte Anschlüsse
+getrennt: Automatische Verbindungen laufen nicht darüber. Auf eine Leitung gesetzt, entfernt er die Verbindung bis zum
+nächsten Anschluss oder Abzweig auf beiden Seiten. Er wird als kleines Kreuz nur auf dem Bildschirm gezeichnet, nicht in
+Ausdrucken und Exporten, und verbindet keine Leitungen; die Prüfung meldet einen, durch den eine Leitung läuft. Ohne den Trennpunkt
+zeichnet *Autoverbinden* die Verbindung wieder. Trennpunkte aus EPLAN-Makros und Projektexporten werden ebenfalls gesetzt.
+
 Befehle: `add_t_junction` (Richtung aus den Leitungen dort, wenn nicht angegeben),
 `add_corner`
 (Arme aus den Leitungen dort, z. B. `down left`), `add_crossing` (`line` vertical oder
 horizontal, `variant` 1 oder 2), `add_bridge` (`direction`, aus der die Verbindung
 kommt), alle
-mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `update_connection_symbol`,
+mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
+
+## Einen Ausschnitt trennen
+
+*Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
+Unterbrechungspunkt mit der nächsten freien Nummer, und der Ausschnitt nimmt einen Punkt derselben Nummer an einer kurzen Leitung mit. Auf einer
+anderen Seite eingefügt ist er verbunden wie zuvor, und jeder Punkt verweist auf sein Gegenstück. Der Befehl `move_circuit_section` erledigt beides in
+einem Schritt, mit einem `prefix` für die Nummern.
 
 ## Quelle und Ziel
 
@@ -329,6 +397,14 @@ der Leitungsliste des Schaltschranks; Prüfungen auf widersprüchliche und doppe
 Nummern. Ein Projekt mit Verbindungsnummern wird im Dateiformat 2026.12.20 geschrieben, das
 Version 0.1.6 und ältere nicht öffnen.
 
+Ein Nummerierungslauf gilt für das ganze Projekt, die aktuelle Seite oder die
+ausgewählten Leitungen und ersetzt die automatischen Nummern, alle oder keine: Dann
+erhalten nur Verbindungen ohne Nummer eine, die nächste freie. Er kann bei einer eigenen
+Nummer beginnen. *Vorschau* listet zuerst die alten und neuen Nummern; *Nummern
+entfernen* nimmt die automatischen, die von Hand gesetzten oder alle weg. Verbindungen
+auf freigegebenen Seiten behalten ihre Nummern. Auf der Befehlszeile:
+`renumber_wires --pages 7 --overwrite none --dry_run` und `remove_wire_numbers`.
+
 Für vorkonfektionierte Leitungen kann das Projekt stattdessen jede Leitung nummerieren
 (*Eine Nummer je Leitung* in der Leitungsnummerierung, `set_wire_numbering --per wire`):
 Eine Verbindung wird in ihre Leitungen geteilt, wie sie zwischen den Anschlüssen der
@@ -338,6 +414,18 @@ wenig Unterbrechungspunkte (die Leitung geht auf einer anderen Seite weiter). Di
 Leitungsliste nimmt die Nummer der Leitung zwischen ihren beiden Anschlüssen, und eine
 Nummer, die in die Eigenschaften einer Leitung eingetragen oder von einem
 Verbindungsdefinitionspunkt gesetzt wird, gilt nur für diese Leitung.
+
+Die Schaltfläche hinter dem Feld *Leitungsnummer* gibt die nächste freie Nummer: die letzten Ziffern der Nummer über alle
+verwendeten Nummern weitergezählt, bei leerem Feld die erste freie der Nummerierung (Befehl `next_wire_number`). Der Bereich *Verbindungen* listet
+die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppiert sie nach Quelle und Ziel, Potenzial, Klasse, Kabel oder Seite.
+Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt und Klasse über
+der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
+erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+**Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
+`add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
+gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
+behält sie als unplatzierte mit ihren Werten (`unplace_connection`); eine Kabelader und eine Verbindung von mehr als zwei
+Anschlüssen werden abgelehnt.
 
 ## Nummerierung
 
@@ -356,7 +444,10 @@ die nicht platziert sind
 Seiten neu nummerieren…* nummeriert Seiten
 mit Startwert und Schrittweite, je Struktur neu beginnend und unter Beibehaltung der
 Unterseiten (`3.a`; *Start › Neue Seite › Neue
-Unterseite* fügt `3.1`, `3.2`, … nach der aktuellen Seite ein). Seitenabschnitte
+Unterseite* fügt `3.1`, `3.2`, … nach der aktuellen Seite ein). Wie Unterseiten heißen, ist eine Einstellung des Projekts
+(*Strukturkennzeichenverwaltung › Unterseiten*, `set_subpages`): Kleinbuchstaben (`3.a`), Großbuchstaben (`3.A`), Zahlen (`3.1`) oder keine
+Unterseiten; ohne Wahl sind es Zahlen, und Buchstaben, sobald es Abschnitte gibt. Eine Änderung benennt die vorhandenen Unterseiten um, ihre
+Reihenfolge und die Verweise auf sie bleiben; sie wird abgelehnt, solange zwei Seiten einen Namen bekämen. Seitenabschnitte
 enthalten Seiten
 und Unterabschnitte wie Verzeichnisse (*Start › Neuer Abschnitt*, Seiten im Navigator
 *Seiten* darauf ziehen); die Seitennamen tragen die Abschnittsnummern (`2.3.1`), folgen,
@@ -368,6 +459,8 @@ erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine Nummer
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+Die Seitennummerierung führt die alten und neuen Namen auf; ein Name, den dann auch eine andere Seite derselben Kennzeichnung hat, etwa eine freigegebene oder eine nicht gewählte Seite, ist rot, und die Nummerierung wird abgelehnt, bis keiner übrig ist.
 
 **Kennzeichen neuer Betriebsmittel**: *Betriebsmittel › Betriebsmittelkennzeichen…*
 legt fest, wie ein Betriebsmittel beim Platzieren sein Kennzeichen erhält.

@@ -792,6 +792,7 @@ fn protected_pages_functions_and_devices_refuse_changes_until_their_protection_i
     let (p, prj) = crate::builtin::step_testing::setup();
     let mut work = prj.clone();
     let mut h = openecraft_core::history::History::new(&work);
+    h.program.person = "Kim".into();
     let go = |work: &mut Project, h: &mut openecraft_core::history::History, name: &str, args: Value| {
         p.run_txn(p.command(name).unwrap(), h, work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap())
     };
@@ -1072,4 +1073,20 @@ fn a_list_property_is_defined_read_and_placed_as_a_whole() {
     let shown = run(&mut s, "eval_format", json!({ "object": "device:-M1", "text": text })).unwrap();
     assert_eq!(shown["text"].as_str().unwrap().lines().count(), list.len());
     assert_eq!(run(&mut s, "check_format", json!({ "text": text })).unwrap()["ok"], true);
+}
+
+#[test]
+fn set_properties_writes_several_objects_or_none() {
+    let mut s = demo_session();
+    let get = |s: &Session, tag: &str| openecraft_core::properties::get(s.project().unwrap(), &Object::Device(tag.into()), "device.rated_voltage");
+    let done = run(&mut s, "set_properties", json!({ "objects": "device:-K1, device:-Q1", "values": { "device.rated_voltage": "230" } })).unwrap();
+    assert_eq!(done.as_array().unwrap().len(), 2);
+    assert_eq!(get(&s, "-K1"), get(&s, "-Q1"));
+    assert!(!get(&s, "-K1").is_empty());
+    // One of them is refused: the other keeps its value.
+    let before = get(&s, "-K1");
+    assert!(run(&mut s, "set_properties", json!({ "objects": "device:-K1,device:-NOPE", "values": { "device.rated_voltage": "400" } })).is_err());
+    assert_eq!(get(&s, "-K1"), before);
+    assert!(run(&mut s, "set_properties", json!({ "values": {} })).unwrap_err().contains("object"));
+    assert!(run(&mut s, "set_properties", json!({ "object": "device:-K1", "objects": "device:-Q1", "values": {} })).is_err());
 }

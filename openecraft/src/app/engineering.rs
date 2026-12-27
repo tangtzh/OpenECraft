@@ -2,7 +2,6 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::dock::{Pane, ToolPane};
-use crate::editor::Tool;
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
 use openecraft_panes::app::insert_center_ui::{insert_center_step, Done, Step as InsertStep};
@@ -34,7 +33,7 @@ impl App {
     fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {
             let page = self.session.page;
-            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), self.eng.macro_tags, accept)) {
                 Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
                 Ok(_) => {}
                 Err(e) => self.notify_warning(ctx, e),
@@ -54,7 +53,7 @@ impl App {
     fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
         let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
         let page = self.session.page;
-        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
+        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone(), self.eng.macro_tags)) {
             Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
             Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
             Ok(_) => self.window_macro_ready(ctx, m),
@@ -71,19 +70,13 @@ impl App {
         if self.place_on_mounting(ctx, &m, &self.eng.macro_values.clone()) {
             return;
         }
-        let m = match self.session.prj.pages.get(self.session.page) {
-            Some(page) => m.for_page(page),
-            None => m,
-        };
-        match m.placed(&self.session.prj, &self.eng.macro_values) {
-            Ok(placed) => self.editor.insert = Some(placed.clip),
-            Err(e) => {
-                self.notify_warning(ctx, e);
-                return;
-            }
+        // The macro of the library has the other variants to change to while it is placed.
+        let variant = if m.is_class() { m.wanted.clone() } else { m.main_variant().to_string() };
+        let whole = self.macro_lib.get(&m.name).filter(|w| w.with_variant(&variant).as_ref() == Some(&m)).cloned().unwrap_or(m);
+        if let Err(e) = self.editor.start_macro(&self.session.prj, self.session.page, whole, &variant, self.eng.macro_values.clone(), self.eng.macro_tags) {
+            self.notify_warning(ctx, e);
+            return;
         }
-        self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
-        self.editor.set_tool(Tool::Insert);
         self.set_workspace(super::Workspace::Schematic);
     }
 
@@ -91,6 +84,7 @@ impl App {
     /// inserted without placeholder values.
     pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>) {
         self.eng.macro_values.clear();
+        self.eng.macro_tags = Default::default();
         self.eng.accepting = Some((m, missing));
     }
 

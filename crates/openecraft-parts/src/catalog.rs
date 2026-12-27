@@ -791,6 +791,7 @@ Breaking capacity: 100 kA".into();
 
     let p = c.add("GEN.SOCKET-DIN-16A", "Socket outlet type F for mounting rail, 16 A 250 V", "Installation devices", "Socket outlet", "X", 14.0, (45.0, 90.0, 60.0, 0.1), &[(SocketOutlet, "L N PE")]);
     p.current = "16 A".into();
+    p.voltage = "250 V AC".into();
     // Service outlets of Swiss distribution boards: types 13 and 23 of SN 441011 for the
     // mounting rail, 3.5 modules wide.
     for (number, desc, current, price) in [
@@ -1143,12 +1144,38 @@ Breaking capacity: 100 kA".into();
     knx::parts(&mut c);
     door_fronts(&mut c);
     let mut parts = c.parts;
+    parts.iter_mut().for_each(example_energy);
+    parts.iter_mut().for_each(example_cutouts);
     parts.iter_mut().for_each(add_generated_models);
     parts.iter_mut().for_each(|p| {
         p.migrate_tech_data();
     });
     parts.sort_by(|a, b| natural_cmp(&a.number, &b.number));
     parts
+}
+
+/// Gives a generic protective device the short-circuit data the demo and the examples are checked with. The parts
+/// `GEN.` are invented: the values are plausible for their rating, from no data sheet, and the part says so.
+fn example_energy(p: &mut Part) {
+    use crate::FnKind::{Breaker1, Breaker2, Breaker3, Breaker4, MotorProtection};
+    let breaker = p.functions.iter().any(|f| matches!(f.kind, Breaker1 | Breaker2 | Breaker3 | Breaker4 | MotorProtection));
+    let fuse = p.tech_value("Utilisation category") == Some("gG");
+    let rated = p.current.split(" A").next().and_then(|t| t.split(' ').next_back()).and_then(|t| t.parse::<f32>().ok());
+    let (true, Some(rated)) = (p.number.starts_with("GEN.") && (breaker || fuse) && p.tech_value("Let-through energy").is_none(), rated) else { return };
+    if fuse {
+        if p.tech_value("Breaking capacity").is_none() {
+            p.tech_data += "\nBreaking capacity: 100 kA";
+        }
+        // The total clearing energy of a current-limiting fuse.
+        p.tech_data += &format!("\nLet-through energy: {:.0} A²s", 8.0 * rated * rated);
+    } else {
+        let Some(breaking) = p.tech_value("Breaking capacity").and_then(crate::cabinet::kilo_amps) else { return };
+        // From the current that trips at once in any case, there over 20 ms, up to the breaking capacity.
+        let instantaneous = if p.functions.iter().any(|f| f.kind == MotorProtection) { 15.6 } else if p.tech_value("Characteristic") == Some("B") { 5.0 } else { 10.0 };
+        let at_once = instantaneous * rated / 1000.0;
+        p.tech_data += &format!("\nLet-through energy: {at_once:.3} kA: {:.0}; {breaking:.0} kA: {:.0}", (at_once * 1000.0).powi(2) * 0.02, 1800.0 * rated);
+    }
+    p.note = "Invented part: its short-circuit data are example values, not from a data sheet".into();
 }
 
 /// How far the devices in the door stand out of it (`Outside`): bezels, lenses and
@@ -1168,6 +1195,20 @@ fn door_fronts(c: &mut C) {
         };
         let line = format!("Outside: {out:.0}");
         p.tech_data = if p.tech_data.is_empty() { line } else { format!("{}\n{line}", p.tech_data) };
+    }
+}
+
+/// Gives the invented devices for the door the cutout usual for their size, from no data sheet: 22 mm command and
+/// signal devices, meters in the DIN sizes. The part says so.
+fn example_cutouts(p: &mut Part) {
+    let cutout = match (p.subgroup.as_str(), p.width) {
+        ("Indicator lamp" | "Pushbutton" | "Emergency stop" | "Selector switch" | "Key switch" | "Horn", _) if p.height <= 60.0 => "Ø22.5",
+        ("Ammeter" | "Voltmeter", 72.0) => "68 x 68",
+        ("Ammeter" | "Voltmeter", 96.0) => "92 x 92",
+        _ => return,
+    };
+    if p.number.starts_with("GEN.") && p.cutouts(true).is_empty() && p.mounting_data.set("Door cutout", cutout) && p.note.is_empty() {
+        p.note = "Invented part: its door cutout is an example value, not from a data sheet".into();
     }
 }
 
@@ -1245,6 +1286,10 @@ fn rack_parts(c: &mut C) {
         ("GEN.RK-UPS-2U", "UPS 19-inch, 1500 VA, line interactive, 2 U", "GU", 980.0, (2.0, 450.0, 22.0), &[(Generic, "L N")][..], 40.0),
     ] {
         let p = c.add(number, desc, "General", "19-inch device", ident, price, dims(u, d, kg), functions);
+        if number == "GEN.RK-PDU-8" {
+            // As its description states them.
+            (p.voltage, p.current) = ("230 V AC".into(), "16 A".into());
+        }
         // The power inlet at the rear, on the right, its cable up along the rack.
         let (w, h) = (RACK_WIDTH, u * RACK_UNIT);
         let pins: Vec<String> = p.functions.iter().flat_map(|f| f.pin_list()).collect();

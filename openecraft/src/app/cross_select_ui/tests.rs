@@ -60,6 +60,45 @@ fn a_change_is_taken_from_the_view_that_changed() {
 }
 
 #[test]
+fn items_picked_on_a_mounting_page_are_changed_by_the_commands() {
+    let (mut app, ctx) = app();
+    let (_, _, (ei, id)) = placed_main(&app);
+    let enclosure = app.session.prj.layout.enclosures[ei].id;
+    let page = app.session.prj.pages.iter().position(|p| p.kind == PageKind::Mounting(enclosure)).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    assert!(!app.cmd_enabled(Cmd::Delete) && !app.cmd_enabled(Cmd::Rotate));
+    let ids: BTreeSet<u64> = [id].into_iter().collect();
+    app.editor.pick_mounted(&app.session.prj, page, ids.clone());
+    // The panel layout selects the item too, for its properties.
+    app.picked_on_mounting_page(LayoutItems { enclosure: ei, ids: ids.clone(), open: false });
+    assert_eq!((app.panel_ui.enclosure, &app.panel_ui.selection), (ei, &ids));
+    assert!(app.cmd_enabled(Cmd::Delete) && app.cmd_enabled(Cmd::Rotate) && app.cmd_enabled(Cmd::ShowIn3d));
+    assert!(!app.cmd_enabled(Cmd::Mirror));
+    // Each command is one undo step.
+    let size = |app: &App| app.session.prj.layout.enclosures[ei].item(id).map(|i| (i.w, i.h));
+    let before = size(&app).unwrap();
+    app.run(&ctx, Cmd::Rotate);
+    assert_eq!(size(&app), Some((before.1, before.0)));
+    commit(&mut app);
+    app.run(&ctx, Cmd::Delete);
+    assert_eq!(size(&app), None);
+    commit(&mut app);
+    app.undo(1);
+    assert_eq!(size(&app), Some((before.1, before.0)));
+    app.undo(1);
+    assert_eq!(size(&app), Some(before));
+    // Selected in the panel layout with Cross-select mode on: marked on the page, which stays.
+    app.editor.pick_mounted(&app.session.prj, page, BTreeSet::new());
+    app.panel_ui.selection.clear();
+    app.run(&ctx, Cmd::CrossSelect);
+    app.cross_select_frame();
+    app.panel_ui.selection = ids.clone();
+    app.cross_select_frame();
+    assert_eq!((app.session.page, app.editor.mounted_selection(&app.session.prj, page)), (page, ids));
+}
+
+#[test]
 fn cross_select_mode_keeps_both_selections_in_step() {
     let (mut app, ctx) = app();
     let (page, sym, item) = placed_main(&app);
@@ -534,4 +573,22 @@ fn the_context_menus_of_the_layout_run_the_same_step_as_the_command() {
     let rev = app.session.history.rev;
     app.run_delete_request(&ctx);
     assert_eq!(app.session.history.rev, rev);
+}
+
+/// F06.12: a tracked connection stays highlighted on the other pages until it is switched off.
+#[test]
+fn tracking_a_potential_is_switched_on_and_off_by_its_command() {
+    let (mut app, ctx) = app();
+    let (page, wire) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.wires.first().map(|w| (i, w.id))).unwrap();
+    app.goto_page(page, 0);
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(Cmd::TrackPotential));
+    app.editor.selection = [wire].into_iter().collect();
+    app.run(&ctx, Cmd::TrackPotential);
+    assert_eq!(app.cmd_checked(Cmd::TrackPotential), Some(true));
+    assert_eq!(app.cmd_checked(Cmd::TrackNet), Some(false));
+    assert!(app.editor.tracking.as_ref().unwrap().wires.contains(&(page, wire)));
+    app.editor.selection.clear();
+    app.run(&ctx, Cmd::TrackPotential);
+    assert_eq!(app.cmd_checked(Cmd::TrackPotential), Some(false), "without a wire selected it ends");
 }

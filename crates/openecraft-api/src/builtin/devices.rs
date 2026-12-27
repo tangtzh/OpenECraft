@@ -1,7 +1,7 @@
 //! Device commands: list, rename, delete, assign parts, accessories of their parts.
 
 use crate::builtin::common::{int_in, num_in, page_index};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
@@ -28,6 +28,8 @@ impl Plugin for Devices {
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
+
+const DATABASE: Param = optional("database", Kind::List, tr_const!("The parts of the database as parts_export (JSON) or parts_get gives them; default: the parts shipped with the program"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -66,11 +68,82 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_unplaced_devices(c.project(), a),
     },
     CtxSpec {
+        name: "create_devices",
+        help: tr_const!("Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already"),
+        params: &[
+            optional("tag", Kind::Str, tr_const!("Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)")),
+            optional("count", Kind::Int, tr_const!("Number of devices (default 1)")),
+            optional("structure", Kind::Str, tr_const!("Structure of a tag given automatically, e.g. =A1+CAB1")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+            optional("description", Kind::Str, tr_const!("Description of each device")),
+        ],
+        run: create_devices,
+    },
+    CtxSpec {
         name:"add_device_part",
         help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
         params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
             optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
         run:add_device_part,
+    },
+    CtxSpec {
+        name: "list_project_part_differences",
+        help: tr_const!("Compares the parts of the project with a parts database: the fields that differ with the value of the project and of the database, the parts the project lacks and those only it has"),
+        params: &[DATABASE],
+        run: |c, a| list_project_part_differences(c.project(), a),
+    },
+    CtxSpec {
+        name: "sync_project_parts",
+        help: tr_const!("Takes what differs in a parts database over into the parts of the project, the fields named or all but those kept"),
+        params: &[
+            DATABASE,
+            optional("parts", Kind::Str, tr_const!("Only these part numbers, comma-separated (default: all)")),
+            optional("fields", Kind::Str, tr_const!("Only these fields, comma-separated, as list_project_part_differences names them")),
+            optional("keep", Kind::Str, tr_const!("Fields that stay as they are in the project, comma-separated, e.g. description")),
+        ],
+        run: sync_project_parts,
+    },
+    CtxSpec {
+        name: "list_bill_of_materials",
+        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag and index for set_device_part_quantity and replace_part) and what else needs it"),
+        params: &[
+            optional_values("group_by", tr_const!("none (default), manufacturer, product_group, structure or location of the devices"), &openecraft_analysis::bill::GroupBy::KEYS),
+            optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
+        ],
+        run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
+    },
+    CtxSpec {
+        name: "list_parts_without_device",
+        help: tr_const!("Lists the parts kept in the project that no device, no cable and nothing in the panel layout uses; place_part places one on a page as a new device"),
+        params: &[optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer"))],
+        run: |c, a| Ok(list_parts_without_device(c.project(), a)),
+    },
+    CtxSpec {
+        name: "number_bill_of_materials",
+        help: tr_const!("Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every number is given anew"),
+        params: &[
+            optional("start", Kind::Int, tr_const!("First number (default 1)")),
+            optional("step", Kind::Int, tr_const!("Distance of two numbers (default 1)")),
+            optional_values("sort_by", tr_const!("What the parts are sorted by before: part_number (default), type_number, manufacturer or description"), &openecraft_analysis::bill::SortBy::KEYS),
+            optional_values("restart", tr_const!("Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given"), &openecraft_analysis::bill::RESTART_KEYS),
+            optional("only_missing", Kind::Bool, tr_const!("Keep the numbers given and number only the parts without one")),
+        ],
+        run: number_bill_of_materials,
+    },
+    CtxSpec {
+        name: "set_bill_position",
+        help: tr_const!("Sets the position number of a part in the bill of materials, or removes it"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), optional("number", Kind::Int, tr_const!("The position number; left out it is removed"))],
+        run: set_bill_position,
+    },
+    CtxSpec {
+        name: "remove_bill_positions",
+        help: tr_const!("Removes all position numbers of the bill of materials; the report counts its lines again"),
+        params: &[],
+        run: |c, _| {
+            let removed = c.project().bill_numbers.numbers.len();
+            c.edit(|prj| { prj.bill_numbers = Default::default(); Ok(json!({ "removed": removed })) })
+        },
     },
     CtxSpec {
         name:"set_device_part_quantity",
@@ -104,6 +177,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("merge", Kind::Bool, tr_const!("Join the device of the new tag when it exists: functions, parts and data go to it (default off)")),
         ],
         run: rename_device,
+    },
+    CtxSpec {
+        name: "exchange_device_tags",
+        help: tr_const!("Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag")), param("other", Kind::Str, tr_const!("Tag of the other device"))],
+        run: exchange_device_tags,
     },
     CtxSpec {
         name: "delete_device",
@@ -206,6 +285,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| place_open_template(p, a)),
     },
     CtxSpec {
+        name: "place_open_functions",
+        help: tr_const!("Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("dx", Kind::Num, tr_const!("Step to the right from one function to the next in mm (default 24)")),
+            optional("dy", Kind::Num, tr_const!("Step downwards from one function to the next in mm (default 0)")),
+        ],
+        run: |c, a| c.edit(|p| place_open_functions(p, a)),
+    },
+    CtxSpec {
         name: "replace_part",
         help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
         params: &[
@@ -225,6 +317,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pages", Kind::Str, tr_const!("Only devices on these pages (names separated by commas)")),
             optional("letters", Kind::Str, tr_const!("Only these identifying letters (separated by commas, e.g. K,Q)")),
             optional("terminals", Kind::Bool, tr_const!("Also renumber terminal strips, plugs and PLC cards")),
+            optional("only_open", Kind::Bool, tr_const!("Only the devices pasted to be numbered later (-K1?); all others keep their tags")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
             optional("letter_codes", Kind::Bool, tr_const!("First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)")),
         ],
@@ -342,6 +435,112 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // The new row gets its id and role now, so that the answer names them.
     prj.settle_part_refs();
     Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
+    })
+}
+
+/// The database of the parameter `database`.
+fn database(a: &Args) -> Result<PartsDb, String> {
+    match a.value("database") {
+        None | Some(Value::Null) => Ok(accessory_db()),
+        Some(v) => serde_json::from_value(v.clone()).map(PartsDb::new).map_err(|e| tr_fmt!("Not a list of parts: {}", e)),
+    }
+}
+
+fn list_project_part_differences(prj: &Project, a: &Args) -> Result<Value, String> {
+    let found = parts::compare_with_db(prj, &database(a)?);
+    let fields = |c: &parts::PartChange| c.fields.iter().map(|f| json!({ "field": f.field, "project": f.old, "database": f.new })).collect::<Vec<_>>();
+    let (missing, changed): (Vec<_>, Vec<_>) = found.changes.iter().partition(|c| c.missing);
+    Ok(json!({
+        "different": changed.iter().map(|c| json!({ "part": c.number, "fields": fields(c) })).collect::<Vec<_>>(),
+        "missing_in_project": missing.iter().map(|c| &c.number).collect::<Vec<_>>(),
+        "only_in_project": found.only_in_project,
+    }))
+}
+
+fn sync_project_parts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let db = database(a)?;
+    let list = |name| -> Option<Vec<&str>> { a.str(name).map(|t| t.split(',').map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>()).filter(|v| !v.is_empty()) };
+    let (numbers, fields, keep) = (list("parts"), list("fields"), list("keep").unwrap_or_default());
+    if let Some(number) = numbers.iter().flatten().find(|n| db.get(n).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", number)));
+    }
+    ctx.edit(|prj| {
+        // A part the project lacks comes whole, unless only some fields are asked for.
+        let wanted = |field: &str| if field.is_empty() { fields.is_none() } else { fields.as_ref().is_none_or(|f| f.contains(&field)) && !keep.contains(&field) };
+        let changed = parts::sync_with_db(prj, &db, |number, field| numbers.as_ref().is_none_or(|n| n.contains(&number)) && wanted(field));
+        Ok(json!({ "changed": changed }))
+    })
+}
+
+fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let by = a.str("group_by").and_then(bill::GroupBy::from_key).unwrap_or_default();
+    let text = a.str("part").unwrap_or_default();
+    let line = |l: &bill::Line| {
+        json!({
+            "part": l.part, "position": l.item, "quantity": l.quantity, "unit": l.unit, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group,
+            "description": l.description, "part_data": l.known, "others": l.others,
+            "devices": l.uses.iter().map(|u| json!({ "tag": u.tag, "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count })).collect::<Vec<_>>(),
+            "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
+        })
+    };
+    let groups = bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), by);
+    groups
+        .iter()
+        .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
+        .filter(|(_, lines)| !lines.is_empty())
+        .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
+        .collect()
+}
+
+fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let text = a.str("part").unwrap_or_default();
+    let all = bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), bill::GroupBy::None);
+    bill::without_device(prj, &all)
+        .iter()
+        .filter(|l| l.matches(text))
+        .map(|l| json!({ "part": l.part, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group, "description": l.description }))
+        .collect()
+}
+
+fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_analysis::bill::{self, Numbering, SortBy, MAX_NUMBER, MAX_STEP};
+    let only_missing = a.flag("only_missing");
+    let restart = a.str("restart").and_then(|key| bill::restarts().into_iter().find(|r| r.1 == key)).map(|r| r.0);
+    let stored = &ctx.project().bill_numbers;
+    if only_missing && !stored.is_empty() && restart.is_some_and(|r| r != stored.restart) {
+        return Err(tr("The numbers given begin again elsewhere: leave restart out, or number all parts anew").into());
+    }
+    let how = Numbering {
+        start: int_in(a, "start", 1, MAX_NUMBER.into())?.unwrap_or(1) as u32,
+        step: int_in(a, "step", 1, MAX_STEP.into())?.unwrap_or(1) as u32,
+        sort: a.str("sort_by").and_then(SortBy::from_key).unwrap_or_default(),
+        restart: restart.unwrap_or_default(),
+        only_missing,
+    };
+    let next = bill::number(ctx.project(), &openecraft_core::analysis::Analysis::build(ctx.project()), how);
+    let before = &ctx.project().bill_numbers.numbers;
+    let changed = next.numbers.iter().filter(|(part, n)| before.get(*part) != Some(n)).count();
+    ctx.edit(|prj| {
+        prj.bill_numbers = next;
+        Ok(json!({ "changed": changed, "numbers": prj.bill_numbers.numbers }))
+    })
+}
+
+fn set_bill_position(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let part = a.req("part").trim();
+    let number = int_in(a, "number", 1, openecraft_analysis::bill::MAX_NUMBER.into())?.map(|n| n as u32);
+    let prj = ctx.project();
+    if number.is_some() && !prj.bill_numbers.numbers.contains_key(part) && parts::find_part(prj, None, part).is_none() && !prj.devices.values().any(|d| d.parts.iter().any(|r| r.number == part)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", part)));
+    }
+    ctx.edit(|prj| {
+        match number {
+            Some(n) => _ = prj.bill_numbers.numbers.insert(part.into(), n),
+            None => _ = prj.bill_numbers.numbers.remove(part),
+        }
+        Ok(json!({ "part": part, "number": number }))
     })
 }
 
@@ -605,6 +804,31 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
+fn place_open_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let start = [num_in(a, "x", -1e6, 1e6)?.unwrap_or_default(), num_in(a, "y", -1e6, 1e6)?.unwrap_or_default()];
+    let step = [num_in(a, "dx", -1e4, 1e4)?.unwrap_or(24.0), num_in(a, "dy", -1e4, 1e4)?.unwrap_or_default()];
+    if step == [0.0, 0.0] {
+        return Err(tr("dx and dy are both 0: the functions would lie on each other").into());
+    }
+    let db = accessory_db();
+    // The numbers of the templates stay while they are filled one after the other.
+    let open: Vec<u32> = openecraft_core::unplaced::open_function_templates(prj, Some(&db), tag).into_iter().map(|(n, _)| n).collect();
+    if open.is_empty() {
+        return Err(tr_fmt!("{} has no open function template", tag));
+    }
+    let mut placed = Vec::new();
+    for (i, n) in open.into_iter().enumerate() {
+        let at = |axis: usize| start[axis] + step[axis] * i as f32;
+        let args = json!({ "tag": tag, "template": n, "page": a.req("page"), "x": at(0), "y": at(1) });
+        let mut out = place_open_template(prj, &Args(args.as_object().expect("an object")))?;
+        out.as_object_mut().expect("an object").remove("open");
+        placed.push(out);
+    }
+    Ok(json!({ "tag": tag, "placed": placed, "open": open_json(&parts::open_templates(prj, Some(&db), tag)) }))
+}
+
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let (tag, old, number) = (a.req("tag").trim(), a.req("old").trim(), a.req("part").trim());
@@ -623,9 +847,35 @@ fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn list_unplaced(prj: &Project, _: &Args) -> Result<Value, String> {
     let item = |kind: &str, u: openecraft_core::unplaced::Unplaced| json!({ "kind": kind, "tag": u.tag, "symbol": u.symbol, "label": u.label, "pins": u.pins, "title": u.title });
     let mut v: Vec<Value> = openecraft_core::unplaced::plc_channels(prj).into_iter().map(|u| item("plc_channel", u)).collect();
+    v.extend(openecraft_core::unplaced::stored(prj).into_iter().map(|u| {
+        let id = u.id;
+        let mut v = item("stored", u);
+        v["id"] = json!(id);
+        v
+    }));
     v.extend(openecraft_core::unplaced::device_functions(prj, None).into_iter().map(|u| item("function", u)));
     v.extend(openecraft_core::unplaced::potentials(prj).into_iter().map(|u| item("potential", u)));
     Ok(Value::Array(v))
+}
+
+fn create_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::unplaced;
+    let text = |key: &str| a.str(key).unwrap_or_default().trim().to_string();
+    let (tag, part, structure) = (text("tag"), text("part"), text("structure"));
+    if !tag.is_empty() && !structure.is_empty() {
+        return Err(tr("Give tag or structure, not both: a tag names its structure itself").into());
+    }
+    let count = int_in(a, "count", 1, unplaced::MAX_NEW.into())?.unwrap_or(1) as u32;
+    let db = accessory_db();
+    ctx.edit(|prj| {
+        if !part.is_empty() && parts::find_part(prj, Some(&db), &part).is_none() {
+            return Err(unknown_part(Some(prj), &part, None));
+        }
+        let tag = if tag.is_empty() { unplaced::next_tag(prj, Some(&db), &structure, &part) } else { tag };
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        let new = unplaced::NewDevices { first: tag, count, description: text("description"), part };
+        Ok(json!({ "created": unplaced::create_devices(prj, &db, &new, required)? }))
+    })
 }
 
 /// The devices only their record is left of, planned or forgotten: no symbol (also of an inactive
@@ -666,6 +916,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         pages: page_list(prj, a.str("pages"))?,
         letters: crate::builtin::common::words(a.str("letters").unwrap_or_default()).into_iter().map(String::from).collect(),
         skip_terminals: !a.flag("terminals"),
+        only_open: a.flag("only_open"),
     };
     let (dry, retag) = (a.flag("dry_run"), a.flag("letter_codes"));
     let mut copy = None;
@@ -814,6 +1065,23 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn exchange_device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::placement_ops::{exchange_problem, exchange_released, exchange_tags};
+    ctx.edit(|prj| {
+        let (tag, other) = (a.req("tag").trim(), a.req("other").trim());
+        if let Some(problem) = exchange_problem(prj, tag, other) {
+            return Err(problem);
+        }
+        let released = exchange_released(prj, tag, other);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+        exchange_tags(prj, tag, other);
+        openecraft_core::netlist::ends::align_routes(prj);
+        Ok(json!({ "exchanged": [tag, other] }))
+    })
+}
+
 fn delete_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let tag = a.req("tag").trim();
@@ -849,9 +1117,9 @@ pub fn unknown_part(prj: Option<&Project>, number: &str, server: Option<String>)
     }
 }
 
-/// That `tag` is a device of the project: `assign_part` asks before it looks for the part.
+/// That `tag` is a device of the project, placed or not: `assign_part` asks before it looks for the part.
 pub fn check_tag(prj: &Project, tag: &str) -> Result<(), String> {
-    match prj.all_tags().iter().any(|t| t == tag) {
+    match !tag.is_empty() && (prj.all_tags().iter().any(|t| t == tag) || prj.unplaced_tags().any(|t| t == tag)) {
         true => Ok(()),
         false => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag))),
     }

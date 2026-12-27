@@ -17,6 +17,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 use openecraft_api::builtin::management::{page_list};
+use openecraft_api::builtin::pages::adapt;
 
 mod check_merged;
 mod merge_check;
@@ -190,6 +191,9 @@ pub static TOOLS: &[Tool] = &[
             optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
             optional("structure", Kind::Str, tr_const!("Pages whose structure starts with this, e.g. =A1+CAB1")),
             optional("after", Kind::Str, tr_const!("Page after which the copies are inserted (default: at the end)")),
+            optional("fit_structure", Kind::Bool, tr_const!("Leaves out the structure aspects the pages of this project do not use")),
+            adapt::ASSIGNMENT, adapt::FUNCTION, adapt::INSTALLATION, adapt::LOCATION, adapt::OTHER, adapt::DOCUMENT,
+            adapt::ADAPT, adapt::TAGS, adapt::OVERWRITE, adapt::AUTOMATIC_NAMES,
             optional("tag_map", Kind::Str, tr_const!("New device tags for the copies as old=new, separated by ',', e.g. -K1=-K11,-Q2=-Q12")),
             optional("without_parts", Kind::Bool, tr_const!("Copies the devices and cables without their parts")),
         ],
@@ -263,7 +267,7 @@ fn search_projects(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let mut b = Batch::default();
+    let mut b = Batch { by_program: true, ..Default::default() };
     if let Some(Value::Object(set)) = a.value("set") {
         for (k, v) in set {
             let v = match v {
@@ -906,9 +910,12 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         Some(n) => openecraft_core::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))? + 1,
         None => prj.pages.len(),
     };
+    let chosen: Vec<usize> = pages.iter().filter_map(|id| from.pages.iter().position(|p| p.id == *id)).collect();
+    let start = if a.flag("fit_structure") { transfer::Adapt::fitting(&from, &chosen, prj) } else { Default::default() };
+    let adapt = adapt::adapt_of(&from, &chosen, a, start)?;
     let (source, target) = (openecraft_core::ref_drawing::base_folder(path), s.path.as_deref().and_then(openecraft_core::ref_drawing::base_folder));
     let folders = transfer::Folders { from: source.as_deref(), to: target.as_deref() };
-    let r = super::edit_copy(s, "copy_pages_from_project", |prj| transfer::copy_pages_between(&from, &pages, prj, at, folders))?;
+    let r = super::edit_copy(s, "copy_pages_from_project", |prj| transfer::copy_pages_adapted(&from, &chosen, prj, at, Some(folders), &adapt))?;
     let prj = s.project()?;
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();

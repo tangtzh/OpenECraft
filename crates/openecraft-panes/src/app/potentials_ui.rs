@@ -6,6 +6,8 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
 use super::{edit_copy, keep_refusal, show_refusal, stale_list};
+use openecraft_core::conndef;
+use openecraft_core::model::ConnDef;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::potentials::{self, ColorCode, ConnectionClass, Palette, PotentialDef, PotentialKind, Preset, Source, WireProps};
 use egui::{Color32, RichText};
@@ -52,7 +54,8 @@ pub fn color_field(ui: &mut egui::Ui, palette: Palette, value: &mut String, auto
 pub fn wire_fields(ui: &mut egui::Ui, palette: Palette, color: &mut String, cross_section: &mut String, auto: &WireProps) {
     let hint = |value: &str, source: &Source, fallback: &str| {
         let h = WireProps::hint(value, source);
-        if h.is_empty() { fallback.to_string() } else { h }
+        // A value without a source is a note, as that several points differ.
+        [h, value.to_string(), fallback.to_string()].into_iter().find(|t| !t.is_empty()).unwrap_or_default()
     };
     ui.label(tr("Colour"));
     ui.horizontal(|ui| {
@@ -98,6 +101,19 @@ pub fn class_field(ui: &mut egui::Ui, value: &mut String, classes: &[ConnectionC
     })
     .response
     .on_hover_text(tr("Colour, cross-section and wire type where the wire has none (Connections › Connection classes)"));
+    ui.end_row();
+}
+
+/// The wire type, the part and the length a definition point gives its connection.
+pub fn wire_data_fields(ui: &mut egui::Ui, cd: &mut ConnDef) {
+    ui.label(tr("Wire type"));
+    ui.add(egui::TextEdit::singleline(&mut cd.wire_type).hint_text("H07V-K"));
+    ui.end_row();
+    ui.label(tr("Part"));
+    ui.text_edit_singleline(&mut cd.part).on_hover_text(tr("Part number of the wire"));
+    ui.end_row();
+    ui.label(tr("Length"));
+    ui.add(egui::DragValue::new(&mut cd.length).speed(0.1).range(0.0..=conndef::MAX_LENGTH).clamp_existing_to_range(false).max_decimals(3).suffix(" m")).on_hover_text(tr("Length of the connection in metres (0: not set)"));
     ui.end_row();
 }
 

@@ -241,7 +241,17 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
+    let made = c.prepare("list_cables", json!({})).as_array().unwrap().iter().find(|x| x["generated"] == true).unwrap()["cable"].clone();
+    c.step("keep_generated_cables", json!({ "cables": made }));
+    let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
+    c.step("generate_lines", json!({ "connections": bare }));
+    c.step("delete_generated_cables", json!({}));
     c.step("delete_cable", json!({ "cable": "-W5" }));
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
+    c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("number_cables", json!({ "start": 10 }));
+    c.step("cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": 500 }, "GEN.CBL-NYY-12X2.5"], "spares": 1 }));
+    c.step("select_cable_parts", json!({ "manual": true }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1161,6 +1171,43 @@ fn lines_are_generated_for_connections_without_a_cable_and_their_cores_are_used(
         let place = |t: &Value| openecraft_core::model::structure::Dt::parse(t.as_str().unwrap()).location;
         assert_ne!(place(&c["from"]), place(&c["to"]), "{c}");
     }
+}
+
+/// F09.7: only generated cables are deleted or kept, and a run takes one kind of scope.
+#[test]
+fn generated_cables_are_told_from_those_made_by_hand() {
+    let mut s = demo();
+    let key = connections(&mut s).into_iter().find(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).unwrap()["key"].clone();
+    let made = run(&mut s, "generate_lines", json!({ "connections": key })).unwrap();
+    let tag = made["cables"][0]["cable"].as_str().unwrap().to_string();
+    let generated = |s: &mut Session| run(s, "list_cables", json!({})).unwrap().as_array().unwrap().iter().filter(|c| c["generated"] == true).map(|c| c["cable"].clone()).collect::<Vec<_>>();
+    assert_eq!(generated(&mut s), [json!(tag)]);
+    assert!(run(&mut s, "delete_generated_cables", json!({ "cables": "-W1" })).unwrap_err().contains("not generated"));
+    assert!(run(&mut s, "generate_lines", json!({ "connections": key, "devices": "-M1" })).unwrap_err().contains("not several"));
+    assert!(run(&mut s, "generate_lines", json!({ "devices": "-NOPE1" })).unwrap_err().contains("No device"));
+    assert_eq!(run(&mut s, "keep_generated_cables", json!({ "cables": tag })).unwrap()["kept"], json!([tag]));
+    assert_eq!(run(&mut s, "delete_generated_cables", json!({})).unwrap()["deleted"], json!([]));
+    assert!(s.project().unwrap().cable(&tag).is_some());
+}
+
+/// F09.7 to F09.9: generated, numbered and given parts in one step; the settings are refused when wrong.
+#[test]
+fn one_run_generates_numbers_and_selects() {
+    let mut s = demo();
+    let key = connections(&mut s).into_iter().find(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).unwrap()["key"].clone();
+    assert!(run(&mut s, "cable_selection", json!({ "list": ["NOPE"] })).unwrap_err().contains("No part"));
+    assert!(run(&mut s, "cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": -1 }] })).unwrap_err().contains("voltage"));
+    let set = run(&mut s, "cable_selection", json!({ "list": ["GEN.CBL-NYY-12X2.5"], "spares": 2 })).unwrap();
+    assert_eq!(set, run(&mut s, "cable_selection", json!({})).unwrap());
+    let args = |dry: bool| json!({ "connections": key, "number": true, "select": true, "dry_run": dry });
+    let dry = run(&mut s, "generate_lines", args(true)).unwrap();
+    let made = run(&mut s, "generate_lines", args(false)).unwrap();
+    assert_eq!(made, dry);
+    assert_eq!((made["parts"][0]["part"].as_str(), made["parts"][0]["cores_needed"].as_u64()), (Some("GEN.CBL-NYY-12X2.5"), Some(3)));
+    let tag = made["parts"][0]["cable"].as_str().unwrap();
+    assert_eq!(s.project().unwrap().cable(tag).unwrap().part, "GEN.CBL-NYY-12X2.5");
+    run(&mut s, "set_cable", json!({ "cable": tag, "manual_part": true })).unwrap();
+    assert_eq!(run(&mut s, "select_cable_parts", json!({})).unwrap()["cables"], json!([]));
 }
 
 /// Plan 2.29, PR 5: `select_line` takes the first part of the list with enough cores for the used

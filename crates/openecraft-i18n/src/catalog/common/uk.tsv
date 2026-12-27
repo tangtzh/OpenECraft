@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Понад {} В: не БННН і не ЗННН
 Access token	Токен доступу
 Accessories	Аксесуари
 Accessory	Аксесуар
+Active	Активна
 Actuated	Задіяно
 Add	Додати
 Add a PDF of all pages	Додати PDF усіх сторінок
@@ -57,7 +58,9 @@ Breaking capacity	Відключальна здатність
 Breaking capacity of {} below the fault current at the origin	Комутаційна здатність {} нижча за струм КЗ на вводі
 Bridge	Міст
 Building	Будівля
+Building installation	Електроустановки будівель
 Buildings	Будівлі
+Built-in	Вбудована
 Built-in scheme: copy it to change it.	Вбудована схема: скопіюйте її, щоб змінити.
 Bundles	Пучки
 Bus coupler	Шинний з’єднувач
@@ -115,6 +118,8 @@ Coding: {}	Кодування: {}
 Coil voltage	Напруга котушки
 Collision class	Клас колізій
 Colour	Колір
+Column numbering	Нумерація стовпців
+Columns	Стовпці
 Comment	Коментар
 Commercial data	Комерційні дані
 Compacting the database…	Стискання бази даних…
@@ -131,6 +136,7 @@ Connected to	Підключено до
 Connecting…	Підключення…
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
+Connection definition point	Точка визначення з’єднання
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
@@ -163,6 +169,7 @@ Currency	Валюта
 Current	Струм
 Current (A)	Струм (A)
 Custom	Власний
+Cut threads on the machine	Нарізати різьбу на верстаті
 Cutout	Виріз
 Cutouts	Вирізи
 DCavg (%)	DCavg (%)
@@ -184,10 +191,12 @@ Depth	Глибина
 Descending	За спаданням
 Description	Опис
 Description (page macros: default the page description)	Опис (макроси сторінок: за замовчуванням опис сторінки)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Опис створених сторінок; {report}, {group}, {from}, {to}, {page}, {pages} та назви стовпців у фігурних дужках замінюються; порожньо: заголовок звіту з групою
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
 Device box	Блок пристрою
+Device boxes	Блоки пристроїв
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -217,6 +226,7 @@ Downloading {}…	Завантаження {}…
 Drag to turn the model	Перетягніть, щоб повернути модель
 Drawing	Креслення
 Drawings	Креслення
+Drill	Свердло
 Drive	Привод
 Drives	Приводи
 EMC clearance	Відстань ЕМС
@@ -227,11 +237,13 @@ Editor	Редактор
 Electrical engineering	Електротехніка
 Electrical separation	Електричне розділення
 Electro-fluid cross reference	Електро-гідропневматичні перехресні посилання
+Elements	Елементи
 Email	Ел. пошта
 Emergency stop	Аварійна зупинка
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Порожньо: типове значення. Задайте інші значення там, де видання стандарту, за яким перевіряють установку, відрізняється.
 Enclosure	Корпус
 Enclosures	Корпуси
+End mill	Кінцева фреза
 Engineering	Проєктування
 Enterprise integration	Інтеграція з корпоративними системами
 Entire project	Увесь проєкт
@@ -269,7 +281,9 @@ Floor plan	План приміщення
 Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
+Fluid power	Гідропневматика
 Format	Формат
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проєкту, який каже, чи діє блок, наприклад project.name = \"Line 1\"; блок, що не діє, не має сторінок; порожньо: діє
 Frame	Рамка
 Frequency	Частота
 Frequency converter	Перетворювач частоти
@@ -295,6 +309,7 @@ Glare rating	Оцінка засліплення
 Graphics	Графіка
 Grid	Сітка
 Group	Група
+Group by	Групувати за
 Group the pages by structure	Групувати сторінки за структурою
 Groups	Групи
 Harness	Джгут
@@ -356,6 +371,8 @@ Kind	Вид
 Label	Мітка
 Language	Мова
 Languages	Мови
+Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
+Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
 Largest illuminance	Найбільша освітленість
 Last change	Остання зміна
@@ -374,6 +391,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Довжина в м�
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
+Library	Бібліотека
 Library items	Елементи бібліотеки
 Lifecycle	Життєвий цикл
 Light	Світла
@@ -458,6 +476,7 @@ Net	Мережа
 Never	Ніколи
 New accessory list	Новий список приладдя
 New group	Нова група
+New identifier	Нове позначення
 New installation	Нова установка
 New name	Нова назва
 New part number	Новий номер виробу
@@ -471,8 +490,10 @@ No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
+No copper bar {}	Немає мідної шини {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
+No enclosure named {}	Немає корпусу з назвою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
 No fixing {}	Немає кріплення {}
@@ -534,15 +555,18 @@ Not a symbol id: {}	Не є ідентифікатором символу: {}
 Not a title block file: {}	Не файл основних написів: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
 Not applicable	Не застосовується
+Not imported	Не імпортовано
 Not in the schematic	Немає на схемі
 Not passed	Не пройдено
 Not rated	Не оцінено
 Not signed	Не підписано
 Not tested	Не перевірено
+Not verified	Не підтверджено
 Note	Примітка
 Notes	Примітки
 Number	Номер
 Number of cables	Кількість кабелів
+Number of devices	Кількість пристроїв
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
@@ -552,12 +576,16 @@ Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Лише групи за цими шаблонами, напр. -X* (через кому); порожньо: усі
+Only the rows that lead to an item of this page	Лише рядки, що ведуть до елемента цієї сторінки
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
 Opening	Проріз
 Operating pressure	Робочий тиск
+Operations	Операції
+Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
@@ -584,6 +612,7 @@ PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
+Page name	Назва сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
@@ -608,6 +637,7 @@ Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Part {} exists already	Виріб {} вже існує
 Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -703,6 +733,7 @@ Rear wall	Задня стінка
 Reason for the test	Причина випробування
 Rectangle	Прямокутник
 Rectangular	Прямокутний
+Rectangular punch	Прямокутний пуансон
 Redo	Повторити
 Reference drawings	Опорні креслення
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Позначення (J1) або префікси позначень (J) компонентів, контакти яких стають точками підключення, через кому (за замовчуванням: роз’єми)
@@ -757,12 +788,15 @@ Roles	Ролі
 Roof	Дах
 Room	Приміщення
 Room (location, e.g. +ROOM1); without: every room	Приміщення (місце, напр. +ROOM1); без: кожне приміщення
+Room for so many rows; more of them are counted below the table	Місце для стількох рядків; решта підраховується під таблицею
 Rooms	Приміщення
 Rotation	Поворот
 Round	Круглий
+Round punch	Круглий пуансон
 Route	Обхід
 Routing	Прокладання
 Routing rules	Правила прокладання
+Rows	Ряди
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
 Rule	Правило
 Rule set	Набір правил
@@ -797,6 +831,7 @@ Shape	Форма
 Sheets	Аркуші
 Short-circuit current	Струм короткого замикання
 Short-circuit voltage	Напруга короткого замикання
+Shortest path between the hits of a tool	Найкоротший шлях між ударами інструмента
 Show history	Показати журнал
 Show the logos of the catalogs	Показувати логотипи каталогів
 Show the page that was open last in the reopened project	Показувати в знову відкритому проєкті сторінку, відкриту останньою
@@ -864,6 +899,7 @@ T-junction	Т-подібний вузол
 Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
+Tap	Мітчик
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
@@ -888,6 +924,7 @@ The change could not be made an undo step and was not made	Зміну не вд�
 The changes are listed as files only: {}	Зміни показано лише як файли: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команди в їхньому порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
+The export profile {} is no scheme of a table	Профіль експорту {} не є схемою таблиці
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
@@ -897,6 +934,7 @@ The long side of the modules along the rows	Довга сторона модул
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The pages of a group take the function and location of its device tag instead of those of the block	Сторінки групи отримують функцію та місце її позначення замість заданих у блоці
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The plugin of the lighting calculation is switched off	Плагін розрахунку освітлення вимкнено
@@ -915,9 +953,11 @@ The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
+Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
+Title	Заголовок
 Title block	Основний напис
 Title blocks	Основні написи
 To	До
@@ -958,6 +998,7 @@ Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
 Unknown part: {}	Невідомий виріб: {}
 Unknown property: {}	Невідома властивість: {}
+Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report step: {}	Невідомий крок звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown representation type: {}	Невідомий тип подання: {}
@@ -967,6 +1008,7 @@ Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
+Unknown table: {}	Невідома таблиця: {}
 Unknown view: {}	Невідоме подання: {}
 Unplaced	Не розміщено
 Update	Оновити
@@ -996,11 +1038,13 @@ Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
 Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
+Width (mm)	Ширина (мм)
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0
 Window	Вікно
 Wire	Провід
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код кольору проводу {} використано {} разів (проводи, потенціали, типовий)
 Wire colours	Кольори проводів
+Wire list	Перелік проводів
 Wire number	Номер проводу
 Wire numbering	Нумерація проводів
 Wired	Змонтовано
@@ -1048,6 +1092,7 @@ yes	так
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
+{} has nothing to manufacture	{} не має що виготовляти
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} is not a number	{} не є числом

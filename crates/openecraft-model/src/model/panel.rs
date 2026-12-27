@@ -1134,6 +1134,10 @@ pub struct PanelItem {
     /// turned); empty: the part's own holes and cutouts.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub pattern: String,
+    /// Left out of the drilling pattern and the programs of the machines: its holes and
+    /// cutouts are made by hand or are there already.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub not_machined: bool,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,
@@ -1159,6 +1163,10 @@ pub struct PanelItem {
     /// Cable ducts: the routing takes a longer way through it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub preferred: bool,
+    /// Position number in the legend of the enclosure, 0 while it is counted
+    /// (`crate::panel::legend`).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub legend_number: u32,
     /// Place and look of the item's label (the tag of a device, the cross-section and cut
     /// length of a rail, duct or busbar, the part number of an accessory) where the user set
     /// them; by default the drawing places and sizes it.

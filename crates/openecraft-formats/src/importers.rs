@@ -31,12 +31,16 @@ pub fn builtin() -> Vec<Importer> {
 
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("Name of the system the IDs of the file belong to, e.g. erp (default: csv)"));
 
+const IFC_MAP: Param = optional("map", Kind::Str, tr_const!("Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)"));
+const IFC_TAG: Param = optional("tag", Kind::Str, tr_const!("The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)"));
+
 /// The built-in imports into the open project.
 pub fn mergers() -> Vec<Merger> {
     let mut reg = Registry::default();
     reg.merger("device_list", tr_const!("Device list (.csv): tag, ID, description, part"), &["csv"], vec![SYSTEM], |bytes, a| {
         openecraft_core::interchange::device_csv(&String::from_utf8_lossy(bytes), a.str("system").filter(|s| !s.trim().is_empty()).unwrap_or("csv"))
     });
+    reg.own_merger("ifc_properties", tr_const!("Properties of an IFC file (.ifc)"), &["ifc"], vec![IFC_MAP, IFC_TAG], crate::ifc_properties::propose, crate::ifc_properties::apply);
     reg.mergers
 }
 

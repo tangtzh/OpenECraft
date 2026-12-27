@@ -4,7 +4,7 @@
 
 use super::plugins_ui::{move_args, run_named};
 use super::properties_panel::PropertiesState;
-use super::Message;
+use super::{edit_step, Message};
 use crate::editor::{Editor, Tool};
 use crate::session::Session;
 use crate::style::Level;
@@ -12,10 +12,13 @@ use openecraft_api::Plugins;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::engine::Object;
 use openecraft_core::graphics::{self, DefaultLayers};
+use openecraft_core::index::{Index, Loc};
 use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
+use openecraft_core::parts::PartsDb;
+use openecraft_core::unplaced::{self, NewDevices};
 use openecraft_core::{cabledef, conndef, forms, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use egui::RichText;
@@ -362,6 +365,63 @@ pub fn valign_title(v: VAnchor) -> &'static str {
     }
 }
 
+/// Properties of a report table on the page: the report and its scheme, the rows it shows, title, width, text height
+/// and layer.
+pub fn placed_report_properties(ui: &mut egui::Ui, prj: &Project, t: &mut TextItem, names: &[String], reports: &[(openecraft_core::model::ReportId, String)]) {
+    ui.label(RichText::new(tr("Report table")).strong());
+    egui::Grid::new("rtprops").num_columns(2).show(ui, |ui| {
+        if let Some(table) = &mut t.table {
+            ui.label(tr("Report"));
+            let report = table.report;
+            let title = reports.iter().find(|(k, _)| *k == report).map_or_else(|| report.title(), |(_, title)| title.clone());
+            egui::ComboBox::from_id_salt("rtreport").selected_text(title).width(200.0).show_ui(ui, |ui| {
+                for (k, title) in reports {
+                    ui.selectable_value(&mut table.report, *k, title);
+                }
+            });
+            if table.report != report {
+                table.scheme.clear();
+            }
+            ui.end_row();
+            ui.label(tr("Scheme"));
+            let standard = tr("Standard form of the report");
+            let current = if table.scheme.is_empty() { standard.to_string() } else { table.scheme.clone() };
+            egui::ComboBox::from_id_salt("rtscheme").selected_text(current).width(200.0).show_ui(ui, |ui| {
+                ui.selectable_value(&mut table.scheme, String::new(), standard);
+                for s in forms::scheme_names(prj, table.report) {
+                    ui.selectable_value(&mut table.scheme, s.clone(), s);
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Groups"));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut table.groups, 150.0)).on_hover_text(tr("Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all"));
+            ui.end_row();
+            ui.label(tr("Rows"));
+            ui.add(egui::DragValue::new(&mut table.rows).range(1..=openecraft_core::report_blocks::PlacedReport::MAX_ROWS).clamp_existing_to_range(false)).on_hover_text(tr("Room for so many rows; more of them are counted below the table"));
+            ui.end_row();
+            ui.label("");
+            ui.checkbox(&mut table.this_page, tr("Only of this page")).on_hover_text(tr("Only the rows that lead to an item of this page"));
+            ui.end_row();
+        }
+        ui.label(tr("Title"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.text, 150.0)).on_hover_text(tr("Empty: the title of the report"));
+        ui.end_row();
+        ui.label(tr("Width (mm)"));
+        let mut width = if t.width > 0.0 { t.width } else { openecraft_core::report_blocks::PlacedReport::WIDTH };
+        if ui.add(egui::DragValue::new(&mut width).range(20.0..=1000.0).clamp_existing_to_range(false).speed(1.0)).changed() {
+            t.width = width;
+        }
+        ui.end_row();
+        ui.label(tr("Height (mm)"));
+        ui.add(egui::DragValue::new(&mut t.size).range(1.0..=10.0).clamp_existing_to_range(false).speed(0.1)).on_hover_text(tr("Text height of the rows"));
+        ui.end_row();
+        ui.label(tr("Layer"));
+        layer_combo(ui, "rtlayer", &mut t.layer, names);
+        ui.end_row();
+    });
+    ui.checkbox(&mut t.background, tr("Background")).on_hover_text(tr("Covers what is behind the text"));
+}
+
 /// Properties of a free text: content with placeholders, height, rotation,
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
@@ -458,31 +518,149 @@ pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut Tex
 pub enum DeviceAction {
     Select,
     Place,
+    /// Its open functions, one click each.
+    PlaceAll,
     StopPlacing,
     Rename,
+    SelectPart,
+    /// Of a device without a symbol: the device goes with its data.
+    Delete,
 }
 
-/// Context menu of a device in the device navigator. `placed` and `named`: why none of its functions may be placed and
-/// why it may not be renamed.
-pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: Option<&str>, named: Option<&str>) -> Option<DeviceAction> {
+/// Why working sections keep a device as it is: what none of its functions may be placed for, its name and its data.
+#[derive(Default)]
+pub struct MenuKeeps<'a> {
+    pub place: Option<&'a str>,
+    pub name: Option<&'a str>,
+    pub data: Option<&'a str>,
+}
+
+/// Context menu of a device in the device navigator; `placed`: a symbol of it is on a page.
+pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: bool, keeps: &MenuKeeps<'_>) -> Option<DeviceAction> {
+    let item = |ui: &mut egui::Ui, text: &str, why: Option<&str>| ui.add_enabled(why.is_none(), egui::Button::new(text)).on_disabled_hover_text(why.unwrap_or_default());
     let mut a = None;
-    if ui.button(tr("Select on this page")).clicked() {
+    if placed && ui.button(tr("Select on this page")).clicked() {
         a = Some(DeviceAction::Select);
     }
-    let place = ui.add_enabled(placed.is_none(), egui::Button::new(tr("Place functions of this device"))).on_disabled_hover_text(placed.unwrap_or_default());
-    if place.on_hover_text(tr("Symbols placed next get this device tag (contacts are numbered on)")).clicked() {
+    let (place, hint) = if placed {
+        (tr("Place functions of this device"), tr("Symbols placed next get this device tag (contacts are numbered on)"))
+    } else {
+        (tr("Place this device"), tr("Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag"))
+    };
+    if item(ui, place, keeps.place).on_hover_text(hint).clicked() {
         a = Some(DeviceAction::Place);
+    }
+    if item(ui, tr("Place all open functions in sequence"), keeps.place).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+        a = Some(DeviceAction::PlaceAll);
     }
     if placing && ui.button(tr("Stop placing for this device")).clicked() {
         a = Some(DeviceAction::StopPlacing);
     }
-    if ui.add_enabled(named.is_none(), egui::Button::new(tr("Rename…"))).on_disabled_hover_text(named.unwrap_or_default()).clicked() {
+    if item(ui, tr("Rename…"), keeps.name).clicked() {
         a = Some(DeviceAction::Rename);
+    }
+    if item(ui, tr("Select part…"), keeps.data).clicked() {
+        a = Some(DeviceAction::SelectPart);
+    }
+    if !placed && item(ui, tr("Delete device"), keeps.data).on_hover_text(tr("Removes the device with its data, its parts and its place in the panel layout")).clicked() {
+        a = Some(DeviceAction::Delete);
     }
     if a.is_some() {
         ui.close();
     }
     a
+}
+
+/// The dialog for new devices without a symbol.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NewDevice {
+    pub spec: NewDevices,
+    /// The structure of a tag offered.
+    structure: String,
+    /// The tag last offered: one typed is kept when a part is chosen.
+    offered: String,
+    /// The part selection is open for this dialog.
+    pub picking: bool,
+}
+
+/// What the dialog asks the window to do.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum NewDeviceAsk {
+    Nothing,
+    SelectPart,
+    Create,
+    Cancel,
+}
+
+impl NewDevice {
+    pub fn new(prj: &Project, db: &PartsDb, structure: String) -> Self {
+        let offered = unplaced::next_tag(prj, Some(db), &structure, "");
+        NewDevice { spec: NewDevices { first: offered.clone(), count: 1, ..Default::default() }, structure, offered, picking: false }
+    }
+
+    /// The part `number` was chosen: a tag not typed takes the letters of the part.
+    pub fn take_part(&mut self, prj: &Project, db: &PartsDb, number: &str) {
+        self.picking = false;
+        self.spec.part = number.to_string();
+        if self.spec.first == self.offered {
+            self.offered = unplaced::next_tag(prj, Some(db), &self.structure, number);
+            self.spec.first.clone_from(&self.offered);
+        }
+    }
+
+    pub fn ui(&mut self, ui: &mut egui::Ui, prj: &Project) -> NewDeviceAsk {
+        let mut ask = NewDeviceAsk::Nothing;
+        let mut enter = false;
+        egui::Grid::new("new_device").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Device tag"));
+            let tag = ui.text_edit_singleline(&mut self.spec.first);
+            enter |= tag.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.end_row();
+            ui.label(tr("Number of devices"));
+            ui.add(egui::DragValue::new(&mut self.spec.count).range(1..=unplaced::MAX_NEW).clamp_existing_to_range(false)).on_hover_text(tr("The number at the end of the tag is counted on"));
+            ui.end_row();
+            ui.label(tr("Part"));
+            ui.horizontal(|ui| {
+                if !self.spec.part.is_empty() {
+                    ui.monospace(&self.spec.part);
+                    if icons::button(ui, Icon::Close, tr("Without a part")).clicked() {
+                        self.spec.part.clear();
+                    }
+                }
+                if ui.add_enabled(!self.picking, egui::Button::new(tr("Select part…"))).clicked() {
+                    ask = NewDeviceAsk::SelectPart;
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Description"));
+            ui.text_edit_singleline(&mut self.spec.description);
+            ui.end_row();
+        });
+        let tags = unplaced::new_tags(prj, &self.spec.first, self.spec.count);
+        match &tags {
+            Ok(t) if t.len() > 1 => _ = ui.weak(format!("{} … {}", t[0], t[t.len() - 1])),
+            Ok(_) => {}
+            Err(e) => _ = ui.colored_label(crate::style::error(), e),
+        }
+        ui.horizontal(|ui| {
+            if ui.add_enabled(tags.is_ok(), egui::Button::new(tr("Create"))).clicked() || (enter && tags.is_ok()) {
+                ask = NewDeviceAsk::Create;
+            }
+            if ui.button(tr("Cancel")).clicked() {
+                ask = NewDeviceAsk::Cancel;
+            }
+        });
+        ask
+    }
+}
+
+/// Creates the devices of the dialog as the step `create_devices` of the command line, with the
+/// parts of the editor's database. Gives their tags.
+pub fn create_devices(session: &mut Session, db: &PartsDb, new: &NewDevices) -> Result<Vec<String>, String> {
+    edit_step(session, "create_devices", |prj| {
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        unplaced::create_devices(prj, db, new, required)
+    })
 }
 
 pub fn shape_title(s: &Shape) -> &'static str {
@@ -521,7 +699,7 @@ pub fn side_title(side: Option<LabelSide>) -> &'static str {
 /// Side of each connection point designation of a symbol (as seen on the page) and
 /// the reset to automatic placement.
 /// Place of the contact image of a coil or another main function.
-pub fn contact_image_placement(ui: &mut egui::Ui, s: &mut SymbolInst) {
+pub fn contact_image_placement(ui: &mut egui::Ui, s: &mut SymbolInst, project: &ContactImageStyle) {
     use super::xref_ui::contact_image_place_title;
     ui.horizontal(|ui| {
         ui.label(tr("Contact image"));
@@ -538,6 +716,14 @@ pub fn contact_image_placement(ui: &mut egui::Ui, s: &mut SymbolInst) {
             }
         });
     });
+    let mut own = s.contact_image_style.is_some();
+    let title = tr("Contact image with settings of its own");
+    if ui.checkbox(&mut own, title).on_hover_text(tr("The settings of this device in place of those of the project (Connections › Cross references…)")).changed() {
+        s.contact_image_style = own.then(|| project.clone());
+    }
+    if let Some(style) = &mut s.contact_image_style {
+        ui.indent("contact_image_style", |ui| super::xref_ui::contact_image_style_ui(ui, "symbol", &mut style.form, &mut style.options));
+    }
     ui.horizontal(|ui| {
         if s.contact_image_offset.is_some() {
             ui.weak(tr("Contact image placed by hand"));
@@ -916,7 +1102,10 @@ impl PropertiesState<'_> {
         let pg = &self.session.prj.pages[pi];
         if let Some(before) = pg.texts.iter().find(|t| t.id == id).cloned() {
             let mut t = before.clone();
-            let chosen = text_properties(ui, &self.session.prj, &mut t, &names);
+            let chosen = if t.table.is_some() {
+                placed_report_properties(ui, &self.session.prj, &mut t, &names, &super::windows::report_list(self.session, ""));
+                None
+            } else { text_properties(ui, &self.session.prj, &mut t, &names) };
             self.text_object(pi, before, t, chosen);
             return true;
         }
@@ -1230,6 +1419,10 @@ impl PropertiesState<'_> {
     pub fn junction_tool_properties(&mut self, ui: &mut egui::Ui) {
         let mut j = self.editor.symbol_proto.clone();
         ui.label(RichText::new(junctions::kind_name(j.kind)).strong());
+        if j.is_break() {
+            ui.weak(junctions::describe(&j));
+            return;
+        }
         if j.kind == JunctionKind::Tee {
             ui.horizontal(|ui| {
                 ui.label(tr("Direction"));
@@ -1265,6 +1458,13 @@ impl PropertiesState<'_> {
         let Some(before) = pg.junctions.iter().find(|j| j.id == id).cloned() else { return };
         ui.label(RichText::new(junctions::kind_name(before.kind)).strong());
         let fits = junctions::fits(&self.session.prj, pg, &before);
+        if before.is_break() {
+            ui.weak(junctions::describe(&before));
+            if !fits {
+                ui.colored_label(crate::style::warning(), tr("It lies on a wire: the connection is not interrupted."));
+            }
+            return;
+        }
         let mut j = before.clone();
         let mut clicked = false;
         // The orientations of a corner, crossing or bridge as previews to pick from.
@@ -1362,10 +1562,14 @@ impl PropertiesState<'_> {
         let mut cd = before.clone();
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
-            ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+            ui.horizontal(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+            });
             ui.end_row();
             super::potentials_ui::wire_fields(ui, openecraft_core::potentials::Palette::of(&self.session.prj), &mut cd.color, &mut cd.cross_section, &auto);
             super::potentials_ui::class_field(ui, &mut cd.class, &self.session.prj.connection_classes);
+            super::potentials_ui::wire_data_fields(ui, &mut cd);
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {
@@ -1605,6 +1809,49 @@ impl PropertiesState<'_> {
         self.drawing_steps(steps);
     }
 
+    /// The interruption points with the name of `id` in their order, each to show, and moved up and
+    /// down where the order decides what refers to what.
+    pub fn interruption_order(&mut self, ui: &mut egui::Ui, idx: &Index, pi: usize, id: u64) {
+        let prj = &self.session.prj;
+        let Some(s) = prj.pages[pi].symbols.iter().find(|s| s.id == id && !s.label.is_empty()) else { return };
+        let all = idx.interruption_points(prj, &s.interruption_key());
+        let keyed = |l: &Loc| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && !s.sort_key.is_empty());
+        let sorted = all.iter().any(keyed);
+        let decides = prj.xref.interruptions != InterruptionMode::All;
+        let can = self.plugins.command("sort_interruption_points").is_some();
+        let (mut jump, mut order) = (None, None);
+        ui.collapsing(tr_fmt!("Points with this name: {}", all.len()), |ui| {
+            for (i, l) in all.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    if ui.selectable_label(l.sym_id == id, l.reference(prj)).on_hover_text(tr("Show")).clicked() {
+                        jump = Some((l.page, l.sym_id));
+                    }
+                    if !decides {
+                        return;
+                    }
+                    for (icon, tip, to) in [(Icon::ChevronUp, tr("Move up"), i.checked_sub(1)), (Icon::ChevronDown, tr("Move down"), (i + 1 < all.len()).then_some(i + 1))] {
+                        if ui.add_enabled_ui(can && to.is_some(), |ui| icons::button(ui, icon, tip)).inner.clicked() {
+                            let mut ids: Vec<u64> = all.iter().map(|l| l.sym_id).collect();
+                            ids.swap(i, to.unwrap_or(i));
+                            order = Some((ids, false));
+                        }
+                    }
+                });
+            }
+            if !decides {
+                ui.weak(tr("Each point refers to all others; pairs, a star or a chain in Connections › Cross references… follow this order."));
+            } else if sorted && ui.add_enabled(can, egui::Button::new(tr("Schematic order"))).clicked() {
+                order = Some((vec![id], true));
+            }
+        });
+        if jump.is_some() {
+            self.asked.jump = jump;
+        }
+        if let Some((ids, schematic)) = order {
+            self.drawing_steps(vec![Step::InterruptionOrder(ids, schematic)]);
+        }
+    }
+
     /// Tag position, placed properties and placement scheme of a symbol.
     pub fn placement_properties(&mut self, ui: &mut egui::Ui, pi: usize, si: usize) {
         let symbols = self.session.prj.symbol_table();
@@ -1623,9 +1870,10 @@ impl PropertiesState<'_> {
         let base_pins = symbols.get(&s.sym).map_or(0, |d| d.pins.len());
         // One row per designation place: the poles of a single-line symbol share one.
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
-        let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
+        let contact_image = symbols.get(&s.sym).is_some_and(|d| openecraft_core::references::may_show_contact_image(&d, s));
+        let project_image = self.session.prj.xref.contact_image_style();
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
-        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
+        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.contact_image_style.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
         let before = s.clone();
         let mut drawn = before.clone();
         let (mut steps, mut click, mut list_error) = (Vec::new(), None, None);
@@ -1645,7 +1893,7 @@ impl PropertiesState<'_> {
                 }
             });
             if contact_image {
-                contact_image_placement(ui, s);
+                contact_image_placement(ui, s, &project_image);
             }
             if !s.tag.is_empty() {
                 use openecraft_core::references::DISPLAY_PROPERTY;
@@ -1807,6 +2055,31 @@ fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &Symb
 
 /// The two connection points a pre-planned definition point connects, by their designations;
 /// one that is gone by its key.
+/// A menu of the names of the interruption points, those without a counterpart first; the one
+/// clicked.
+pub fn interruption_names(ui: &mut egui::Ui, prj: &Project, idx: &Index) -> Option<String> {
+    let mut names: Vec<(bool, String)> = Vec::new();
+    for locs in idx.interruptions.values() {
+        let label = prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).map(|s| s.label.clone()).unwrap_or_default();
+        if !label.is_empty() {
+            names.push((locs.len() > 1, label));
+        }
+    }
+    names.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.1, &b.1)));
+    names.dedup();
+    let mut chosen = None;
+    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+        for (paired, name) in names {
+            let text = if paired { name.clone() } else { tr_fmt!("{} (no counterpart)", name) };
+            if ui.button(text).clicked() {
+                chosen = Some(name);
+                ui.close();
+            }
+        }
+    });
+    chosen
+}
+
 fn planned_ends(prj: &Project, cd: &ConnDef) -> Option<String> {
     let (a, b) = cd.planned()?;
     let name = |e: conndef::PinKey| conndef::locate(prj, e).map_or_else(|| e.to_string(), |(page, sym)| pin_designation(prj, PinRef { page, sym, pin: e.1 }));

@@ -7,6 +7,9 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::typed_text::{parse_tags, typed_text};
 use crate::session::Session;
 use openecraft_core::electrical::{ConditionsExt, Coordination, Earthing, Electrical, Insulation, Material, Transformer};
+use openecraft_core::conductors::{self, Tables};
+use openecraft_core::electrical::Nfpa;
+use openecraft_core::issue::Verdict;
 use openecraft_core::engine::{FieldValue, Op as EngineOp, Origin, TypedOp};
 use openecraft_core::model::{ReportId, ReportKind};
 use openecraft_core::table::Table;
@@ -117,11 +120,42 @@ pub fn condition_edit(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::De
     }
 }
 
-pub fn result_color(ok: bool) -> Color32 {
-    if ok {
-        crate::style::ok()
-    } else {
-        crate::style::error()
+/// The rows of the sizing tables and of what only those of the NFPA ask for (`tables`: those in use).
+fn sizing_tables(ui: &mut egui::Ui, n: &mut Nfpa, tables: Option<&Tables>) {
+    ui.label(tr("Sizing tables"));
+    let title = |id: &str| if id.is_empty() { tr("By the standard of the project").to_string() } else { conductors::by_id(id).map_or_else(|| id.to_string(), Tables::title) };
+    egui::ComboBox::from_id_salt("el_tables").selected_text(title(&n.tables)).show_ui(ui, |ui| {
+        for id in std::iter::once("").chain(conductors::all().iter().map(|t| t.id.as_str())) {
+            ui.selectable_value(&mut n.tables, id.to_string(), title(id));
+        }
+    });
+    ui.end_row();
+    if tables.is_none_or(Tables::metric) {
+        return;
+    }
+    let ratings = [None, Some(60), Some(75), Some(90)];
+    ui.label(tr("Temperature rating of the insulation"));
+    combo(ui, "el_insulation_c", &mut n.insulation, &ratings, |t| t.map_or_else(|| tr("not set").into(), |t| format!("{t} °C")));
+    ui.end_row();
+    ui.label(tr("Temperature rating of the terminals"));
+    combo(ui, "el_terminals_c", &mut n.terminals, &ratings, |t| t.map_or_else(|| tr("By the size (NFPA 70, 110.14(C))").into(), |t| format!("{t} °C")));
+    ui.end_row();
+    ui.label(tr("Current-carrying conductors together"));
+    let mut count = n.conductors.unwrap_or(0);
+    if ui.add(egui::DragValue::new(&mut count).speed(0.1).range(0..=1000).clamp_existing_to_range(false)).on_hover_text(tr("0 = three for each bunched circuit")).changed() {
+        n.conductors = (count > 0).then_some(count);
+    }
+    ui.end_row();
+    ui.label("");
+    ui.checkbox(&mut n.free_air, tr("Single conductors in free air")).on_hover_text(tr("NFPA 70, table 310.17; NFPA 79 has no table for it"));
+    ui.end_row();
+}
+
+pub fn result_color(v: Verdict) -> Color32 {
+    match v {
+        Verdict::Pass => crate::style::ok(),
+        Verdict::Fail => crate::style::error(),
+        Verdict::NotVerified => crate::style::warning(),
     }
 }
 
@@ -251,6 +285,7 @@ pub fn electrical_pane(session: &mut Session, st: &mut ElectricalUi, ui: &mut eg
     let mut out = ElectricalOut::default();
     let mut actions = Vec::new();
     let mut el = session.prj.electrical.clone();
+    let tables = conductors::of(&session.prj);
     ui.scope(|ui| {
         openecraft_ui::ui_kit::segmented_tabs(
             ui,
@@ -266,7 +301,7 @@ pub fn electrical_pane(session: &mut Session, st: &mut ElectricalUi, ui: &mut eg
         );
         ui.add_space(6.0);
         egui::ScrollArea::vertical().id_salt("electrical_tab").auto_shrink([false, false]).show(ui, |ui| match st.tab {
-            Tab::Supply => supply_tab(session, ui, &mut el),
+            Tab::Supply => supply_tab(session, ui, &mut el, tables),
             Tab::ShortCircuit => short_circuit_tab(session, ui, &mut el, &mut out, &mut actions),
             Tab::Loads => loads_tab(session, ui, &mut out),
             Tab::Safety => safety_tab(session, ui, &mut el, &mut out, &mut actions),
@@ -311,7 +346,7 @@ pub fn electrical_action(session: &mut Session, st: &mut ElectricalUi, a: Action
         }),
         Action::AddSafety => electrical_step(session, "safety_functions", |el| {
             let n = el.safety.len() + 1;
-            let sub = |name: &str| Subsystem { name: name.into(), category: Category::Three, dc: 90.0, operations: 10000.0, ccf: true, ..Default::default() };
+            let sub = |name: &str| Subsystem { name: name.into(), ..Default::default() };
             el.safety.push(SafetyFunction {
                 name: format!("SF{n}"),
                 required: Pl::D,
@@ -326,7 +361,7 @@ pub fn electrical_action(session: &mut Session, st: &mut ElectricalUi, a: Action
         }),
         Action::AddSubsystem(fi) => electrical_step(session, "safety_functions", |el| {
             if let Some(f) = el.safety.get_mut(fi) {
-                f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+                f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), ..Default::default() });
             }
         }),
         Action::RemoveSubsystem(fi, si) => electrical_step(session, "safety_functions", |el| {
@@ -383,7 +418,7 @@ pub fn electrical_action(session: &mut Session, st: &mut ElectricalUi, a: Action
     }
 }
 
-fn supply_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical) {
+fn supply_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, tables: Option<&Tables>) {
     openecraft_ui::ui_kit::card(ui, |ui| {
         openecraft_ui::ui_kit::card_header(ui, tr("Supply"));
         egui::Grid::new("el_supply").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
@@ -400,6 +435,11 @@ fn supply_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical) {
             if s.earthing == Earthing::It {
                 ui.label("");
                 ui.checkbox(&mut s.neutral, tr("Distributed neutral")).on_hover_text(tr("The second fault is checked at the line-to-earth voltage"));
+                ui.end_row();
+            }
+            if s.earthing == Earthing::Tt {
+                ui.label(tr("Earth resistance RA"));
+                ui.add(egui::DragValue::new(&mut s.earth_resistance).speed(0.1).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" Ω")).on_hover_text(tr("0 = not given"));
                 ui.end_row();
             }
             let mut fed = s.transformer.is_some();
@@ -466,11 +506,16 @@ fn supply_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical) {
             ui.label(tr("Insulation"));
             combo(ui, "el_insulation", &mut c.insulation, &Insulation::ALL, |m| m.title().into());
             ui.end_row();
+            sizing_tables(ui, &mut c.nfpa, tables);
             ui.label(tr("Diversity factor"));
             ui.add(egui::DragValue::new(&mut el.diversity).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = rated diversity factor of IEC 61439-1, table 101"));
             ui.end_row();
         });
-        ui.weak(tr_fmt!("Current-carrying capacity: {} × IEC 60204-1, table 6", format!("{:.2}", el.conditions.factor())));
+        match tables {
+            Some(t) if t.metric() => ui.weak(tr_fmt!("Current-carrying capacity: {} × IEC 60204-1, table 6", format!("{:.2}", el.conditions.factor()))),
+            Some(t) => ui.weak(tr_fmt!("Current-carrying capacity: {}. The values were read by software and not checked by a person against the standard.", t.title())),
+            None => ui.weak(conductors::Gap::Tables.title()),
+        };
     });
     ui.add_space(6.0);
     let l = rules::limits(&session.prj);
@@ -585,20 +630,20 @@ fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &m
                 ui.add(egui::TextEdit::singleline(&mut f.description).hint_text(tr("Description")).desired_width(240.0));
                 ui.label(tr("Required"));
                 combo(ui, ("sf_req", fi), &mut f.required, &Pl::ALL, |p| safety::pl_text(Some(p)));
-                ui.label(RichText::new(tr_fmt!("reached: PL {}", safety::pl_text(e.achieved))).color(result_color(e.is_met())));
+                ui.label(RichText::new(tr_fmt!("reached: PL {}", e.pl_text())).color(result_color(e.verdict())));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                     actions.push(Action::RemoveSafety(fi));
                 }
             });
             egui::ScrollArea::horizontal().id_salt(("sf_subs_scroll", fi)).auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new(("sf_subs", fi)).striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
+                    for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Identical"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
                     for (si, (s, r)) in f.subsystems.iter_mut().zip(&e.subsystems).enumerate() {
                         ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(90.0));
-                        for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel; empty = like the first"))] {
+                        for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel"))] {
                             let shown = list.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ");
                             let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &shown, |t| parse_tags(t).join(" "), hint, 120.0);
                             resp.on_hover_text(tip);
@@ -606,14 +651,16 @@ fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &m
                                 openecraft_core::model::device_ref::set_texts(list, parse_tags(&text));
                             }
                         }
-                        combo(ui, ("sf_cat", fi, si), &mut s.category, &Category::ALL, |c| c.title().into());
+                        // Said of a channel of its own there is nothing to state.
+                        ui.add_enabled(s.channel2.is_empty() || s.identical, egui::Checkbox::without_text(&mut s.identical)).on_hover_text(tr("The second channel is identical to the first: its devices are installed twice"));
+                        combo(ui, ("sf_cat", fi, si), &mut s.category, &[None, Some(Category::B), Some(Category::One), Some(Category::Two), Some(Category::Three), Some(Category::Four)], |c| c.map_or("–", Category::title).into());
                         ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
                         ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = from the devices"));
                         ui.checkbox(&mut s.ccf, "").on_hover_text(tr("Measures against common cause failure (at least 65 points)"));
-                        let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", safety::pl_text(r.pl))).unwrap_or_else(|| safety::pl_text(r.pl));
-                        let label = ui.label(RichText::new(text).color(result_color(r.problems.is_empty() && r.pl.is_some())));
-                        let hints: Vec<&str> = r.problems.iter().chain(&r.notes).map(String::as_str).collect();
+                        let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", r.pl_text())).unwrap_or_else(|| r.pl_text());
+                        let label = ui.label(RichText::new(text).color(result_color(r.verdict())));
+                        let hints: Vec<String> = r.problems.iter().chain(&r.missing).chain(&r.notes).map(|t| t.text()).collect();
                         if !hints.is_empty() {
                             label.on_hover_text(hints.join("\n"));
                         }
