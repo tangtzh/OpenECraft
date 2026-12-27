@@ -395,6 +395,13 @@ ohne Gewerk immer. Befehle:
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 
+**Die Meldungen durcharbeiten.** Der Bereich Meldungen kann nur die Meldungen der aktuellen Seite, der
+*Auswahl* (was auf der Seite ausgewählt ist, und die Betriebsmittel seiner Symbole) oder eines Gewerks
+zeigen; Prüfungen ohne Gewerk erscheinen bei jedem. *Nächste Meldung* (`Umschalt+F4`) und *Vorherige Meldung*
+gehen die gezeigten Meldungen nacheinander durch und zeigen das Objekt jeder. Betrifft eine Meldung mehrere
+Objekte, etwa zwei Seiten eines Namens, führt *Zu den anderen Objekten gehen* in ihrem Kontextmenü zu ihnen.
+Die gewählten Stufen, die Seite und das Gewerk bleiben nach einem Neustart erhalten.
+
 **Im Web-Editor** läuft die Prüfung in einem Worker neben der Seite, so dass die Seite
 währenddessen bedienbar bleibt; *Abbrechen* neben *Projekt wird geprüft* in der Statusleiste
 beendet sie sofort. Die angezeigten Ergebnisse sind dann die eines früheren Stands: Die Zahlen in

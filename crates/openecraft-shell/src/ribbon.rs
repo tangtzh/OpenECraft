@@ -224,7 +224,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'P',
         context: false,
         groups: &[
-            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
+            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::NextMessage), S(C::PreviousMessage), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner), S(C::WorkingSections)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests), S(C::Branches), S(C::Git), S(C::GitSetUp), S(C::GitCommit), S(C::GitSync), S(C::GitBranches), S(C::GitPullRequest)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),

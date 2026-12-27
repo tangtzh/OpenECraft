@@ -68,6 +68,7 @@ Bridge	Silta
 Building	Rakennus
 Building (location, e.g. +B1)	Rakennus (sijainti, esim. +B1)
 Building entry	Taloliittymän sisäänvienti
+Building installation	Rakennusten sähköasennus
 Buildings	Rakennukset
 Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
 Bundles	Niput
@@ -294,6 +295,7 @@ Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
+Fluid power	Fluiditekniikka
 Format	Muoto
 Frame	Kehys
 Frequency	Taajuus

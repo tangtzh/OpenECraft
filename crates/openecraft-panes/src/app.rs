@@ -199,6 +199,8 @@ pub struct ShellState {
     pub frame_stats: bool,
     /// How cross references of new projects name the target page.
     pub xref_page: openecraft_core::model::XrefPage,
+    /// The switches of the Messages pane.
+    pub message_filter: check_ui::MessageFilter,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Lengths and angles are shown and typed at the cursor (Edit › Coordinates › Dynamic input).
@@ -285,6 +287,7 @@ impl Default for ShellState {
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
+            message_filter: Default::default(),
             full_crosshair: false,
             dynamic_input: true,
             hide_switched_off: false,

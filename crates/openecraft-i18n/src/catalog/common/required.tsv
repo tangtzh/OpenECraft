@@ -76,6 +76,7 @@ Bridge	Brücke	Pont	Puente
 Building	Gebäude	Bâtiment	Edificio
 Building (location, e.g. +B1)	Gebäude (Ort, z. B. +B1)	Bâtiment (emplacement, p. ex. +B1)	Edificio (ubicación, p. ej. +B1)
 Building entry	Hauseinführung	Entrée de bâtiment	Entrada al edificio
+Building installation	Gebäudeinstallation	Installation du bâtiment	Instalación en edificios
 Buildings	Gebäude	Bâtiments	Edificios
 Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopieren.	Schéma intégré : copiez-le pour le modifier.	Esquema integrado: cópielo para cambiarlo.
 Bundles	Bündel	Faisceaux	Haces
@@ -306,6 +307,7 @@ Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
+Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Format	Format	Format	Formato
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia

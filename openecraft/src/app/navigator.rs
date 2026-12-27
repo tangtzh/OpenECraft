@@ -69,6 +69,7 @@ impl App {
             LeftTab::Check => {
                 let user = self.user_name();
                 let out = super::check_ui::check_pane(&mut self.session, &self.plugins, &mut self.check_ui, &self.editor.selection, &user, ui);
+                self.shell.message_filter = self.check_ui.kept();
                 self.check_asked(ui.ctx(), out);
             }
             LeftTab::Unplaced => {

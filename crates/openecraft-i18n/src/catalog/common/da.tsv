@@ -57,6 +57,7 @@ Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
 Building	Bygning
+Building installation	Elinstallation i bygninger
 Buildings	Bygninger
 Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Bundles	Bundter
@@ -267,6 +268,7 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
+Fluid power	Fluidteknik
 Format	Format
 Frame	Ramme
 Frequency	Frekvens

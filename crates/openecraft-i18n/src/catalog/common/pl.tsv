@@ -57,6 +57,7 @@ Breaking capacity	Zdolność wyłączania
 Breaking capacity of {} below the fault current at the origin	Zdolność wyłączalna {} poniżej prądu zwarciowego w złączu
 Bridge	Mostek
 Building	Budynek
+Building installation	Instalacje w budynkach
 Buildings	Budynki
 Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Bundles	Wiązki
@@ -271,6 +272,7 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
 Frame	Ramka
 Frequency	Częstotliwość

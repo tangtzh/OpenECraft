@@ -372,6 +372,13 @@ oficio siempre. Comandos:
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
 
+**Recorrer los mensajes.** El panel Mensajes puede mostrar solo los mensajes de la página actual, de la
+*Selección* (lo seleccionado en la página y los dispositivos de sus símbolos) o de un oficio; las
+comprobaciones sin oficio aparecen con cada uno. *Mensaje siguiente* (`Mayús+F4`) y *Mensaje anterior*
+recorren los mensajes mostrados uno tras otro y muestran el objeto de cada uno. Si un mensaje trata de varios
+objetos, como dos páginas con el mismo nombre, *Ir a los otros objetos* en su menú contextual lleva a ellos.
+Los niveles, la página y el oficio elegidos se conservan tras reiniciar.
+
 **En el editor web** la comprobación se ejecuta en un worker junto a la página, que así sigue
 respondiendo mientras tanto; *Cancelar* junto a *Comprobando el proyecto* en la barra de estado
 la detiene al instante. Los resultados mostrados son entonces los de un estado anterior: los

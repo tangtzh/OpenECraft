@@ -36,7 +36,6 @@ Before you switch	Než přejdete
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Kusovník, schémata svorkovnic, kabelů a konektorů jako průběžně aktualizované stránky, vlastní kreslené formuláře a kontrola projektu, která sleduje každou změnu.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Oba jsou bezplatné a open source. QElectroTech je dlouholetý program pro kreslení elektrických schémat. OpenECraft je mladší a orientovaný na přístroje: schéma je model, který píše výkazy, sám se kontroluje a pokračuje do rozvržení rozváděče.
 Browse the symbols	Procházet symboly
-Building installation	Elektroinstalace budov
 Built for scripts and AI agents	Stvořeno pro skripty a agenty AI
 Cable diagrams	Schémata kabelů
 Cable length and voltage drop	Délka kabelu a úbytek napětí

@@ -36,7 +36,6 @@ Before you switch	Før du skifter
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Stykliste, klem-, kabel- og stikdiagrammer som sider, der holdes ajour, egne tegnede formularer og en projektkontrol, der følger hver ændring.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Begge er gratis og open source. QElectroTech er et veletableret program til at tegne eldiagrammer. OpenECraft er yngre og enhedsorienteret: diagrammet er en model, der skriver rapporterne, kontrollerer sig selv og fortsætter ind i tavlelayoutet.
 Browse the symbols	Gennemse symbolerne
-Building installation	Elinstallation i bygninger
 Built for scripts and AI agents	Bygget til scripts og AI-agenter
 Cable diagrams	Kabeldiagrammer
 Cable length and voltage drop	Kabellængde og spændingsfald

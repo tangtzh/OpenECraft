@@ -57,6 +57,7 @@ Breaking capacity	Brytförmåga
 Breaking capacity of {} below the fault current at the origin	Brytförmåga för {} under felströmmen vid matningspunkten
 Bridge	Brygga
 Building	Byggnad
+Building installation	Elinstallation i byggnader
 Buildings	Byggnader
 Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Bundles	Knippen
@@ -267,6 +268,7 @@ Floor plan	Planritning
 Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
+Fluid power	Fluidteknik
 Format	Format
 Frame	Ram
 Frequency	Frekvens

@@ -36,7 +36,6 @@ Before you switch	Prima di passare
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Distinta base, schemi di morsetti, cavi e connettori come pagine sempre aggiornate, moduli disegnati in proprio e una verifica del progetto che segue ogni modifica.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Entrambi sono gratuiti e open source. QElectroTech è un programma affermato da tempo per disegnare schemi elettrici. OpenECraft è più giovane e orientato ai dispositivi: lo schema è un modello che scrive i report, si verifica da solo e prosegue nel layout del quadro.
 Browse the symbols	Sfoglia i simboli
-Building installation	Impianti negli edifici
 Built for scripts and AI agents	Fatto per script e agenti IA
 Cable diagrams	Schemi cavi
 Cable length and voltage drop	Lunghezza dei cavi e caduta di tensione

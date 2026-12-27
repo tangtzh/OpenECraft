@@ -940,6 +940,10 @@ impl App {
             Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => self.turn_page(page - 1, 0),
             Cmd::NextPage => self.turn_page(page + 1, 0),
+            Cmd::NextMessage | Cmd::PreviousMessage => {
+                self.check_ui.step = Some(cmd == Cmd::NextMessage);
+                self.show_pane(Pane::Navigator(LeftTab::Check));
+            }
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
             Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
             Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),

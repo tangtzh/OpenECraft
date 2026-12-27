@@ -335,6 +335,13 @@ trade always do. Commands:
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 
+**Working through the messages.** The Messages pane can show only the messages of the current page, of the
+*Selection* (what is selected on the page, and the devices of its symbols) or of one trade; checks that
+belong to no trade are shown with each. *Next message* (`Shift+F4`) and *Previous message* go through the
+messages shown, one after another, and show the object of each. Where a message is about several objects,
+such as two pages of one name, *Go to the other objects* in its context menu leads to them. The levels, the
+page and the trade chosen are kept after a restart.
+
 **In the web editor** the check runs in a worker beside the page, so the page keeps
 answering while it runs; *Cancel* beside *Checking the project* in the status bar stops
 it at once. The results shown are then those of an earlier state: the counts in the

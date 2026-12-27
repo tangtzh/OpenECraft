@@ -802,7 +802,7 @@ impl App {
             show_cables: false,
             show_numbering: false,
             numbering_ui: Default::default(),
-            check_ui: Default::default(),
+            check_ui: check_ui::CheckUi::with_filter(&shell.message_filter),
             arrange_ui: Default::default(),
             show_xref: false,
             find_ui: Default::default(),

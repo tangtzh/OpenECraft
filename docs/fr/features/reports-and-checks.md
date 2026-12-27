@@ -371,6 +371,13 @@ pas sous lui, celles sans corps de métier toujours. Commandes :
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
 
+**Parcourir les messages.** Le volet Messages peut ne montrer que les messages de la page actuelle, de la
+*Sélection* (ce qui est sélectionné sur la page, et les appareils de ses symboles) ou d'un corps de métier ;
+les vérifications sans corps de métier apparaissent avec chacun. *Message suivant* (`Maj+F4`) et *Message
+précédent* parcourent les messages affichés l'un après l'autre et montrent l'objet de chacun. Si un message
+porte sur plusieurs objets, par exemple deux pages du même nom, *Aller aux autres objets* dans son menu
+contextuel y mène. Les niveaux, la page et le corps de métier choisis sont conservés après un redémarrage.
+
 **Dans l'éditeur web**, la vérification s'exécute dans un worker à côté de la page, qui reste ainsi
 utilisable pendant ce temps ; *Annuler* à côté de *Vérification du projet* dans la barre d'état
 l'arrête aussitôt. Les résultats affichés sont alors ceux d'un état antérieur : les compteurs de la
