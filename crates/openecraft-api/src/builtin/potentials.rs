@@ -39,6 +39,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_places(c.project(), a),
     },
     CtxSpec {
+        name: "list_potential_nets",
+        help: tr_const!("Lists the potentials with their signals and the nets each reaches, also through fuses and main contacts: the wires, the wire number and the connection points of every net"),
+        params: &[optional("name", Kind::Str, tr_const!("Potential name; left out: all"))],
+        run: |c, a| list_nets(c.project(), a),
+    },
+    CtxSpec {
         name: "set_potential",
         help: tr_const!("Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class"),
         params: &[
@@ -193,6 +199,29 @@ fn code_json(c: &ColorCode) -> Value {
 
 fn list_potentials(prj: &Project, _: &Args) -> Result<Value, String> {
     list(prj)
+}
+
+fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{pin_designation, Netlist};
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let mut all = openecraft_core::potentials::tree(prj, &nl, &open);
+    if let Some(name) = a.str("name").map(str::trim) {
+        all.retain(|p| p.name == name);
+        if all.is_empty() {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", name)));
+        }
+    }
+    let index = openecraft_core::model::connection::Index::all(prj);
+    let net = |i: &usize| {
+        let net = &open.nets[*i];
+        json!({
+            "number": openecraft_core::wirenum::number_in(prj, &index, net),
+            "wires": net.wires.iter().map(|w| w.1).collect::<Vec<_>>(),
+            "points": net.pins.iter().map(|p| pin_designation(prj, *p)).collect::<Vec<_>>(),
+        })
+    };
+    let signal = |s: &openecraft_core::potentials::SignalNode| json!({ "name": s.at.name, "nets": s.nets.iter().map(net).collect::<Vec<_>>() });
+    Ok(Value::Array(all.iter().map(|p| json!({ "name": p.name, "signals": p.signals.iter().map(signal).collect::<Vec<_>>() })).collect()))
 }
 
 fn list_places(prj: &Project, a: &Args) -> Result<Value, String> {

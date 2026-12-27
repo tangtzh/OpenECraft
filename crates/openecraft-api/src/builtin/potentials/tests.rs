@@ -354,6 +354,18 @@ fn the_places_of_a_potential_are_listed() {
     assert_eq!(run(&mut s, "list_potential_places", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
 }
 
+/// F06.12: the nets of a potential with their numbers and connection points; an unknown name is refused.
+#[test]
+fn the_nets_of_a_potential_are_listed() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_potential_nets", json!({})).unwrap();
+    let l1 = all.as_array().unwrap().iter().find(|p| p["name"] == "L1").expect("L1 in the demo").clone();
+    let nets = l1["signals"][0]["nets"].as_array().unwrap();
+    assert!(nets.iter().all(|n| !n["wires"].as_array().unwrap().is_empty()) && nets.iter().any(|n| !n["points"].as_array().unwrap().is_empty()), "{l1}");
+    assert_eq!(run(&mut s, "list_potential_nets", json!({ "name": "L1" })).unwrap(), json!([l1]));
+    assert_eq!(run(&mut s, "list_potential_nets", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
+}
+
 /// F06.12: a signal needs a potential that is none itself, and follows its renaming.
 #[test]
 fn a_potential_is_made_a_signal_of_another() {

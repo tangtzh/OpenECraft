@@ -553,6 +553,58 @@ pub fn places(prj: &Project, nl: &Netlist) -> Vec<Places> {
     out
 }
 
+/// A name of a potential in the drawing: the potential itself or one of its signals ([`tree`]).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct SignalNode {
+    /// Where the name is drawn.
+    pub at: Places,
+    /// The nets that carry it, by index in the netlist of the connections (`open`): those with the name first, then
+    /// those it passes on to through devices.
+    pub nets: Vec<usize>,
+}
+
+/// A potential with its signals ([`tree`]).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct PotentialNode {
+    pub name: String,
+    /// The potential itself, then its signals in natural order of their names.
+    pub signals: Vec<SignalNode>,
+}
+
+/// The potentials of the project with their signals and the nets of each: [`places`] with every signal under its
+/// potential and the nets a name reaches, as [`track`] finds the potential of a wire.
+pub fn tree(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<PotentialNode> {
+    let mut signals: std::collections::BTreeMap<String, SignalNode> = places(prj, nl).into_iter().map(|at| (at.name.clone(), SignalNode { at, nets: Vec::new() })).collect();
+    let mut names: HashMap<usize, Option<(String, bool)>> = HashMap::new();
+    let mut passed = Vec::new();
+    for (i, net) in open.nets.iter().enumerate() {
+        let Some(&at) = net.wires.first().and_then(|w| nl.wire_net.get(&w.1)) else { continue };
+        let named = |n: usize| names_potential(prj, nl, n);
+        let name = names.entry(at).or_insert_with(|| {
+            if named(at) { Some((nl.nets[at].name.clone(), true)) } else { passed_name(prj, nl, at, named).map(|n| (n, false)) }
+        });
+        let Some((name, own)) = name else { continue };
+        let node = signals.entry(name.clone()).or_insert_with(|| SignalNode { at: Places { name: name.clone(), ..Default::default() }, nets: Vec::new() });
+        if *own { node.nets.push(i) } else { passed.push((name.clone(), i)) }
+    }
+    for (name, i) in passed {
+        signals.entry(name).or_default().nets.push(i);
+    }
+    let mut out: Vec<PotentialNode> = Vec::new();
+    for (name, node) in signals {
+        let root = prj.potential_root(&name);
+        match out.iter_mut().find(|p| p.name == root) {
+            Some(p) => p.signals.push(node),
+            None => out.push(PotentialNode { name: root.to_string(), signals: vec![node] }),
+        }
+    }
+    for p in &mut out {
+        p.signals.sort_by(|a, b| (a.at.name != p.name).cmp(&(b.at.name != p.name)).then_with(|| natural_cmp(&a.at.name, &b.at.name)));
+    }
+    out.sort_by(|a, b| natural_cmp(&a.name, &b.name));
+    out
+}
+
 /// The wire type and the part of a connection with the place each comes from.
 #[derive(Clone, Debug, PartialEq, Default)]
 pub struct WireData {

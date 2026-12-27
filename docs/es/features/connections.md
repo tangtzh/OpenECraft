@@ -48,6 +48,9 @@ también a través de los contactos e interruptores principales. El seguimiento 
 La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenciales*) lista cada potencial con un símbolo,
 también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
 *Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
+La tarjeta es un árbol: las señales de un potencial están debajo de él, y *Redes* abre las redes que alcanza cada nombre, también a través de
+fusibles y contactos principales, con sus números de hilo y puntos de conexión; un clic muestra una red, el botón delante de ella la sigue.
+El comando `list_potential_nets` (`name` opcional) da el árbol. Las redes sin potencial no figuran en él.
 
 Un nombre puede ser una **señal** de un potencial: `1L1` tras el interruptor automático de `L1`, elegido en *Señal de* del panel
 Potenciales o con `signal_of` de `set_potential`. La señal toma de su potencial el tipo, la tensión, el color, la sección, el tipo de

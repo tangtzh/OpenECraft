@@ -47,6 +47,9 @@ les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête o�
 La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
 même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
 *Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
+La carte est un arbre : les signaux d'un potentiel se trouvent sous lui, et *Réseaux* ouvre les réseaux que chaque nom atteint, aussi à travers
+les fusibles et les contacts principaux, avec leurs numéros de fil et points de raccordement ; un clic montre un réseau, le bouton devant lui
+le suit. La commande `list_potential_nets` (`name` facultatif) donne l'arbre. Les réseaux sans potentiel n'y figurent pas.
 
 Un nom peut être un **signal** d'un potentiel : `1L1` derrière le disjoncteur de `L1`, choisi dans *Signal de* du volet Potentiels ou
 avec `signal_of` de `set_potential`. Le signal prend de son potentiel le type, la tension, la couleur, la section, le type de conducteur et

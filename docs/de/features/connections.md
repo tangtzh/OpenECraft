@@ -48,6 +48,9 @@ durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung eine
 Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
 auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
 und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
+Die Karte ist ein Baum: Die Signale eines Potenzials stehen unter ihm, und *Netze* öffnet die Netze, die jeder Name erreicht, auch durch
+Sicherungen und Hauptkontakte, mit Leitungsnummern und Anschlüssen; ein Klick zeigt ein Netz, der Knopf davor verfolgt es. Der Befehl
+`list_potential_nets` (wahlweise `name`) liefert den Baum. Netze ohne Potenzial stehen nicht darin.
 
 Ein Name kann ein **Signal** eines Potenzials sein: `1L1` hinter dem Schutzschalter von `L1`, gewählt in *Signal von* im Bereich
 Potenziale oder mit `signal_of` von `set_potential`. Das Signal übernimmt Typ, Spannung, Farbe, Querschnitt, Leitertyp und Artikel von

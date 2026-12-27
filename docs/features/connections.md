@@ -46,6 +46,9 @@ main contacts and main switches too. Tracking stops where a wire has a potential
 The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+The card is a tree: the signals of a potential stand below it, and *Nets* opens the nets each name reaches, also through fuses and main
+contacts, with their wire numbers and connection points; a click shows a net, the button before it tracks it. The command
+`list_potential_nets` (optional `name`) gives the tree. Nets without a potential are not in it.
 
 A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
 `signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets

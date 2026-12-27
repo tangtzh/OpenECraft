@@ -431,8 +431,8 @@ impl App {
                 if let Some((page, id)) = asked.jump {
                     self.goto(page, id);
                 }
-                if let Some(wire) = asked.track {
-                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
+                if let Some((wire, extent)) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), extent);
                 }
             }
             T::ObjectTable => {
