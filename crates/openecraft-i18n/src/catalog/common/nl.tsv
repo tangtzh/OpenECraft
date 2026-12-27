@@ -161,6 +161,7 @@ Currency	Valuta
 Current	Stroom
 Current (A)	Stroom (A)
 Custom	Aangepast
+Cut threads on the machine	Schroefdraad op de machine tappen
 Cutout	Uitsparing
 Cutouts	Uitsparingen
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	{} downloaden…
 Drag to turn the model	Sleep om het model te draaien
 Drawing	Tekening
 Drawings	Tekeningen
+Drill	Boor
 Drive	Aandrijving
 Drives	Aandrijvingen
 EMC clearance	EMC-afstand
@@ -229,6 +231,7 @@ Emergency stop	Noodstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Leeg: de standaard. Stel andere waarden in waar de editie van de norm waartegen de installatie wordt geverifieerd afwijkt.
 Enclosure	Behuizing
 Enclosures	Behuizingen
+End mill	Vingerfrees
 Engineering	Engineering
 Enterprise integration	Bedrijfsintegratie
 Entire project	Volledig project
@@ -354,6 +357,8 @@ Kind	Soort
 Label	Label
 Language	Taal
 Languages	Talen
+Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
+Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
 Largest illuminance	Grootste verlichtingssterkte
 Last change	Laatste wijziging
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Opening	Opening
 Operating pressure	Werkdruk
+Operations	Bewerkingen
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Orientation	Oriëntatie
@@ -703,6 +709,7 @@ Rear wall	Achterwand
 Reason for the test	Reden van de test
 Rectangle	Rechthoek
 Rectangular	Rechthoekig
+Rectangular punch	Rechthoekige stempel
 Redo	Opnieuw
 Reference drawings	Referentietekeningen
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenties (J1) of referentievoorvoegsels (J) van de componenten waarvan de pennen aansluitpunten worden, gescheiden door komma's (standaard: de connectoren)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Ruimte (locatie, bijv. +ROOM1)
 Rooms	Ruimtes
 Rotation	Draaiing
 Round	Rond
+Round punch	Ronde stempel
 Route	Routeren
 Routing	Routering
 Routing rules	Routeringsregels
@@ -795,6 +803,7 @@ Shape	Vorm
 Sheets	Bladen
 Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
+Shortest path between the hits of a tool	Kortste weg tussen de slagen van een gereedschap
 Show history	Geschiedenis weergeven
 Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
@@ -859,6 +868,7 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
+Tap	Draadtap
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
@@ -909,6 +919,7 @@ The sign-in was cancelled	De aanmelding is geannuleerd
 The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch
+Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Time	Tijd
 Title block	Titelblok
@@ -1041,6 +1052,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
+{} has nothing to manufacture	{} heeft niets te produceren
 {} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} is not a number	{} is geen getal

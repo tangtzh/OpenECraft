@@ -347,6 +347,15 @@ is left to the hand. The configuration for the enclosure maker
 on the door, its leaf and its place across it (`leaf`, `leaf_x`); the import reads them
 back.
 
+*Layout space › Machining* opens the machining of an enclosure: every machined face with
+the machine that makes it, its operations, its time and its program, and below it what is
+left out or assumed, with the reason. The machine of a face and the strategy are chosen
+there, and *Machines and tools* changes the tools, the working area and the program format
+of a machine or copies it as one of the project. *Save programs…* writes all programs of the
+enclosure into one ZIP file, a click on a program only that one; *Hand off as a job* records
+them, and the check names programs that change afterwards. The commands are
+`machining_strategy`, `set_cnc_machine` and `manufacturing_handoff`.
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point

@@ -596,7 +596,6 @@ Downward shift of the connection point designations	Förskjutning av anslutnings
 Downwards	Nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
-Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
 Drilling data	Borrdata
@@ -663,7 +662,6 @@ Enclosures and panel items bound to the device of their tag	Kapslingar och layou
 Encoder	Pulsgivare
 End bracket	Ändstopp
 End customer	Slutkund
-End mill	Pinnfräs
 End of a suite, free-standing	Ände av en skåprad, fristående
 End of a suite, wall mounted	Ände av en skåprad, väggmonterad
 End plate	Gavelplatta
@@ -1804,7 +1802,6 @@ Rated speed	Märkvarvtal
 Rated torque	Märkmoment
 Reached	Uppnådd
 Reception	Reception
-Rectangular punch	Rektangulär stans
 Rectifier	Likriktare
 Rectifier / inverter AC/DC, bidirectional	Likriktare / växelriktare AC/DC, dubbelriktad
 Redline	Redline
@@ -1914,7 +1911,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Rum och armaturer för DIALux och Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Rum och armaturer för DIALux och Relux (STF)
 Rooms without a level	Rum utan nivå
-Round punch	Rund stans
 Route {}	Dragning {}
 Route {} has no control point {}	Dragningen {} har ingen stödpunkt {}
 Routing list (3D)	Dragningslista (3D)
@@ -2209,7 +2205,6 @@ Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
 Tank	Tank
 Tanks	Tankar
-Tap	Gängtapp
 Tapped hole	Gängat hål
 Task area {}	Synuppgiftsområde {}
 Task areas	Synuppgiftsområden
@@ -2822,7 +2817,6 @@ yellow	gul
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
 {} has no part {}	{} har ingen artikel {}
-{} has nothing to manufacture	{} har inget att tillverka
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet öppet med OpenECraft {} (anslutningsversion {}), det här programmet är OpenECraft {} (anslutningsversion {}): alla som delar mappen måste använda samma version
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash i en kopia av en av de två grenarna, checka in och slå samman igen (en sammanslagning, inte en rebase: git pull --no-rebase); ställ in sammanslagningsdrivrutinen; att ta en version skulle behålla ID:n som används två gånger

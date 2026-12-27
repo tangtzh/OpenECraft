@@ -878,7 +878,6 @@ Downwards	Nach unten	Vers le bas	Hacia abajo
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
 Drawing element	Zeichnungselement	Élément de dessin	Elemento de dibujo
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
-Drill	Bohrer	Foret	Broca
 Drilling	Bohren	Perçage	Taladrado
 Drilling and milling centre	Bohr- und Fräszentrum	Centre de perçage et de fraisage	Centro de taladrado y fresado
 Drilling data	Bohrdaten	Données de perçage	Datos de taladrado
@@ -959,7 +958,6 @@ Encoder	Geber	Codeur	Encoder
 Encrypted PDF files cannot be read	Verschlüsselte PDF-Dateien können nicht gelesen werden	Les fichiers PDF chiffrés ne peuvent pas être lus	No se pueden leer archivos PDF cifrados
 End bracket	Endhalter	Butée d'arrêt	Soporte final
 End customer	Endkunde	Client final	Cliente final
-End mill	Schaftfräser	Fraise à queue	Fresa de mango
 End of a suite, free-standing	Anfang/Ende einer Reihe, freistehend	Début/fin d'une rangée, autoportante	Inicio/final de una fila, autoportante
 End of a suite, wall mounted	Anfang/Ende einer Reihe, Wandmontage	Début/fin d'une rangée, montage mural	Inicio/final de una fila, montaje mural
 End plate	Abschlussdeckel	Flasque d'extrémité	Tapa final
@@ -2453,7 +2451,6 @@ Reception	Empfang	Accueil	Recepción
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
 Record of the file	Datensatz der Datei	Enregistrement du fichier	Registro del archivo
 Record {} ({}): the object of the field {} does not exist	Datensatz {} ({}): Das Objekt des Feldes {} existiert nicht	Enregistrement {} ({}) : l'objet du champ {} n'existe pas	Registro {} ({}): el objeto del campo {} no existe
-Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
 Rectifier	Gleichrichter	Redresseur	Rectificador
 Rectifier / inverter AC/DC, bidirectional	Gleich- / Wechselrichter AC/DC, bidirektional	Redresseur / onduleur AC/DC, bidirectionnel	Rectificador / inversor AC/DC, bidireccional
 Redline	Redline	Redline	Redline
@@ -2579,7 +2576,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Räume und Leuchten für DIALux und Relux (IFC)	Salles et luminaires pour DIALux et Relux (IFC)	Salas y luminarias para DIALux y Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Räume und Leuchten für DIALux und Relux (STF)	Salles et luminaires pour DIALux et Relux (STF)	Salas y luminarias para DIALux y Relux (STF)
 Rooms without a level	Räume ohne Etage	Salles sans niveau	Salas sin nivel
-Round punch	Rundstempel	Poinçon rond	Punzón redondo
 Route {}	Route {}	Tracé {}	Ruta {}
 Route {} has no control point {}	Verlegung {} hat keinen Stützpunkt {}	Le tracé {} n'a pas de point de passage {}	El recorrido {} no tiene punto de paso {}
 Routing cables and pipes in 3D	Kabel und Rohre werden in 3D verlegt	Routage des câbles et tuyaux en 3D	Trazando cables y tuberías en 3D
@@ -2963,7 +2959,6 @@ Take the protection off {}	Den Schutz von {} aufheben	Retirer la protection de {
 Taking the keys of the standard {} would change the drawing of {}	Die Schlüssel der Norm {} zu übernehmen würde die Zeichnung von {} ändern	Reprendre les clés de la norme {} changerait le dessin de {}	Adoptar las claves de la norma {} cambiaría el dibujo de {}
 Tank	Tank	Réservoir	Depósito
 Tanks	Behälter	Réservoirs	Depósitos
-Tap	Gewindebohrer	Taraud	Macho de roscar
 Tape	Band	Ruban	Cinta
 Tapped hole	Gewindebohrung	Trou taraudé	Agujero roscado
 Task area {}	Sehaufgabe {}	Zone de travail {}	Área de tarea {}
@@ -4070,7 +4065,6 @@ yellow	gelb	jaune	amarillo
 {} has no unit	{} hat keine Einheit	{} n'a pas d'unité	{} no tiene unidad
 {} has no value to freeze	{} hat keinen Wert zum Einfrieren	{} n'a pas de valeur à figer	{} no tiene valor que congelar
 {} has no {} free rack units	{} hat keine {} freien Höheneinheiten	{} n'a pas {} unités libres	{} no tiene {} unidades libres
-{} has nothing to manufacture	{} hat nichts zu fertigen	{} n'a rien à fabriquer	{} no tiene nada que fabricar
 {} has several values: a format computes one	{} hat mehrere Werte: ein Format berechnet einen	{} a plusieurs valeurs : un format en calcule une	{} tiene varios valores: un formato calcula uno
 {} has the function kind {} in every standard, not {}	{} hat in jeder Norm die Funktionsart {}, nicht {}	{} a le type de fonction {} dans chaque norme, pas {}	{} tiene el tipo de función {} en todas las normas, no {}
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} hat das Projekt mit OpenECraft {} geöffnet (Verbindungsversion {}), dieses Programm ist OpenECraft {} (Verbindungsversion {}): Alle, die den Ordner gemeinsam nutzen, müssen dieselbe Version verwenden	{} a ouvert le projet avec OpenECraft {} (version de connexion {}), ce programme est OpenECraft {} (version de connexion {}) : tous ceux qui partagent le dossier doivent utiliser la même version	{} tiene el proyecto abierto con OpenECraft {} (versión de conexión {}), este programa es OpenECraft {} (versión de conexión {}): todos los que comparten la carpeta deben usar la misma versión

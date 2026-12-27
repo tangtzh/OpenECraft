@@ -157,6 +157,7 @@ Currency	通貨
 Current	電流
 Current (A)	電流 (A)
 Custom	カスタム
+Cut threads on the machine	ねじ加工を機械で行う
 Cutout	切り欠き
 Cutouts	切り欠き
 DCavg (%)	DCavg (%)
@@ -209,6 +210,7 @@ Downloading {}…	{} をダウンロードしています…
 Drag to turn the model	ドラッグしてモデルを回転
 Drawing	図面
 Drawings	図面
+Drill	ドリル
 Drive	ドライブ
 Drives	駆動
 EMC clearance	EMC クリアランス
@@ -224,6 +226,7 @@ Emergency stop	非常停止
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	空：既定値。設備の検証に用いる規格の版が異なる場合は、別の値を設定してください。
 Enclosure	エンクロージャー
 Enclosures	エンクロージャー
+End mill	エンドミル
 Engineering	エンジニアリング
 Enterprise integration	エンタープライズ統合
 Entire project	プロジェクト全体
@@ -348,6 +351,8 @@ Kind	種類
 Label	ラベル
 Language	言語
 Languages	言語
+Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
+Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
 Largest illuminance	最大照度
 Last change	最終変更
@@ -553,6 +558,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Opening	開口部
 Operating pressure	使用圧力
+Operations	工程
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
@@ -697,6 +703,7 @@ Rear wall	背板
 Reason for the test	試験の理由
 Rectangle	四角形
 Rectangular	四角形
+Rectangular punch	角パンチ
 Redo	やり直し
 Reference drawings	参照図面
 Reflectance of the ceiling	天井の反射率
@@ -751,6 +758,7 @@ Room (location, e.g. +ROOM1); without: every room	部屋(ロケーション、�
 Rooms	部屋
 Rotation	回転
 Round	円形
+Round punch	丸パンチ
 Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
@@ -788,6 +796,7 @@ Shape	形状
 Sheets	シート
 Short-circuit current	短絡電流
 Short-circuit voltage	短絡インピーダンス電圧
+Shortest path between the hits of a tool	工具のヒット間の最短経路
 Show history	履歴を表示
 Show the logos of the catalogs	カタログのロゴを表示
 Show the page that was open last in the reopened project	再び開いたプロジェクトで前回開いていたページを表示する
@@ -852,6 +861,7 @@ T-junction	T分岐
 Table of contents	目次
 Tables	テーブル
 Tag	タグ
+Tap	タップ
 Target	接続先
 Task area	作業領域
 Technical data	技術データ
@@ -898,6 +908,7 @@ The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱
+Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
@@ -1027,6 +1038,7 @@ yes	はい
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
+{} has nothing to manufacture	{} には製造するものがありません
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
 {} is not a number	{} は数値ではありません
 {} is not defined	{} は定義されていません

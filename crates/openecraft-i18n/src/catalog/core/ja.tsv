@@ -569,7 +569,6 @@ Downward shift of the connection point designations	接続ポイントの名称�
 Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
-Drill	ドリル
 Drilling	穴あけ
 Drilling and milling centre	ドリル・フライス加工センター
 Drilling data	穴あけデータ
@@ -636,7 +635,6 @@ Enclosures and panel items bound to the device of their tag	エンクロージ�
 Encoder	エンコーダー
 End bracket	エンドクランプ
 End customer	エンドユーザー
-End mill	エンドミル
 End of a suite, free-standing	列盤の端、自立型
 End of a suite, wall mounted	列盤の端、壁掛け型
 End plate	エンドカバー
@@ -1736,7 +1734,6 @@ Rated speed	定格回転速度
 Rated torque	定格トルク
 Reached	達成
 Reception	受付
-Rectangular punch	角パンチ
 Rectifier	整流器
 Rectifier / inverter AC/DC, bidirectional	整流器 / インバーター AC/DC (双方向)
 Redline	レッドライン
@@ -1845,7 +1842,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	DIALux と Relux 用の部屋と照明器具 (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	DIALux と Relux 用の部屋と照明器具 (STF)
 Rooms without a level	レベルのない部屋
-Round punch	丸パンチ
 Route {}	配線ルート {}
 Route {} has no control point {}	ルート {} に経由点 {} はありません
 Routing list (3D)	配線リスト (3D)
@@ -2137,7 +2133,6 @@ Tabloid landscape	Tabloid 横
 Tachometer	回転計
 Tank	タンク
 Tanks	タンク
-Tap	タップ
 Tapped hole	タップ穴
 Task area {}	作業領域 {}
 Task areas	作業領域
@@ -2716,7 +2711,6 @@ yellow	黄
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
-{} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
 {} is a built-in function definition	{} は組み込みの機能定義です

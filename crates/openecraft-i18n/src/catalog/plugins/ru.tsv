@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Длины отрезков 
 Cut lengths of tubes rounded up to this step in mm	Длины отрезков трубок округляются вверх до этого шага в мм
 Cut lengths of wires rounded up to this step in mm	Длины отрезков проводов округляются вверх до этого шага в мм
 Cut lengths rounded up to this step in metres	Длины отрезков округляются вверх до этого шага в метрах
-Cut threads on the machine	Нарезать резьбу на станке
 Cutting allowance per tube end in mm	Припуск на резку на каждый конец трубки в мм
 Cycle time in ms (default: 10)	Время цикла в ms (по умолчанию: 10)
 Date (YYYY-MM-DD)	Дата (ГГГГ-ММ-ДД)
@@ -605,8 +604,6 @@ Label shown with the value	Надпись, показываемая вместе
 Landscape (true) or portrait (false)	Альбомная (true) или книжная (false)
 Language of the project texts and reports (a project language, default the source language)	Язык текстов проекта и отчётов (язык проекта, по умолчанию исходный язык)
 Language the project texts are written in, e.g. en	Язык, на котором написаны тексты проекта, например en
-Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
-Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
 Latitude in degrees, north positive; give it with the longitude	Широта в градусах, север положителен; задайте её вместе с долготой
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Широта года без файла в градусах, север положителен; без указания: широта участка (вместе с долготой)
 Layer name	Имя слоя
@@ -970,7 +967,6 @@ Only wires with this state: open, wired, changed or problem	Только про�
 Opaque background in the paper colour	Непрозрачный фон цвета бумаги
 Openings: auto (punch of the size, else contour) or contour	Вырезы: auto (пуансон нужного размера, иначе контур) или contour
 Operating pressure in bar (0 = hose ratings are not checked)	Рабочее давление в bar (0 = номинальное давление шлангов не проверяется)
-Operations	Операции
 Option name	Имя параметра
 Option name, e.g. STARTER	Имя параметра, например STARTER
 Option {} needs the form name=value	Параметр {} должен иметь вид имя=значение
@@ -1299,7 +1295,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Токи короткого замыкания, отключающие способности, времена отключения, стойкость кабелей к короткому замыканию и селективность защитных устройств
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Мощность короткого замыкания сети перед трансформатором в MVA (0: бесконечная)
 Short-circuit voltage of the transformer in %	Напряжение короткого замыкания трансформатора в %
-Shortest path between the hits of a tool	Кратчайший путь между ударами инструмента
 Shortest rail, duct or busbar	Минимальная длина рейки, канала или сборной шины
 Shortest straight length next to a bend	Минимальная прямая длина рядом с гибом
 Show as \"Name: value\"	Показывать как «Имя: значение»
@@ -1541,7 +1536,6 @@ The wire has no length	У соединения нет длины
 The wire that jumps: vertical or horizontal	Провод, который перескакивает: vertical или horizontal
 The wrap width must not be negative	Ширина переноса не может быть отрицательной
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Тепловое моделирование монтажной панели: температуры воздуха, горячая точка, источники тепла и температура у каждого устройства
-Thickest sheet or bar, mm	Максимальная толщина листа или шины, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Толщина наружных стен в mm, от 0 до 2000 (по умолчанию 300): проёмы окон так же глубоки
 This format needs an output file (path)	Для этого формата нужен выходной файл (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Наклон модулей на плоской крыше или столов наземного поля в градусах

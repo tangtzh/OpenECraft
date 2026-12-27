@@ -161,6 +161,7 @@ Currency	Valuta
 Current	Corrente
 Current (A)	Corrente (A)
 Custom	Personalizzato
+Cut threads on the machine	Esegui le filettature sulla macchina
 Cutout	Apertura
 Cutouts	Forature
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Download di {}…
 Drag to turn the model	Trascina per ruotare il modello
 Drawing	Disegno
 Drawings	Disegni
+Drill	Punta
 Drive	Azionamento
 Drives	Azionamenti
 EMC clearance	Distanza EMC
@@ -229,6 +231,7 @@ Emergency stop	Arresto di emergenza
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vuoto: il valore predefinito. Imposta altri valori dove l'edizione della norma secondo cui si verifica l'impianto è diversa.
 Enclosure	Armadio
 Enclosures	Armadi
+End mill	Fresa a candela
 Engineering	Progettazione
 Enterprise integration	Integrazione aziendale
 Entire project	Progetto intero
@@ -354,6 +357,8 @@ Kind	Tipo
 Label	Etichetta
 Language	Lingua
 Languages	Lingue
+Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
+Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
 Largest illuminance	Illuminamento massimo
 Last change	Ultima modifica
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
 Opening	Apertura
 Operating pressure	Pressione di esercizio
+Operations	Operazioni
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
@@ -703,6 +709,7 @@ Rear wall	Parete posteriore
 Reason for the test	Motivo della verifica
 Rectangle	Rettangolo
 Rectangular	Rettangolare
+Rectangular punch	Punzone rettangolare
 Redo	Ripeti
 Reference drawings	Disegni di riferimento
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Riferimenti (J1) o prefissi di riferimento (J) dei componenti i cui pin diventano punti di connessione, separati da virgole (predefinito: i connettori)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Locale (ubicazione, ad es. +RO
 Rooms	Locali
 Rotation	Rotazione
 Round	Rotondo
+Round punch	Punzone tondo
 Route	Instrada
 Routing	Instradamento
 Routing rules	Regole di instradamento
@@ -795,6 +803,7 @@ Shape	Forma
 Sheets	Fogli
 Short-circuit current	Corrente di cortocircuito
 Short-circuit voltage	Tensione di cortocircuito
+Shortest path between the hits of a tool	Percorso più breve tra i colpi di un utensile
 Show history	Mostra cronologia
 Show the logos of the catalogs	Mostra i loghi dei cataloghi
 Show the page that was open last in the reopened project	Mostra la pagina aperta per ultima nel progetto riaperto
@@ -859,6 +868,7 @@ T-junction	Pezzo a T
 Table of contents	Sommario
 Tables	Tabelle
 Tag	Sigla
+Tap	Maschio
 Target	Destinazione
 Task area	Area del compito visivo
 Technical data	Dati tecnici
@@ -909,6 +919,7 @@ The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 Thermal	Termica
+Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Time	Tempo
@@ -1042,6 +1053,7 @@ yes	sì
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
+{} has nothing to manufacture	{} non ha nulla da produrre
 {} is missing at this revision	{} manca in questa revisione
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
 {} is not a number	{} non è un numero

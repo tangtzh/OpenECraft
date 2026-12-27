@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Afkortningslængder for kabl
 Cut lengths of tubes rounded up to this step in mm	Afkortningslængder for slanger rundet op til dette trin i mm
 Cut lengths of wires rounded up to this step in mm	Afkortningslængder for ledninger rundet op til dette trin i mm
 Cut lengths rounded up to this step in metres	Afkortningslængder rundet op til dette trin i meter
-Cut threads on the machine	Skær gevind på maskinen
 Cutting allowance per tube end in mm	Skæretillæg pr. rørende i mm
 Cycle time in ms (default: 10)	Cyklustid i ms (standard: 10)
 Date (YYYY-MM-DD)	Dato (ÅÅÅÅ-MM-DD)
@@ -606,8 +605,6 @@ Label shown with the value	Etiket, der vises med værdien
 Landscape (true) or portrait (false)	Liggende (true) eller stående (false)
 Language of the project texts and reports (a project language, default the source language)	Sprog for projekttekster og rapporter (et projektsprog, standard er kildesproget)
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
-Larger round holes are milled, mm	Større runde huller fræses, mm
-Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
 Latitude in degrees, north positive; give it with the longitude	Breddegrad i grader, nord positiv; angiv den sammen med længdegraden
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breddegrad for året uden fil i grader, nord positiv; uden: grundens (med længdegraden)
 Layer name	Lagnavn
@@ -971,7 +968,6 @@ Only wires with this state: open, wired, changed or problem	Kun ledninger med de
 Opaque background in the paper colour	Uigennemsigtig baggrund i papirfarven
 Openings: auto (punch of the size, else contour) or contour	Åbninger: auto (stempel i størrelsen, ellers kontur) eller contour
 Operating pressure in bar (0 = hose ratings are not checked)	Driftstryk i bar (0 = slangernes trykklasser kontrolleres ikke)
-Operations	Operationer
 Option name	Indstillingsnavn
 Option name, e.g. STARTER	Indstillingsnavn, f.eks. STARTER
 Option {} needs the form name=value	Option {} skal have formen navn=værdi
@@ -1300,7 +1296,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Kortslutningsstrømme, brydeevner, udkoblingstider, kablernes kortslutningsstyrke og beskyttelsesenhedernes selektivitet
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Kortslutningseffekt for nettet før transformeren i MVA (0: uendelig)
 Short-circuit voltage of the transformer in %	Transformerens kortslutningsspænding i %
-Shortest path between the hits of a tool	Korteste vej mellem et værktøjs slag
 Shortest rail, duct or busbar	Korteste skinne, kanal eller samleskinne
 Shortest straight length next to a bend	Korteste lige længde ved siden af en bukning
 Show as \"Name: value\"	Vis som \"Navn: værdi\"
@@ -1542,7 +1537,6 @@ The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
 The wrap width must not be negative	Ombrydningsbredden må ikke være negativ
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering af monteringspladen: lufttemperaturer, varmepunkt, varmekilder og temperaturen ved hver enhed
-Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ydervæggenes tykkelse i mm, 0 til 2000 (standard 300): vinduernes åbninger er lige så dybe
 This format needs an output file (path)	Dette format kræver en outputfil (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hældning af modulerne på et fladt tag eller af jordmonterede borde i grader

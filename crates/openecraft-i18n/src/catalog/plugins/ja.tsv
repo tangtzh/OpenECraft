@@ -256,7 +256,6 @@ Cut lengths of cables rounded up to this step in mm	ケーブルの切断長を�
 Cut lengths of tubes rounded up to this step in mm	チューブの切断長をこの刻み (mm) に切り上げ
 Cut lengths of wires rounded up to this step in mm	電線の切断長をこの刻み (mm) に切り上げ
 Cut lengths rounded up to this step in metres	切断長をこの刻み (m) で切り上げ
-Cut threads on the machine	ねじ加工を機械で行う
 Cutting allowance per tube end in mm	チューブ端部ごとの切断余長 (mm)
 Cycle time in ms (default: 10)	サイクルタイム (ms) (既定: 10)
 Date (YYYY-MM-DD)	日付 (YYYY-MM-DD)
@@ -596,8 +595,6 @@ Label shown with the value	値とともに表示されるラベル
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
 Language of the project texts and reports (a project language, default the source language)	プロジェクトテキストとレポートの言語 (プロジェクト言語のいずれか、既定はソース言語)
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
-Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
-Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
 Latitude in degrees, north positive; give it with the longitude	緯度(度)、北が正。経度とともに指定
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	ファイルなしの年の緯度(度)、北が正。省略時: 敷地の値(経度とともに)
 Layer name	レイヤー名
@@ -958,7 +955,6 @@ Only wires with this state: open, wired, changed or problem	この状態の電�
 Opaque background in the paper colour	用紙色の不透明な背景
 Openings: auto (punch of the size, else contour) or contour	開口部: auto (サイズに合うパンチ、なければ輪郭) または contour
 Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar、0 = ホースの定格をチェックしない)
-Operations	工程
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
 Option {} needs the form name=value	オプション {} は 名前=値 の形式で指定する必要があります
@@ -1283,7 +1279,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	短絡電流、遮断容量、遮断時間、ケーブルの短絡耐量、保護機器の選択遮断
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	変圧器の上位系統の短絡容量 (MVA) (0: 無限大)
 Short-circuit voltage of the transformer in %	変圧器の短絡インピーダンス電圧 (%)
-Shortest path between the hits of a tool	工具のヒット間の最短経路
 Shortest rail, duct or busbar	最短のレール、ダクト、またはブスバー
 Shortest straight length next to a bend	曲げ部に隣接する最短直線長
 Show as \"Name: value\"	「名前: 値」として表示
@@ -1520,7 +1515,6 @@ The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal
 The wrap width must not be negative	折り返し幅に負の値は指定できません
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	取付板の熱シミュレーション: 空気温度、ホットスポット、熱源、各デバイスの温度
-Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外壁の厚さ(mm)、0～2000(初期値 300): 窓の開口部も同じ深さです
 This format needs an output file (path)	この形式には出力ファイル (path) が必要です
 Tilt of the modules on a flat roof or of freestanding tables in degrees	陸屋根上のモジュールまたは野立て架台の傾斜角 (度)

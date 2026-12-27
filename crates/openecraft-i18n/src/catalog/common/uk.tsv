@@ -161,6 +161,7 @@ Currency	Валюта
 Current	Струм
 Current (A)	Струм (A)
 Custom	Власний
+Cut threads on the machine	Нарізати різьбу на верстаті
 Cutout	Виріз
 Cutouts	Вирізи
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Завантаження {}…
 Drag to turn the model	Перетягніть, щоб повернути модель
 Drawing	Креслення
 Drawings	Креслення
+Drill	Свердло
 Drive	Привод
 Drives	Приводи
 EMC clearance	Відстань ЕМС
@@ -229,6 +231,7 @@ Emergency stop	Аварійна зупинка
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Порожньо: типове значення. Задайте інші значення там, де видання стандарту, за яким перевіряють установку, відрізняється.
 Enclosure	Корпус
 Enclosures	Корпуси
+End mill	Кінцева фреза
 Engineering	Проєктування
 Enterprise integration	Інтеграція з корпоративними системами
 Entire project	Увесь проєкт
@@ -354,6 +357,8 @@ Kind	Вид
 Label	Мітка
 Language	Мова
 Languages	Мови
+Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
+Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
 Largest illuminance	Найбільша освітленість
 Last change	Остання зміна
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
 Opening	Проріз
 Operating pressure	Робочий тиск
+Operations	Операції
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
@@ -703,6 +709,7 @@ Rear wall	Задня стінка
 Reason for the test	Причина випробування
 Rectangle	Прямокутник
 Rectangular	Прямокутний
+Rectangular punch	Прямокутний пуансон
 Redo	Повторити
 Reference drawings	Опорні креслення
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Позначення (J1) або префікси позначень (J) компонентів, контакти яких стають точками підключення, через кому (за замовчуванням: роз’єми)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Приміщення (місц
 Rooms	Приміщення
 Rotation	Поворот
 Round	Круглий
+Round punch	Круглий пуансон
 Route	Обхід
 Routing	Прокладання
 Routing rules	Правила прокладання
@@ -795,6 +803,7 @@ Shape	Форма
 Sheets	Аркуші
 Short-circuit current	Струм короткого замикання
 Short-circuit voltage	Напруга короткого замикання
+Shortest path between the hits of a tool	Найкоротший шлях між ударами інструмента
 Show history	Показати журнал
 Show the logos of the catalogs	Показувати логотипи каталогів
 Show the page that was open last in the reopened project	Показувати в знову відкритому проєкті сторінку, відкриту останньою
@@ -859,6 +868,7 @@ T-junction	Т-подібний вузол
 Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
+Tap	Мітчик
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
@@ -909,6 +919,7 @@ The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
+Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
@@ -1042,6 +1053,7 @@ yes	так
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
+{} has nothing to manufacture	{} не має що виготовляти
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} is not a number	{} не є числом

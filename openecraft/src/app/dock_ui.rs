@@ -464,6 +464,19 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::Machining => {
+                let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(n) = out.note {
+                    self.notify_ok(&ctx, n);
+                }
+                if let Some((name, ext, content)) = out.save {
+                    self.export_bytes(&ctx, name, (tr("CNC programs"), ext), &content);
+                }
+            }
             T::Plugs => {
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
                 if out.diagram {

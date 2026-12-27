@@ -386,6 +386,15 @@ configuration pour le fabricant de l'armoire (`export_enclosure_configuration`) 
 les vantaux (`door_leaves`) et, pour tout ce qui est sur la porte, son vantail et sa
 place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
 
+*Espace de montage › Usinage* ouvre l'usinage d'une enveloppe : chaque face usinée avec sa
+machine, ses opérations, son temps et son programme, et dessous ce qui est omis ou supposé,
+avec la raison. La machine d'une face et la stratégie s'y choisissent, et *Machines et
+outils* modifie les outils, la zone de travail et le format de programme d'une machine ou
+la copie comme machine du projet. *Enregistrer les programmes…* écrit tous les programmes de
+l'enveloppe dans un fichier ZIP, un clic sur un programme seulement celui-ci ; *Transmettre
+comme ordre* les enregistre, et le contrôle nomme les programmes modifiés ensuite. Les
+commandes sont `machining_strategy`, `set_cnc_machine` et `manufacturing_handoff`.
+
 ## Câblage virtuel et taux de remplissage des goulottes
 
 Chaque liaison du schéma entre appareils placés est routée depuis son point de

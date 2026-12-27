@@ -596,7 +596,6 @@ Downward shift of the connection point designations	Bağlantı noktası tanımla
 Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
-Drill	Matkap
 Drilling	Delme
 Drilling and milling centre	Delme ve frezeleme merkezi
 Drilling data	Delme verileri
@@ -663,7 +662,6 @@ Enclosures and panel items bound to the device of their tag	Panolar ve pano öğ
 Encoder	Enkoder
 End bracket	Klemens stoperi
 End customer	Son müşteri
-End mill	Parmak freze
 End of a suite, free-standing	Dizinin sonu, serbest duran
 End of a suite, wall mounted	Dizinin sonu, duvara monte
 End plate	Uç kapağı
@@ -1802,7 +1800,6 @@ Rated speed	Anma devri
 Rated torque	Anma momenti
 Reached	Ulaşıldı
 Reception	Resepsiyon
-Rectangular punch	Dikdörtgen zımba
 Rectifier	Doğrultucu
 Rectifier / inverter AC/DC, bidirectional	Doğrultucu / invertör AC/DC, çift yönlü
 Redline	Redline
@@ -1912,7 +1909,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	DIALux ve Relux için odalar ve armatürler (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	DIALux ve Relux için odalar ve armatürler (STF)
 Rooms without a level	Seviyesi olmayan odalar
-Round punch	Yuvarlak zımba
 Route {}	Güzergah {}
 Route {} has no control point {}	{} güzergâhında {} numaralı ara nokta yok
 Routing list (3D)	Yönlendirme listesi (3D)
@@ -2206,7 +2202,6 @@ Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
 Tank	Tank
 Tanks	Tanklar
-Tap	Kılavuz
 Tapped hole	Dişli delik
 Task area {}	Görev alanı {}
 Task areas	Görev alanları
@@ -2819,7 +2814,6 @@ yellow	sarı
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
 {} has no part {}	{} cihazında {} parçası yok
-{} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} çözülmemiş bir git birleştirme çakışması içeriyor: dosya metin olarak birleştirildi. Dosyanın bir sürümünü alın (git checkout --ours veya --theirs), ardından yeniden birleştirmeden önce bölünmüş projeler için birleştirme sürücüsünü kurun (merge_project_file)

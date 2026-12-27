@@ -764,7 +764,6 @@ Downward shift of the connection point designations	Liitäntäpisteiden merkint�
 Downwards	Alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
-Drill	Pora
 Drilling	Poraus
 Drilling and milling centre	Pora- ja jyrsinkeskus
 Drilling data	Poraustiedot
@@ -835,7 +834,6 @@ Encoder	Enkooderi
 Encrypted PDF files cannot be read	Salattuja PDF-tiedostoja ei voi lukea
 End bracket	Päätypidike
 End customer	Loppuasiakas
-End mill	Varsijyrsin
 End of a suite, free-standing	Rivin pääty, vapaasti seisova
 End of a suite, wall mounted	Rivin pääty, seinäasennus
 End plate	Päätylevy
@@ -2231,7 +2229,6 @@ Reached	Saavutettu
 Readability of the pages	Sivujen luettavuus
 Reception	Vastaanotto
 Recessed light	Uppovalaisin
-Rectangular punch	Suorakulmainen lävistin
 Rectifier	Tasasuuntaaja
 Rectifier / inverter AC/DC, bidirectional	Tasa- / vaihtosuuntaaja AC/DC, kaksisuuntainen
 Redline	Redline
@@ -2350,7 +2347,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Tilat ja valaisimet DIALuxia ja Reluxia varten (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Tilat ja valaisimet DIALuxia ja Reluxia varten (STF)
 Rooms without a level	Tilat ilman kerrosta
-Round punch	Pyöreä lävistin
 Route {}	Reitti {}
 Route {} has no control point {}	Reitillä {} ei ole ohjauspistettä {}
 Routing cables and pipes in 3D	Reititetään kaapeleita ja putkia 3D-tilassa
@@ -2694,7 +2690,6 @@ Tachometer	Kierroslukumittari
 Taking the keys of the standard {} would change the drawing of {}	Standardin {} avainten ottaminen muuttaisi kohteen {} piirtotapaa
 Tank	Säiliö
 Tanks	Säiliöt
-Tap	Kierretappi
 Tape	Teippi
 Tapped hole	Kierrereikä
 Task area {}	Tehtäväalue {}
@@ -3548,7 +3543,6 @@ yellow	keltainen
 {} has no unit	Kohteella {} ei ole yksikköä
 {} has no value to freeze	Kohteella {} ei ole jäädytettävää arvoa
 {} has no {} free rack units	Kohteessa {} ei ole {} vapaata räkkikorkeusyksikköä
-{} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has several values: a format computes one	Kohteella {} on useita arvoja: muotoilu laskee yhden
 {} has the function kind {} in every standard, not {}	Kohteella {} on kaikissa standardeissa toimintolaji {}, ei {}
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen

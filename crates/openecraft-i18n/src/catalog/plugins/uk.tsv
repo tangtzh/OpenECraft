@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Довжини відріз�
 Cut lengths of tubes rounded up to this step in mm	Довжини відрізання шлангів округлюються вгору до цього кроку в мм
 Cut lengths of wires rounded up to this step in mm	Довжини відрізання проводів округлюються вгору до цього кроку в мм
 Cut lengths rounded up to this step in metres	Довжини відрізання округлюються вгору до цього кроку в метрах
-Cut threads on the machine	Нарізати різьбу на верстаті
 Cutting allowance per tube end in mm	Припуск на відрізання на кінець трубки в мм
 Cycle time in ms (default: 10)	Час циклу в ms (за замовчуванням: 10)
 Date (YYYY-MM-DD)	Дата (РРРР-ММ-ДД)
@@ -605,8 +604,6 @@ Label shown with the value	Мітка, що показується разом з
 Landscape (true) or portrait (false)	Альбомна (true) або книжкова (false)
 Language of the project texts and reports (a project language, default the source language)	Мова текстів проєкту та звітів (одна з мов проєкту, за замовчуванням вихідна мова)
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
-Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
-Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
 Latitude in degrees, north positive; give it with the longitude	Широта в градусах, північ додатна; вказувати разом із довготою
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Широта року без файлу в градусах, північ додатна; без: широта ділянки (з довготою)
 Layer name	Назва шару
@@ -970,7 +967,6 @@ Only wires with this state: open, wired, changed or problem	Лише прово�
 Opaque background in the paper colour	Непрозорий фон кольору паперу
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
-Operations	Операції
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
 Option {} needs the form name=value	Для опції {} потрібна форма назва=значення
@@ -1299,7 +1295,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Струми короткого замикання, відключна здатність, час вимкнення, стійкість кабелів до короткого замикання та селективність захисних пристроїв
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Потужність короткого замикання мережі перед трансформатором у MVA (0: нескінченна)
 Short-circuit voltage of the transformer in %	Напруга короткого замикання трансформатора в %
-Shortest path between the hits of a tool	Найкоротший шлях між ударами інструмента
 Shortest rail, duct or busbar	Найкоротша рейка, канал або збірна шина
 Shortest straight length next to a bend	Найкоротша пряма довжина біля згину
 Show as \"Name: value\"	Показувати як «Назва: значення»
@@ -1541,7 +1536,6 @@ The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
-Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Нахил модулів на плоскому даху або столів наземного поля в градусах

@@ -384,6 +384,15 @@ envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y,
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
 
+*Espacio de montaje › Mecanizado* abre el mecanizado de una envolvente: cada cara mecanizada
+con su máquina, sus operaciones, su tiempo y su programa, y debajo lo que se omite o se
+supone, con el motivo. Allí se eligen la máquina de una cara y la estrategia, y *Máquinas y
+herramientas* cambia las herramientas, el área de trabajo y el formato de programa de una
+máquina o la copia como una del proyecto. *Guardar programas…* escribe todos los programas
+de la envolvente en un archivo ZIP, un clic en un programa solo ese; *Entregar como orden*
+los registra, y la comprobación nombra los programas que cambian después. Las órdenes son
+`machining_strategy`, `set_cnc_machine` y `manufacturing_handoff`.
+
 ## Cableado virtual y grados de llenado de las canaletas
 
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de

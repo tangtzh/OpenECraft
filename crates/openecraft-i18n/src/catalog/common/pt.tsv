@@ -161,6 +161,7 @@ Currency	Moeda
 Current	Corrente
 Current (A)	Corrente (A)
 Custom	Personalizado
+Cut threads on the machine	Fazer roscas na máquina
 Cutout	Recorte
 Cutouts	Recortes
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Baixando {}…
 Drag to turn the model	Arraste para girar o modelo
 Drawing	Desenho
 Drawings	Desenhos
+Drill	Broca
 Drive	Acionamento
 Drives	Acionamentos
 EMC clearance	Distância EMC
@@ -229,6 +231,7 @@ Emergency stop	Parada de emergência
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vazio: o padrão. Defina outros valores onde a edição da norma pela qual a instalação é verificada for diferente.
 Enclosure	Gabinete
 Enclosures	Gabinetes
+End mill	Fresa de topo
 Engineering	Engenharia
 Enterprise integration	Integração empresarial
 Entire project	Projeto inteiro
@@ -354,6 +357,8 @@ Kind	Tipo
 Label	Rótulo
 Language	Idioma
 Languages	Idiomas
+Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
+Largest difference between hole and tool, mm	Maior diferença entre furo e ferramenta, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
 Largest illuminance	Maior iluminância
 Last change	Última alteração
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	O OpenECraft é fornecido sem garantia. Seus cálculos e verificações apoiam o projeto; uma pessoa qualificada precisa conferir os resultados com as normas e os regulamentos aplicáveis.
 Opening	Abertura
 Operating pressure	Pressão de operação
+Operations	Operações
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
 Orientation	Orientação
@@ -703,6 +709,7 @@ Rear wall	Parede traseira
 Reason for the test	Motivo do ensaio
 Rectangle	Retângulo
 Rectangular	Retangular
+Rectangular punch	Punção retangular
 Redo	Refazer
 Reference drawings	Desenhos de referência
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referências (J1) ou prefixos de referência (J) dos componentes cujos pinos se tornam pontos de conexão, separados por vírgulas (padrão: os conectores)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Sala (localização, p. ex. +R
 Rooms	Salas
 Rotation	Rotação
 Round	Redondo
+Round punch	Punção redondo
 Route	Rotear
 Routing	Roteamento
 Routing rules	Regras de roteamento
@@ -795,6 +803,7 @@ Shape	Forma
 Sheets	Folhas
 Short-circuit current	Corrente de curto-circuito
 Short-circuit voltage	Tensão de curto-circuito
+Shortest path between the hits of a tool	Caminho mais curto entre os golpes de uma ferramenta
 Show history	Mostrar histórico
 Show the logos of the catalogs	Mostrar os logotipos dos catálogos
 Show the page that was open last in the reopened project	Mostrar a página aberta por último no projeto reaberto
@@ -859,6 +868,7 @@ T-junction	Peça em T
 Table of contents	Sumário
 Tables	Tabelas
 Tag	Identificador
+Tap	Macho de roscar
 Target	Destino
 Task area	Área de tarefa
 Technical data	Dados técnicos
@@ -909,6 +919,7 @@ The sign-in was cancelled	O login foi cancelado
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
 Thermal	Térmica
+Thickest sheet or bar, mm	Chapa ou barra mais espessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Tempo
@@ -1042,6 +1053,7 @@ yes	sim
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso
 {} exists already	{} já existe
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
+{} has nothing to manufacture	{} não tem nada a fabricar
 {} is missing at this revision	{} falta nesta revisão
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
 {} is not a number	{} não é um número

@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	A kábelek vágási hossza e
 Cut lengths of tubes rounded up to this step in mm	A csövek vágási hossza erre a lépésközre felfelé kerekítve, mm-ben
 Cut lengths of wires rounded up to this step in mm	A vezetékek vágási hossza erre a lépésközre felfelé kerekítve, mm-ben
 Cut lengths rounded up to this step in metres	A vágási hosszak felfelé kerekítése erre a lépésközre, méterben
-Cut threads on the machine	Menetvágás a gépen
 Cutting allowance per tube end in mm	Vágási ráhagyás csővégenként mm-ben
 Cycle time in ms (default: 10)	Ciklusidő ms-ban (alapértelmezés: 10)
 Date (YYYY-MM-DD)	Dátum (ÉÉÉÉ-HH-NN)
@@ -605,8 +604,6 @@ Label shown with the value	Az értékkel együtt megjelenő felirat
 Landscape (true) or portrait (false)	Fekvő (true) vagy álló (false)
 Language of the project texts and reports (a project language, default the source language)	A projektszövegek és kimutatások nyelve (egy projektnyelv, alapértelmezés: a forrásnyelv)
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
-Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
-Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
 Latitude in degrees, north positive; give it with the longitude	Szélesség fokban, észak pozitív; a hosszúsággal együtt adja meg
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	A fájl nélküli év szélessége fokban, észak pozitív; megadás nélkül: a teleké (a hosszúsággal)
 Layer name	Réteg neve
@@ -970,7 +967,6 @@ Only wires with this state: open, wired, changed or problem	Csak az ilyen állap
 Opaque background in the paper colour	Fedő háttér papírszínben
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
-Operations	Műveletek
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
 Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
@@ -1299,7 +1295,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Zárlati áramok, megszakítóképességek, lekapcsolási idők, a kábelek zárlati szilárdsága és a védőkészülékek szelektivitása
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	A transzformátor előtti hálózat zárlati teljesítménye MVA-ban (0: végtelen)
 Short-circuit voltage of the transformer in %	A transzformátor rövidzárási feszültsége %-ban
-Shortest path between the hits of a tool	Egy szerszám ütései közötti legrövidebb út
 Shortest rail, duct or busbar	Legrövidebb sín, csatorna vagy gyűjtősín
 Shortest straight length next to a bend	Legrövidebb egyenes hossz egy hajlítás mellett
 Show as \"Name: value\"	Megjelenítés \"Név: érték\" formában
@@ -1541,7 +1536,6 @@ The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	A szerelőlap termikus szimulációja: léghőmérsékletek, forró pont, hőforrások és a hőmérséklet minden készüléknél
-Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	A külső falak vastagsága mm-ben, 0–2000 (alapérték 300): az ablakok nyílásai ilyen mélyek
 This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban

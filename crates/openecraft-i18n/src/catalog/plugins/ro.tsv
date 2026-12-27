@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Lungimile de tăiere ale cab
 Cut lengths of tubes rounded up to this step in mm	Lungimile de tăiere ale tuburilor rotunjite în sus la acest pas în mm
 Cut lengths of wires rounded up to this step in mm	Lungimile de tăiere ale conductoarelor rotunjite în sus la acest pas în mm
 Cut lengths rounded up to this step in metres	Lungimi de tăiere rotunjite în sus la acest pas în metri
-Cut threads on the machine	Executarea filetelor pe mașină
 Cutting allowance per tube end in mm	Adaos de tăiere pe capăt de tub în mm
 Cycle time in ms (default: 10)	Timp de ciclu în ms (implicit: 10)
 Date (YYYY-MM-DD)	Data (AAAA-LL-ZZ)
@@ -605,8 +604,6 @@ Label shown with the value	Eticheta afișată împreună cu valoarea
 Landscape (true) or portrait (false)	Vedere (true) sau portret (false)
 Language of the project texts and reports (a project language, default the source language)	Limba textelor și rapoartelor proiectului (o limbă a proiectului, implicit limba sursă)
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
-Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
-Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudinea în grade, pozitivă spre nord; indicați-o împreună cu longitudinea
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudinea anului fără fișier în grade, pozitivă spre nord; fără: cea a terenului (cu longitudinea)
 Layer name	Numele stratului
@@ -970,7 +967,6 @@ Only wires with this state: open, wired, changed or problem	Doar conductoarele c
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
-Operations	Operații
 Option name	Nume opțiune
 Option name, e.g. STARTER	Nume opțiune, de ex. STARTER
 Option {} needs the form name=value	Opțiunea {} necesită forma nume=valoare
@@ -1299,7 +1295,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Curenți de scurtcircuit, capacități de rupere, timpi de deconectare, rezistența la scurtcircuit a cablurilor și selectivitatea dispozitivelor de protecție
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Puterea de scurtcircuit a rețelei din amonte de transformator în MVA (0: infinită)
 Short-circuit voltage of the transformer in %	Tensiunea de scurtcircuit a transformatorului în %
-Shortest path between the hits of a tool	Cel mai scurt traseu între loviturile unei scule
 Shortest rail, duct or busbar	Cea mai scurtă șină, cel mai scurt canal sau cea mai scurtă bară colectoare
 Shortest straight length next to a bend	Cea mai scurtă lungime dreaptă lângă o îndoire
 Show as \"Name: value\"	Afișare ca \"Nume: valoare\"
@@ -1541,7 +1536,6 @@ The wire has no length	Conexiunea nu are lungime
 The wire that jumps: vertical or horizontal	Firul care sare: vertical sau horizontal
 The wrap width must not be negative	Lățimea de încadrare nu trebuie să fie negativă
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulare termică a plăcii de montaj: temperaturile aerului, punct fierbinte, surse de căldură și temperatura la fiecare dispozitiv
-Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grosimea pereților exteriori în mm, de la 0 la 2000 (implicit 300): golurile ferestrelor au aceeași adâncime
 This format needs an output file (path)	Acest format necesită un fișier de ieșire (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Înclinarea modulelor pe un acoperiș plat sau a meselor la sol în grade

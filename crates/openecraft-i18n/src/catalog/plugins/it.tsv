@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Lunghezze di taglio dei cavi
 Cut lengths of tubes rounded up to this step in mm	Lunghezze di taglio dei tubi arrotondate per eccesso a questo passo in mm
 Cut lengths of wires rounded up to this step in mm	Lunghezze di taglio dei conduttori arrotondate per eccesso a questo passo in mm
 Cut lengths rounded up to this step in metres	Lunghezze di taglio arrotondate per eccesso a questo passo in metri
-Cut threads on the machine	Esegui le filettature sulla macchina
 Cutting allowance per tube end in mm	Maggiorazione di taglio per estremità del tubo in mm
 Cycle time in ms (default: 10)	Tempo di ciclo in ms (predefinito: 10)
 Date (YYYY-MM-DD)	Data (AAAA-MM-GG)
@@ -606,8 +605,6 @@ Label shown with the value	Etichetta mostrata con il valore
 Landscape (true) or portrait (false)	Orizzontale (true) o verticale (false)
 Language of the project texts and reports (a project language, default the source language)	Lingua dei testi del progetto e dei report (una lingua del progetto, predefinita la lingua di origine)
 Language the project texts are written in, e.g. en	Lingua in cui sono scritti i testi del progetto, ad es. en
-Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
-Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudine in gradi, positiva a nord; da indicare con la longitudine
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudine dell'anno senza file in gradi, positiva a nord; senza: quella del lotto (con la longitudine)
 Layer name	Nome del livello
@@ -971,7 +968,6 @@ Only wires with this state: open, wired, changed or problem	Solo conduttori con 
 Opaque background in the paper colour	Sfondo opaco nel colore della carta
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
-Operations	Operazioni
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
 Option {} needs the form name=value	L'opzione {} richiede la forma nome=valore
@@ -1300,7 +1296,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Correnti di cortocircuito, poteri di interruzione, tempi di interruzione, tenuta al cortocircuito dei cavi e selettività dei dispositivi di protezione
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Potenza di cortocircuito della rete a monte del trasformatore in MVA (0: infinita)
 Short-circuit voltage of the transformer in %	Tensione di cortocircuito del trasformatore in %
-Shortest path between the hits of a tool	Percorso più breve tra i colpi di un utensile
 Shortest rail, duct or busbar	Guida, canalina o sbarra più corta
 Shortest straight length next to a bend	Lunghezza dritta minima accanto a una piegatura
 Show as \"Name: value\"	Visualizza come \"Nome: valore\"
@@ -1542,7 +1537,6 @@ The wire has no length	Il collegamento non ha lunghezza
 The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizontal
 The wrap width must not be negative	La larghezza di a capo non deve essere negativa
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulazione termica della piastra di montaggio: temperature dell'aria, punto caldo, sorgenti di calore e temperatura su ogni dispositivo
-Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Spessore delle pareti esterne in mm, da 0 a 2000 (predefinito 300): le aperture delle finestre hanno questa profondità
 This format needs an output file (path)	Questo formato richiede un file di output (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinazione dei moduli su un tetto piano o dei tavoli a terra in gradi

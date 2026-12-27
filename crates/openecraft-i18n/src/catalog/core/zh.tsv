@@ -564,7 +564,6 @@ Downward shift of the connection point designations	连接点标识向下偏移
 Downwards	向下
 Drag chain	拖链
 Drawing number	图号
-Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
 Drilling data	钻孔数据
@@ -631,7 +630,6 @@ Enclosures and panel items bound to the device of their tag	机柜和布局元�
 Encoder	编码器
 End bracket	终端固定件
 End customer	最终客户
-End mill	立铣刀
 End of a suite, free-standing	柜列端部，落地式
 End of a suite, wall mounted	柜列端部，壁挂式
 End plate	终端盖板
@@ -1711,7 +1709,6 @@ Rated speed	额定转速
 Rated torque	额定转矩
 Reached	已达到
 Reception	接待处
-Rectangular punch	矩形冲头
 Rectifier	整流器
 Rectifier / inverter AC/DC, bidirectional	整流器 / 逆变器 AC/DC，双向
 Redline	红线
@@ -1820,7 +1817,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房间和灯具 (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
-Round punch	圆形冲头
 Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
@@ -2111,7 +2107,6 @@ Tabloid landscape	Tabloid 横向
 Tachometer	转速表
 Tank	油箱
 Tanks	储罐
-Tap	丝锥
 Tapped hole	螺纹孔
 Task area {}	任务区 {}
 Task areas	任务区
@@ -2687,7 +2682,6 @@ yellow	黄色
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
-{} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目
 {} is a built-in function definition	{} 是内置功能定义

@@ -161,6 +161,7 @@ Currency	Valuta
 Current	Ström
 Current (A)	Ström (A)
 Custom	Anpassad
+Cut threads on the machine	Skär gängor i maskinen
 Cutout	Urtag
 Cutouts	Urtag
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Laddar ned {}…
 Drag to turn the model	Dra för att vrida modellen
 Drawing	Ritning
 Drawings	Ritningar
+Drill	Borr
 Drive	Drivenhet
 Drives	Drivsystem
 EMC clearance	EMC-avstånd
@@ -229,6 +231,7 @@ Emergency stop	Nödstopp
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tom: standardvärdet. Ange andra värden där utgåvan av standarden som installationen kontrolleras mot avviker.
 Enclosure	Kapsling
 Enclosures	Kapslingar
+End mill	Pinnfräs
 Engineering	Teknik
 Enterprise integration	Företagsintegration
 Entire project	Hela projektet
@@ -354,6 +357,8 @@ Kind	Typ
 Label	Etikett
 Language	Språk
 Languages	Språk
+Larger round holes are milled, mm	Större runda hål fräses, mm
+Largest difference between hole and tool, mm	Största skillnad mellan hål och verktyg, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Största tillåtna bländningsvärdering (UGR), 10 till 40; 0: den för användningen
 Largest illuminance	Största belysningsstyrka
 Last change	Senaste ändring
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft levereras utan garanti. Dess beräkningar och kontroller stöder projekteringen; en kvalificerad person måste kontrollera resultaten mot gällande standarder och föreskrifter.
 Opening	Öppning
 Operating pressure	Drifttryck
+Operations	Operationer
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
 Orientation	Orientering
@@ -703,6 +709,7 @@ Rear wall	Bakvägg
 Reason for the test	Anledning till provningen
 Rectangle	Rektangel
 Rectangular	Rektangulär
+Rectangular punch	Rektangulär stans
 Redo	Gör om
 Reference drawings	Referensritningar
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenser (J1) eller referensprefix (J) för de komponenter vars stift blir anslutningspunkter, åtskilda med kommatecken (standard: kontaktdonen)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Rum (plats, t.ex. +ROOM1); uta
 Rooms	Rum
 Rotation	Vridning
 Round	Rund
+Round punch	Rund stans
 Route	Dra runt
 Routing	Dragning
 Routing rules	Dragningsregler
@@ -795,6 +803,7 @@ Shape	Form
 Sheets	Blad
 Short-circuit current	Kortslutningsström
 Short-circuit voltage	Kortslutningsspänning
+Shortest path between the hits of a tool	Kortaste väg mellan ett verktygs slag
 Show history	Visa historik
 Show the logos of the catalogs	Visa katalogernas logotyper
 Show the page that was open last in the reopened project	Visa sidan som var öppen senast i det återöppnade projektet
@@ -859,6 +868,7 @@ T-junction	T-stycke
 Table of contents	Innehållsförteckning
 Tables	Tabeller
 Tag	Beteckning
+Tap	Gängtapp
 Target	Mål
 Task area	Synuppgiftsområde
 Technical data	Tekniska data
@@ -909,6 +919,7 @@ The sign-in was cancelled	Inloggningen avbröts
 The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten
 Thermal	Termik
+Thickest sheet or bar, mm	Tjockaste plåt eller skena, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
 Thyristor, triac, transistor	Tyristor, triac, transistor
 Time	Tid
@@ -1042,6 +1053,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
+{} has nothing to manufacture	{} har inget att tillverka
 {} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
 {} is not a number	{} är inget tal

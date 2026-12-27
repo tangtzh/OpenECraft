@@ -596,7 +596,6 @@ Downward shift of the connection point designations	Deslocamento das designaçõ
 Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
-Drill	Broca
 Drilling	Furação
 Drilling and milling centre	Centro de furação e fresamento
 Drilling data	Dados de furação
@@ -663,7 +662,6 @@ Enclosures and panel items bound to the device of their tag	Gabinetes e itens do
 Encoder	Encoder
 End bracket	Suporte final
 End customer	Cliente final
-End mill	Fresa de topo
 End of a suite, free-standing	Extremidade de uma fileira, autoportante
 End of a suite, wall mounted	Extremidade de uma fileira, montado na parede
 End plate	Tampa final
@@ -1805,7 +1803,6 @@ Rated speed	Velocidade nominal
 Rated torque	Torque nominal
 Reached	Atingido
 Reception	Recepção
-Rectangular punch	Punção retangular
 Rectifier	Retificador
 Rectifier / inverter AC/DC, bidirectional	Retificador / inversor CA/CC, bidirecional
 Redline	Redline
@@ -1915,7 +1912,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Salas e luminárias para DIALux e Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Salas e luminárias para DIALux e Relux (STF)
 Rooms without a level	Salas sem nível
-Round punch	Punção redondo
 Route {}	Rota {}
 Route {} has no control point {}	A rota {} não tem ponto de passagem {}
 Routing list (3D)	Lista de roteamento (3D)
@@ -2210,7 +2206,6 @@ Tabloid landscape	Tabloid paisagem
 Tachometer	Tacômetro
 Tank	Tanque
 Tanks	Tanques
-Tap	Macho de roscar
 Tapped hole	Furo roscado
 Task area {}	Área de tarefa {}
 Task areas	Áreas de tarefa
@@ -2825,7 +2820,6 @@ yellow	amarelo
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has no part {}	{} não tem a peça {}
-{} has nothing to manufacture	{} não tem nada a fabricar
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} está com o projeto aberto no OpenECraft {} (versão de conexão {}), este programa é o OpenECraft {} (versão de conexão {}): todos os que compartilham a pasta precisam usar a mesma versão
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash numa cópia de um dos dois ramos, faça commit e mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase); configure o driver de mesclagem; ficar com uma versão manteria IDs usados duas vezes

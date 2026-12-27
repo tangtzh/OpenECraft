@@ -596,7 +596,6 @@ Downward shift of the connection point designations	Verschuiving van de aansluit
 Downwards	Naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
-Drill	Boor
 Drilling	Boren
 Drilling and milling centre	Boor- en freescentrum
 Drilling data	Boorgegevens
@@ -663,7 +662,6 @@ Enclosures and panel items bound to the device of their tag	Behuizingen en eleme
 Encoder	Encoder
 End bracket	Eindsteun
 End customer	Eindklant
-End mill	Vingerfrees
 End of a suite, free-standing	Begin/einde van een rij, vrijstaand
 End of a suite, wall mounted	Begin/einde van een rij, wandmontage
 End plate	Afdekplaat
@@ -1806,7 +1804,6 @@ Rated speed	Nominaal toerental
 Rated torque	Nominaal koppel
 Reached	Gehaald
 Reception	Receptie
-Rectangular punch	Rechthoekige stempel
 Rectifier	Gelijkrichter
 Rectifier / inverter AC/DC, bidirectional	Gelijkrichter / omvormer AC/DC, bidirectioneel
 Redline	Redline
@@ -1916,7 +1913,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Ruimtes en armaturen voor DIALux en Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Ruimtes en armaturen voor DIALux en Relux (STF)
 Rooms without a level	Ruimtes zonder niveau
-Round punch	Ronde stempel
 Route {}	Route {}
 Route {} has no control point {}	Route {} heeft geen steunpunt {}
 Routing list (3D)	Routeringslijst (3D)
@@ -2211,7 +2207,6 @@ Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
 Tank	Tank
 Tanks	Tanks
-Tap	Draadtap
 Tapped hole	Tapgat
 Task area {}	Taakgebied {}
 Task areas	Taakgebieden
@@ -2826,7 +2821,6 @@ yellow	geel
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
 {} has no part {}	{} heeft geen artikel {}
-{} has nothing to manufacture	{} heeft niets te produceren
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} heeft het project geopend met OpenECraft {} (verbindingsversie {}), dit programma is OpenECraft {} (verbindingsversie {}): iedereen die de map deelt, moet dezelfde versie gebruiken
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's

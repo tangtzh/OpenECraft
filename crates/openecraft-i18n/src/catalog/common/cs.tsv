@@ -161,6 +161,7 @@ Currency	Měna
 Current	Proud
 Current (A)	Proud (A)
 Custom	Vlastní
+Cut threads on the machine	Řezat závity na stroji
 Cutout	Výřez
 Cutouts	Výřezy
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Stahování {}…
 Drag to turn the model	Tažením model otočíte
 Drawing	Výkres
 Drawings	Výkresy
+Drill	Vrták
 Drive	Pohon
 Drives	Pohony
 EMC clearance	Odstup EMC
@@ -229,6 +231,7 @@ Emergency stop	Nouzové zastavení
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Prázdné: výchozí hodnota. Nastavte jiné hodnoty tam, kde se vydání normy, podle které se instalace ověřuje, liší.
 Enclosure	Skříň
 Enclosures	Skříně
+End mill	Stopková fréza
 Engineering	Inženýring
 Enterprise integration	Podniková integrace
 Entire project	Celý projekt
@@ -354,6 +357,8 @@ Kind	Druh
 Label	Popisek
 Language	Jazyk
 Languages	Jazyky
+Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
+Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
 Largest illuminance	Největší osvětlenost
 Last change	Poslední změna
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
 Opening	Otvor
 Operating pressure	Provozní tlak
+Operations	Operace
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
@@ -703,6 +709,7 @@ Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
 Rectangular	Obdélníkový
+Rectangular punch	Obdélníkový razník
 Redo	Znovu
 Reference drawings	Referenční výkresy
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Reference (J1) nebo předpony referencí (J) součástek, jejichž piny se stanou připojovacími body, oddělené čárkami (výchozí: konektory)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např.
 Rooms	Místnosti
 Rotation	Otočení
 Round	Kruhový
+Round punch	Kruhový razník
 Route	Vést
 Routing	Vedení
 Routing rules	Pravidla vedení
@@ -795,6 +803,7 @@ Shape	Tvar
 Sheets	Listy
 Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
+Shortest path between the hits of a tool	Nejkratší dráha mezi zdvihy nástroje
 Show history	Zobrazit historii
 Show the logos of the catalogs	Zobrazit loga katalogů
 Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
@@ -859,6 +868,7 @@ T-junction	T-kus
 Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
+Tap	Závitník
 Target	Cíl
 Task area	Oblast zrakového úkolu
 Technical data	Technické údaje
@@ -909,6 +919,7 @@ The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
+Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
@@ -1042,6 +1053,7 @@ yes	ano
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
+{} has nothing to manufacture	{} nemá nic k výrobě
 {} is missing at this revision	{} v této revizi chybí
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
 {} is not a number	{} není číslo

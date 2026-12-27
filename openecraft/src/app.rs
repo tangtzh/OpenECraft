@@ -88,6 +88,7 @@ mod drawing_ui;
 mod electrical_ui;
 mod plc_ui;
 mod plugins_ui;
+mod machining_ui;
 mod plugs_ui;
 mod tables_ui;
 mod pages_ui;
@@ -333,6 +334,7 @@ pub struct App {
     harness_ui: harness_ui::HarnessUi,
     buildings_ui: buildings_ui::BuildingsUi,
     field_ui: field_ui::FieldUi,
+    machining_ui: machining_ui::MachiningUi,
     plugs_ui: plugs_ui::PlugsUi,
     plc_ui: plc_ui::PlcUi,
     integration_ui: integration_ui::IntegrationUi,
@@ -815,6 +817,7 @@ impl App {
             harness_ui: Default::default(),
             buildings_ui: Default::default(),
             field_ui: Default::default(),
+            machining_ui: Default::default(),
             plugs_ui: Default::default(),
             plc_ui: Default::default(),
             integration_ui: Default::default(),
@@ -2166,6 +2169,7 @@ impl App {
             (&mut self.harness_ui.open, Pane::Tool(T::Harnesses)),
             (&mut self.field_ui.open, Pane::Tool(T::FieldWiring)),
             (&mut self.buildings_ui.open, Pane::Tool(T::Buildings)),
+            (&mut self.machining_ui.open, Pane::Tool(T::Machining)),
             (&mut self.plugs_ui.open, Pane::Tool(T::Plugs)),
             (&mut self.plc_ui.open, Pane::Tool(T::PlcHardware)),
             (&mut self.integration_ui.open, Pane::Tool(T::Integration)),

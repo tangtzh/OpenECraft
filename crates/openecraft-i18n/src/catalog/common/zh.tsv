@@ -156,6 +156,7 @@ Currency	货币
 Current	电流
 Current (A)	电流 (A)
 Custom	自定义
+Cut threads on the machine	在机器上攻丝
 Cutout	开孔
 Cutouts	开孔
 DCavg (%)	DCavg (%)
@@ -208,6 +209,7 @@ Downloading {}…	正在下载 {}…
 Drag to turn the model	拖动以旋转模型
 Drawing	图纸
 Drawings	图纸
+Drill	钻头
 Drive	驱动器
 Drives	驱动
 EMC clearance	EMC 间距
@@ -223,6 +225,7 @@ Emergency stop	急停
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	空：默认值。若验证安装所依据的标准版本不同，请设置其他值。
 Enclosure	机柜
 Enclosures	机柜
+End mill	立铣刀
 Engineering	工程
 Enterprise integration	企业集成
 Entire project	整个项目
@@ -347,6 +350,8 @@ Kind	类型
 Label	标签
 Language	语言
 Languages	语言
+Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
+Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
 Largest illuminance	最大照度
 Last change	上次更改
@@ -552,6 +557,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Opening	开口
 Operating pressure	工作压力
+Operations	工序
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
@@ -696,6 +702,7 @@ Rear wall	后板
 Reason for the test	测试原因
 Rectangle	矩形
 Rectangular	矩形
+Rectangular punch	矩形冲头
 Redo	重做
 Reference drawings	参考图纸
 Reflectance of the ceiling	天花板反射率
@@ -750,6 +757,7 @@ Room (location, e.g. +ROOM1); without: every room	房间（位置，如 +ROOM1�
 Rooms	房间
 Rotation	旋转
 Round	圆形
+Round punch	圆形冲头
 Route	布线
 Routing	布线
 Routing rules	布线规则
@@ -787,6 +795,7 @@ Shape	形状
 Sheets	图纸
 Short-circuit current	短路电流
 Short-circuit voltage	短路电压
+Shortest path between the hits of a tool	刀具各冲程之间的最短路径
 Show history	显示历史记录
 Show the logos of the catalogs	显示目录的标志
 Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
@@ -851,6 +860,7 @@ T-junction	T型节点
 Table of contents	目录
 Tables	表格
 Tag	标识符
+Tap	丝锥
 Target	目标
 Task area	任务区
 Technical data	技术数据
@@ -897,6 +907,7 @@ The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 Thermal	热
+Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
@@ -1027,6 +1038,7 @@ yes	是
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
+{} has nothing to manufacture	{} 没有要制造的内容
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
 {} is not a number	{} 不是数字
 {} is not defined	{} 未定义

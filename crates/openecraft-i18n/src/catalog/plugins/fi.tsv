@@ -420,7 +420,6 @@ Cut lengths of cables rounded up to this step in mm	Kaapelien katkaisupituudet p
 Cut lengths of tubes rounded up to this step in mm	Putkien katkaisupituudet pyöristetään ylöspäin tähän askeleeseen millimetreinä
 Cut lengths of wires rounded up to this step in mm	Johtojen katkaisupituudet pyöristetään ylöspäin tähän askeleeseen millimetreinä
 Cut lengths rounded up to this step in metres	Katkaisupituudet pyöristetään ylöspäin tähän askeleeseen metreinä
-Cut threads on the machine	Tee kierteet koneella
 Cutting allowance per tube end in mm	Katkaisuvara putken päätä kohden millimetreinä
 Cycle time in ms (default: 10)	Kiertoaika millisekunteina (oletus: 10)
 Data of the report to set: client, site, installer, reason, inspector, instruments, ze (Ω), ik (kA), earth_electrode (Ω), bonding (Ω), floor_insulation (kΩ), imd (ok, failed or n/a), first_fault (A), next_inspection, signed_by, signed_on, the visual inspection as check.<item> and own items as own.<n> (ok, failed or n/a) with their text as own.<n>.title, other limits as limit.<name>; an empty text clears	Asetettavat pöytäkirjan tiedot: client, site, installer, reason, inspector, instruments, ze (Ω), ik (kA), earth_electrode (Ω), bonding (Ω), floor_insulation (kΩ), imd (ok, failed tai n/a), first_fault (A), next_inspection, signed_by, signed_on, silmämääräinen tarkastus muodossa check.<item> ja omat kohdat muodossa own.<n> (ok, failed tai n/a) teksteineen muodossa own.<n>.title, muut raja-arvot muodossa limit.<name>; tyhjä teksti tyhjentää arvon
@@ -965,8 +964,6 @@ Landscape (true) or portrait (false)	Vaakasuunta (true) tai pystysuunta (false)
 Language of the project texts and reports (a project language, default the source language)	Projektin tekstien ja raporttien kieli (projektin kieli, oletus lähdekieli)
 Language the project texts are written in, e.g. en	Kieli, jolla projektin tekstit on kirjoitettu, esim. en
 Languages shown: source, stacked, side_by_side, neutral or a language code	Näytettävät kielet: source, stacked, side_by_side, neutral tai kielikoodi
-Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
-Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
 Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)	Suurin oikosulkusuojalaitteen nimellisvirta ampeereina, jolle Icc on voimassa (0: mikä tahansa)
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
@@ -1586,7 +1583,6 @@ Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain 
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
-Operations	Työvaiheet
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
 Option name	Vaihtoehdon nimi
 Option name, e.g. STARTER	Vaihtoehdon nimi, esim. STARTER
@@ -2105,7 +2101,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Oikosulkuvirrat, katkaisukyvyt, poiskytkentäajat, kaapelien oikosulkukestoisuus ja suojalaitteiden selektiivisyys
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Muuntajaa edeltävän verkon oikosulkuteho MVA (0: ääretön)
 Short-circuit voltage of the transformer in %	Muuntajan oikosulkujännite %
-Shortest path between the hits of a tool	Lyhyin reitti työkalun iskujen välillä
 Shortest rail, duct or busbar	Lyhyin kisko, kouru tai kokoojakisko
 Shortest straight length next to a bend	Lyhyin suora pituus taivutuksen vieressä
 Show as \"Name: value\"	Näytä muodossa \"Nimi: arvo\"
@@ -2467,7 +2462,6 @@ The wrap width must not be negative	Rivityksen leveys ei saa olla negatiivinen
 The zone {} ends before it starts	Vyöhyke {} päättyy ennen alkamistaan
 Their distance in the building in mm	Niiden etäisyys rakennuksessa millimetreinä
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Asennuslevyn lämpösimulaatio: ilman lämpötilat, kuuma kohta, lämmönlähteet ja lämpötila jokaisen laitteen kohdalla
-Thickest sheet or bar, mm	Paksuin levy tai kisko, mm
 Thickness in mm	Paksuus millimetreinä
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ulkoseinien paksuus mm:nä, 0–2000 (oletus 300): ikkunoiden aukot ovat yhtä syvät
 Thickness of the roof in mm	Katon paksuus millimetreinä

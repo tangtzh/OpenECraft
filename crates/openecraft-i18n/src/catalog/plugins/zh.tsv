@@ -256,7 +256,6 @@ Cut lengths of cables rounded up to this step in mm	电缆下料长度向上取�
 Cut lengths of tubes rounded up to this step in mm	管子下料长度向上取整到此步长 (mm)
 Cut lengths of wires rounded up to this step in mm	导线下料长度向上取整到此步长 (mm)
 Cut lengths rounded up to this step in metres	下料长度按此步长向上取整，单位为米
-Cut threads on the machine	在机器上攻丝
 Cutting allowance per tube end in mm	每个管端的下料余量 (mm)
 Cycle time in ms (default: 10)	周期时间，单位 ms（默认：10）
 Date (YYYY-MM-DD)	日期 (YYYY-MM-DD)
@@ -596,8 +595,6 @@ Label shown with the value	与值一起显示的标签
 Landscape (true) or portrait (false)	横向 (true) 或纵向 (false)
 Language of the project texts and reports (a project language, default the source language)	项目文本和报表的语言（项目语言之一，默认为源语言）
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
-Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
-Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
 Latitude in degrees, north positive; give it with the longitude	纬度，单位为度，北为正；与经度一起给出
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	无文件一年的纬度，单位为度，北为正；不给出时：场地的值（与经度一起）
 Layer name	图层名称
@@ -958,7 +955,6 @@ Only wires with this state: open, wired, changed or problem	仅限具有此状�
 Opaque background in the paper colour	纸张颜色的不透明背景
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
-Operations	工序
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER
 Option {} needs the form name=value	选项 {} 需要 name=value 形式
@@ -1283,7 +1279,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	短路电流、分断能力、切断时间、电缆的短路耐受能力以及保护设备的选择性
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	变压器上游电网的短路容量，单位 MVA（0：无穷大）
 Short-circuit voltage of the transformer in %	变压器短路电压，单位 %
-Shortest path between the hits of a tool	刀具各冲程之间的最短路径
 Shortest rail, duct or busbar	最短的导轨、线槽或母线
 Shortest straight length next to a bend	折弯旁的最短直线长度
 Show as \"Name: value\"	以 \"名称：值\" 形式显示
@@ -1520,7 +1515,6 @@ The wire has no length	连接没有长度
 The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horizontal
 The wrap width must not be negative	换行宽度不能为负数
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	安装板热仿真：空气温度、热点、热源以及每个设备处的温度
-Thickest sheet or bar, mm	最厚板材或铜排，mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外墙厚度，单位 mm，0 到 2000（默认 300）：窗洞口同样深
 This format needs an output file (path)	此格式需要输出文件 (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	平屋顶上组件或地面支架的倾角，单位为度

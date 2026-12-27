@@ -1,0 +1,467 @@
+//! Machining pane: the sheets of an enclosure with the machine that makes each, its operations and time, what is left
+//! out or assumed and why, the programs to save, and the machines with their tools. Every change runs a command of
+//! the plugin of the panel production.
+
+use super::plugins_ui::run_named;
+use crate::session::Session;
+use egui::{DragValue, RichText};
+use openecraft_api::Plugins;
+use openecraft_core::manufacturing::machines::{self, Dialect, Machine, MachineKind, Tool, ToolKind};
+use openecraft_core::manufacturing::{handoff, post, strategy, Method, Strategy};
+use openecraft_core::model::Project;
+use openecraft_core::panel::Face;
+use openecraft_core::production::{self, SheetExt};
+use openecraft_core::zip::ZipWriter;
+use openecraft_i18n::{lang, tr, tr_fmt, Lang};
+use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::ui_kit;
+use serde_json::{json, Value};
+use std::rc::Rc;
+
+/// What the sheets are made of: the state of the project (`Prj::generation`), the enclosure and the language.
+pub type MadeOf = (u64, usize, Lang);
+
+#[derive(Default)]
+pub struct MachiningUi {
+    pub open: bool,
+    /// The enclosure shown, by name; empty: the one of the panel layout.
+    pub enclosure: String,
+    /// The machine shown, by id; empty: the one of the sheets.
+    pub machine: String,
+    /// The machine as it is being edited, not in the project yet.
+    pub draft: Option<Machine>,
+    /// The strategy while a number of it is dragged or typed.
+    pub numbers: Option<Strategy>,
+    /// The sheets as they were last planned, and what of.
+    pub sheets: Option<(MadeOf, Rc<Vec<SheetRow>>)>,
+}
+
+/// A sheet of the enclosure as its machine makes it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SheetRow {
+    pub title: String,
+    /// Key of the face the machine is chosen for: the leaves of a door share theirs. None for a mounting plane, which
+    /// is made on the sheet machine.
+    pub face: Option<&'static str>,
+    pub machine: String,
+    pub operations: usize,
+    pub time: f32,
+    /// What the machine cannot make, with the reason.
+    pub problems: Vec<String>,
+    pub assumed: Vec<String>,
+    pub left_out: Vec<String>,
+    /// Name and content of the program; none for a sheet without machining.
+    pub program: Option<(String, String)>,
+}
+
+/// What the pane asks of the app after drawing.
+#[derive(Default, Debug, PartialEq)]
+pub struct MachiningOut {
+    /// A file to save: its name, its extension and its content.
+    pub save: Option<(String, &'static str, Vec<u8>)>,
+    /// What was done, to tell the user.
+    pub note: Option<String>,
+    /// What a command refused.
+    pub error: Option<String>,
+}
+
+/// The sheets of an enclosure that have something to make or something left out.
+pub fn sheet_rows(prj: &Project, enc: usize) -> Vec<SheetRow> {
+    let e = &prj.layout.enclosures[enc];
+    let mf = &prj.layout.manufacturing;
+    production::sheets(e)
+        .into_iter()
+        .filter_map(|sheet| {
+            let id = mf.machine_of(sheet.face).to_string();
+            let mut row = SheetRow { title: sheet.title(e), face: Some(sheet.face.key()).filter(|k| Face::from_key(k).is_some()), machine: id.clone(), operations: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), program: None };
+            match machines::get(prj, &id) {
+                Ok(m) => {
+                    let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
+                    if plan.ops.is_empty() && plan.left_out.is_empty() && plan.problems.is_empty() {
+                        return None;
+                    }
+                    if !plan.ops.is_empty() {
+                        row.program = Some((post::file_name(&plan, &m), post::program(&plan, &m)));
+                    }
+                    (row.operations, row.time) = (plan.ops.len(), plan.time);
+                    (row.problems, row.assumed, row.left_out) = (plan.problems, plan.assumed, plan.left_out);
+                }
+                Err(e) => row.problems.push(e),
+            }
+            Some(row)
+        })
+        .collect()
+}
+
+/// All programs of an enclosure (its sheets and its copper bars) in one ZIP file: its name and content.
+pub fn programs_zip(prj: &Project, enc: usize) -> Result<(String, Vec<u8>), String> {
+    let name = &prj.layout.enclosures[enc].name;
+    let list = handoff::programs(prj, enc)?;
+    if list.is_empty() {
+        return Err(tr_fmt!("{} has nothing to manufacture", name));
+    }
+    // Without a date: the same programs give the same file.
+    let mut zip = ZipWriter::new("");
+    for p in &list {
+        zip.add(&p.name, p.content.as_bytes());
+    }
+    Ok((format!("{}_programs.zip", openecraft_core::manufacturing::file_stem(name)), zip.finish()))
+}
+
+fn kind_title(k: MachineKind) -> &'static str {
+    match k {
+        MachineKind::Machining => tr("Drilling and milling"),
+        MachineKind::Punching => tr("Punching"),
+        MachineKind::Busbar => tr("Copper bars"),
+    }
+}
+
+fn dialect_title(d: Dialect) -> &'static str {
+    match d {
+        Dialect::Iso => tr("ISO G-code"),
+        Dialect::Heidenhain => "Heidenhain",
+        Dialect::Punch => tr("Punching code"),
+        Dialect::Csv => "CSV",
+    }
+}
+
+fn tool_title(k: ToolKind) -> &'static str {
+    match k {
+        ToolKind::Drill => tr("Drill"),
+        ToolKind::Tap => tr("Tap"),
+        ToolKind::Mill => tr("End mill"),
+        ToolKind::PunchRound => tr("Round punch"),
+        ToolKind::PunchRect => tr("Rectangular punch"),
+    }
+}
+
+/// The arguments of `set_cnc_machine` that store `m`.
+pub fn machine_args(m: &Machine) -> Value {
+    json!({
+        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools),
+        "area_x": m.area.0, "area_y": m.area.1, "max_thickness": m.max_thickness, "rapid": m.rapid, "feed": m.feed,
+        "hit_time": m.hit_time, "tool_change": m.tool_change, "time_factor": m.time_factor,
+    })
+}
+
+/// Why the machine cannot be stored as it is edited.
+pub fn machine_problem(m: &Machine) -> Option<String> {
+    let mut seen = std::collections::BTreeSet::new();
+    for t in &m.tools {
+        if !seen.insert(t.number) {
+            return Some(tr_fmt!("Tool number {} is used twice", t.number));
+        }
+        if t.diameter <= 0.0 || (t.kind == ToolKind::PunchRect && t.height <= 0.0) {
+            return Some(tr_fmt!("Tool {} has no size", t.number));
+        }
+    }
+    None
+}
+
+/// An id no machine has yet, made from `id`.
+fn free_id(all: &[Machine], id: &str) -> String {
+    (2..).map(|n| format!("{id}_{n}")).find(|new| all.iter().all(|m| m.id != *new)).unwrap_or_default()
+}
+
+fn mm(ui: &mut egui::Ui, v: &mut f32) -> egui::Response {
+    ui.add(DragValue::new(v).speed(0.1).range(0.0..=100_000.0).clamp_existing_to_range(false).max_decimals(2).suffix(" mm"))
+}
+
+/// Draws the pane; `current` is the enclosure of the panel layout.
+pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut MachiningUi, current: usize, ui: &mut egui::Ui) -> MachiningOut {
+    let mut out = MachiningOut::default();
+    let mut commands: Vec<(&'static str, Value)> = Vec::new();
+    let cabinets: Vec<usize> = (0..session.prj.layout.enclosures.len()).filter(|&i| !session.prj.layout.enclosures[i].is_room()).collect();
+    let named = cabinets.iter().copied().find(|&i| session.prj.layout.enclosures[i].name == st.enclosure);
+    let Some(enc) = named.or_else(|| cabinets.iter().copied().find(|&i| i == current)).or(cabinets.first().copied()) else {
+        ui.weak(tr("No enclosure in the panel layout yet."));
+        return out;
+    };
+    let key = (session.prj.generation(), enc, lang());
+    if st.sheets.as_ref().is_none_or(|(k, _)| *k != key) {
+        st.sheets = Some((key, Rc::new(sheet_rows(&session.prj, enc))));
+    }
+    let rows = st.sheets.as_ref().map(|(_, r)| r.clone()).unwrap_or_default();
+    let all = machines::all(&session.prj);
+    let on = ["machining_strategy", "set_cnc_machine", "manufacturing_handoff"].iter().all(|c| plugins.command(c).is_some());
+    let prj = &session.prj;
+    let name = prj.layout.enclosures[enc].name.clone();
+    ui_kit::toolbar(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Enclosure"));
+            egui::ComboBox::from_id_salt("machining_enclosure").selected_text(&name).show_ui(ui, |ui| {
+                for &i in &cabinets {
+                    let n = &prj.layout.enclosures[i].name;
+                    if ui.selectable_label(i == enc, n).clicked() {
+                        st.enclosure = n.clone();
+                    }
+                }
+            });
+            ui.separator();
+            if icons::text_button(ui, Icon::Download, tr("Save programs…")).on_hover_text(tr("All programs of the enclosure, also those of its copper bars, in one ZIP file")).clicked() {
+                match programs_zip(prj, enc) {
+                    Ok((file, zip)) => out.save = Some((file, "zip", zip)),
+                    Err(e) => out.error = Some(e),
+                }
+            }
+            if ui.add_enabled(on, egui::Button::new(tr("Hand off as a job"))).on_hover_text(tr("Records the programs as they are now as a job of the production; the check reports programs that change afterwards")).clicked() {
+                commands.push(("manufacturing_handoff", json!({ "enclosure": name, "date": openecraft_ui::io::today() })));
+            }
+        });
+        if !on {
+            ui.weak(tr("The plugin Panel manufacturing is switched off"));
+        }
+    });
+    egui::ScrollArea::vertical().id_salt("machining_pane").auto_shrink([false, false]).show(ui, |ui| {
+        ui.add_enabled_ui(on, |ui| {
+            ui_kit::card(ui, |ui| sheets_table(ui, &rows, &all, &mut out, &mut commands));
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| left_out(ui, &rows));
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| strategy_row(ui, &prj.layout.manufacturing.strategy, &mut st.numbers, &mut commands));
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| machine_editor(ui, prj, &all, st, &rows, &mut commands));
+        });
+    });
+    for (command, args) in commands {
+        match run_named(session, plugins, command, args) {
+            Ok(v) if command == "manufacturing_handoff" => out.note = v["job"].as_str().map(|job| tr_fmt!("Handed off as job {}", job)),
+            // Stored: shown as the project has it.
+            Ok(_) if command == "set_cnc_machine" => st.draft = None,
+            Ok(_) => {}
+            Err(e) => out.error = Some(e),
+        }
+    }
+    out
+}
+
+fn sheets_table(ui: &mut egui::Ui, rows: &[SheetRow], all: &[Machine], out: &mut MachiningOut, commands: &mut Vec<(&'static str, Value)>) {
+    ui_kit::card_header(ui, tr("Machined faces"));
+    if rows.is_empty() {
+        ui.weak(tr("Nothing to machine: no item of the enclosure needs a hole or a cutout."));
+        return;
+    }
+    egui::ScrollArea::horizontal().id_salt("machining_sheets_scroll").auto_shrink([false, true]).show(ui, |ui| {
+        egui::Grid::new("machining_sheets").striped(true).num_columns(6).spacing([12.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Face"), tr("Machine"), tr("Operations"), tr("Time"), tr("Problems"), tr("Program")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, r) in rows.iter().enumerate() {
+                ui.label(&r.title);
+                let shown = all.iter().find(|m| m.id == r.machine).map_or(r.machine.as_str(), |m| m.name.as_str());
+                match r.face {
+                    Some(face) => {
+                        egui::ComboBox::from_id_salt(("machining_machine", i)).selected_text(shown).show_ui(ui, |ui| {
+                            for m in all.iter().filter(|m| m.kind != MachineKind::Busbar) {
+                                if ui.selectable_label(m.id == r.machine, m.name.as_str()).clicked() && m.id != r.machine {
+                                    commands.push(("machining_strategy", json!({ "face": face, "machine": m.id })));
+                                }
+                            }
+                        });
+                    }
+                    None => {
+                        ui.label(shown);
+                    }
+                }
+                ui.label(r.operations.to_string());
+                ui.label(if r.operations > 0 { strategy::duration(r.time) } else { "–".into() });
+                if r.problems.is_empty() {
+                    ui.label("–");
+                } else {
+                    ui.colored_label(ui.visuals().warn_fg_color, r.problems.len().to_string()).on_hover_text(r.problems.join("\n"));
+                }
+                match &r.program {
+                    Some((file, content)) => {
+                        if ui.link(file).on_hover_text(tr("Save this program")).clicked() {
+                            let ext = file.rsplit('.').next().unwrap_or_default();
+                            let ext = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv].iter().map(|d| d.extension()).find(|e| *e == ext).unwrap_or("nc");
+                            out.save = Some((file.clone(), ext, content.clone().into_bytes()));
+                        }
+                    }
+                    None => {
+                        ui.label("–");
+                    }
+                }
+                ui.end_row();
+            }
+        });
+    });
+}
+
+/// What is not made, or made by assumption, with the reason.
+fn left_out(ui: &mut egui::Ui, rows: &[SheetRow]) {
+    ui_kit::card_header(ui, tr("Left out or assumed"));
+    let mut any = false;
+    for r in rows {
+        for p in &r.problems {
+            any = true;
+            ui.label(format!("{}: {p}", r.title));
+        }
+        for (items, why) in [(&r.assumed, tr("no drilling data, holes or cutouts are assumed")), (&r.left_out, tr("not machined, switched off at the item"))] {
+            if !items.is_empty() {
+                any = true;
+                ui.label(format!("{}: {} – {why}", r.title, items.join(", ")));
+            }
+        }
+    }
+    if !any {
+        ui.weak(tr("Nothing: every hole and cutout is made as its part says."));
+    }
+}
+
+fn strategy_row(ui: &mut egui::Ui, now: &Strategy, numbers: &mut Option<Strategy>, commands: &mut Vec<(&'static str, Value)>) {
+    ui_kit::card_header(ui, tr("Machining strategy"));
+    ui.horizontal_wrapped(|ui| {
+        let mut set = |args: Value| commands.push(("machining_strategy", args));
+        ui.label(tr("Cutouts"));
+        let title = |m: Method| if m == Method::Auto { tr("Punch of the size, else contour") } else { tr("Always the contour") };
+        egui::ComboBox::from_id_salt("machining_cutouts").selected_text(title(now.cutouts)).show_ui(ui, |ui| {
+            for m in [Method::Auto, Method::Contour] {
+                if ui.selectable_label(m == now.cutouts, title(m)).clicked() && m != now.cutouts {
+                    set(json!({ "cutouts": m.key() }));
+                }
+            }
+        });
+        let (mut tap, mut optimize) = (now.tap, now.optimize);
+        if ui.checkbox(&mut tap, tr("Cut threads on the machine")).changed() {
+            set(json!({ "tap": tap }));
+        }
+        if ui.checkbox(&mut optimize, tr("Shortest path between the hits of a tool")).changed() {
+            set(json!({ "optimize": optimize }));
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        let mut s = numbers.clone().unwrap_or_else(|| now.clone());
+        ui.label(tr("Larger round holes are milled, mm"));
+        let a = mm(ui, &mut s.drill_max);
+        ui.label(tr("Largest difference between hole and tool, mm"));
+        let b = ui.add(DragValue::new(&mut s.tolerance).speed(0.01).range(0.0..=5.0).clamp_existing_to_range(false).max_decimals(2).suffix(" mm"));
+        // A number is one step when it is let go or left, not one per pixel.
+        if a.drag_stopped() || a.lost_focus() || b.drag_stopped() || b.lost_focus() {
+            if (s.drill_max, s.tolerance) != (now.drill_max, now.tolerance) {
+                commands.push(("machining_strategy", json!({ "drill_max": s.drill_max, "tolerance": s.tolerance })));
+            }
+            *numbers = None;
+        } else if a.changed() || b.changed() {
+            *numbers = Some(s);
+        }
+    });
+}
+
+fn machine_editor(ui: &mut egui::Ui, prj: &Project, all: &[Machine], st: &mut MachiningUi, rows: &[SheetRow], commands: &mut Vec<(&'static str, Value)>) {
+    ui_kit::card_header(ui, tr("Machines and tools"));
+    if !all.iter().any(|m| m.id == st.machine) && st.draft.is_none() {
+        st.machine = rows.first().map_or(prj.layout.manufacturing.sheet_machine.clone(), |r| r.machine.clone());
+    }
+    let stored = all.iter().find(|m| m.id == st.machine);
+    let Some(mut m) = st.draft.clone().or_else(|| stored.cloned()) else { return };
+    let editing = st.draft.is_some();
+    ui.horizontal_wrapped(|ui| {
+        ui.add_enabled_ui(!editing, |ui| {
+            egui::ComboBox::from_id_salt("machining_edit").selected_text(m.name.as_str()).show_ui(ui, |ui| {
+                for x in all {
+                    if ui.selectable_label(x.id == st.machine, x.name.as_str()).clicked() {
+                        st.machine = x.id.clone();
+                    }
+                }
+            });
+            if icons::text_button(ui, Icon::Plus, tr("Copy as a new machine")).clicked() {
+                let id = free_id(all, &m.id);
+                st.machine = id.clone();
+                st.draft = Some(Machine { name: tr_fmt!("{} (copy)", m.name), id, ..m.clone() });
+            }
+            // A machine of the project: gone, or as the built-in one of its id again.
+            if prj.layout.manufacturing.machines.iter().any(|x| x.id == m.id) && icons::text_button(ui, Icon::Delete, tr("Remove from the project")).on_hover_text(tr("A built-in machine is as it was again")).clicked() {
+                commands.push(("set_cnc_machine", json!({ "id": m.id, "remove": true })));
+            }
+        });
+        if editing {
+            let problem = machine_problem(&m);
+            if ui.add_enabled(problem.is_none(), egui::Button::new(tr("Apply"))).clicked() {
+                commands.push(("set_cnc_machine", machine_args(&m)));
+            }
+            if ui.button(tr("Discard changes")).clicked() {
+                st.draft = None;
+            }
+            if let Some(p) = problem {
+                ui.colored_label(ui.visuals().warn_fg_color, p);
+            }
+        }
+    });
+    if editing != st.draft.is_some() {
+        return;
+    }
+    let before = m.clone();
+    egui::Grid::new("machining_data").num_columns(4).spacing([12.0, 4.0]).show(ui, |ui| {
+        ui.label(tr("Name"));
+        ui.text_edit_singleline(&mut m.name);
+        ui.label(tr("Kind"));
+        egui::ComboBox::from_id_salt("machining_kind").selected_text(kind_title(m.kind)).show_ui(ui, |ui| {
+            for k in [MachineKind::Machining, MachineKind::Punching, MachineKind::Busbar] {
+                ui.selectable_value(&mut m.kind, k, kind_title(k));
+            }
+        });
+        ui.end_row();
+        ui.label(tr("Program format"));
+        egui::ComboBox::from_id_salt("machining_dialect").selected_text(dialect_title(m.dialect)).show_ui(ui, |ui| {
+            for d in [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv] {
+                ui.selectable_value(&mut m.dialect, d, dialect_title(d));
+            }
+        });
+        ui.label(tr("Working area"));
+        ui.horizontal(|ui| {
+            mm(ui, &mut m.area.0);
+            ui.label("×");
+            mm(ui, &mut m.area.1);
+        });
+        ui.end_row();
+        ui.label(tr("Thickest sheet or bar, mm"));
+        mm(ui, &mut m.max_thickness);
+        ui.end_row();
+    });
+    ui.add_space(4.0);
+    tools_table(ui, &mut m);
+    if m != before {
+        st.draft = Some(m);
+    }
+}
+
+fn tools_table(ui: &mut egui::Ui, m: &mut Machine) {
+    let mut remove = None;
+    egui::Grid::new("machining_tools").striped(true).num_columns(5).spacing([12.0, 4.0]).show(ui, |ui| {
+        for h in [tr("Number"), tr("Kind"), tr("Diameter"), tr("Height"), ""] {
+            ui.label(RichText::new(h).strong());
+        }
+        ui.end_row();
+        for (i, t) in m.tools.iter_mut().enumerate() {
+            ui.add(DragValue::new(&mut t.number).range(1..=9999).clamp_existing_to_range(false).prefix("T"));
+            egui::ComboBox::from_id_salt(("machining_tool", i)).selected_text(tool_title(t.kind)).show_ui(ui, |ui| {
+                for k in [ToolKind::Drill, ToolKind::Tap, ToolKind::Mill, ToolKind::PunchRound, ToolKind::PunchRect] {
+                    if ui.selectable_value(&mut t.kind, k, tool_title(k)).clicked() && k == ToolKind::PunchRect && t.height <= 0.0 {
+                        t.height = t.diameter;
+                    }
+                }
+            });
+            mm(ui, &mut t.diameter);
+            if t.kind == ToolKind::PunchRect {
+                mm(ui, &mut t.height);
+            } else {
+                t.height = 0.0;
+                ui.label("–");
+            }
+            if icons::button(ui, Icon::Delete, tr("Remove the tool")).clicked() {
+                remove = Some(i);
+            }
+            ui.end_row();
+        }
+    });
+    if let Some(i) = remove {
+        m.tools.remove(i);
+    }
+    if icons::text_button(ui, Icon::Plus, tr("New tool")).clicked() {
+        let number = m.tools.iter().map(|t| t.number).max().unwrap_or(0) + 1;
+        let kind = if m.kind == MachineKind::Machining { ToolKind::Drill } else { ToolKind::PunchRound };
+        m.tools.push(Tool { number, kind, diameter: 5.0, height: 0.0 });
+    }
+}

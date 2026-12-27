@@ -595,7 +595,6 @@ Downward shift of the connection point designations	Сдвиг обозначе�
 Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
-Drill	Сверло
 Drilling	Сверление
 Drilling and milling centre	Сверлильно-фрезерный центр
 Drilling data	Данные сверления
@@ -662,7 +661,6 @@ Enclosures and panel items bound to the device of their tag	Корпуса и э
 Encoder	Энкодер
 End bracket	Концевой держатель
 End customer	Конечный заказчик
-End mill	Концевая фреза
 End of a suite, free-standing	Крайний в ряду, отдельностоящий
 End of a suite, wall mounted	Крайний в ряду, настенный
 End plate	Концевая крышка
@@ -1802,7 +1800,6 @@ Rated speed	Номинальная частота вращения
 Rated torque	Номинальный момент
 Reached	Достигнуто
 Reception	Приёмная
-Rectangular punch	Прямоугольный пуансон
 Rectifier	Выпрямитель
 Rectifier / inverter AC/DC, bidirectional	Выпрямитель / инвертор AC/DC, двунаправленный
 Redline	Красная правка
@@ -1912,7 +1909,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Помещения и светильники для DIALux и Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Помещения и светильники для DIALux и Relux (STF)
 Rooms without a level	Помещения без уровня
-Round punch	Круглый пуансон
 Route {}	Трасса {}
 Route {} has no control point {}	У трассы {} нет опорной точки {}
 Routing list (3D)	Список прокладки (3D)
@@ -2207,7 +2203,6 @@ Tabloid landscape	Tabloid альбомная
 Tachometer	Тахометр
 Tank	Бак
 Tanks	Ёмкости
-Tap	Метчик
 Tapped hole	Резьбовое отверстие
 Task area {}	Рабочая зона {}
 Task areas	Рабочие зоны
@@ -2820,7 +2815,6 @@ yellow	жёлтый
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
 {} has no part {}	У {} нет изделия {}
-{} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием

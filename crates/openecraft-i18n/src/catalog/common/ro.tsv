@@ -161,6 +161,7 @@ Currency	Monedă
 Current	Curent
 Current (A)	Curent (A)
 Custom	Personalizat
+Cut threads on the machine	Executarea filetelor pe mașină
 Cutout	Decupaj
 Cutouts	Decupaje
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Se descarcă {}…
 Drag to turn the model	Trageți pentru a roti modelul
 Drawing	Desen
 Drawings	Desene
+Drill	Burghiu
 Drive	Acționare
 Drives	Acționări
 EMC clearance	Distanță CEM
@@ -229,6 +231,7 @@ Emergency stop	Oprire de urgență
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Gol: valoarea implicită. Setați alte valori unde ediția standardului după care se verifică instalația diferă.
 Enclosure	Carcasă
 Enclosures	Carcase
+End mill	Freză cilindro-frontală
 Engineering	Inginerie
 Enterprise integration	Integrare în întreprindere
 Entire project	Întregul proiect
@@ -354,6 +357,8 @@ Kind	Tip
 Label	Etichetă
 Language	Limbă
 Languages	Limbi
+Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
+Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
 Largest illuminance	Cea mai mare iluminare
 Last change	Ultima modificare
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
 Opening	Deschidere
 Operating pressure	Presiune de lucru
+Operations	Operații
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Orientation	Orientare
@@ -703,6 +709,7 @@ Rear wall	Perete din spate
 Reason for the test	Motivul verificării
 Rectangle	Dreptunghi
 Rectangular	Dreptunghiular
+Rectangular punch	Poanson dreptunghiular
 Redo	Refacere
 Reference drawings	Desene de referință
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referințe (J1) sau prefixe de referință (J) ale componentelor ai căror pini devin puncte de conexiune, separate prin virgule (implicit: conectorii)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Încăpere (loc, de ex. +ROOM1
 Rooms	Încăperi
 Rotation	Rotire
 Round	Rotund
+Round punch	Poanson rotund
 Route	Traseu
 Routing	Pozare
 Routing rules	Reguli de pozare
@@ -795,6 +803,7 @@ Shape	Formă
 Sheets	Foi
 Short-circuit current	Curent de scurtcircuit
 Short-circuit voltage	Tensiune de scurtcircuit
+Shortest path between the hits of a tool	Cel mai scurt traseu între loviturile unei scule
 Show history	Afișare istoric
 Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the page that was open last in the reopened project	Afișează în proiectul redeschis pagina deschisă ultima dată
@@ -859,6 +868,7 @@ T-junction	Piesă T
 Table of contents	Cuprins
 Tables	Tabele
 Tag	Identificator
+Tap	Tarod
 Target	Destinație
 Task area	Zonă de lucru
 Technical data	Date tehnice
@@ -909,6 +919,7 @@ The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 Thermal	Termic
+Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
@@ -1042,6 +1053,7 @@ yes	da
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
+{} has nothing to manufacture	{} nu are nimic de fabricat
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} is not a number	{} nu este un număr

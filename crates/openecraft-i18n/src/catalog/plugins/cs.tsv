@@ -260,7 +260,6 @@ Cut lengths of cables rounded up to this step in mm	Délky řezu kabelů zaokrou
 Cut lengths of tubes rounded up to this step in mm	Délky řezu trubek zaokrouhlené nahoru na tento krok v mm
 Cut lengths of wires rounded up to this step in mm	Délky řezu vodičů zaokrouhlené nahoru na tento krok v mm
 Cut lengths rounded up to this step in metres	Délky řezu zaokrouhlené nahoru na tento krok v metrech
-Cut threads on the machine	Řezat závity na stroji
 Cutting allowance per tube end in mm	Přídavek na řez na každý konec trubky v mm
 Cycle time in ms (default: 10)	Doba cyklu v ms (výchozí: 10)
 Date (YYYY-MM-DD)	Datum (RRRR-MM-DD)
@@ -606,8 +605,6 @@ Label shown with the value	Popisek zobrazený s hodnotou
 Landscape (true) or portrait (false)	Na šířku (true) nebo na výšku (false)
 Language of the project texts and reports (a project language, default the source language)	Jazyk textů projektu a výkazů (jazyk projektu, výchozí je zdrojový jazyk)
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
-Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
-Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
 Latitude in degrees, north positive; give it with the longitude	Zeměpisná šířka ve stupních, sever kladně; zadejte ji spolu se zeměpisnou délkou
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Zeměpisná šířka roku bez souboru ve stupních, sever kladně; bez zadání: hodnota pozemku (se zeměpisnou délkou)
 Layer name	Název vrstvy
@@ -971,7 +968,6 @@ Only wires with this state: open, wired, changed or problem	Jen vodiče s tímto
 Opaque background in the paper colour	Neprůhledné pozadí v barvě papíru
 Openings: auto (punch of the size, else contour) or contour	Otvory: auto (razník dané velikosti, jinak obrys) nebo contour
 Operating pressure in bar (0 = hose ratings are not checked)	Provozní tlak v bar (0 = tlakové třídy hadic se nekontrolují)
-Operations	Operace
 Option name	Název volby
 Option name, e.g. STARTER	Název volby, např. STARTER
 Option {} needs the form name=value	Volba {} vyžaduje tvar název=hodnota
@@ -1300,7 +1296,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Zkratové proudy, vypínací schopnosti, doby odpojení, zkratová odolnost kabelů a selektivita ochranných přístrojů
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Zkratový výkon sítě před transformátorem v MVA (0: nekonečný)
 Short-circuit voltage of the transformer in %	Napětí nakrátko transformátoru v %
-Shortest path between the hits of a tool	Nejkratší dráha mezi zdvihy nástroje
 Shortest rail, duct or busbar	Nejkratší lišta, kanál nebo přípojnice
 Shortest straight length next to a bend	Nejkratší rovná délka vedle ohybu
 Show as \"Name: value\"	Zobrazit jako \"Název: hodnota\"
@@ -1542,7 +1537,6 @@ The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Tepelná simulace montážní desky: teploty vzduchu, horké místo, zdroje tepla a teplota u každého přístroje
-Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké
 This format needs an output file (path)	Tento formát vyžaduje výstupní soubor (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Sklon modulů na ploché střeše nebo stolů pozemního pole ve stupních

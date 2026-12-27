@@ -596,7 +596,6 @@ Downward shift of the connection point designations	Posun označení přípojný
 Downwards	Dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
-Drill	Vrták
 Drilling	Vrtání
 Drilling and milling centre	Vrtací a frézovací centrum
 Drilling data	Data vrtání
@@ -663,7 +662,6 @@ Enclosures and panel items bound to the device of their tag	Skříně a prvky ro
 Encoder	Snímač
 End bracket	Koncová příchytka
 End customer	Koncový zákazník
-End mill	Stopková fréza
 End of a suite, free-standing	Krajní v řadě, volně stojící
 End of a suite, wall mounted	Krajní v řadě, montáž na stěnu
 End plate	Koncový kryt
@@ -1803,7 +1801,6 @@ Rated speed	Jmenovité otáčky
 Rated torque	Jmenovitý moment
 Reached	Dosaženo
 Reception	Recepce
-Rectangular punch	Obdélníkový razník
 Rectifier	Usměrňovač
 Rectifier / inverter AC/DC, bidirectional	Usměrňovač / střídač AC/DC, obousměrný
 Redline	Redline
@@ -1913,7 +1910,6 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Místnosti a svítidla pro DIALux a Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Místnosti a svítidla pro DIALux a Relux (STF)
 Rooms without a level	Místnosti bez podlaží
-Round punch	Kruhový razník
 Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nemá průchozí bod {}
 Routing list (3D)	Seznam vedení (3D)
@@ -2208,7 +2204,6 @@ Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
 Tank	Nádrž
 Tanks	Nádrže
-Tap	Závitník
 Tapped hole	Závitový otvor
 Task area {}	Oblast zrakového úkolu {}
 Task areas	Oblasti zrakového úkolu
@@ -2821,7 +2816,6 @@ yellow	žlutá
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
 {} has no part {}	{} nemá artikl {}
-{} has nothing to manufacture	{} nemá nic k výrobě
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} má projekt otevřený v OpenECraft {} (verze připojení {}), tento program je OpenECraft {} (verze připojení {}): všichni, kdo složku sdílejí, musí používat stejnou verzi
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash v kopii jedné ze dvou větví, proveďte commit a slučte znovu (sloučení, ne rebase: git pull --no-rebase); nastavte ovladač sloučení; ponechání jedné verze by zachovalo dvakrát použitá ID

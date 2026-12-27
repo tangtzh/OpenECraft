@@ -161,6 +161,7 @@ Currency	Para birimi
 Current	Akım
 Current (A)	Akım (A)
 Custom	Özel
+Cut threads on the machine	Dişleri makinede aç
 Cutout	Kesim
 Cutouts	Kesimler
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	{} indiriliyor…
 Drag to turn the model	Modeli döndürmek için sürükleyin
 Drawing	Çizim
 Drawings	Çizimler
+Drill	Matkap
 Drive	Sürücü
 Drives	Sürücüler
 EMC clearance	EMC mesafesi
@@ -229,6 +231,7 @@ Emergency stop	Acil durdurma
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Boş: varsayılan değer. Tesisatın doğrulandığı standart baskısı farklıysa başka değerler girin.
 Enclosure	Pano
 Enclosures	Panolar
+End mill	Parmak freze
 Engineering	Mühendislik
 Enterprise integration	Kurumsal entegrasyon
 Entire project	Projenin tamamı
@@ -354,6 +357,8 @@ Kind	Tür
 Label	Yazı
 Language	Dil
 Languages	Diller
+Larger round holes are milled, mm	Daha büyük yuvarlak delikler frezelenir, mm
+Largest difference between hole and tool, mm	Delik ile takım arasındaki en büyük fark, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	İzin verilen en büyük kamaşma değerlendirmesi (UGR), 10 ila 40; 0: kullanımınki
 Largest illuminance	En büyük aydınlık şiddeti
 Last change	Son değişiklik
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
 Opening	Açıklık
 Operating pressure	Çalışma basıncı
+Operations	İşlemler
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Orientation	Yön
@@ -703,6 +709,7 @@ Rear wall	Arka duvar
 Reason for the test	Test nedeni
 Rectangle	Dikdörtgen
 Rectangular	Dikdörtgen
+Rectangular punch	Dikdörtgen zımba
 Redo	Yinele
 Reference drawings	Referans çizimleri
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Pinleri bağlantı noktasına dönüşen bileşenlerin referansları (J1) veya referans önekleri (J), virgülle ayrılmış (varsayılan: konnektörler)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Oda (konum, örn. +ROOM1); ver
 Rooms	Odalar
 Rotation	Dönüş
 Round	Yuvarlak
+Round punch	Yuvarlak zımba
 Route	Yönlendir
 Routing	Yönlendirme
 Routing rules	Yönlendirme kuralları
@@ -795,6 +803,7 @@ Shape	Şekil
 Sheets	Paftalar
 Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
+Shortest path between the hits of a tool	Bir takımın vuruşları arasındaki en kısa yol
 Show history	Geçmişi göster
 Show the logos of the catalogs	Katalogların logolarını göster
 Show the page that was open last in the reopened project	Yeniden açılan projede en son açık olan sayfayı göster
@@ -859,6 +868,7 @@ T-junction	T parçası
 Table of contents	İçindekiler
 Tables	Tablolar
 Tag	Etiket
+Tap	Kılavuz
 Target	Hedef
 Task area	Görev alanı
 Technical data	Teknik veriler
@@ -909,6 +919,7 @@ The sign-in was cancelled	Oturum açma iptal edildi
 The template has no parameter {}	Şablonda {} parametresi yok
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 Thermal	Termik
+Thickest sheet or bar, mm	En kalın sac veya bara, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
 Thyristor, triac, transistor	Tristör, triyak, transistör
 Time	Zaman
@@ -1042,6 +1053,7 @@ yes	evet
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
+{} has nothing to manufacture	{} için üretilecek bir şey yok
 {} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
 {} is not a number	{} bir sayı değil

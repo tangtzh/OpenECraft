@@ -162,6 +162,7 @@ Currency	Pénznem
 Current	Áram
 Current (A)	Áram (A)
 Custom	Egyéni
+Cut threads on the machine	Menetvágás a gépen
 Cutout	Kivágás
 Cutouts	Kivágások
 DCavg (%)	DCavg (%)
@@ -215,6 +216,7 @@ Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
 Drawing	Rajz
 Drawings	Rajzok
+Drill	Fúró
 Drive	Hajtás
 Drives	Hajtások
 EMC clearance	EMC-távolság
@@ -231,6 +233,7 @@ Emergency stop	Vészleállítás
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Üres: az alapértelmezés. Adjon meg más értékeket, ahol a szabványnak az a kiadása, amely szerint a létesítményt ellenőrzik, eltér.
 Enclosure	Szekrény
 Enclosures	Szekrények
+End mill	Ujjmaró
 Engineering	Mérnöki tervezés
 Enterprise integration	Vállalati integráció
 Entire project	Teljes projekt
@@ -356,6 +359,8 @@ Kind	Fajta
 Label	Felirat
 Language	Nyelv
 Languages	Nyelvek
+Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
+Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
 Largest illuminance	Legnagyobb megvilágítás
 Last change	Utolsó módosítás
@@ -561,6 +566,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
 Opening	Nyílás
 Operating pressure	Üzemi nyomás
+Operations	Műveletek
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Orientation	Tájolás
@@ -705,6 +711,7 @@ Rear wall	Hátfal
 Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
 Rectangular	Téglalap alakú
+Rectangular punch	Négyszögletes lyukasztó
 Redo	Mégis
 Reference drawings	Referenciarajzok
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Azon alkatrészek referenciái (J1) vagy referencia-előtagjai (J), amelyek érintkezői csatlakozási pontokká válnak, vesszővel elválasztva (alapértelmezett: a csatlakozók)
@@ -760,6 +767,7 @@ Room (location, e.g. +ROOM1); without: every room	Helyiség (hely, pl. +ROOM1); 
 Rooms	Helyiségek
 Rotation	Elforgatás
 Round	Kerek
+Round punch	Kerek lyukasztó
 Route	Elvezetés
 Routing	Nyomvonalvezetés
 Routing rules	Nyomvonalvezetési szabályok
@@ -798,6 +806,7 @@ Shape	Alak
 Sheets	Rajzlapok
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
+Shortest path between the hits of a tool	Egy szerszám ütései közötti legrövidebb út
 Show history	Előzmények megjelenítése
 Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
@@ -862,6 +871,7 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
+Tap	Menetfúró
 Target	Cél
 Task area	Látási feladat területe
 Technical data	Műszaki adatok
@@ -912,6 +922,7 @@ The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
+Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
 Time	Idő
@@ -1045,6 +1056,7 @@ yes	igen
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
+{} has nothing to manufacture	{} esetén nincs mit gyártani
 {} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
 {} is not a number	A(z) {} nem szám

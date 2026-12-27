@@ -392,6 +392,16 @@ Konfiguration für den Gehäusehersteller (`export_enclosure_configuration`) lis
 Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Platz darauf
 (`leaf`, `leaf_x`); der Import liest sie zurück.
 
+*Layoutbereich › Bearbeitung* öffnet die Bearbeitung eines Gehäuses: jede bearbeitete
+Fläche mit ihrer Maschine, ihren Arbeitsgängen, ihrer Zeit und ihrem Programm, darunter
+was ausgelassen oder angenommen ist, mit dem Grund. Dort werden die Maschine einer Fläche
+und die Strategie gewählt, und *Maschinen und Werkzeuge* ändert die Werkzeuge, den
+Arbeitsbereich und das Programmformat einer Maschine oder kopiert sie als eine des
+Projekts. *Programme speichern…* schreibt alle Programme des Gehäuses in eine ZIP-Datei,
+ein Klick auf ein Programm nur dieses; *Als Auftrag übergeben* hält sie fest, und die
+Prüfung nennt Programme, die sich danach ändern. Die Befehle sind `machining_strategy`,
+`set_cnc_machine` und `manufacturing_handoff`.
+
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem

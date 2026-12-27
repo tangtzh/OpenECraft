@@ -161,6 +161,7 @@ Currency	Валюта
 Current	Ток
 Current (A)	Ток (A)
 Custom	Пользовательский
+Cut threads on the machine	Нарезать резьбу на станке
 Cutout	Вырез
 Cutouts	Вырезы
 DCavg (%)	DCavg (%)
@@ -214,6 +215,7 @@ Downloading {}…	Скачивание {}…
 Drag to turn the model	Перетащите, чтобы повернуть модель
 Drawing	Чертёж
 Drawings	Чертежи
+Drill	Сверло
 Drive	Привод
 Drives	Приводы
 EMC clearance	Зазор ЭМС
@@ -229,6 +231,7 @@ Emergency stop	Аварийный останов
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Пусто: значение по умолчанию. Задайте другие значения там, где издание стандарта, по которому проверяется установка, отличается.
 Enclosure	Корпус
 Enclosures	Корпуса
+End mill	Концевая фреза
 Engineering	Проектирование
 Enterprise integration	Интеграция с корпоративными системами
 Entire project	Весь проект
@@ -354,6 +357,8 @@ Kind	Вид
 Label	Надпись
 Language	Язык
 Languages	Языки
+Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
+Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
 Largest illuminance	Наибольшая освещённость
 Last change	Последнее изменение
@@ -559,6 +564,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
 Opening	Проём
 Operating pressure	Рабочее давление
+Operations	Операции
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
 Orientation	Ориентация
@@ -703,6 +709,7 @@ Rear wall	Задняя стенка
 Reason for the test	Причина испытания
 Rectangle	Прямоугольник
 Rectangular	Прямоугольный
+Rectangular punch	Прямоугольный пуансон
 Redo	Повторить
 Reference drawings	Опорные чертежи
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Обозначения (J1) или префиксы обозначений (J) компонентов, контакты которых становятся точками подключения, через запятую (по умолчанию: разъёмы)
@@ -758,6 +765,7 @@ Room (location, e.g. +ROOM1); without: every room	Помещение (место
 Rooms	Помещения
 Rotation	Поворот
 Round	Круглый
+Round punch	Круглый пуансон
 Route	Обход
 Routing	Прокладка
 Routing rules	Правила прокладки
@@ -795,6 +803,7 @@ Shape	Форма
 Sheets	Оформление листов
 Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
+Shortest path between the hits of a tool	Кратчайший путь между ударами инструмента
 Show history	Показать историю
 Show the logos of the catalogs	Показывать логотипы каталогов
 Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
@@ -859,6 +868,7 @@ T-junction	Т-образный узел
 Table of contents	Содержание
 Tables	Таблицы
 Tag	Обозначение
+Tap	Метчик
 Target	Цель
 Task area	Рабочая зона
 Technical data	Технические данные
@@ -909,6 +919,7 @@ The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 Thermal	Тепловой режим
+Thickest sheet or bar, mm	Максимальная толщина листа или шины, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
@@ -1042,6 +1053,7 @@ yes	да
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
+{} has nothing to manufacture	{}: нечего изготавливать
 {} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} is not a number	{} не является числом
