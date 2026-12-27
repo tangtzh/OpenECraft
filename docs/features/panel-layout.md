@@ -1242,6 +1242,20 @@ versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
 
+## Exchange mounting surfaces
+
+*Mounting surfaces* in the properties of an enclosure lists the surfaces that carry
+something; a click shows one. *Exchange* swaps everything on the surface shown with
+everything on the *Other surface*, for example what is on the mounting plate with what
+is on a plate on stand-offs; *Move over* takes it there and leaves what the other one
+carries. Cutouts and copper bars go along, devices stay on their rail, and each item
+keeps its distance from the left top corner. It is one undo step.
+
+Nothing is refused for want of room. What does not fit in its new place is listed with
+the reason: outside the surface, in collision, in a restricted area, too close to its
+neighbours, or an accessory whose part is not made for that surface. A click selects the
+items, and what was put right leaves the list. Command: `exchange_mounting_surfaces`.
+
 ## Internal separation (IEC 61439-2)
 
 The partitions and barriers of a cabinet divide its inside into **compartments**: the

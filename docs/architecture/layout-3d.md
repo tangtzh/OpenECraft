@@ -26,6 +26,7 @@ The panel layout already holds most of these tables. Item 2.26 extends its recor
 | `plane` features | `Face`, and `MountingPlane` with its two sides; the fronts of items are computed (`panel::types::auto_planes`) | |
 | Locked areas | `MountingData::restricted` of the enclosure's part | On parts only, not drawn by the user |
 | `constraints` | `Enclosure::constraints` | The space is the record's place, so there is no `layout_space_id`; a reference is an item ID and the key of a point |
+| A surface referred to | `SurfaceRef`: the ID of its owner (enclosure, plane, inner wall, item) and its name there | Resolved by `panel::surfaces::find`; nothing stores one yet |
 | Patterns | `MountingData::holes`, `cutouts`, `patterns` | |
 | `item_types`, `plane_types` | `ItemKind`, `PlaneKind`, with their rules in the table `panel::types` | Built in, library items when a company type is needed |
 

@@ -531,6 +531,7 @@ Choose a cabinet first	Zuerst einen Schrank wählen	Choisir d'abord une armoire	
 Choose the objects to copy	Wählen Sie die zu kopierenden Objekte	Choisissez les objets à copier	Elija los objetos que desea copiar
 Choose the pages of the subproject	Wählen Sie die Seiten des Teilprojekts	Choisissez les pages du sous-projet	Elija las páginas del subproyecto
 Choose the pages to copy	Wählen Sie die zu kopierenden Seiten	Choisissez les pages à copier	Elija las páginas que desea copiar
+Choose two different mounting surfaces	Zwei verschiedene Montageflächen wählen	Choisissez deux surfaces de montage différentes	Elija dos superficies de montaje distintas
 Circuit breaker (single-line)	Leistungsschalter (einpolig dargestellt)	Disjoncteur (unifilaire)	Interruptor automático (unifilar)
 Circuit breaker 1-pole	Leitungsschutzschalter 1-polig	Disjoncteur 1 pôle	Interruptor automático 1 polo
 Circuit breaker 1-pole (NFPA)	Leitungsschutzschalter 1-polig (NFPA)	Disjoncteur unipolaire (NFPA)	Interruptor automático unipolar (NFPA)
@@ -4136,6 +4137,7 @@ yellow	gelb	jaune	amarillo
 {} cannot be the name of a branch: no spaces, no ~ ^ : ? * [ \\, no .. and no - at the start	{} kann kein Zweig heißen: keine Leerzeichen, kein ~ ^ : ? * [ \\, kein .. und kein - am Anfang	{} ne peut pas être le nom d'une branche : pas d'espace, pas de ~ ^ : ? * [ \\, pas de .. ni de - au début	{} no puede ser el nombre de una rama: sin espacios, sin ~ ^ : ? * [ \\, sin .. y sin - al principio
 {} cannot exchange its tag with itself	{} kann sein Kennzeichen nicht mit sich selbst tauschen	{} ne peut pas échanger son repère avec lui-même	{} no puede intercambiar su identificador consigo mismo
 {} cards were found by their ID although their device tag changed	{} Karten wurden über ihre ID gefunden, obwohl sich ihr Betriebsmittelkennzeichen geändert hat	{} cartes ont été trouvées par leur ID bien que leur repère d'appareil ait changé	Se encontraron {} tarjetas por su ID aunque cambió su designación de dispositivo
+{} carries nothing	{} trägt nichts	{} ne porte rien	{} no lleva nada
 {} changed since the merge stopped, and finishing it here would lose that: finish the merge with git	{} hat sich seit dem Halt des Merge geändert, und das ginge beim Abschließen hier verloren: Schließen Sie den Merge mit git ab	{} a changé depuis l'arrêt de la fusion, et la terminer ici perdrait cela : terminez la fusion avec git	{} cambió desde que se detuvo la fusión y se perdería al terminarla aquí: termine la fusión con git
 {} changed since the repair was planned: plan it again	{} wurde geändert, seit die Reparatur geplant wurde: Planen Sie sie erneut	{} a changé depuis la planification de la réparation : planifiez-la à nouveau	{} cambió desde que se planificó la reparación: planifíquela de nuevo
 {} changes of the history do not fit the backup of {} and are not recovered in the damaged files	{} Änderungen des Verlaufs passen nicht zur Sicherung vom {} und werden in den beschädigten Dateien nicht wiederhergestellt	{} modifications de l'historique ne correspondent pas à la sauvegarde du {} et ne sont pas récupérées dans les fichiers endommagés	{} cambios del historial no encajan con la copia de seguridad del {} y no se recuperan en los archivos dañados
@@ -4188,6 +4190,7 @@ yellow	gelb	jaune	amarillo
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	{} hat keinen Zählerschrank mit Feldern für diese Planung: das generische Schranksystem wird verwendet	{} n'a pas d'armoire de comptage avec panneaux pour ce projet : le système d'armoire générique est utilisé	{} no tiene armario de contadores con paneles para esta planificación: se usa el sistema de armario genérico
 {} has no number at its end to count on	{} hat am Ende keine Nummer zum Weiterzählen	{} ne se termine pas par un numéro à incrémenter	{} no termina en un número que se pueda seguir contando
 {} has no part {}	{} hat keinen Artikel {}	{} n'a pas d'article {}	{} no tiene el artículo {}
+{} has no such mounting surface	{} hat keine solche Montagefläche	{} n'a pas cette surface de montage	{} no tiene esa superficie de montaje
 {} has no symbol for a function text	{} hat kein Symbol für einen Funktionstext	{} n'a pas de symbole pour un texte de fonction	{} no tiene símbolo para un texto de función
 {} has no unit	{} hat keine Einheit	{} n'a pas d'unité	{} no tiene unidad
 {} has no value to freeze	{} hat keinen Wert zum Einfrieren	{} n'a pas de valeur à figer	{} no tiene valor que congelar
@@ -4792,6 +4795,7 @@ yellow	gelb	jaune	amarillo
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} ist für Sammelschienensysteme mit {} mm Mittenabstand gebaut, die Schienen, auf denen es sitzt, liegen {} mm auseinander	{} : {} est conçu pour des jeux de barres à entraxe de {} mm, les barres sur lesquelles il est monté sont espacées de {} mm	{}: {} está hecho para sistemas de embarrado con {} mm de distancia entre centros, las barras sobre las que va están a {} mm
 {}: {} is no 19-inch part, mount it on a shelf or a mounting plate	{}: {} ist kein 19-Zoll-Teil, auf einem Fachboden oder einer Montageplatte montieren	{} : {} n'est pas une pièce 19 pouces, montez-la sur une tablette ou une plaque de montage	{}: {} no es una pieza de 19 pulgadas, móntela en una bandeja o una placa de montaje
 {}: {} is not a number	{}: {} ist keine Zahl	{} : {} n'est pas un nombre	{}: {} no es un número
+{}: {} is not made for this surface: {}	{}: {} ist nicht für diese Fläche gemacht: {}	{} : {} n'est pas prévu pour cette surface : {}	{}: {} no está hecho para esta superficie: {}
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} ist nicht für Wandmontage vorgesehen, auf eine Tragschiene montieren	{} : {} n'est pas prévu pour le montage mural, montez-le sur un rail	{}: {} no está previsto para montaje mural, móntelo sobre un carril
 {}: {} is not one of its choices	{}: {} ist keiner seiner Auswahlwerte	{} : {} ne fait pas partie de ses choix	{}: {} no es una de sus opciones
 {}: {} is on the outside of a wall, but another room is behind it	{}: {} ist an der Außenseite einer Wand, aber dahinter liegt ein anderer Raum	{} : {} est sur la face extérieure d'un mur, mais une autre pièce se trouve derrière	{}: {} está en el exterior de un muro, pero detrás hay otra sala

@@ -1406,6 +1406,22 @@ abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el f
 de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
 
+## Intercambiar superficies de montaje
+
+*Superficies de montaje* en las propiedades de una envolvente enumera las superficies
+que llevan algo; un clic muestra una. *Intercambiar* cambia todo lo de la superficie
+mostrada por todo lo de la *Otra superficie*, por ejemplo lo que lleva la placa de
+montaje por lo que lleva una placa sobre separadores; *Pasar al otro lado* lo lleva allí
+y deja lo que la otra tiene. Los recortes y las barras de cobre van con ello, los
+dispositivos siguen en su carril y cada elemento conserva su distancia a la esquina
+superior izquierda. Es un solo paso de deshacer.
+
+Nada se rechaza por falta de espacio. Lo que no cabe en su nuevo lugar se enumera con el
+motivo: fuera de la superficie, en colisión, en una zona restringida, demasiado cerca de
+sus vecinos, o un accesorio cuyo artículo no está hecho para esa superficie. Un clic
+selecciona los elementos, y lo que se corrigió sale de la lista. Comando:
+`exchange_mounting_surfaces`.
+
 ## Separación interna (IEC 61439-2)
 
 Las paredes de separación y las barreras de un armario dividen su interior en

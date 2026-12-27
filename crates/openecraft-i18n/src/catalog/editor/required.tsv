@@ -1404,6 +1404,7 @@ Dock pane	Fenster andocken	Ancrer le panneau	Acoplar panel
 Docked to	Angedockt an	Ancré à	Acoplado a
 Document {} embedded ({})	Dokument {} eingebettet ({})	Document {} intégré ({})	Documento {} incrustado ({})
 Does not apply to this project	Gilt nicht für dieses Projekt	Ne s'applique pas à ce projet	No se aplica a este proyecto
+Does not fit after the exchange:	Passt nach dem Tausch nicht:	Ne tient pas après l'échange :	No cabe tras el intercambio:
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installiert das heruntergeladene Update nicht, wenn Sie OpenECraft diesmal schließen; es wird beim nächsten Start wieder angeboten	N'installe pas la mise à jour téléchargée quand vous fermez OpenECraft cette fois ; elle est proposée de nouveau au prochain démarrage	No instala la actualización descargada al cerrar OpenECraft esta vez; se ofrece de nuevo en el próximo inicio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Bietet diese Version von OpenECraft nicht mehr an; eine neuere wird wie bisher angeboten	Ne propose plus cette version d'OpenECraft ; une version plus récente est proposée comme avant	No vuelve a ofrecer esta versión de OpenECraft; una más reciente se ofrece como antes
 Done ones too	Auch erledigte	Aussi les terminés	También los terminados
@@ -1637,8 +1638,11 @@ Every tool is a pane: drag its tab beside the page, into the navigators or out a
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jede Leitung zwischen zwei Anschlüssen erhält eine eigene Nummer, z. B. für vorkonfektionierte Leitungen: Eine Verbindung von A über B nach C erhält zwei.	Chaque fil entre deux points de raccordement reçoit son propre numéro, p. ex. pour des fils précoupés : une liaison bouclée de A par B vers C en reçoit deux.	Cada hilo entre dos puntos de conexión recibe su propio número, p. ej. para hilos precortados: una conexión puenteada de A por B a C recibe dos.
 Everyone who can see the repository sees it at once	Alle, die das Repository sehen können, sehen ihn sofort	Tous ceux qui peuvent voir le dépôt la voient aussitôt	Todos los que pueden ver el repositorio lo ven al momento
 Everything	Alles	Tout	Todo
+Everything on the surface shown goes to the other one, what is there stays	Alles auf der gezeigten Fläche geht auf die andere, was dort ist, bleibt	Tout ce qui est sur la surface affichée passe sur l'autre, ce qui s'y trouve reste	Todo lo de la superficie mostrada pasa a la otra, lo que hay allí se queda
+Everything on the two surfaces changes places, cutouts and copper bars too; each item keeps its distance from the left top corner. What does not fit there is listed	Alles auf den beiden Flächen wechselt den Platz, auch Ausschnitte und Kupferschienen; jedes Element behält seinen Abstand von der linken oberen Ecke. Was dort nicht passt, wird aufgeführt	Tout ce qui est sur les deux surfaces change de place, découpes et barres de cuivre comprises ; chaque élément garde sa distance au coin supérieur gauche. Ce qui n'y tient pas est énuméré	Todo lo que hay en las dos superficies cambia de lugar, también los recortes y las barras de cobre; cada elemento conserva su distancia a la esquina superior izquierda. Lo que no cabe allí se enumera
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
+Exchange	Tauschen	Échanger	Intercambiar
 Exchange device tags	Betriebsmittelkennzeichen tauschen	Échanger les repères d'appareils	Intercambiar identificadores de dispositivos
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikel mit einer globalen Artikeldatenbank (openecraft-parts-server) austauschen oder das EPLAN Data Portal lesen	Échanger des articles avec une base d'articles globale (openecraft-parts-server) ou lire l'EPLAN Data Portal	Intercambiar artículos con una base de datos global (openecraft-parts-server) o leer el EPLAN Data Portal
@@ -2605,6 +2609,7 @@ Mounting panel	Montageplatte	Panneau de montage	Panel de montaje
 Mounting planes	Montageebenen	Plans de montage	Planos de montaje
 Mounting plate: {} holes, {} cutouts	Montageplatte: {} Bohrungen, {} Ausschnitte	Plaque de montage : {} perçages, {} découpes	Placa de montaje: {} taladros, {} recortes
 Mounting point	Montagepunkt	Point de montage	Punto de montaje
+Mounting surfaces	Montageflächen	Surfaces de montage	Superficies de montaje
 Mounting system	Montagesystem	Système de montage	Sistema de montaje
 Mouse	Maus	Souris	Ratón
 Move	Verschieben	Déplacer	Mover
@@ -2616,6 +2621,7 @@ Move down in the 3D view (held)	In der 3D-Ansicht nach unten bewegen (gedrückt 
 Move faster with the keys of the 3D view	Mit den Tasten der 3D-Ansicht schneller bewegen	Se déplacer plus vite avec les touches de la vue 3D	Moverse más rápido con las teclas de la vista 3D
 Move left	Nach links	Déplacer à gauche	Mover a la izquierda
 Move left in the 3D view (held)	In der 3D-Ansicht nach links bewegen (gedrückt halten)	Aller à gauche dans la vue 3D (maintenir)	Moverse a la izquierda en la vista 3D (mantener pulsado)
+Move over	Hinüberbringen	Déplacer là-bas	Pasar al otro lado
 Move page down	Seite nach unten schieben	Déplacer la page vers le bas	Mover página hacia abajo
 Move page up	Seite nach oben schieben	Déplacer la page vers le haut	Mover página hacia arriba
 Move right	Nach rechts	Déplacer à droite	Mover a la derecha
@@ -3175,6 +3181,7 @@ Other folder…	Anderer Ordner…	Autre dossier…	Otra carpeta…
 Other grid operator	Anderer Netzbetreiber	Autre gestionnaire de réseau	Otro operador de red
 Other service (OpenAI compatible)	Anderer Dienst (OpenAI-kompatibel)	Autre service (compatible OpenAI)	Otro servicio (compatible con OpenAI)
 Other side	Andere Seite	Autre côté	Otro lado
+Other surface	Andere Fläche	Autre surface	Otra superficie
 Other values ({})	Weitere Werte ({})	Autres valeurs ({})	Otros valores ({})
 Otherwise along its way from entry to entry	Sonst entlang ihres Wegs von Einführung zu Einführung	Sinon le long de son tracé d'entrée à entrée	Si no, a lo largo de su recorrido de entrada a entrada
 Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anlagenlayout oder neben den anderen Anreihungen	Sinon d'après le plan d'installation, ou à côté des autres juxtapositions	Si no, según el plano de la instalación o junto a las demás alineaciones
@@ -5819,6 +5826,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} (subproject of {})	{} (Teilprojekt von {})	{} (sous-projet de {})	{} (subproyecto de {})
 {} (template of the user)	{} (Vorlage des Benutzers)	{} (modèle de l'utilisateur)	{} (plantilla del usuario)
 {} ({} fields)	{} ({} Felder)	{} ({} champs)	{} ({} campos)
+{} ({} items)	{} ({} Elemente)	{} ({} éléments)	{} ({} elementos)
 {} ({} of {})	{} ({} von {})	{} ({} sur {})	{} ({} de {})
 {} ({} open)	{} ({} offen)	{} ({} à traduire)	{} ({} pendientes)
 {} ({} parts)	{} ({} Artikel)	{} ({} articles)	{} ({} artículos)
@@ -5976,6 +5984,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is stacked automatically in the cable ducts	{} liegt in den Kabelkanälen wieder in der automatischen Lage	{} est de nouveau dans la couche automatique des goulottes	{} vuelve a la capa automática de las canaletas
 {} items copied	{} Elemente kopiert	{} éléments copiés	{} elementos copiados
 {} items deleted	{} Elemente gelöscht	{} éléments supprimés	{} elementos eliminados
+{} items moved	{} Elemente verschoben	{} éléments déplacés	{} elementos movidos
+{} items moved, {} problems	{} Elemente verschoben, {} Probleme	{} éléments déplacés, {} problèmes	{} elementos movidos, {} problemas
 {} items selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados
 {} items, {} %	{} Elemente, {} %	{} éléments, {} %	{} elementos, {} %
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.

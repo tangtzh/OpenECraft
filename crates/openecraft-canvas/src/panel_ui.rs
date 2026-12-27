@@ -49,6 +49,7 @@ mod plan;
 mod planes_ui;
 mod routing_ui;
 mod rules_ui;
+mod surfaces_ui;
 mod scene3d;
 pub mod site_plan;
 mod site_tools;
@@ -710,6 +711,8 @@ pub struct PanelUi {
     pub frames_open: bool,
     /// Current angle of the swing frames (radians), animated towards `frames_open`.
     frame_angle: f32,
+    /// The exchange of the equipment of two surfaces.
+    exchange: surfaces_ui::Exchange,
     /// The user's settings of the 3D view (stored by the application).
     pub prefs_3d: Prefs3d,
     /// Cable ducts coloured by their fill level.
@@ -1046,6 +1049,7 @@ impl Default for PanelUi {
             door_angle: DOOR_OPEN_ANGLE,
             frames_open: false,
             frame_angle: 0.0,
+            exchange: surfaces_ui::Exchange::default(),
             prefs_3d: Prefs3d::default(),
             show_fill: true,
             show_network: false,
@@ -2723,6 +2727,7 @@ impl PanelUi {
         });
         self.legend_section(ui, prj, ei);
         self.planes_section(ui, prj, ei);
+        self.surfaces_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         self.rules_section(ui, prj, an, ei);

@@ -18,6 +18,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 mod constraints;
+mod surfaces;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
@@ -76,6 +77,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
         params: &[],
         run: |c, a| list_panel_macros(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_surfaces",
+        help: tr_const!("Lists the surfaces of the enclosures and of the items in them with the key each is stored under, its frame and its size"),
+        params: &[
+            optional("enclosure", Kind::Str, ENCLOSURE),
+            optional("key", Kind::Str, tr_const!("Only the surface with this key (12/plate); an error where it is no longer there")),
+            optional("items", Kind::Bool, tr_const!("The sides of the items too")),
+        ],
+        run: |c, a| surfaces::list(c.project(), a),
     },
     CtxSpec {
         name: "list_mounting_planes",
@@ -347,6 +358,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Removes a mounting plane with everything mounted on it"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("plane", Kind::Str, PLANE)],
         run: |c, a| c.edit(|p| remove_mounting_plane(p, a)),
+    },
+    CtxSpec {
+        name: "exchange_mounting_surfaces",
+        help: tr_const!("Exchanges everything mounted on two surfaces of an enclosure, each item keeping its place from the left top corner, and lists what does not fit there"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("face", Kind::Str, FACE),
+            param("other", Kind::Str, FACE),
+            optional("one_way", Kind::Bool, tr_const!("Only what is on `face` goes over to `other`")),
+        ],
+        run: surfaces::exchange,
     },
     CtxSpec {
         name: "set_panel_item",

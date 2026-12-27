@@ -1575,6 +1575,32 @@ pub enum Face {
     Plane(u64, u8),
 }
 
+/// A surface named for good (roadmap F16.4): the object it belongs to by ID and its name there. What
+/// stores one resolves it with `crate::panel::surfaces::find`, which finds nothing once the object
+/// or the surface is gone. As text `12/plate`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SurfaceRef {
+    /// An enclosure, a mounting plane, an inner wall of a room or an item.
+    pub owner: u64,
+    /// `plate`, `door`, `wall1`, … of an enclosure; `a` or `b` of a plane or an inner wall; `front`,
+    /// `left`, `right`, `top` or `bottom` of an item.
+    pub surface: String,
+}
+
+impl std::fmt::Display for SurfaceRef {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}/{}", self.owner, self.surface)
+    }
+}
+
+impl SurfaceRef {
+    pub fn parse(text: &str) -> Option<SurfaceRef> {
+        let (owner, surface) = text.trim().split_once('/')?;
+        Some(SurfaceRef { owner: owner.parse().ok()?, surface: surface.to_lowercase() })
+    }
+}
+
 /// A relation between points of panel items of one enclosure (ADR 0011): stored and checked,
 /// no item follows it. Whether it holds is computed (`crate::panel::constraints::evaluate`),
 /// never stored; one whose item is gone stays until it is deleted.

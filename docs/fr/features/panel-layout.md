@@ -1432,6 +1432,22 @@ format de fichier le plus récent, que les versions antérieures ne peuvent pas 
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
 
+## Échanger des surfaces de montage
+
+*Surfaces de montage* dans les propriétés d'une enveloppe énumère les surfaces qui
+portent quelque chose ; un clic en affiche une. *Échanger* permute tout ce qui est sur
+la surface affichée avec tout ce qui est sur l'*Autre surface*, par exemple ce que porte
+la plaque de montage avec ce que porte une plaque sur entretoises ; *Déplacer là-bas*
+l'y emmène et laisse ce que l'autre porte. Les découpes et les barres de cuivre suivent,
+les appareils restent sur leur rail, et chaque élément garde sa distance au coin
+supérieur gauche. C'est une seule étape d'annulation.
+
+Rien n'est refusé par manque de place. Ce qui ne tient pas à sa nouvelle place est
+énuméré avec la raison : hors de la surface, en collision, dans une zone interdite, trop
+près des voisins, ou un accessoire dont l'article n'est pas prévu pour cette surface. Un
+clic sélectionne les éléments, et ce qui a été corrigé quitte la liste. Commande :
+`exchange_mounting_surfaces`.
+
 ## Séparation interne (IEC 61439-2)
 
 Les séparations et les barrières d'une armoire divisent son intérieur en

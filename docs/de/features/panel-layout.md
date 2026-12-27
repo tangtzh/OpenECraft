@@ -1401,6 +1401,22 @@ das Versionen vor ihnen nicht lesen können. Das Beispiel *Schaltschrank mit ein
 ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
 Ebenen.
 
+## Montageflächen tauschen
+
+*Montageflächen* in den Eigenschaften eines Gehäuses führt die Flächen auf, die etwas
+tragen; ein Klick zeigt eine. *Tauschen* wechselt alles auf der gezeigten Fläche gegen
+alles auf der *Anderen Fläche*, zum Beispiel was auf der Montageplatte ist gegen das auf
+einer Platte auf Abstandsbolzen; *Hinüberbringen* nimmt es dorthin mit und lässt, was
+die andere trägt. Ausschnitte und Kupferschienen gehen mit, Betriebsmittel bleiben auf
+ihrer Schiene, und jedes Element behält seinen Abstand von der linken oberen Ecke. Es
+ist ein einziger Schritt zum Rückgängigmachen.
+
+Nichts wird aus Platzmangel abgelehnt. Was an seinem neuen Platz nicht passt, wird mit
+dem Grund aufgeführt: außerhalb der Fläche, in einer Kollision, in einem Sperrbereich,
+zu nah an den Nachbarn oder ein Zubehör, dessen Artikel nicht für diese Fläche gemacht
+ist. Ein Klick wählt die Elemente aus, und was in Ordnung gebracht wurde, verschwindet
+aus der Liste. Befehl: `exchange_mounting_surfaces`.
+
 ## Innere Unterteilung (IEC 61439-2)
 
 Die Trennwände und Abdeckungen eines Schaltschranks unterteilen sein Inneres in
