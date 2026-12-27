@@ -815,6 +815,10 @@ fn loose_material(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Co
     for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), wiring) {
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
     }
+    // The single wires whose definition points name a part.
+    for (part, m) in openecraft_core::production::wire_material(prj, conns, wiring) {
+        add(&part, m.quantity, &mut std::iter::once("wiring".to_string()));
+    }
     // Marker material.
     for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
         add(&part, n as f32, &mut std::iter::once("marking".to_string()));
@@ -862,13 +866,15 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let groups = bom_groups(prj, idx, wiring, conns);
-    // Metered cable without a length: its quantity is not known.
+    // Metered cable or wire without a length: its quantity is not known.
+    let wires = openecraft_core::production::wire_material(prj, conns, wiring);
     let unknown_lengths: BTreeSet<&String> = prj
         .cables
         .iter()
         .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
         .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
         .map(|c| &c.part)
+        .chain(wires.iter().filter(|w| w.1.unknown).map(|w| w.0))
         .collect();
     // Wiring and mounting material may come straight from the built-in catalog.
     let cuts = panel::cut_pieces(prj);
