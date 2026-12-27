@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Oltre {} V: né SELV né PELV
 Access token	Token di accesso
 Accessories	Accessori
 Accessory	Accessorio
+Active	Attiva
 Actuated	Azionato
 Add	Aggiungi
 Add a PDF of all pages	Aggiungi un PDF di tutte le pagine
@@ -57,7 +58,9 @@ Breaking capacity	Potere di interruzione
 Breaking capacity of {} below the fault current at the origin	Potere di interruzione di {} inferiore alla corrente di guasto all'origine
 Bridge	Ponte
 Building	Edificio
+Building installation	Impianti negli edifici
 Buildings	Edifici
+Built-in	Predefinito
 Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Bundles	Fasci
 Busbar	Sbarra
@@ -112,6 +115,8 @@ Coding: {}	Codifica: {}
 Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
 Colour	Colore
+Column numbering	Numerazione delle colonne
+Columns	Colonne
 Comment	Commento
 Commercial data	Dati commerciali
 Compacting the database…	Compattazione del database…
@@ -183,16 +188,19 @@ Depth	Profondità
 Descending	Decrescente
 Description	Descrizione
 Description (page macros: default the page description)	Descrizione (macro di pagina: predefinita la descrizione della pagina)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrizione delle pagine generate; {report}, {group}, {from}, {to}, {page}, {pages} e i nomi di colonna tra parentesi graffe vengono sostituiti; vuoto: il titolo del report con il gruppo
 Designation	Designazione
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (generatore fotovoltaico) a cui appartengono i moduli; i suoi articoli li contano allora nella distinta base
 Device box	Box dispositivo
+Device boxes	Box dispositivi
 Device connection point	Punto di connessione del dispositivo
 Device description	Descrizione dispositivo
 Device tag	Sigla dispositivo
 Device tag of the board (default: the next free one)	Sigla dispositivo della scheda (predefinita: la prossima libera)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Apparecchio a cui va il conduttore di terra della struttura (barra di terra o equipotenziale); vuoto: nessuno
 Device {}	Dispositivo {}
+Device {} already exists	Il dispositivo {} esiste già
 Devices	Dispositivi
 Diameter (mm)	Diametro (mm)
 Dimensions	Dimensioni
@@ -226,6 +234,7 @@ Editor	Editor
 Electrical engineering	Elettrotecnica
 Electrical separation	Separazione elettrica
 Electro-fluid cross reference	Riferimenti incrociati elettro-fluidici
+Elements	Elementi
 Email	E-mail
 Emergency stop	Arresto di emergenza
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vuoto: il valore predefinito. Imposta altri valori dove l'edizione della norma secondo cui si verifica l'impianto è diversa.
@@ -269,7 +278,9 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
+Fluid power	Fluidica
 Format	Formato
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato del progetto che dice se il blocco vale, ad es. project.name = \"Line 1\"; un blocco che non vale non ha pagine; vuoto: vale
 Frame	Cornice
 Frequency	Frequenza
 Frequency converter	Convertitore di frequenza
@@ -373,10 +384,11 @@ Legal and privacy	Note legali e privacy
 Legal notice	Note legali
 Legal notice of the operator, disclaimer and privacy notice	Note legali del gestore, esclusione di responsabilità e informativa sulla privacy
 Length	Lunghezza
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lunghezza in mm contata per fili e tubi flessibili tra le canaline (0: come disegnata)
+Length counted for what runs along it, in mm (0: as drawn)	Lunghezza in mm contata per tutto ciò che vi passa (0: come disegnata)
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
+Library	Libreria
 Library items	Elementi di libreria
 Lifecycle	Ciclo di vita
 Light	Chiaro
@@ -460,6 +472,7 @@ Name of the title block	Nome del cartiglio
 Net	Rete
 Never	Mai
 New group	Nuovo gruppo
+New identifier	Nuovo identificatore
 New installation	Nuovo impianto
 New name	Nuovo nome
 New part number	Nuovo codice articolo
@@ -559,6 +572,8 @@ Off	Disattivato
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Solo i gruppi che corrispondono a questi modelli, ad es. -X* (separati da virgole); vuoto: tutti
+Only the rows that lead to an item of this page	Solo le righe che portano a un elemento di questa pagina
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft
@@ -566,6 +581,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Apertura
 Operating pressure	Pressione di esercizio
 Operations	Operazioni
+Option	Opzione
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
@@ -587,12 +603,12 @@ PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: 
 PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
 PLC channels	Canali PLC
-PLC modules of the station	Moduli PLC della stazione
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
 Page	Pagina
 Page description	Descrizione pagina
+Page name	Nome della pagina
 Page name as shown by list_pages	Nome pagina come mostrato da list_pages
 Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
 Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
@@ -617,6 +633,7 @@ Part number already exists	Il codice articolo esiste già
 Part number of the luminaire	Numero articolo dell'apparecchio di illuminazione
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
+Part {} exists already	L'articolo {} esiste già
 Partition	Parete divisoria
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -659,6 +676,7 @@ Power (kW)	Potenza (kW)
 Power loss	Potenza dissipata
 Power supply unit	Alimentatore
 Pre-planning	Preprogettazione
+Preferred: the routing takes a longer way along it	Preferito: il percorso accetta un tragitto più lungo per passarvi
 Press	Pressa
 Previous page	Pagina precedente
 Price	Prezzo
@@ -734,6 +752,7 @@ Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Rimosse {} voci di cronologia e {} file; il database occupa {} MB invece di {} MB
+Removes the point	Rimuove il punto
 Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Repair	Riparazione
 Report	Report
@@ -763,6 +782,7 @@ Role	Ruolo
 Roof	Tetto
 Room	Locale
 Room (location, e.g. +ROOM1); without: every room	Locale (ubicazione, ad es. +ROOM1); senza: ogni locale
+Room for so many rows; more of them are counted below the table	Spazio per tante righe; le altre sono contate sotto la tabella
 Rooms	Locali
 Rotation	Rotazione
 Round	Rotondo
@@ -770,6 +790,7 @@ Round punch	Punzone tondo
 Route	Instrada
 Routing	Instradamento
 Routing rules	Regole di instradamento
+Rows	File
 Rows of modules (east-west: rows of pairs)	File di moduli (est-ovest: file di coppie)
 Rule	Regola
 Rule set	Set di regole
@@ -816,6 +837,7 @@ Sign in with Cloudflare Access in the web browser…	Accesso con Cloudflare Acce
 Sign out	Esci
 Sign the report	Firma il rapporto
 Signal lamp	Lampada di segnalazione
+Signal range	Campo del segnale
 Signal type	Tipo di segnale
 Signature	Firma
 Signed	Firmato
@@ -893,6 +915,7 @@ The PLC plugin is switched off	Il plugin PLC è disattivato
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The changes are listed as files only: {}	Le modifiche sono elencate solo come file: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
+The export profile {} is no scheme of a table	Il profilo di esportazione {} non è uno schema di una tabella
 The first {} of {} rows	Le prime {} di {} righe
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
@@ -902,6 +925,7 @@ The long side of the modules along the rows	Il lato lungo dei moduli lungo le fi
 The macro needs a name	La macro necessita di un nome
 The month is 1 to 12 and the day one of that month	Il mese va da 1 a 12 e il giorno è uno di quel mese
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Larghezza e altezza d'ingombro quotate (la profondità in una vista dall'alto; non in una vista isometrica)
+The pages of a group take the function and location of its device tag instead of those of the block	Le pagine di un gruppo prendono la funzione e l'ubicazione della sua sigla invece di quelle del blocco
 The plugin Project management is switched off	Il plugin Gestione progetti è disattivato
 The plugin Sheets is switched off	Il plugin Fogli è disattivato
 The plugin of the lighting calculation is switched off	Il plugin del calcolo dell'illuminazione è disattivato
@@ -924,6 +948,7 @@ Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Time	Tempo
+Title	Titolo
 Title block	Cartiglio
 Title blocks	Cartigli
 To	A
@@ -964,6 +989,7 @@ Unknown option {}	Opzione sconosciuta {}
 Unknown parameter: {}	Parametro sconosciuto: {}
 Unknown part: {}	Articolo sconosciuto: {}
 Unknown property: {}	Proprietà sconosciuta: {}
+Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
@@ -973,6 +999,7 @@ Unknown segment: {}	Tratto sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
+Unknown table: {}	Tabella sconosciuta: {}
 Unknown view: {}	Vista sconosciuta: {}
 Unplaced	Non posizionati
 Update	Aggiorna
@@ -1002,11 +1029,13 @@ Weather file (EPW)	File meteo (EPW)
 Weight	Peso
 Why the message is accepted	Perché il messaggio viene accettato
 Width	Larghezza
+Width (mm)	Larghezza (mm)
 Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
 Window	Finestra
 Wire	Conduttore
 Wire colour code {} is used {} times (wires, potentials, wire default)	Il codice colore del conduttore {} è usato {} volte (conduttori, potenziali, predefinito)
 Wire colours	Colori dei conduttori
+Wire list	Lista conduttori
 Wire number	Numero conduttore
 Wire numbering	Numerazione conduttori
 Wired	Cablato

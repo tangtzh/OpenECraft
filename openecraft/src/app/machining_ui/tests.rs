@@ -110,3 +110,37 @@ fn the_hand_off_records_a_job_and_a_changed_built_in_machine_goes_back() {
     let e = refused(&mut session, |s| run_named(s, &plugins, "set_cnc_machine", json!({ "id": "own_mill", "remove": true })));
     assert!(e.contains("in use"), "{e}");
 }
+
+/// Refreshes until the project is analysed and its wires are routed, as the window does.
+fn analysed(session: &mut Session, plugins: &Plugins) {
+    session.wait_opened(plugins);
+    while !session.analysis_current() || session.analysis.routes_pending {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        session.refresh_analysis(plugins);
+    }
+}
+
+#[test]
+fn only_a_saved_wire_list_counts_as_exported() {
+    let mut prj = demo_project();
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let plugins = plugins();
+    let mut session = Session::new(prj, None);
+    let mut st = MachiningUi::default();
+    let ctx = egui::Context::default();
+    // While the project is analysed there is no list: wires without a length yet would be missing.
+    let early = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert!(early.save.is_none() && !early.record_wires);
+    analysed(&mut session, &plugins);
+    // The click hands the list over; nothing is recorded before it is saved.
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!((out.error, out.record_wires), (None, true), "{:?}, analysed: {}", st.wires, session.analysis_current());
+    let (name, ext, content) = out.save.expect("a list");
+    assert_eq!((name.as_str(), ext), ("harness_processing.csv", "csv"));
+    let wires = String::from_utf8(content).unwrap().lines().count() - 1;
+    let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
+    assert_eq!(note, format!("{wires} wires recorded as exported"));
+    analysed(&mut session, &plugins);
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!((out.save, st.wires.unwrap().1), (None, WireCounts { exported: wires, ..Default::default() }), "nothing is new");
+}

@@ -38,6 +38,8 @@ pub struct PlacesOut {
     pub place: Option<PlacePayload>,
     /// Free ones, each placed with one of the next clicks.
     pub place_all: Vec<PlacePayload>,
+    /// An unplaced function to delete, by its id.
+    pub delete: Option<u64>,
 }
 
 /// The analysis of the moment; while there is only the empty one (ID 0: the project is opened, or
@@ -105,7 +107,7 @@ impl PlcPane {
                                         }
                                     }
                                     PlcPoint::Free(u) => {
-                                        let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
+                                        let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone(), stored: 0 };
                                         if free_entry(ui, ("plc_free", &u.tag, &u.label), payload.clone(), point.title()) {
                                             out.place = Some(payload);
                                         }

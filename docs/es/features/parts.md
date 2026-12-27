@@ -270,6 +270,18 @@ el artículo y un clic en el identificador lleva al dispositivo. Los cables, las
 el material de cableado y de marcado se nombran sin cantidad propia que editar. Comando:
 `list_bill_of_materials`.
 
+*Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
+o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
+de productos. *Conservar los números asignados* numera solo los artículos sin número; un número
+suelto se cambia en su artículo. El informe muestra los números como posición. Un artículo sin
+número no tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un número
+asignado dos veces. Comandos: `number_bill_of_materials`, `set_bill_position`,
+`remove_bill_positions`.
+
+*Artículos sin dispositivo* al final del panel lista lo que el proyecto contiene sin usarlo.
+Arrastrado a una página de esquema, un artículo se convierte allí en un dispositivo. Comandos:
+`list_parts_without_device`, `place_part`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

@@ -97,10 +97,10 @@ fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     assert_eq!(prj.pages[i].own_grid(), None);
     let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 8.0 }), true, &[page]);
     assert_eq!(after.pages[i].own_grid(), Some(8.0));
-    assert_eq!(page_json(&after.pages[i])["grid"], json!(8.0));
+    assert_eq!(page_json(&after, &after.pages[i])["grid"], json!(8.0));
     let cleared = step(&p, &after, "set_page", json!({ "page": name, "grid": 0 }), true, &[page]);
     assert_eq!(cleared.pages[i].own_grid(), None);
-    assert!(page_json(&cleared.pages[i]).get("grid").is_none());
+    assert!(page_json(&cleared, &cleared.pages[i]).get("grid").is_none());
     for bad in [0.1, 0.25, 3.7, 100.0, 200.0, -4.0] {
         let mut work = prj.clone();
         let mut h = History::new(&work);
@@ -364,7 +364,7 @@ fn changes_ok(p: &crate::Plugins, prj: &Project, name: &str) -> Value {
 fn duplicate_pages_copies_pages_with_new_names_and_tags_in_one_step() {
     let (p, prj) = setup();
     let i = prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic && pg.symbols.iter().any(|s| !s.tag.is_empty())).unwrap();
-    let name = structure::page_full_name(&prj.pages[i]);
+    let name = prj.page_full_name(&prj.pages[i]);
     let after = step(&p, &prj, "duplicate_pages", json!({ "pages": name, "after": name }), true, &[]);
     assert_eq!(after.pages.len(), prj.pages.len() + 1);
     let copy = &after.pages[i + 1];
@@ -485,11 +485,80 @@ fn set_page_refuses_a_page_name_with_the_kind_of_its_failure() {
     assert_eq!(crate::kind_of(&e), crate::ErrorKind::NameConflict);
 }
 
+/// F02.4: structure, name, description and tags of the copies are given with the command.
 #[test]
-fn the_text_of_a_plc_module_line_is_set_and_an_empty_one_is_the_default() {
+fn duplicate_pages_takes_the_structure_and_names_of_the_copies() {
     let (p, prj) = setup();
-    let after = step(&p, &prj, "set_cross_references", json!({ "module_text": "{slot}: {tag}" }), true, &[]);
-    assert_eq!(after.xref.module_text, "{slot}: {tag}");
-    let reset = step(&p, &after, "set_cross_references", json!({ "module_text": "" }), true, &[]);
-    assert_eq!(reset.xref.module_text, openecraft_core::model::DEFAULT_MODULE_TEXT);
+    let i = prj.pages.iter().position(|pg| pg.symbols.len() > 2 && openecraft_core::transfer::copies(pg.kind)).unwrap();
+    let name = prj.page_full_name(&prj.pages[i]);
+    let run = |args: Value| {
+        let mut work = prj.clone();
+        p.run(p.command("duplicate_pages").unwrap(), &mut work, args.as_object().unwrap()).map(|_| work)
+    };
+    let made = run(json!({ "pages": name, "function": "NEW", "adapt": [{ "page": name, "name": "77", "description": "Copy", "location": "FIELD" }] })).unwrap();
+    let copy = &made.pages[i + 1];
+    assert_eq!((copy.function.as_str(), copy.location.as_str(), copy.name.as_str(), copy.description.as_str()), ("NEW", "FIELD", "77", "Copy"));
+    let tag = prj.pages[i].symbols.iter().map(|s| s.tag.to_string()).find(|t| t.contains("-K") || t.contains("-Q") || t.contains("-F")).unwrap();
+    let made = run(json!({ "pages": name, "tags": { &tag: "=NEW-Z9" } })).unwrap();
+    assert!(made.pages[i + 1].symbols.iter().any(|s| s.tag == "=NEW-Z9"));
+    for wrong in [json!({ "pages": name, "function": "A B" }), json!({ "pages": name, "tags": { "-NONE": "-K1" } }), json!({ "pages": name, "adapt": [{ "page": "none", "name": "1" }] })] {
+        assert!(run(wrong.clone()).is_err(), "{wrong}");
+    }
+}
+
+/// F02.3: a numbering of some pages that would name two pages alike changes nothing.
+#[test]
+fn renumber_pages_refuses_a_name_another_page_has() {
+    let (p, prj) = setup();
+    let (a, b) = (0, 1);
+    let mut prj = prj;
+    let like = (prj.pages[a].function.clone(), prj.pages[a].location.clone(), prj.pages[a].designation.clone());
+    (prj.pages[b].function, prj.pages[b].location, prj.pages[b].designation) = like;
+    let name = |i: usize| prj.page_full_name(&prj.pages[i]);
+    let start: i64 = prj.pages[a].name.parse().expect("the demo numbers its pages");
+    let mut work = prj.clone();
+    let e = p.run(p.command("renumber_pages").unwrap(), &mut work, json!({ "pages": name(b), "start": start }).as_object().unwrap()).unwrap_err();
+    assert!(e.contains(&name(a)), "{e}");
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::NameConflict);
+    assert_eq!(work.pages[b].name, prj.pages[b].name);
+}
+
+#[test]
+fn the_continuation_of_a_report_goes_with_its_first_page() {
+    use openecraft_core::model::ReportKind;
+    use openecraft_core::report_blocks::{ReportBlock, ReportPart};
+    let (p, mut prj) = setup();
+    prj.report_blocks.push(ReportBlock { name: "R1".into(), kind: ReportKind::BillOfMaterials.into(), auto: true, ..Default::default() });
+    for (name, first) in [("R1", 0), ("R1.1", 30), ("R1.2", 60)] {
+        let id = prj.new_id();
+        let mut page = Page::new(id, name, "", PageKind::Report(ReportKind::BillOfMaterials.into()));
+        page.report = Some(ReportPart { block: "R1".into(), first, ..Default::default() });
+        prj.pages.push(page);
+    }
+    let names = |prj: &Project| prj.pages.iter().map(|p| p.name.clone()).filter(|n| n.starts_with("R1")).collect::<Vec<_>>();
+    let one = step(&p, &prj, "delete_page", json!({ "page": "R1.1" }), true, &[]);
+    assert_eq!(names(&one), ["R1", "R1.2"], "a later page goes alone");
+    let all = step(&p, &prj, "delete_page", json!({ "page": "R1" }), true, &[]);
+    assert!(names(&all).is_empty() && all.report_blocks.is_empty(), "{:?}", names(&all));
+    // A fixed page output from another project has the name of a block there.
+    prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.block == "R1" && r.first == 0).for_each(|r| r.frozen = Some(Default::default()));
+    let fixed = step(&p, &prj, "delete_page", json!({ "page": "R1" }), true, &[]);
+    assert_eq!((names(&fixed), fixed.report_blocks.len()), (vec!["R1.1".to_string(), "R1.2".to_string()], 1));
+}
+
+#[test]
+fn the_setting_of_the_subpages_renames_them_in_one_step_and_new_ones_follow_it() {
+    let (p, prj) = setup();
+    let added = step(&p, &prj, "add_subpage", json!({ "page": "3" }), false, &[]);
+    let at = added.pages.iter().position(|pg| pg.name == "3.1").unwrap();
+    let id = added.pages[at].id;
+    let lettered = step(&p, &added, "set_subpages", json!({ "style": "lower_case" }), true, &[id]);
+    assert_eq!(lettered.pages[at].name, "3.a");
+    let next = step(&p, &lettered, "add_subpage", json!({ "page": "3.a" }), false, &[]);
+    assert_eq!(next.pages[at + 1].name, "3.b");
+    let mut none = step(&p, &next, "set_subpages", json!({ "style": "none" }), true, &[]);
+    let run = |prj: &mut Project, name: &str, args: Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
+    let e = run(&mut none, "add_subpage", json!({ "page": "3" })).unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused);
+    assert!(run(&mut none, "set_subpages", json!({ "style": "roman" })).is_err());
 }

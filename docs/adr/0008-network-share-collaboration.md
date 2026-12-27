@@ -114,9 +114,8 @@ not honour. The session is a **lease** kept in files.
 <a id="review-2026-12-26-noise"></a>
 ## Review 2026-12-26: Noise
 
-Proposed and chosen by the contributor of [#1857](https://github.com/nilres/OpenECraft/pull/1857); open until the maintainer
-of OpenECraft approves it by merging. That goes for the move to Noise, for the unreleased commit of `snow` and for leaving out an
-outside review. The connection uses the [Noise Protocol Framework](https://noiseprotocol.org/noise.html)
+Proposed by the contributor of [#1857](https://github.com/nilres/OpenECraft/pull/1857), agreed by the maintainer on 2026-12-27:
+the move to Noise, the unreleased commit of `snow` and the merge without an outside review. The connection uses the [Noise Protocol Framework](https://noiseprotocol.org/noise.html)
 instead of a handshake and a cipher construction of the project's own. The reason is that a published design can be reviewed; no hole
 was found in what it replaces. The [trial](../roadmap/plans/0-15-noise-trial.md) compares the libraries and checks each property.
 

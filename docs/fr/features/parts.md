@@ -268,6 +268,18 @@ article s'ouvre sur ses appareils : on y change la quantité, on remplace l'arti
 sur le repère mène à l'appareil. Les câbles, les enveloppes, le matériel de câblage et de
 repérage sont nommés sans quantité modifiable. Commande : `list_bill_of_materials`.
 
+*Numéros de position* dans ce volet donne à chaque article un numéro qui reste quand des
+articles sont ajoutés ou supprimés : avec départ, pas, ordre et un comptage qui recommence par
+fabricant ou groupe de produits. *Conserver les numéros attribués* ne numérote que les articles
+sans numéro, un numéro isolé se change à son article. Le rapport montre les numéros comme
+position. Un article sans numéro n'y a pas de position, et le contrôle `bill_numbers` le nomme,
+ainsi qu'un numéro attribué deux fois. Commandes : `number_bill_of_materials`,
+`set_bill_position`, `remove_bill_positions`.
+
+*Articles sans appareil* à la fin du volet liste ce que le projet contient sans l'utiliser.
+Glissé sur une page de schéma, un article y devient un appareil. Commandes :
+`list_parts_without_device`, `place_part`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

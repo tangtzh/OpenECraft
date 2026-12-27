@@ -157,6 +157,19 @@ fn a_point_passed_over_leaves_nothing_behind() {
     assert_eq!((it.x, it.y, it.z, it.mounted_on, it.seated_on_rail, it.pair.is_empty()), (200.0, 480.0, 0.0, 0, false, true));
 }
 
+#[test]
+fn a_device_dragged_from_its_plate_over_a_rail_back_onto_the_plate_is_mounted_on_it_still() {
+    let mut prj = with_plate();
+    pairs::mount(&mut prj.layout.enclosures[0], &[], DEVICE, Some(PLATE), "middle", "middle", None).unwrap();
+    let mut b = Bench::new(prj, false);
+    let to = b.take(DEVICE, [0.0; 2], 40.0, -482.5);
+    assert_eq!(b.item(DEVICE).mounted_on, RAIL);
+    b.frame(vec![egui::Event::PointerMoved(to + vec2(-140.0, 432.5))]);
+    b.button(to + vec2(-140.0, 432.5), false);
+    let it = b.item(DEVICE);
+    assert_eq!((it.x, it.y, it.z, it.mounted_on, it.seated_on_rail, it.pair.is_empty()), (155.0, 605.0, 3.0, PLATE, false, true));
+}
+
 /// The cabinet with a mounting plate at 50, 600 and the device on the rail.
 fn with_plate() -> Project {
     let mut prj = cabinet();

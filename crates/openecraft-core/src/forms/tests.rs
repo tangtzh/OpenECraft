@@ -289,7 +289,7 @@ fn texts_are_drawn_bold_italic_and_rotated() {
 fn neighbour_pages_and_revision_tables() {
     use crate::revision::{Revision, State};
     let mut prj = demo_project();
-    let full = |i: usize| crate::structure::page_full_name(&prj.pages[i]);
+    let full = |i: usize| prj.page_full_name(&prj.pages[i]);
     assert_eq!(fill("{page.previous}|{page.next}", &prj, 0), format!("|{}", full(1)));
     assert_eq!(fill("{page.previous}", &prj, 1), full(0));
     let last = prj.pages.len() - 1;

@@ -75,6 +75,31 @@ fn the_values_typed_in_the_macro_list_survive_the_question_about_the_definitions
     assert_eq!(app.session.prj.pages[app.session.page].description, "Control pump");
 }
 
+#[test]
+fn a_listed_macro_brings_its_other_variants_to_the_cursor() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.session.page = 1;
+    let mut m = macros::from_page(&app.session.prj.pages[1], "Feeder");
+    m.kind = MacroKind::Window;
+    for name in ["B", "C"] {
+        let clip = m.clip.clone();
+        m.set_variant(name, String::new(), clip, String::new());
+    }
+    app.macro_lib.macros = vec![m];
+    app.eng.macro_variant = "B".into();
+    app.insert_listed_macro(&ctx, 0);
+    let shown = |app: &App| app.editor.insert_macro.as_ref().and_then(|m| m.variant()).map(str::to_string);
+    assert_eq!(shown(&app).as_deref(), Some("B"));
+    // Tab changes the variant instead of moving the focus.
+    let tab = egui::Event::Key { key: egui::Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    let mut raw = egui::RawInput { events: vec![tab], ..Default::default() };
+    eframe::App::raw_input_hook(&mut app, &ctx, &mut raw);
+    assert!(raw.events.is_empty());
+    assert_eq!(shown(&app).as_deref(), Some("C"));
+}
+
 /// One frame of `pane` in a window wide and high enough for the whole of it.
 fn draw(app: &mut App, ctx: &egui::Context, pane: fn(&mut App, &mut egui::Ui)) {
     // The pointer moves over the pane: a frame with input, as the user makes them.
@@ -223,4 +248,26 @@ fn the_macros_pane_runs_without_the_app_and_gives_back_what_the_window_does() {
     let out = click(&ctx, tr("Delete macro"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
     assert!(out.save.is_none() && out.action.is_none());
     assert!(lib.macros.is_empty() && st.macro_sel.is_none());
+}
+
+#[test]
+fn a_macro_with_parameters_is_armed_with_the_values_of_the_list_or_refused() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    let mut m: Macro = serde_json::from_value(serde_json::json!({
+        "name": "Socket",
+        "clip": {"symbols": [{"id": 1, "sym": "inst_socket_outlet", "tag": "-X90", "pins": ["1"]}]},
+        "parameters": [{"name": "outlets", "kind": "number", "default": "1"}, {"name": "usb", "kind": "bool", "default": "false"}],
+        "combinations": [{"values": {"outlets": "1", "usb": "false"}, "part": "SO-1"}, {"values": {"outlets": "3", "usb": "true"}, "part": "SO-3U"}]
+    }))
+    .unwrap();
+    m.name_children();
+    app.macro_lib.macros = vec![m];
+    app.eng.macro_values.insert("outlets".into(), "2".into());
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.editor.insert.is_none());
+    app.eng.macro_values.insert("outlets".into(), "3".into());
+    app.insert_listed_macro(&ctx, 0);
+    assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "inst_socket_outlet?outlets=3&usb=true");
 }

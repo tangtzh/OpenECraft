@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	{} V を超える：SELV でも PELV でもない
 Access token	アクセストークン
 Accessories	付属品
 Accessory	付属品
+Active	有効
 Actuated	操作中
 Add	追加
 Add a PDF of all pages	全ページの PDF を追加
@@ -56,6 +57,7 @@ Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
 Buildings	建物
+Built-in	組み込み
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
 Busbar	ブスバー
@@ -108,6 +110,8 @@ Coding: {}	コーディング: {}
 Coil voltage	コイル電圧
 Collision class	干渉クラス
 Colour	色
+Column numbering	列の番号付け
+Columns	列
 Comment	コメント
 Commercial data	商用データ
 Compacting the database…	データベースを圧縮しています…
@@ -179,15 +183,18 @@ Depth	奥行き
 Descending	降順
 Description	説明
 Description (page macros: default the page description)	説明 (ページマクロ: 既定はページの説明)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成されるページの説明。{report}, {group}, {from}, {to}, {page}, {pages} と波括弧内の列名は置き換えられます。空の場合: レポートのタイトルとグループ
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
 Device box	機器ボックス
+Device boxes	機器ボックス
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	架台の接地導体の接続先デバイス (接地ブスバーまたは等電位ボンディングブスバー)。空欄: なし
 Device {}	デバイス {}
+Device {} already exists	デバイス {} は既に存在します
 Devices	デバイス
 Diameter (mm)	直径 (mm)
 Dimensions	寸法
@@ -221,6 +228,7 @@ Editor	編集者
 Electrical engineering	電気工学
 Electrical separation	電気的分離
 Electro-fluid cross reference	電気-流体相互参照
+Elements	要素
 Email	メール
 Emergency stop	非常停止
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	空：既定値。設備の検証に用いる規格の版が異なる場合は、別の値を設定してください。
@@ -264,7 +272,9 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
+Fluid power	流体技術
 Format	書式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	ブロックが適用されるかを示すプロジェクトの書式 (例: project.name = \"Line 1\")。適用されないブロックにはページがありません。空: 適用
 Frame	枠
 Frequency	周波数
 Frequency converter	インバーター
@@ -367,10 +377,11 @@ Legal and privacy	法的情報とプライバシー
 Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	配線ダクト間の電線とホースに数える長さ (mm、0: 作図どおり)
+Length counted for what runs along it, in mm (0: as drawn)	ここを通るすべてのものに数える長さ (mm、0: 作図どおり)
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
+Library	ライブラリ
 Library items	ライブラリ項目
 Lifecycle	ライフサイクル
 Light	ライト
@@ -454,6 +465,7 @@ Name of the title block	表題欄の名前
 Net	ネット
 Never	表示しない
 New group	新しいグループ
+New identifier	新しい識別子
 New installation	新設
 New name	新しい名前
 New part number	新しい部品番号
@@ -553,6 +565,8 @@ Off	オフ
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	これらのパターンに一致するグループのみ、例: -X*（コンマ区切り）。空: すべて
+Only the rows that lead to an item of this page	このページの項目につながる行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
@@ -560,6 +574,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	開口部
 Operating pressure	使用圧力
 Operations	工程
+Option	オプション
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
@@ -581,12 +596,12 @@ PLC address {} used on several cards: {}	PLC アドレス {} が複数のカー�
 PLC address {} used {} times on card {}	PLC アドレス {0} がカード {2} で {1} 回使用されています
 PLC card	PLC カード
 PLC channels	PLC チャンネル
-PLC modules of the station	ステーションのPLCモジュール
 PV array	PVアレイ
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量
 Page	ページ
 Page description	ページの説明
+Page name	ページ名
 Page name as shown by list_pages	list_pages で表示されるページ名
 Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
@@ -611,6 +626,7 @@ Part number already exists	部品番号は既に存在します
 Part number of the luminaire	照明器具の部品番号
 Part picture	部品画像
 Part {}	部品 {}
+Part {} exists already	部品 {} は既に存在します
 Partition	仕切り板
 Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
@@ -653,6 +669,7 @@ Power (kW)	電力 (kW)
 Power loss	損失電力
 Power supply unit	電源装置
 Pre-planning	事前計画
+Preferred: the routing takes a longer way along it	優先: 遠回りになってもここを通って配線します
 Press	プレス
 Previous page	前のページ
 Price	価格
@@ -756,6 +773,7 @@ Role	ロール
 Roof	天板
 Room	部屋
 Room (location, e.g. +ROOM1); without: every room	部屋(ロケーション、例: +ROOM1)。省略時: すべての部屋
+Room for so many rows; more of them are counted below the table	この行数分の領域。残りは表の下に件数を表示
 Rooms	部屋
 Rotation	回転
 Round	円形
@@ -763,6 +781,7 @@ Round punch	丸パンチ
 Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
+Rows	段
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
 Rule	ルール
 Rule set	ルールセット
@@ -809,6 +828,7 @@ Sign in with Cloudflare Access in the web browser…	Web ブラウザーで Clou
 Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
+Signal range	信号範囲
 Signal type	信号の種類
 Signature	サイン
 Signed	サイン済み
@@ -885,6 +905,7 @@ Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
+The export profile {} is no scheme of a table	エクスポートプロファイル {} は表のスキームではありません
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて
@@ -894,6 +915,7 @@ The long side of the modules along the rows	モジュールの長辺を列に沿
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The pages of a group take the function and location of its device tag instead of those of the block	グループのページは、ブロックではなくその機器タグの機能と場所を使用します
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです
 The plugin of the lighting calculation is switched off	照明計算のプラグインがオフになっています
@@ -913,6 +935,7 @@ Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
+Title	タイトル
 Title block	表題欄
 Title blocks	表題欄
 To	接続先
@@ -953,6 +976,7 @@ Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
+Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report step: {}	不明なレポートステップ: {}
 Unknown report: {}	不明なレポート: {}
 Unknown representation type: {}	不明な表現タイプ: {}
@@ -962,6 +986,7 @@ Unknown segment: {}	不明な区間: {}
 Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
+Unknown table: {}	不明な表: {}
 Unknown view: {}	不明なビュー: {}
 Unplaced	未配置
 Update	更新
@@ -991,10 +1016,12 @@ Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
 Why the message is accepted	メッセージを承認する理由
 Width	幅
+Width (mm)	幅 (mm)
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)
 Wire colours	電線色
+Wire list	電線リスト
 Wire number	電線番号
 Wire numbering	電線番号付け
 Wired	配線済み

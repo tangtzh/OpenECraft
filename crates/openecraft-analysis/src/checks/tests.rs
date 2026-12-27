@@ -401,6 +401,33 @@ fn with_a_supply_that_is_too_small(prj: &mut Project) {
     prj.electrical.supply.rated_current = 0.1;
 }
 
+/// A motor whose device is set to more than its circuit carries.
+fn with_a_motor_set_to_900_a(prj: &mut Project) {
+    let motor = |s: &&SymbolInst| !s.tag.is_empty() && openecraft_core::functions::kind_of(prj, s) == Some(openecraft_core::parts::FnKind::Motor3);
+    let tag = prj.pages.iter().flat_map(|pg| &pg.symbols).find(motor).unwrap().tag.clone();
+    openecraft_core::properties::set(prj, &openecraft_core::properties::Object::Device(tag), "device.rated_current", "900 A").unwrap();
+}
+
+/// A circuit breaker without function templates behind an auxiliary contact that is the main part of the device.
+fn with_an_auxiliary_contact_as_the_main_part_of_a_breaker(prj: &mut Project) {
+    let breaker = |s: &&SymbolInst| !s.tag.is_empty() && openecraft_core::functions::kind_of(prj, s) == Some(openecraft_core::parts::FnKind::Breaker1);
+    let tag = prj.pages.iter().flat_map(|pg| &pg.symbols).find(breaker).unwrap().tag.clone();
+    let part = openecraft_core::sizing::device_parts(prj, &tag)[0].clone().into_owned();
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(openecraft_parts::Part { functions: Vec::new(), ..part });
+    prj.parts.push(openecraft_parts::Part { number: "AUX".into(), ..Default::default() });
+    let id = prj.new_id();
+    let rows = &mut prj.devices.get_mut(&tag).unwrap().parts;
+    rows.insert(0, openecraft_parts::PartRef { number: "AUX".into(), id, count: 1, ..Default::default() });
+    rows[1].role = openecraft_parts::PartRole::Further;
+}
+
+/// The same device with the roles the other way round, the order of its parts kept.
+fn with_the_breaker_as_the_main_part(prj: &mut Project) {
+    let device = prj.devices.values_mut().find(|d| d.parts.first().is_some_and(|r| r.number == "AUX")).unwrap();
+    (device.parts[0].role, device.parts[1].role) = (openecraft_parts::PartRole::Further, openecraft_parts::PartRole::Main);
+}
+
 /// Every assembly rated 1 A: more flows in than it is rated for.
 fn with_assemblies_rated_1_a(prj: &mut Project) {
     prj.layout.enclosures.iter_mut().for_each(|e| e.ratings.current = 1.0);
@@ -485,7 +512,8 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
         ("connectors", || example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
         ("temperature_rise", || example("building_services").unwrap(), vec![with_partitioned_cabinets]),
         ("separation", || example("building_services").unwrap(), vec![with_separated_cabinets]),
-        ("loads", || example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
+        ("loads", || example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small, with_a_motor_set_to_900_a]),
+        ("short_circuit", demo_project, vec![with_an_auxiliary_contact_as_the_main_part_of_a_breaker, with_the_breaker_as_the_main_part]),
     ];
     openecraft_core::parallel::par_map(&cases, |&(name, project, ref edits)| {
         let mut prj = project();
@@ -557,6 +585,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
         "knx" => openecraft_core::knx::problems(prj),
         "page_numbers" => check_page_numbers(prj),
+        "bill_numbers" => check_bill_numbers(prj, &an.index, &an.wiring, &an.connections),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
         "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring, &an.routing),
@@ -579,6 +608,11 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "harnesses" => check_harnesses(prj, an),
         "motor_rotation" => check_motor_rotation(prj, &an.netlist),
         "moved_lines" => check_moved_lines(prj),
+        "interruption_points" => classes::interruption_points(prj),
+        "device_boxes" => classes::device_boxes(prj),
+        "stacked_symbols" => classes::stacked_symbols(prj),
+        "beside_the_frame" => classes::beside_the_frame(prj),
+        "missing_forms" => classes::missing_forms(prj),
         _ => unreachable!("{name}"),
     }
 }
@@ -595,6 +629,8 @@ fn odd_demo() -> Project {
     let an = Analysis::build(&odd);
     let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
     odd.layout.ferrules = true;
+    // One part has an position number of the bill of materials, the others have none.
+    odd.bill_numbers.numbers.insert(odd.parts[0].number.clone(), 1);
     let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
     odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
     // Screwed onto the plate, without a part that says where.
@@ -674,7 +710,22 @@ fn projects() -> Vec<(String, Project)> {
     let mut last = demo_project();
     LAST_CHECKS.iter().for_each(|(_, edit)| edit(&mut last));
     all.push(("demo with what the last checks find".into(), last));
+    all.push(("page with what the checks of the message classes find".into(), classes_page()));
     all
+}
+
+/// A page with a finding of each check of `checks::classes` (roadmap F15.7).
+fn classes_page() -> Project {
+    use openecraft_core::geom::p;
+    let mut prj = Project::new_default();
+    openecraft_core::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(120.0, 120.0), "-A1", "").unwrap();
+    for (sym, tag, x, y) in [("coil", "-K1", 160.0, 80.0), ("no", "-K2", 160.0, 80.0), ("coil", "-K3", 1.0, 80.0), ("intr", "", 200.0, 80.0)] {
+        let id = prj.new_id();
+        let pins = prj.symbol(sym).unwrap().pins.iter().map(|pin| pin.label.to_string()).collect();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, y), pins, ..Default::default() });
+    }
+    prj.pages[0].frame = "ZZ frame".into();
+    prj
 }
 
 /// Plan 2.29, PR 2: synced, every sample holds core rows equal to the cores of its wires, and they are no finding.
@@ -878,7 +929,7 @@ fn the_samples_load_the_same_with_the_shields_of_their_cables_on_the_rows() {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "bill_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -1832,4 +1883,103 @@ fn the_safety_checks_are_all_on_the_list_of_the_sign_offs() {
     listed.sort_unstable();
     assert_eq!(found, listed, "add the check to openecraft_core::signoff::SAFETY_CHECKS");
     assert!(SAFETY_CHECKS.iter().all(|c| trade_of(c) == SAFETY_TRADE));
+}
+
+/// The messages of the errors of the checks with these names.
+fn errors_of(prj: &Project, names: &[&str]) -> Vec<String> {
+    let an = openecraft_core::analysis::Analysis::build(prj);
+    let checks = builtin().into_iter().filter(|c| names.contains(&c.name.as_str()));
+    checks.flat_map(|c| (c.run)(prj, &an).unwrap()).filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect()
+}
+
+#[test]
+fn a_wire_between_the_interruption_points_of_two_potentials_is_a_short_circuit() {
+    let joined = |a: (&str, &str), b: (&str, &str)| {
+        let mut k = openecraft_core::testkit::Kit::new();
+        let (a, b) = (k.sym(a.0, 100.0, 100.0, "", a.1), k.sym(b.0, 140.0, 100.0, "", b.1));
+        k.wire((a, ""), (b, ""));
+        k.prj
+    };
+    let prj = joined(("intr", "+24V"), ("intr", "0V"));
+    assert_eq!(errors_of(&prj, &["devices"]), ["Short circuit between potentials +24V / 0V"]);
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let list = crate::reports::table(&prj, &an, openecraft_core::model::ReportKind::PotentialList);
+    assert_eq!(list.rows.iter().map(|r| r[0].as_str()).collect::<Vec<_>>(), ["+24V / 0V"]);
+    assert_eq!(errors_of(&joined(("pot_24", ""), ("pot_0v", "")), &["devices"]), ["Short circuit between potentials +24V / 0V"]);
+    assert!(errors_of(&joined(("intr", "START"), ("intr", "STOP")), &["devices"]).is_empty());
+    assert!(errors_of(&joined(("pot_0v", ""), ("pot_pe", "")), &["devices"]).is_empty());
+}
+
+#[test]
+fn n_joined_with_pe_is_a_warning() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (n, pe) = (k.sym("pot_n", 100.0, 100.0, "", "N"), k.sym("pot_pe", 140.0, 100.0, "", "PE"));
+    k.wire((n, ""), (pe, ""));
+    let an = openecraft_core::analysis::Analysis::build(&k.prj);
+    let check = builtin().into_iter().find(|c| c.name == "devices").unwrap();
+    let found: Vec<_> = (check.run)(&k.prj, &an).unwrap().into_iter().filter(|i| i.message().contains("are joined")).map(|i| (i.severity, i.message())).collect();
+    assert_eq!(found, [(Severity::Warning, "The potentials N and PE are joined: check that this is intended".to_string())]);
+}
+
+#[test]
+fn a_short_circuit_of_two_phases_adds_no_cross_section_errors() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (l1, l2) = (k.sym("pot_l1", 60.0, 24.0, "", ""), k.sym("pot_l2", 60.0, 40.0, "", ""));
+    let q1 = k.sym("mps3", 100.0, 80.0, "-Q1", "");
+    let m1 = k.sym("motor3", 100.0, 120.0, "-M1", "");
+    k.wire((l1, ""), (q1, "1"));
+    k.wire((l2, ""), (q1, "3"));
+    let load = k.wire((q1, "2"), (m1, "U1"));
+    k.wire((q1, "4"), (m1, "V1"));
+    k.part("-Q1", FnKind::MotorProtection, "1 2 3 4 5 6", |p| p.current = "10 A".into());
+    assert!(errors_of(&k.prj, &["devices", "cable_sizing"]).is_empty());
+    k.wire((l1, ""), (l2, ""));
+    assert_eq!(errors_of(&k.prj, &["devices", "cable_sizing"]), ["Short circuit between potentials L1 / L2"]);
+    // A cross-section set on the wire is still checked.
+    k.prj.pages[0].wires.iter_mut().find(|w| w.id == load).unwrap().cross_section = "0.75 mm²".into();
+    let errors = errors_of(&k.prj, &["cable_sizing"]);
+    assert!(errors.len() == 1 && errors[0].starts_with("Cross-section 0.75 mm² carries "), "{errors:?}");
+}
+
+fn define_potential(prj: &mut Project, name: &str, kind: openecraft_core::model::potentials::PotentialKind, voltage: &str) {
+    prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name: name.into(), kind, voltage: voltage.into(), ..Default::default() });
+}
+
+#[test]
+fn the_default_cross_section_of_a_common_net_is_checked() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    define_potential(&mut k.prj, "2L1", openecraft_core::model::potentials::PotentialKind::L, "400 V AC");
+    let (a, b) = (k.sym("pot_l1", 60.0, 24.0, "", "L1"), k.sym("pot_l1", 60.0, 40.0, "", "2L1"));
+    let q1 = k.sym("mps3", 100.0, 80.0, "-Q1", "");
+    let m1 = k.sym("motor3", 100.0, 120.0, "-M1", "");
+    k.wire((a, ""), (q1, "1"));
+    k.wire((a, ""), (b, ""));
+    k.wire((q1, "2"), (m1, "U1"));
+    k.part("-Q1", FnKind::MotorProtection, "1 2 3 4 5 6", |p| p.current = "10 A".into());
+    let errors = errors_of(&k.prj, &["devices", "cable_sizing"]);
+    assert!(errors.len() == 1 && errors[0].starts_with("Cross-section 0.75 mm² carries "), "{errors:?}");
+}
+
+#[test]
+fn the_colour_of_a_common_net_is_checked_where_its_potentials_tell_it() {
+    use openecraft_core::model::potentials::PotentialKind;
+    let errors = |a: &str, b: &str, color: &str| {
+        let mut k = openecraft_core::testkit::Kit::new();
+        define_potential(&mut k.prj, "PEN", PotentialKind::Pe, "");
+        define_potential(&mut k.prj, "0V_T2", PotentialKind::DcMinus, "24 V DC");
+        let (a, b) = (k.sym("pot_pe", 60.0, 40.0, "", a), k.sym("pot_pe", 100.0, 40.0, "", b));
+        let w = k.wire((a, ""), (b, ""));
+        k.prj.pages[0].wires.iter_mut().find(|x| x.id == w).unwrap().color = color.into();
+        errors_of(&k.prj, &["devices", "potentials"])
+    };
+    assert_eq!(errors("PE", "PEN", "BK"), ["Protective conductor PE / PEN with wire colour BK (must be GNYE)"]);
+    assert!(errors("PE", "PEN", "GNYE").is_empty());
+    assert!(errors("PE", "PEN", "").is_empty());
+    assert_eq!(errors("0V", "0V_T2", "GNYE"), ["Wire colour GNYE is reserved for protective conductors (0V / 0V_T2)"]);
+    // The blue wires of an earthed 0V and of an N on PE are no protective conductors.
+    for (a, b, color) in [("0V", "PE", "BU"), ("0V", "PE", "GNYE"), ("N", "PE", "BU"), ("N", "PE", "GNYE")] {
+        assert!(errors(a, b, color).is_empty(), "{a} {b} {color}");
+    }
 }

@@ -449,8 +449,10 @@ fn follow(prj: &mut Project, before: &Before) -> Result<(), String> {
         return Ok(());
     }
     if heirs.keys().any(|(kind, _)| *kind == "property_scheme") {
-        let pages: Vec<u64> = prj.whole_project().pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| heir("property_scheme", &s.scheme).is_some())).map(|p| p.id).collect();
-        let refusal = Refusal::of(prj, pages);
+        // Of the whole project: a released page an option switched off is one too.
+        let whole = prj.whole_project().into_owned();
+        let pages: Vec<u64> = whole.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| heir("property_scheme", &s.scheme).is_some())).map(|p| p.id).collect();
+        let refusal = Refusal::of(&whole, pages);
         if !refusal.is_empty() {
             return Err(refusal.refuse());
         }

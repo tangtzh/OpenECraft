@@ -260,6 +260,18 @@ ersetzt, und ein Klick auf das Kennzeichen geht zum Betriebsmittel. Kabel, Gehä
 Verdrahtungs- und Beschriftungsmaterial sind ohne eigene änderbare Menge genannt. Befehl:
 `list_bill_of_materials`.
 
+*Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
+hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
+Hersteller oder Produktgruppe neu beginnt. *Vergebene Nummern behalten* nummeriert nur die
+Artikel ohne Nummer, eine einzelne Nummer wird an ihrem Artikel geändert. Der Report zeigt die
+Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die Prüfung
+`bill_numbers` nennt ihn, ebenso eine doppelt vergebene Nummer. Befehle:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Artikel ohne Betriebsmittel* am Ende des Bereichs listet, was das Projekt enthält, ohne es zu
+verwenden. Auf eine Schaltplanseite gezogen wird ein Artikel dort zum Betriebsmittel. Befehle:
+`list_parts_without_device`, `place_part`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

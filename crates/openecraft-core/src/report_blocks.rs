@@ -11,7 +11,7 @@ use crate::analysis::Analysis;
 use crate::sections;
 use crate::model::structure::Aspect;
 use std::collections::VecDeque;
-pub use crate::model::report_blocks::{LineupBox, PageTable, ReportBlock, ReportPart};
+pub use crate::model::report_blocks::{BlockNumbering, LineupBox, PageTable, PlacedReport, ReportBlock, ReportPart, RowKind, RowMark};
 
 /// Rows per report page if the form sets none.
 pub const ROWS_PER_PAGE: usize = 40;
@@ -40,7 +40,11 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
         .filter(|(_, (r, _))| filters.iter().all(|(c, f)| f.passes(r.get(*c).map(String::as_str).unwrap_or(""))))
         .map(|(i, (r, t))| (r.clone(), *t, table.depth.get(i).copied().unwrap_or(0), i))
         .collect();
-    let keys: Vec<(usize, bool)> = form.sort.iter().filter_map(|k| Some((column(table, &k.column)?, k.descending))).collect();
+    let sorts: Vec<(usize, bool)> = form.sort.iter().filter_map(|k| Some((column(table, &k.column)?, k.descending))).collect();
+    // By the headings first, so that each comes once; in the direction the form sorts their column.
+    let mut keys: Vec<(usize, bool)> = heading_columns(table, form).into_iter().map(|c| (c, sorts.contains(&(c, true)))).collect();
+    let own: Vec<(usize, bool)> = sorts.into_iter().filter(|k| !keys.iter().any(|x| x.0 == k.0)).collect();
+    keys.extend(own);
     let mut out = table.clone_layout();
     out.headers = table.headers.clone();
     out.widths = table.widths.clone();
@@ -64,6 +68,119 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
         }
     }
     out
+}
+
+/// The columns of the headings of a form, outermost first.
+fn heading_columns(table: &Table, form: &ReportForm) -> Vec<usize> {
+    let mut out: Vec<usize> = Vec::new();
+    for c in form.headings.iter().filter_map(|h| column(table, h)) {
+        if !out.contains(&c) {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// A line of the pages of a report.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Line {
+    /// A row of the table.
+    Row(usize),
+    /// The heading of a level with the first row below it.
+    Heading(u8, usize),
+    /// The sums below the rows of a heading: its level and the range of its rows among those of the page set.
+    Sum(u8, usize, usize),
+}
+
+/// The lines the rows `rows` of `table` (as [`scheme_table`] gives them) take on their pages: themselves with the
+/// headings of the form where a value changes and its subtotals. `plain`: a graphic or drawn form, which has neither.
+fn lines(table: &Table, rows: &[usize], form: Option<&ReportForm>, plain: bool) -> Vec<Line> {
+    let cols = form.filter(|_| !plain).map(|f| heading_columns(table, f)).unwrap_or_default();
+    let subtotals = !cols.is_empty() && form.is_some_and(|f| f.subtotals && f.layout.as_ref().is_none_or(|l| !l.sums.is_empty()));
+    let mut out = Vec::with_capacity(rows.len());
+    // The first row (among `rows`) of the open heading of each level.
+    let mut open: Vec<usize> = Vec::new();
+    let close = |out: &mut Vec<Line>, open: &mut Vec<usize>, level: usize, to: usize| {
+        while open.len() > level {
+            let from = open.pop().unwrap_or(to);
+            if subtotals {
+                out.push(Line::Sum(open.len() as u8, from, to));
+            }
+        }
+    };
+    for (k, &i) in rows.iter().enumerate() {
+        let changed = match k.checked_sub(1).map(|b| rows[b]) {
+            Some(before) => cols.iter().position(|&c| table.rows[before].get(c) != table.rows[i].get(c)),
+            None => (!cols.is_empty()).then_some(0),
+        };
+        if let Some(level) = changed {
+            close(&mut out, &mut open, level, k);
+            for l in level..cols.len() {
+                open.push(k);
+                out.push(Line::Heading(l as u8, i));
+            }
+        }
+        out.push(Line::Row(i));
+    }
+    close(&mut out, &mut open, 0, rows.len());
+    out
+}
+
+/// How many lines fit on the page that starts with line `at`: `per_page`, on a drawn form as many as the rows of the report
+/// this makes have room for, with the headings repeated from the page before and the sums.
+fn fit(lines: &[Line], at: usize, per_page: usize, form: Option<&ReportForm>) -> usize {
+    let layout = form.and_then(|f| f.layout.as_ref()).filter(|l| !l.headings.is_empty() || !l.sums.is_empty());
+    let Some(layout) = layout else { return per_page.max(1) };
+    let row = layout.step.len().max(0.01);
+    let height = |sum: bool, level: u8| layout.drawing(sum, level).map_or(0.0, |r| r.step.map_or(1.0, |s| s.len() / row));
+    let levels = lines.iter().filter_map(|l| if let Line::Heading(level, _) = l { Some(*level + 1) } else { None }).max().unwrap_or(0);
+    let repeated = match lines.get(at) {
+        Some(Line::Heading(level, _)) if at > 0 => *level,
+        Some(Line::Row(_)) if at > 0 => levels,
+        _ => 0,
+    };
+    let mut used: f32 = (0..repeated).map(|l| height(false, l)).sum();
+    // The total or the sums carried on, and those brought from the page before.
+    used += height(true, 0) * if at > 0 && form.is_some_and(|f| f.carry) { 2.0 } else { 1.0 };
+    let mut n = 0;
+    for line in &lines[at.min(lines.len())..] {
+        used += match line {
+            Line::Row(_) => 1.0,
+            Line::Heading(level, _) => height(false, *level),
+            Line::Sum(level, ..) => height(true, *level),
+        };
+        if used > per_page as f32 + 0.001 {
+            break;
+        }
+        n += 1;
+    }
+    // As many as there is room for behind the last line too, as on a page of a table.
+    if at + n >= lines.len() { per_page.max(n).max(1) } else { n.max(1) }
+}
+
+/// The first line of every page, on which `fits` lines from a line on have room ([`fit`]); headings at the end of a page go to the next one, and so does a
+/// group (`group` of a line) of which less than `keep` lines fit ([`rows_from`]).
+fn page_starts<'a>(lines: &[Line], fits: &dyn Fn(usize) -> usize, keep: usize, group: &dyn Fn(&Line) -> &'a str) -> Vec<usize> {
+    let groups: Vec<&str> = if keep < 2 { Vec::new() } else { lines.iter().map(group).collect() };
+    let mut out = vec![0];
+    let mut at = 0;
+    loop {
+        let mut next = at + if keep < 2 { fits(at) } else { rows_from(&groups, at, fits(at), keep) };
+        if next >= lines.len() {
+            return out;
+        }
+        while next > at + 1 && matches!(lines[next - 1], Line::Heading(..)) {
+            next -= 1;
+        }
+        out.push(next);
+        at = next;
+    }
+}
+
+/// A page of `form` with `view` has no headings, subtotals and carried sums: a graphic, the user's own drawing without
+/// drawings for them or the drawing of a terminal strip.
+fn is_plain(kind: ReportId, form: Option<&ReportForm>, view: &crate::model::report_blocks::ReportView) -> bool {
+    form.and_then(|f| f.layout.as_ref()).is_some_and(|l| l.headings.is_empty()) || view_graphic(kind, form, view) || kind == ReportId::from(ReportKind::TerminalLineup)
 }
 
 /// Column that groups the rows: the form's group column, otherwise the first one.
@@ -127,12 +244,14 @@ pub fn graphic_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
 }
 
 /// The columns of a report only its graphic reads (the jumper kind and conductor as
-/// codes, the devices wired directly, the geometry of a copper bar): the table form
-/// leaves them out unless its report form names them.
+/// codes, the devices wired directly, the geometry of a copper bar) and the PLC address behind
+/// a terminal or pin: the table form leaves them out unless its report form names them.
 pub fn helper_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
     let kind = kind.into();
     if kind == ReportId::from(ReportKind::TerminalDiagram) {
-        &["Jumper kind", "Conductor kind", "External wired", "Internal wired"]
+        &["Jumper kind", "Conductor kind", "External wired", "Internal wired", "PLC address"]
+    } else if kind == ReportId::from(ReportKind::PlugDiagram) {
+        &["PLC address"]
     } else if kind == ReportId::from(ReportKind::CopperBars) {
         &["Geometry"]
     } else {
@@ -230,6 +349,18 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         frozen.targets = frozen.links.iter().map(|l| l.and_then(|[page, item]| Some((prj.pages.iter().position(|p| p.id == page)?, item)))).collect();
         return Some(frozen);
     }
+    table_of(prj, an, kind, part, None)
+}
+
+/// The table of a report placed on the drawing page `page_i`; `None`: there is no such report (yet).
+pub fn placed_table(prj: &Project, an: &Analysis, page_i: usize, t: &PlacedReport) -> Option<PageTable> {
+    let part = ReportPart { scheme: t.scheme.clone(), groups: t.groups.clone(), rows: t.rows.max(1), ..Default::default() };
+    table_of(prj, an, t.report, part, Some((t, page_i)))
+}
+
+/// The table `part` shows of the report `kind`; `placed`: on a drawing page, always as a table.
+#[allow(clippy::too_many_lines)]
+fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, placed: Option<(&PlacedReport, usize)>) -> Option<PageTable> {
     let report = an.report(prj, kind)?;
     // Why there is no table is shown on every page of the block, whatever rows and columns it chose.
     let part = if report.failed { ReportPart::default() } else { ReportPart { frozen: None, ..part } };
@@ -240,15 +371,26 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     // By the full tags, as the block has its groups: the page may show them shortened.
     let in_group = |i: usize| {
         let g = whole.rows[i].get(gc).map(String::as_str).unwrap_or("");
-        part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g)
+        let here = |page: usize| table.targets.get(i).copied().flatten().is_some_and(|(p, _)| p == page);
+        part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g) && placed.is_none_or(|(t, page)| !t.this_page || here(page))
     };
     let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| in_group(i)).collect();
-    let layout = form.and_then(|f| f.layout.clone());
-    let graphic = layout.is_none() && view_graphic(kind, form, &part.view);
-    let per_page = page_rows(kind, form, graphic);
-    let most = if part.rows > 0 { per_page.min(part.rows) } else { per_page };
-    let shown: Vec<usize> = rows.iter().skip(part.first).take(most).copied().collect();
-    let more = rows.len().saturating_sub(part.first + shown.len());
+    let layout = form.filter(|_| placed.is_none()).and_then(|f| f.layout.clone());
+    let graphic = placed.is_none() && layout.is_none() && view_graphic(kind, form, &part.view);
+    let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
+    // By the full tags, as the block counts the lines of its pages.
+    let all_lines = lines(&whole, &rows, form, is_plain(kind, form, &part.view));
+    // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.
+    let starts = page_starts(&all_lines, &|at| fit(&all_lines, at, per_page, form), 0, &|_| "");
+    let end = match starts.iter().position(|s| *s == part.first) {
+        Some(k) => starts.get(k + 1).copied().unwrap_or(all_lines.len()),
+        None => part.first + fit(&all_lines, part.first, per_page, form),
+    };
+    let end = if part.rows > 0 { end.min(part.first + part.rows) } else { end }.min(all_lines.len());
+    let page_lines: &[Line] = all_lines.get(part.first..end).unwrap_or_default();
+    // The rows of the page.
+    let shown: Vec<usize> = page_lines.iter().filter_map(|l| if let Line::Row(i) = l { Some(*i) } else { None }).collect();
+    let more = all_lines[end..].iter().filter(|l| matches!(l, Line::Row(_))).count();
     // Graphical and drawn forms read the columns in the report's own order.
     let cols: Vec<usize> = if graphic || layout.is_some() {
         (0..table.headers.len()).collect()
@@ -322,7 +464,17 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         }
     }
     if form.is_some_and(|f| f.blank_repeats) && !graphic && layout.is_none() {
-        for i in (1..out_rows.len()).rev() {
+        // Not below a heading or sums: the row above is not beside it.
+        let mut below_row = Vec::new();
+        let mut after_row = false;
+        for l in page_lines {
+            let is_row = matches!(l, Line::Row(_));
+            if is_row {
+                below_row.push(after_row);
+            }
+            after_row = is_row;
+        }
+        for i in (1..out_rows.len()).rev().filter(|&i| below_row.get(i).copied().unwrap_or(true)) {
             if !out_rows[i].is_empty() && out_rows[i][0] == out_rows[i - 1][0] {
                 out_rows[i][0].clear();
             }
@@ -336,12 +488,89 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     };
     let lineup = if kind == ReportId::from(ReportKind::TerminalLineup) { lineup_boxes(&table, &shown) } else { Vec::new() };
     let table_form = form.filter(|_| !graphic && layout.is_none());
-    let totals = match table_form {
-        Some(f) if more == 0 => total_row(&table, &rows, &cols, &form_totals(&report, f)),
+    // A drawn form has headings and sums when it draws them; their text stands after the cells of its columns.
+    let sum_form = form.filter(|f| !graphic && f.layout.as_ref().is_none_or(|l| !l.sums.is_empty()));
+    let line_form = form.filter(|_| !is_plain(kind, form, &part.view));
+    let drawn = layout.is_some();
+    let summed = sum_form.map(|f| form_totals(&report, f)).unwrap_or_default();
+    // No total row when no summed column is shown.
+    let sums = |rows: &[usize], label: &str| {
+        let mut out = if summed.is_empty() { Vec::new() } else { total_row(&table, rows, &cols, &summed) };
+        if out.iter().all(String::is_empty) {
+            return Vec::new();
+        }
+        if drawn {
+            out.push(if label.is_empty() { tr("Total").to_string() } else { label.to_string() });
+            return out;
+        }
+        // In place of "Total", unless the first column is summed.
+        if !label.is_empty() && cols.first().is_some_and(|&c| !summed.iter().any(|s| forms::find_column(&table.headers, s) == Some(c))) {
+            out[0] = label.to_string();
+        }
+        out
+    };
+    let rows_before = |line: usize| all_lines[..line.min(all_lines.len())].iter().filter(|l| matches!(l, Line::Row(_))).count();
+    let carry = sum_form.is_some_and(|f| f.carry);
+    let totals = match sum_form {
+        Some(_) if more == 0 => sums(&rows, ""),
+        Some(_) if carry => sums(&rows[..rows_before(part.first + page_lines.len())], tr("Carried forward")),
         _ => Vec::new(),
     };
-    // No total row when no summed column is shown.
-    let totals = if totals.iter().any(|c| !c.is_empty()) { totals } else { Vec::new() };
+    // The rows with the headings and sums between them.
+    let mut marks: Vec<RowMark> = Vec::new();
+    let mut line_rows: Vec<Option<usize>> = Vec::new();
+    let heads = line_form.map(|f| heading_columns(&table, f)).unwrap_or_default();
+    if !heads.is_empty() || carry && part.first > 0 {
+        let heading = |level: u8, row: usize| {
+            let text = heads.get(level as usize).map(|&c| {
+                let value = table.rows[row].get(c).map(|v| v.trim()).filter(|v| !v.is_empty()).unwrap_or("–");
+                format!("{}: {value}", table.header_text(c))
+            });
+            let text = text.unwrap_or_default();
+            if drawn {
+                return cols.iter().map(|&c| table.rows[row].get(c).cloned().unwrap_or_default()).chain([text]).collect();
+            }
+            let mut cells = vec![String::new(); cols.len()];
+            if let Some(cell) = cells.first_mut() {
+                *cell = text;
+            }
+            cells
+        };
+        let mut data = std::mem::take(&mut out_rows).into_iter();
+        let mut push = |cells: Vec<String>, kind, level, row| {
+            if !cells.is_empty() {
+                out_rows.push(cells);
+                marks.push(RowMark { kind, level });
+                line_rows.push(row);
+            }
+        };
+        if carry && part.first > 0 {
+            push(sums(&rows[..rows_before(part.first)], tr("Brought forward")), RowKind::Sum, 0, None);
+        }
+        // The headings the rows of the page before stand under, again.
+        if let Some(Line::Row(i)) = page_lines.first().filter(|_| part.first > 0) {
+            for level in 0..heads.len() as u8 {
+                push(heading(level, *i), RowKind::Heading, level, None);
+            }
+        } else if let Some(Line::Heading(first, i)) = page_lines.first().filter(|_| part.first > 0) {
+            for level in 0..*first {
+                push(heading(level, *i), RowKind::Heading, level, None);
+            }
+        }
+        for line in page_lines {
+            match line {
+                Line::Row(i) => push(data.next().unwrap_or_default(), RowKind::Row, 0, Some(*i)),
+                Line::Heading(level, i) => push(heading(*level, *i), RowKind::Heading, *level, None),
+                Line::Sum(level, from, to) => {
+                    let value = rows.get(*from).and_then(|&i| table.rows[i].get(*heads.get(*level as usize)?)).map(|v| v.trim()).filter(|v| !v.is_empty()).unwrap_or("–");
+                    push(sums(&rows[*from..*to], &tr_fmt!("Total {}", value)), RowKind::Sum, *level, None);
+                }
+            }
+        }
+    } else {
+        line_rows = shown.iter().map(|&i| Some(i)).collect();
+    }
+    let of_line = |r: &Option<usize>| r.and_then(|i| table.targets[i]);
     let align = table_form
         .filter(|f| !f.align.is_empty())
         .map(|f| cols.iter().map(|&c| forms::header_value(&f.align, &table.headers[c]).copied().unwrap_or(crate::symbols::Anchor::Left)).collect())
@@ -359,10 +588,10 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         headers: cols.iter().enumerate().map(|(i, &c)| if blank.contains(&i) { String::new() } else { table.header_text(c).to_string() }).collect(),
         widths: cols.iter().map(|&c| width(c)).collect(),
         rows: out_rows,
-        targets: shown.iter().map(|&i| table.targets[i]).collect(),
+        targets: line_rows.iter().map(of_line).collect(),
         links: Vec::new(),
         // Graphics and drawn forms place the plain texts.
-        parts: if graphic || layout_kept { Vec::new() } else { cell_parts(&table, &shown, &cols) },
+        parts: if graphic || layout_kept { Vec::new() } else { cell_parts(&table, &line_rows, &cols) },
         per_page,
         text_size: form.map(|f| f.text_size).unwrap_or(0.0),
         more,
@@ -373,10 +602,11 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         keys: if layout.is_some() { table.header_keys().into_iter().map(String::from).collect() } else { Vec::new() },
         layout,
         totals,
+        marks,
         shade_rows: table_form.is_some_and(|f| f.shade_rows),
         align,
         tree: table.tree_column.and_then(|c| cols.iter().position(|&k| k == c)).filter(|_| !graphic && !table.depth.is_empty()),
-        depth: if table.depth.is_empty() { Vec::new() } else { shown.iter().map(|&i| table.depth.get(i).copied().unwrap_or(0)).collect() },
+        depth: if table.depth.is_empty() { Vec::new() } else { line_rows.iter().map(|r| r.and_then(|i| table.depth.get(i)).copied().unwrap_or(0)).collect() },
         colors: part.view.colors,
         jumper_numbers: !part.view.hide_jumper_numbers,
         link_column: table.tag_columns.iter().find_map(|tc| cols.iter().position(|&c| c == *tc)).filter(|_| !graphic),
@@ -386,13 +616,13 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     })
 }
 
-/// The cells with parts of the rows `shown`, at the shown columns `cols`.
-fn cell_parts(table: &Table, shown: &[usize], cols: &[usize]) -> Vec<Vec<crate::table::CellParts>> {
+/// The cells with parts of the lines `shown` (none: no row of the table), at the shown columns `cols`.
+fn cell_parts(table: &Table, shown: &[Option<usize>], cols: &[usize]) -> Vec<Vec<crate::table::CellParts>> {
     if table.parts.is_empty() {
         return Vec::new();
     }
     let at = |c: &crate::table::CellParts| Some(crate::table::CellParts { column: cols.iter().position(|&k| k == c.column)?, ..c.clone() });
-    shown.iter().map(|&i| table.parts_of(i).iter().filter_map(at).collect()).collect()
+    shown.iter().map(|r| r.map(|i| table.parts_of(i).iter().filter_map(at).collect()).unwrap_or_default()).collect()
 }
 
 /// The page of the first schematic symbol of every device tag; with `parts`, also of
@@ -562,6 +792,26 @@ fn rows_from(rows: &[&str], first: usize, per_page: usize, keep: usize) -> usize
     if cut < keep && cut < per_page { per_page - cut } else { per_page }
 }
 
+/// Whether a block applies to the project ([`ReportBlock::condition`]). A condition that does not parse or fails is an
+/// error: the block would lose its pages without a word.
+pub fn applies(prj: &Project, b: &ReportBlock) -> Result<bool, String> {
+    use crate::block_format::{describe, evaluate_text};
+    let text = b.condition.trim();
+    if text.is_empty() {
+        return Ok(true);
+    }
+    match evaluate_text(prj, &crate::properties::Object::Project, text).map(|c| c.value) {
+        Ok(crate::format_lang::Value::Error(e)) => Err(tr_fmt!("The condition of the report block {} fails: {}", b.name, e)),
+        Ok(v) => Ok(v.truth()),
+        Err(e) => Err(tr_fmt!("The condition of the report block {} fails: {}", b.name, describe(text, &e))),
+    }
+}
+
+/// The names of the blocks that show the report `kind`.
+pub fn blocks_of(prj: &Project, kind: ReportId) -> Vec<String> {
+    prj.report_blocks.iter().filter(|b| b.kind == kind).map(|b| b.name.clone()).collect()
+}
+
 /// The pages of a block: (group, first row) per page.
 pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     block_pages_of(prj, an.report(prj, block.kind).as_deref(), block)
@@ -571,31 +821,31 @@ pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Op
 pub fn block_pages_of(prj: &Project, table: Option<&Table>, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     let form = forms::report_form(prj, block.kind, &block.scheme);
     let Some(table) = table.filter(|t| !t.failed) else { return vec![(None, 0)] };
+    if applies(prj, block) == Ok(false) {
+        return Vec::new();
+    }
     let table = scheme_table(table, form);
     let per_page = page_rows(block.kind, form, form.is_none_or(|f| f.layout.is_none()) && view_graphic(block.kind, form, &block.view));
-    let chunks = |n: usize| (0..n.div_ceil(per_page).max(1)).map(move |k| k * per_page);
+    let plain = is_plain(block.kind, form, &block.view);
     let gc = group_column(&table, form);
+    let of_row = |i: usize| table.rows[i].get(gc).map(String::as_str).unwrap_or("");
+    let starts = |rows: Vec<usize>, keep: usize| {
+        let of_line = |l: &Line| match *l {
+            Line::Row(i) | Line::Heading(_, i) => of_row(i),
+            Line::Sum(_, from, _) => of_row(rows[from]),
+        };
+        let all = lines(&table, &rows, form, plain);
+        page_starts(&all, &|at| fit(&all, at, per_page, form), keep, &of_line)
+    };
     if !block.per_group {
-        let rows: Vec<&str> = table.rows.iter().map(|r| r.get(gc).map_or("", String::as_str)).filter(|g| matches(&block.groups, g)).collect();
-        if rows.is_empty() && !block.keeps_empty_page() {
-            return Vec::new();
-        }
-        let mut firsts = vec![0];
-        let mut at = 0;
-        loop {
-            at += rows_from(&rows, at, per_page, block.group_rows);
-            if at >= rows.len() {
-                return firsts.into_iter().map(|f| (None, f)).collect();
-            }
-            firsts.push(at);
-        }
+        let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| matches(&block.groups, of_row(i))).collect();
+        return starts(rows, block.group_rows).into_iter().map(|f| (None, f)).collect();
     }
     let mut out = Vec::new();
     for g in groups(&table, gc).into_iter().filter(|g| matches(&block.groups, g)) {
-        let n = table.rows.iter().filter(|r| r.get(gc) == Some(&g)).count();
-        out.extend(chunks(n).map(|f| (Some(g.clone()), f)));
+        out.extend(starts((0..table.rows.len()).filter(|&i| of_row(i) == g).collect(), 0).into_iter().map(|f| (Some(g.clone()), f)));
     }
-    if out.is_empty() && block.keeps_empty_page() {
+    if out.is_empty() && block.empty_page {
         out.push((None, 0));
     }
     out
@@ -623,6 +873,135 @@ fn has_pages(prj: &Project, b: &ReportBlock, want: Vec<(Option<String>, usize)>)
 /// block no longer takes: neither its place nor its rows tell.
 fn other_groups(prj: &Project, b: &ReportBlock) -> bool {
     b.per_group && prj.pages.iter().filter_map(|p| p.report.as_ref()).any(|r| r.is_of(b) && r.group.is_none() && r.groups != b.groups)
+}
+
+/// The description of a page without a text of its block.
+fn plain_description(title: &str, group: Option<&str>) -> String {
+    match group {
+        Some(g) if !g.is_empty() => format!("{title} {g}"),
+        _ => title.to_string(),
+    }
+}
+
+/// The description of the page `key` of block `b`, whose pages are `want`: the title of the report with the group, or the
+/// text of the block ([`ReportBlock::description`]) with its placeholders: `{report}` (that title), `{group}`, `{from}`
+/// and `{to}` (the groups of the first and last row of the page), `{page}` and `{pages}` (of the group) and the columns
+/// of the report by their header, as in the first row of the page. A name that is none of them stays as typed. `table`:
+/// the rows of the block's scheme.
+fn describe(prj: &Project, table: Option<&Table>, b: &ReportBlock, want: &[(Option<String>, usize)], key: &(Option<String>, usize)) -> String {
+    let form = forms::report_form(prj, b.kind, &b.scheme);
+    let title = form.map(|f| f.title.clone()).filter(|t| !t.is_empty()).unwrap_or_else(|| b.kind.title());
+    let (group, first) = (key.0.as_deref(), key.1);
+    if b.description.is_empty() {
+        return plain_description(&title, group);
+    }
+    let of_group: Vec<usize> = want.iter().filter(|w| w.0 == key.0).map(|w| w.1).collect();
+    let page = of_group.iter().position(|f| *f == first).unwrap_or(0);
+    let gc = table.map_or(0, |t| group_column(t, form));
+    let of_row = |r: &Vec<String>| r.get(gc).cloned().unwrap_or_default();
+    let rows: Vec<&Vec<String>> = table
+        .iter()
+        .flat_map(|t| {
+            let rows: Vec<usize> = (0..t.rows.len()).filter(|&i| group.map_or_else(|| matches(&b.groups, &of_row(&t.rows[i])), |g| of_row(&t.rows[i]) == g)).collect();
+            let page = lines(t, &rows, form, is_plain(b.kind, form, &b.view)).into_iter().skip(first).take(of_group.get(page + 1).map_or(usize::MAX, |next| next - first));
+            page.filter_map(|l| if let Line::Row(i) = l { Some(&t.rows[i]) } else { None }).collect::<Vec<_>>()
+        })
+        .collect();
+    let value = |name: &str| -> Option<String> {
+        let cell = |r: Option<&&Vec<String>>| r.map(|r| of_row(r)).unwrap_or_default();
+        Some(match name {
+            "report" => title.clone(),
+            "group" => group.unwrap_or_default().to_string(),
+            "from" => cell(rows.first()),
+            "to" => cell(rows.last()),
+            "page" => (page + 1).to_string(),
+            "pages" => of_group.len().to_string(),
+            _ => {
+                let c = column(table?, name)?;
+                rows.first().and_then(|r| r.get(c)).cloned().unwrap_or_default()
+            }
+        })
+    };
+    let mut out = String::new();
+    let mut rest = b.description.as_str();
+    while let Some((before, after)) = rest.split_once('{') {
+        out.push_str(before);
+        match after.split_once('}').and_then(|(name, tail)| Some((value(name.trim())?, tail))) {
+            Some((text, tail)) => {
+                out.push_str(&text);
+                rest = tail;
+            }
+            None => {
+                out.push('{');
+                rest = after;
+            }
+        }
+    }
+    out.push_str(rest);
+    out.trim().to_string()
+}
+
+/// Gives a page of `group` the structure of the device tag the group is, when the block wants it
+/// ([`ReportBlock::own_structure`]); a tag without one leaves that of the block.
+fn take_structure(prj: &mut Project, i: usize, b: &ReportBlock, group: &Option<String>) {
+    let Some(tag) = group.as_deref().filter(|_| b.own_structure) else { return };
+    let dt = crate::structure::Dt::parse(tag);
+    let own = [dt.assignment, dt.function, dt.installation, dt.location];
+    let new = if own.iter().all(String::is_empty) { [String::new(), b.function.clone(), String::new(), b.location.clone()] } else { own };
+    let pg = &prj.pages[i];
+    // Compared first: a page written to is a page changed.
+    if [&pg.assignment, &pg.function, &pg.installation, &pg.location] != new.each_ref() {
+        let pg = &mut prj.pages[i];
+        [pg.assignment, pg.function, pg.installation, pg.location] = new;
+    }
+}
+
+/// Numbers the pages `pages` of a block, in their order: on from the last page before them in their section (with page
+/// numbers per designation: from the highest page of their designation), past the numbers other pages have.
+fn number_pages(prj: &mut Project, pages: &[usize], n: BlockNumbering) {
+    let Some(&start) = pages.iter().min() else { return };
+    let per = prj.structures.page_numbers == crate::model::structure::PageNumbers::PerDesignation;
+    let mut names: Vec<String> = Vec::new();
+    // (a page of the count, its last number); per designation a count each.
+    let mut counts: Vec<(usize, u64)> = Vec::new();
+    // The group before and the name of its first page with how many subpages it has.
+    let mut head: Option<(Option<String>, String, u32)> = None;
+    for &i in pages {
+        let group = prj.pages[i].report.as_ref().and_then(|r| r.group.clone());
+        let alike = |a: usize| sections::of_page(prj, a) == sections::of_page(prj, i) && (!per || sections::same_designation(prj, &prj.pages[a], &prj.pages[i]));
+        let taken = |name: &str| {
+            let others = prj.pages.iter().enumerate().filter(|(j, _)| !pages.contains(j)).any(|(j, p)| p.name == name && (!per || sections::same_designation(prj, &prj.pages[j], &prj.pages[i])));
+            others || pages.iter().zip(&names).any(|(&j, own)| own == name && (!per || sections::same_designation(prj, &prj.pages[j], &prj.pages[i])))
+        };
+        let further = head.as_ref().is_some_and(|h| h.0 == group);
+        if let Some((_, base, k)) = head.as_mut().filter(|_| further && n.subpages) {
+            let (last, name) = (*k + 1..).map(|k| (k, format!("{base}.{k}"))).find(|(_, name)| !taken(name)).expect("a number is free");
+            *k = last;
+            names.push(name);
+            continue;
+        }
+        let at = counts.iter().position(|c| alike(c.0));
+        let last = match at {
+            Some(c) => counts[c].1,
+            None => (0..prj.pages.len()).filter(|j| (per || *j < start) && !pages.contains(j) && alike(*j)).filter_map(|j| sections::page_number(prj, j)).max().unwrap_or(0),
+        };
+        let first = at.is_none() || n.every_group && !further;
+        let mut number = if first { n.next(last) } else { last.saturating_add(1) };
+        let prefix = sections::prefix(prj, sections::of_page(prj, i));
+        while taken(&format!("{prefix}{number}")) {
+            number = if first && n.round > 1 { n.next(number) } else { number.saturating_add(1) };
+        }
+        let name = format!("{prefix}{number}");
+        match at {
+            Some(c) => counts[c].1 = number,
+            None => counts.push((i, number)),
+        }
+        head = Some((group, name.clone(), 0));
+        names.push(name);
+    }
+    for (&i, name) in pages.iter().zip(names) {
+        prj.give_page_number(i, name);
+    }
 }
 
 /// Refuses to change the pages that `mine` selects when one is locked or protected.
@@ -667,7 +1046,11 @@ fn result(prj: &Project, an: &Analysis, b: &ReportBlock) -> Option<String> {
     let shown = scheme_table(&table, form);
     let gc = group_column(&shown, form);
     let rows: Vec<&Vec<String>> = shown.rows.iter().filter(|r| matches(&b.groups, r.get(gc).map(String::as_str).unwrap_or(""))).collect();
-    let content = serde_json::to_vec(&(b.kind.as_str(), &b.scheme, block_pages_of(prj, Some(&table), b), shown.header_keys(), rows)).ok()?;
+    let mut content = serde_json::to_vec(&(b.kind.as_str(), &b.scheme, block_pages_of(prj, Some(&table), b), shown.header_keys(), rows)).ok()?;
+    // Settings that change the pages, only once used: the hashes of older files stay as they are.
+    if !b.description.is_empty() || b.own_structure || b.numbering.is_some() || !b.condition.is_empty() {
+        content.extend(serde_json::to_vec(&(&b.description, b.own_structure, &b.numbering, &b.condition)).ok()?);
+    }
     Some(format!("{}:{}", openecraft_i18n::lang().code(), &blake3::hash(&content).to_hex()[..16]))
 }
 
@@ -716,6 +1099,11 @@ pub struct Regenerated {
     pub blocks: Vec<String>,
     /// Why others that are out of date were not, a sentence each.
     pub refused: Vec<String>,
+}
+
+/// The message that a report block got no pages, with the reason.
+pub fn stays_out_of_date(block: &str, reason: &str) -> String {
+    tr_fmt!("Report block {} stays out of date: {}", block, reason)
 }
 
 /// A block a batch may generate again: a frozen one stays as it is, one that follows the project does so by itself
@@ -767,7 +1155,7 @@ pub fn regenerate_outdated(prj: &mut Project, mut analyse: impl FnMut(&Project) 
             reasons
         });
         // Told in the language of the program.
-        out.refused.extend(reasons.into_iter().map(|(i, reason)| tr_fmt!("Report block {} stays out of date: {}", prj.report_blocks[i].name, reason)));
+        out.refused.extend(reasons.into_iter().map(|(i, reason)| stays_out_of_date(&prj.report_blocks[i].name, &reason)));
     }
     out
 }
@@ -917,21 +1305,26 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
     if !available(prj, an, b.kind) && prj.pages.iter().any(mine) {
         return Ok(prj.pages.iter().filter(|p| mine(p)).count());
     }
+    applies(prj, &b)?;
     let want = block_pages(prj, an, &b);
     if want.is_empty() && !prj.pages.is_empty() && prj.pages.iter().all(mine) {
         return Err(tr("The last page cannot be deleted").into());
     }
     let title = forms::report_form(prj, b.kind, &b.scheme).map(|f| f.title.clone()).filter(|t| !t.is_empty()).unwrap_or_else(|| b.kind.title());
     let at_first = prj.pages.iter().position(mine).unwrap_or(prj.pages.len());
-    let describe = |group: &Option<String>| match group {
-        Some(g) if !g.is_empty() => format!("{title} {g}"),
-        _ => title.clone(),
+    let shown = an.report(prj, b.kind).filter(|t| !t.failed).map(|t| scheme_table(&t, forms::report_form(prj, b.kind, &b.scheme)));
+    let texts: Vec<String> = want.iter().map(|key| describe(prj, shown.as_ref(), &b, &want, key)).collect();
+    let describe = |key: &(Option<String>, usize)| match want.iter().position(|w| w == key) {
+        Some(i) => texts[i].clone(),
+        None => plain_description(&title, key.0.as_deref()),
     };
     let key_of = |p: &Page| p.report.as_ref().map(|r| (r.group.clone(), r.first));
     // The order of the pages in the block: by the groups of the report, then by row.
     let order = if prj.pages.iter().any(mine) { block_groups(prj, an, &b) } else { Vec::new() };
     let rank = |p: &Page| key_of(p).map(|(g, first)| (g.map_or(0, |g| order.iter().position(|o| *o == g).unwrap_or(order.len())), first));
     let first_page = (0..prj.pages.len()).filter(|&i| mine(&prj.pages[i])).min_by_key(|&i| (rank(&prj.pages[i]), i));
+    // New pages look like the first one.
+    let look = first_page.map(|i| (prj.pages[i].frame.clone(), prj.pages[i].title_block.clone())).unwrap_or_default();
     let section = match sections::get(prj, b.section) {
         Some(s) => Some(s.id),
         None => first_page.map(|i| sections::of_page(prj, i)),
@@ -953,7 +1346,7 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
                     r.group = group.clone();
                     r.first = *first;
                 }
-                p.description = describe(group);
+                p.description = describe(&(group.clone(), *first));
             }
             None => gone.push(i),
         }
@@ -986,11 +1379,14 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
                 None => crate::ops::next_page_name(prj, at),
             },
         };
-        let description = describe(&key.0);
+        // The page before it with the same rows says what they are, also in the words of the user.
+        let same = before.filter(|&i| prj.pages[i].report.as_ref().is_some_and(|r| r.group == key.0));
+        let description = same.map_or_else(|| describe(key), |i| prj.pages[i].description.clone());
         let id = prj.new_id();
         let mut page = Page::new(id, &name, &description, PageKind::Report(b.kind));
         page.function = b.function.clone();
         page.location = b.location.clone();
+        (page.frame, page.title_block) = look.clone();
         let groups = b.page_groups(key.0.as_deref()).to_string();
         page.report = Some(ReportPart { block: b.name.clone(), block_id: b.id, scheme: b.scheme.clone(), group: key.0.clone(), first: key.1, view, groups, rows: rows_until_next(&b, &want, key.1), ..Default::default() });
         let i = crate::ops::insert_page(prj, at, page);
@@ -1019,8 +1415,21 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
         r.rows = rows_until_next(&b, &want, r.first);
         if p.kind != kind {
             p.kind = kind;
-            p.description = describe(&r.group);
+            let key = (r.group.clone(), r.first);
+            p.description = describe(&key);
         }
+    }
+    for (key, text) in want.iter().zip(&texts) {
+        let Some(i) = find(prj, key) else { continue };
+        // Compared first: a page written to is a page changed.
+        if !b.description.is_empty() && prj.pages[i].description != *text {
+            prj.pages[i].description = text.clone();
+        }
+        take_structure(prj, i, &b, &key.0);
+    }
+    if let Some(numbering) = b.numbering {
+        let pages: Vec<usize> = want.iter().filter_map(|key| find(prj, key)).collect();
+        number_pages(prj, &pages, numbering);
     }
     // Pages that went take their PDM links with them.
     prj.integration.drop_deleted_pages(&prj.pages);
@@ -1076,7 +1485,20 @@ fn follows(prj: &Project) -> bool {
 /// Block `b` needs no new pages: it does not follow the project, its report is not there, or its pages fit its rows
 /// (and, with no edit `open`, its groups).
 fn fits(prj: &Project, an: &Analysis, b: &ReportBlock, open: bool) -> bool {
-    !b.auto || b.frozen || !available(prj, an, b.kind) || (has_pages(prj, b, block_pages(prj, an, b)) && (open || !other_groups(prj, b)))
+    if !b.auto || b.frozen || !available(prj, an, b.kind) {
+        return true;
+    }
+    let want = block_pages(prj, an, b);
+    if !open && !b.description.is_empty() {
+        // Its texts can come from the rows.
+        let table = an.report(prj, b.kind).map(|t| scheme_table(&t, forms::report_form(prj, b.kind, &b.scheme)));
+        let texts: std::collections::BTreeMap<_, _> = want.iter().map(|key| (key.clone(), describe(prj, table.as_ref(), b, &want, key))).collect();
+        let mut own = prj.pages.iter().filter_map(|p| Some((p, p.report.as_ref().filter(|r| r.is_of(b))?)));
+        if own.any(|(p, r)| texts.get(&(r.group.clone(), r.first)).is_some_and(|t| *t != p.description)) {
+            return false;
+        }
+    }
+    has_pages(prj, b, want) && (open || !other_groups(prj, b))
 }
 
 /// Makes the tables of the blocks `which` takes before the first block changes the pages: a table is of the

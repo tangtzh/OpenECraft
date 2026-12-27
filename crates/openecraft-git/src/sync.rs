@@ -220,11 +220,15 @@ fn fetch_from(dir: &Path, remote: &str, cancelled: &dyn Fn() -> bool) -> Result<
     succeed(dir, &["fetch", "-q", "--no-recurse-submodules", "--", remote], cancelled)
 }
 
-/// Adds the remote `origin` at `address` to a repository, or gives the one there (`change`) this address. Nothing is
-/// fetched or sent.
+/// Adds the remote `origin` at `address` to a repository, or gives the one there (`change`) this address, unless
+/// something was sent to it or fetched from it. Nothing is fetched or sent.
 pub fn set_remote(order: &Order, address: &Address, change: bool) -> Result<Asked<()>, String> {
     if let Some(question) = asks(order)? {
         return Ok(Asked::Asks(question));
+    }
+    // The pane can show a state from before a push.
+    if change && !remotes(order.dir, None)?.unused {
+        return Err(tr("Something was pushed to the remote or fetched from it meanwhile: change its address with git").into());
     }
     match repository_git(order.dir, &["remote", if change { "set-url" } else { "add" }, "origin", &address.text])? {
         (true, _) => Ok(Asked::Done(())),

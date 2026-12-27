@@ -37,6 +37,13 @@ valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, le
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
 par des fils ou des potentiels ne peut pas être supprimé.
 
+**Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
+tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
+prochains points de raccordement d'appareils et de bornes, *Suivre le signal* continue à travers bornes, connecteurs et
+appareils de protection (fusibles, disjoncteurs) jusqu'aux contacts principaux qui le commutent et aux récepteurs, *Suivre le potentiel* à travers
+les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête où un fil a son propre nom de potentiel (`1L1` derrière un disjoncteur). La commande
+`track_connection` (`wire`, `extent` net, signal ou potential) liste les pages, fils et points de raccordement atteints.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
@@ -98,6 +105,14 @@ pas être comparé faute de données est indiqué sous *Non vérifié*. La liste
 et la tension de chaque entrée appartiennent au projet ; sans liste, chaque câble est candidat.
 *Choisir l'article à la main seulement* dans le navigateur des câbles exclut un câble de la sélection.
 *Générer des câbles…* peut numéroter les câbles et choisir leurs articles dans la même étape.
+
+**Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
+liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
+protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
+section, ou dont le fil indique une couleur, seulement sur un conducteur qui l'indique aussi. Un
+conducteur sans section ne répond pas à une liaison qui en demande une. Les liaisons qui conviennent
+restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
+convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
 ## Définitions de liaison et de câble
 
@@ -207,11 +222,24 @@ contradictoires* (`conflicting_definition_points`) signale la liaison une fois. 
 propriétés du fil montrent d'où viennent le numéro et les
 valeurs des points. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
-avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
-vérification signale le point planifié, qu'elle ne lit plus. La
+avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. La liaison dessinée entre eux reprend
+le point avec ses valeurs ; la vérification signale un point planifié qu'elle n'a pas pu reprendre, comme sur une page validée. La
 vérification signale les lignes de câbles inconnus ; la
 vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
 les points à côté des fils.
+
+Glisser l'outil *Point de définition de liaison* à travers plusieurs fils place un point sur
+chacun d'eux. Les points sont alors sélectionnés : la couleur, la section, la classe de liaison et la
+description saisies dans les propriétés vont sur tous, et *Aligner* et *Répartir* font glisser les
+points le long de leurs fils. Les commandes `place_definition_points` (une ligne de deux
+`points`) et `update_definition_points` (`ids` et les valeurs) font de même.
+
+Un point de définition fixe aussi le **type de conducteur**, l'**article** (la référence du fil) et la **longueur** en
+mètres de sa liaison. Le type de conducteur va sur les fils comme la couleur ; l'article et la longueur sont lus sur
+le point. La longueur vaut pour une seule liaison : sur des fils que plusieurs liaisons partagent, elle n'est pas
+utilisée et les listes laissent la longueur vide. Les commandes qui placent ou modifient des points de définition et
+`update_connections` prennent `wire_type`, `part` et `length` ; `list_connections` et les formats de rapport
+`connection.wire_type`, `connection.part` et `connection.length` les donnent.
 
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
@@ -292,13 +320,26 @@ Chaque symbole est une liste de liens entre ses bras ; là où un fil atteint un
 symbole, ce symbole transmet les appareils des bras liés à celui par lequel le fil
 arrive.
 
+Un **point de coupure** (*Insertion › Liaisons › Point de coupure*) garde séparés deux points de raccordement qui
+se font face : les liaisons automatiques ne le traversent pas. Placé sur un fil, il retire la liaison jusqu'au prochain
+point de raccordement ou dérivation des deux côtés. Il est dessiné comme une petite croix à l'écran seulement, pas à
+l'impression ni dans les exports, et ne joint aucun fil ; la vérification signale celui qu'un fil traverse. Sans le point de coupure,
+*Connexion auto* dessine de nouveau la liaison. Les points de coupure des macros et exports de projet EPLAN sont placés aussi.
+
 Commandes : `add_t_junction` (direction d'après les fils présents quand elle n'est pas
 donnée), `add_corner` (bras d'après les fils présents, par exemple `down left`),
 `add_crossing` (`line` vertical ou horizontal, `variant` 1 ou 2), `add_bridge`
 (`direction` d'où vient la liaison), toutes avec `autoconnect` pour tracer les fils vers
-les points de connexion en face, `update_connection_symbol`,
+les points de connexion en face, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
+
+## Couper une section
+
+*Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
+point d'interruption portant le prochain numéro libre, et la section emporte un point du même numéro sur un fil court. Collée sur
+une autre page, elle est reliée comme avant, et chaque point renvoie à sa contrepartie. La commande `move_circuit_section` fait les deux en
+une étape, avec un `prefix` pour les numéros.
 
 ## Source et cible
 
@@ -350,6 +391,18 @@ que les points d'interruption (le fil continue sur une autre page). La liste de 
 du fil entre ses deux points de raccordement, et un numéro saisi dans les propriétés
 d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil.
 
+Le bouton derrière le champ *Numéro de fil* donne le prochain numéro libre : les derniers chiffres du numéro comptés plus loin au-delà de
+tous les numéros utilisés, ou pour un champ vide le premier libre de la numérotation (commande `next_wire_number`). Le volet *Liaisons* liste les
+liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par source et cible, potentiel, classe, câble ou page.
+Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section et classe au-dessus de la
+liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
+reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
+`add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
+points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
+la garde comme liaison non placée avec ses valeurs (`unplace_connection`) ; un conducteur de câble et une liaison de plus de deux
+points de raccordement sont refusés.
+
 ## Numérotation
 
 **Numérotation** (dans l'esprit de la numérotation hors ligne d'EPLAN) : *Appareils ›
@@ -363,7 +416,10 @@ connecteurs, données API, implantation d'armoire, faisceaux) ; les repères d'a
 qui ne sont pas placés (liste des appareils, implantation d'armoire) ne sont pas donnés à
 d'autres. *Accueil › Renuméroter les pages…* numérote les pages avec départ et pas, en
 recommençant par structure et en gardant les sous-pages (`3.a` ; *Accueil › Nouvelle page
-› Nouvelle sous-page* insère `3.1`, `3.2`, … après la page courante). Les sections de
+› Nouvelle sous-page* insère `3.1`, `3.2`, … après la page courante). La forme du nom des sous-pages est un réglage du projet
+(*Gestion des identificateurs de structure › Sous-pages*, `set_subpages`) : minuscules (`3.a`), majuscules (`3.A`), nombres (`3.1`) ou aucune
+sous-page ; sans choix ce sont des nombres, et des lettres dès qu'il y a des sections. Un changement renomme les sous-pages existantes, leur
+ordre et les renvois vers elles restent ; il est refusé tant que deux pages auraient le même nom. Les sections de
 pages contiennent des pages et des sous-sections comme des répertoires (*Accueil ›
 Nouvelle section*, faites glisser des pages dessus dans le navigateur *Pages*) ; les noms
 des pages portent les numéros de section (`2.3.1`), suivent quand une section est
@@ -373,6 +429,8 @@ fils reçoit un schéma *Format* avec des espaces réservés (`{page}`, `{column
 valeur du reste), le nombre de chiffres du compteur et le pas, et les types de potentiel
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
+
+La numérotation des pages liste les anciens et les nouveaux noms ; un nom qu'une autre page de la même désignation a alors aussi, par exemple une page validée ou non choisie, est en rouge, et la numérotation est refusée tant qu'il en reste.
 
 **Repères des nouveaux appareils** : *Appareils › Repères des appareils…* définit
 comment un appareil reçoit son repère quand il est placé. Par défaut, il reçoit ses

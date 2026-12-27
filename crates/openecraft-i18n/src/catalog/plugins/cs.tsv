@@ -149,6 +149,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Změní umístěný symbol; při jeho přesunu se připojené konce vodičů posunou s ním
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Mění referenční výkres: název, propojený soubor, umístění (původ, měřítko, úhel), míru vyblednutí a to, které jeho vrstvy se zobrazují a tisknou
 Changes a region (only the given properties); the devices in it follow	Změní oblast (jen zadané vlastnosti); přístroje v ní následují
+Changes a report table placed on a page (only the given properties)	Změní tabulku výkazu umístěnou na stránce (jen zadané vlastnosti)
 Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Změní trasu vedení: její rohové body, výšku, šířku, druh, třídy, rezervu a název; uzavře ji nebo jí zadá délku
 Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again	Změní úsek sítě tras: jeho uzly, druh, rozměry, třídy, délku a název; uzavře jej nebo znovu otevře
 Changes a text (only the given properties)	Změní text (pouze zadané vlastnosti)
@@ -283,7 +284,6 @@ Deletes a configurator rule	Odstraní pravidlo konfigurátoru
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Odstraní zařízení z celého projektu: jeho funkce na všech stránkách, jeho místa v rozvržení rozvaděče a jeho data zařízení
 Deletes a fluid device group	Odstraní skupinu tekutinových přístrojů
 Deletes a motion of the simulation	Odstraní pohyb simulace
-Deletes a page	Odstraní stránku
 Deletes a page template of the project	Odstraní šablonu stránky projektu
 Deletes a plot frame of the project that no page uses	Odstraní rámeček výkresu projektu, který nepoužívá žádná stránka
 Deletes a potential definition	Odstraní definici potenciálu
@@ -297,7 +297,6 @@ Deletes a work area	Odstraní pracovní oblast
 Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a grafiku
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Odstraní bloky výkazů na úrovni struktury a pod ní se stránkami, které vygenerovaly; pevné stránky z jiného projektu zůstanou
 Depth in mm	Hloubka v mm
-Device boxes	Boxy zařízení
 Device description id (empty: from the parts)	ID popisu zařízení (prázdné: z artiklů)
 Device description id of the head (list_device_descriptions)	ID popisu zařízení hlavního modulu (list_device_descriptions)
 Device group {} already exists	Skupina přístrojů {} již existuje
@@ -417,7 +416,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	U symbolu: klíč dodávaného symbolu, místo kterého se kreslí, např. coil; oba potřebují stejné připojovací body
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomene ruční pořadí pinů konektoru: řídí se jejich označením
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, headings [columns], subtotals, carry, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; výchozí je formát označení projektu (device_tags), jinak letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; např. letter & pad_digits(page, 2) & \".\" & column & row dá -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Formát schématu format: {n} (čítač), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -510,7 +509,6 @@ Hose number prefix, e.g. H	Předpona čísel hadic, např. H
 Hoses / pipes: length in m	Hadice / potrubí: délka v m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Hadice / potrubí: médium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; prázdné = výchozí nastavení projektu)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Hadice, tekutinové sítě a skupiny, elektro-tekutinová propojení a smyčky PCT
-How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Jak se kreslí zrcadla kontaktů: mirror (kontakty s jejich přípojnými body, výchozí) nebo cross (křížové odkazy pod spínacím a rozpínacím kontaktem)
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 Hyperlink (URL)	Hypertextový odkaz (URL)
@@ -526,6 +524,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the region	Id oblasti
+Id of the report table	ID tabulky výkazu
 Id of the text	ID textu
 Id of the wire	ID vodiče
 Identifier or code of the same level to put it before; empty: at the end	Identifikátor nebo kód téže úrovně, před který ho umístit; prázdné: na konec
@@ -553,6 +552,8 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid form: {}	Neplatný formulář: {}
+Invalid labeling file: {}	Neplatný soubor popisků: {}
+Invalid page numbering: {}	Neplatné číslování stránek: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
@@ -673,8 +674,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Vypíše řádky textů projektu bez překladu pro každý cílový jazyk s místy, kde se vyskytují
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Vypíše montážní body skříně (plochy, lišty, montážní desky), úchopové body lištových úchytů jejích přístrojů a dvojice, kterými jsou prvky namontovány, s polohou na ploše; s id všechny úchopové a montážní body daného prvku
-Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Vypíše montážní body lišt skříně a úchopové body jejích přístrojů s jejich polohou na ploše a dvojici, kterou je každý přístroj namontován
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Vypíše schémata číslování položek knihovny: druh, segmenty a úrovně stromu
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Vypíše schémata číslování položek knihovny: druh, segmenty, úrovně stromu a normu otevřeného projektu, ze které schéma pochází (general: vlastní projektu, null: dodané)
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Vypíše typy stránek: vestavěné a typy projektu, s jejich příznaky
@@ -839,7 +838,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Nativn
 Navigators and lists of objects as definitions	Navigátory a seznamy objektů jako definice
 New corners of the outline in mm	Nové rohy obrysu v mm
 New device tag	Nové označení přístroje
-New identifier	Nový identifikátor
 New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
 New name of the title block	Nový název rohového razítka
 New page name	Nový název stránky
@@ -880,6 +878,7 @@ No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
 No region with id {}	Žádná oblast s id {}
 No report definition named {}	Žádná definice výkazu s názvem {}
+No report table with id {}	Žádná tabulka výkazu s ID {}
 No routed item {}	Žádný vedený prvek {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No routing path {}	Žádná trasa vedení {}
@@ -923,7 +922,6 @@ Number of the point after which a new point at x, z is added	Číslo bodu, za kt
 Number of the point that goes to x, z (1: the start)	Číslo bodu, který se přesune na x, z (1: začátek)
 Number of the point that is taken out	Číslo bodu, který se odebere
 Numbering schemes of the library items and the shipped items in number order	Schémata číslování položek knihovny a dodávané položky v pořadí čísel
-Numbers the pages with a start value and step; released pages keep their name	Očísluje stránky s počáteční hodnotou a krokem; uvolněné stránky si ponechají název
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Očísluje svorky svorkovnice 1 … n v pořadí svorkovnice; nečíselná označení jako PE zůstanou
 Numbers the wires by the numbering scheme of the project	Očísluje vodiče podle schématu číslování projektu
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=hodnota, OPTION!=hodnota, OPTION=a|b spojené pomocí & (prázdné: vždy)
@@ -935,6 +933,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One end of the connection, e.g. -K1:13	Jeden konec spojení, např. -K1:13
 One end, e.g. -K1:A1	Jeden konec, např. -K1:A1
 One row per printed label instead of a count	Jeden řádek na každý vytištěný štítek místo počtu
+Only a cable duct can be closed or preferred	Uzavřít nebo upřednostnit lze jen kabelový kanál
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Pod jiným klíčem, klíčem dodávaného symbolu, lze kopírovat jen symbol: {}
 Only devices on these pages (names separated by commas)	Pouze přístroje na těchto stránkách (názvy oddělené čárkami)
 Only doors and windows open	Otevírají se jen dveře a okna
@@ -947,6 +946,7 @@ Only schematic, overview and graphics pages keep a grid size	Velikost mřížky 
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
+Only the blocks of this report, e.g. terminal_diagram	Jen bloky tohoto výkazu, např. terminal_diagram
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -1058,6 +1058,7 @@ Places the line-up of an enclosure in the room (3D view of all enclosures); with
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Umístí název a křížový odkaz bodů přerušení na stranu šipky nebo ručně s posunem od bodu vložení
 Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place	Umístí logo projektu na titulní list (mm od levého horního rohu kreslicí plochy); bez parametrů zobrazí místo
 Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it	Umístí vlastnosti schématu u symbolů; bez ID je znovu umístí u všech symbolů, které ho používají
+Places the table of a report on a drawing page; it follows the project	Umístí tabulku výkazu na výkresovou stránku; sleduje projekt
 Planned part number	Plánované číslo artiklu
 Planned power in kW	Plánovaný výkon v kW
 Plans the field cables through the route network: routes, lengths, segment fill, bonding points and problems; optionally takes the cut lengths over	Naplánuje polní kabely sítí tras: trasy, délky, zaplnění úseků, body pospojování a problémy; volitelně převezme délky řezu
@@ -1198,8 +1199,11 @@ Replaces text in free texts, function texts, page, device and cable descriptions
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Nahradí výkres referenčního výkresu novou revizí zadanou jako text DXF: umístění a přepnuté vrstvy zůstanou (nástroj reload_reference_drawings načte propojené soubory)
 Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
+Report name from list_reports	Název výkazu z list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
+Report scheme; empty: the standard form of the report	Schéma výkazu; prázdné: standardní formulář výkazu
+Report the form belongs to	Výkaz, ke kterému formulář patří
 Report the scheme belongs to	Výkaz, ke kterému schéma patří
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Požadovaná osvětlenost na oblasti zrakového úkolu v lx; 0: hodnota jejího využití nebo místnosti
@@ -1256,7 +1260,6 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod
 Sets property values of an object; an empty value removes it	Nastaví hodnoty vlastností objektu; prázdná hodnota ji odebere
-Sets the aspects the pages use	Nastaví aspekty, které stránky používají
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Nastaví kód, který dostanou nové přístroje třídy písmenného kódu (např. relé KF, stykač QA); systém se stane vlastním systémem projektu, počínaje kódy dříve zvoleného, a šablona projektu jej předává dál
 Sets the collision class of a panel item (empty: automatic)	Nastaví třídu kolize prvku rozváděče (prázdné: automaticky)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Nastaví denní světlo pozemku pro výpočet osvětlení: osvětlenost pod otevřenou zataženou oblohou, při které se místnosti počítají se svítidly a denním světlem dohromady, a venkovní osvětlenost, kterou dosáhne polovina denních hodin roku na daném místě. S druhou hodnotou místnost, jejíž využití požaduje denní světlo, požaduje činitel denní osvětlenosti, který při ní dává 300 lx; vrátí obě hodnoty a tento činitel denní osvětlenosti
@@ -1276,6 +1279,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Nastaví zdrojový jazyk textů projektu a cílové jazyky (kódy ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Nastaví rezervní svorky svorkovnice a zda se její příslušenství doplní automaticky
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Nastaví razítko kreslené přes všechny stránky podle stavu revizního procesu (např. NÁVRH); bez parametrů razítko zobrazí
+Sets the standard form of a report, which its pages and blocks without a scheme use	Nastaví standardní formulář výkazu, který používají jeho stránky a bloky bez schématu
 Sets the standards of the project in their order; General always comes last and may only be named there	Nastaví normy projektu v jejich pořadí; General je vždy poslední a smí být uvedena jen tam
 Sets the title block of all pages that do not choose one, or of the pages of one type	Nastaví razítko všech stránek, které žádné nevybírají, nebo stránek jednoho typu
 Sets the translation of a line of the project texts (empty removes it)	Nastaví překlad řádku textů projektu (prázdný jej odebere)
@@ -1426,10 +1430,10 @@ Terminal designations in strip order, separated by commas	Označení svorek v po
 Terminal order, levels, jumpers, spare terminals and accessories	Pořadí svorek, patra, propojky, rezervní svorky a příslušenství
 Text height in mm (0: fitted to the page)	Výška textu v mm (0: přizpůsobená stránce)
 Text height in mm (default 3.5)	Výška textu v mm (výchozí 3.5)
+Text height of the rows in mm (default 2.2)	Výška textu řádků v mm (výchozí 2.2)
 Text in id, name or order number	Text v ID, názvu nebo objednacím čísle
 Text in the key or name	Text v klíči nebo názvu
 Text in the line or a translation	Text v řádku nebo v překladu
-Text of a line of the PLC modules of a station with placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part} (default: {tag}  {description}  {ref})	Text řádku modulů PLC stanice se zástupnými symboly: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part} (výchozí: {tag}  {description}  {ref})
 Text of the file	Text souboru
 Text to find; empty: fill	Hledaný text; prázdné: vyplnit
 Text when everything is released, e.g. AS BUILT	Text, když je vše uvolněno, např. SKUTEČNÉ PROVEDENÍ
@@ -1520,7 +1524,9 @@ The standard; empty takes the pin back	Norma; prázdné zruší připnutí
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} se dodává s programem: zkopírujte jej do projektu (copy_symbol_to_project), upravte kopii a zkopírujte ji do normy s as = {}
+The table takes 1 to {} rows	Tabulka pojme 1 až {} řádků
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
+The text height of the table must be from 1 to 10 mm	Výška textu tabulky musí být 1 až 10 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Text zadaný do každého vstupu pohledu podle jeho názvu, např. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Doba pohybu musí být mezi 0,01 a 3600 s
 The title block {} is used by the pages {}: after this change no standard of the project would have it	Rohové razítko {} používají stránky {}: po této změně by je neměla žádná norma projektu
@@ -1531,7 +1537,9 @@ The value of {} must be a text, a number or true/false	Hodnota {} musí být tex
 The value; empty removes the project's value	Hodnota; prázdná odstraní hodnotu projektu
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Hodnoty jsou texty ve zdrojovém jazyce: slovník je překládá a missing_words je vypíše (jen textové vlastnosti; při vynechání nová definice příznak zachová)
 The view {} has no group {}	Pohled {} nemá skupinu {}
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Celý formulář, jak jej bere set_report_scheme, s layout pro kreslený; bez něj výkaz dostane zpět vestavěný formulář
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
+The width of the table must be from 20 to 1000 mm	Šířka tabulky musí být 20 až 1000 mm
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
@@ -1547,6 +1555,7 @@ Title block (list_title_blocks); empty = the project default	Rohové razítko (l
 Title block of the pages with this frame that do not choose one; empty: the project default	Razítko stránek s tímto rámečkem, které žádné nevybírají; prázdné: výchozí razítko projektu
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Title block to start from when it is new (default: Standard)	Rohové razítko, ze kterého se vychází, je-li nové (výchozí: Standard)
+Title; empty: the title of the report	Název; prázdné: název výkazu
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Nástroje, např. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Horní okraj v mm
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
@@ -1617,7 +1626,6 @@ Unknown potential kind: {}	Neznámý druh potenciálu: {}
 Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
-Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}
@@ -1627,7 +1635,6 @@ Unknown side: {}	Neznámá strana: {}
 Unknown source rule: {}	Neznámé pravidlo zdroje: {}
 Unknown state: {}	Neznámý stav: {}
 Unknown station kind: {}	Neznámý druh stanice: {}
-Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
@@ -1671,6 +1678,7 @@ Width in mm	Šířka v mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Šířka písmen vůči jejich obvyklé šířce, 0,1 … 10 (0,8: úzké písmo; výchozí 1)
 Width of the path in mm (default 50)	Šířka trasy v mm (výchozí 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Šířka cesty v mm, 500 až 2000 (výchozí 1000)
+Width of the table in mm (default 180)	Šířka tabulky v mm (výchozí 180)
 Width, depth and height of a room are at least {} mm	Šířka, hloubka a výška místnosti jsou alespoň {} mm
 Width, height and depth of an enclosure are at least {} mm	Šířka, výška a hloubka skříně jsou alespoň {} mm
 Window: its id as list_lighting shows it	Okno: jeho id, jak ho zobrazuje list_lighting
@@ -1686,6 +1694,7 @@ Wires crossing without connection: none, arc, bridge or gap	Vodiče křížící
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Vodiče příliš tenké pro svůj ochranný přístroj a úbytek napětí kabelů (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	S line 0: přípojný bod, ke kterému spojení vede, <id symbolu>:<index pinu>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	S line 0: přípojný bod, ze kterého spojení vychází, <id symbolu>:<index pinu>
+With pages for every group: one page without rows while no group has any (default false)	Se stránkami pro každou skupinu: jedna stránka bez řádků, dokud žádná skupina žádné nemá (výchozí false)
 With the daylight factor of every point of the grid	S činitelem denní osvětlenosti každého bodu mřížky
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Slova hledaná v názvech, jménech a hledaných výrazech (normách jako VDE 0100-600) výkazů
 Working area in x, mm	Pracovní prostor v ose x, mm

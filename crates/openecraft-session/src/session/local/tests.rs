@@ -1513,7 +1513,7 @@ fn the_edits_made_during_a_save_as_reach_the_program_that_hosts_the_new_folder_f
     _ = std::fs::remove_dir_all(&sessions);
     std::fs::write(&sessions, b"").unwrap();
     first.serving = false;
-    first.finish_fold();
+    assert!(first.finish_save_as());
     assert!(matches!(first.take_saved_as(), Some(Ok(_))) && first.unhosted.is_some());
     std::fs::remove_file(&sessions).unwrap();
     let mut third = open_on_share(&copy);

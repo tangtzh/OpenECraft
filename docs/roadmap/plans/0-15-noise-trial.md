@@ -5,8 +5,8 @@ Roadmap item [0.15](../phase-0-decisions.md#0-15), [ADR 0008](../../adr/0008-net
 `master` at `92eb6a2`. The contributor proposed to move the connection from the project's own construction (`store::share::wire`) to
 Noise, for reviewability; no hole was found in today's code.
 
-**Chosen by the contributor on 2026-12-26: A, with keys overwritten.** Open until the maintainer of OpenECraft approves it by
-merging [#1857](https://github.com/nilres/OpenECraft/pull/1857). The maintainer of `snow` had written that change already, on a branch without a
+**Chosen by the contributor on 2026-12-26, agreed by the maintainer on 2026-12-27: A, with keys overwritten**
+([#1857](https://github.com/nilres/OpenECraft/pull/1857)). The maintainer of `snow` had written that change already, on a branch without a
 release; the project carries that commit in `vendor/snow` until a release has it. The connection is built
 ([ADR 0008](../../adr/0008-network-share-collaboration.md#review-2026-12-26-noise)). "Today" below is the connection before it.
 

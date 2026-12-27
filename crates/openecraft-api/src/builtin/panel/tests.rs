@@ -875,6 +875,9 @@ fn a_renamed_enclosure_takes_what_names_it_along() {
     prj.layout.manufacturing.bars.push(CopperBar { enclosure: "+CAB9".into(), ..Default::default() });
     prj.layout.manufacturing.jobs.push(Job { enclosure: "+CAB9".into(), ..Default::default() });
     prj.pages[0].plan.rooms = vec!["+CAB8".into(), "+CAB9".into()];
+    prj.pages[0].locked = true;
+    assert!(run(&mut s, "rename_enclosure", json!({ "enclosure": "+CAB9", "new_name": "+CAB7" })).is_err(), "a released page names it");
+    s.project_mut().unwrap().pages[0].locked = false;
     assert!(run(&mut s, "rename_enclosure", json!({ "enclosure": "+CAB9", "new_name": "+CAB8" })).is_err());
     let answer = run(&mut s, "rename_enclosure", json!({ "enclosure": "+CAB9", "new_name": "+CAB7" })).unwrap();
     assert_eq!(answer["enclosure"], "+CAB7");

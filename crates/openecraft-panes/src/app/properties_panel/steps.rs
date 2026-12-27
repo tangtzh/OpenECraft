@@ -13,7 +13,7 @@ use openecraft_core::netlist::Net;
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::properties;
 use openecraft_core::symbols::Func;
-use openecraft_core::{device_boxes, harness, ops, panel, routing, strips, tables, wirenum};
+use openecraft_core::{conndef, device_boxes, harness, ops, panel, routing, strips, tables, wirenum};
 use openecraft_i18n::{tr, tr_fmt};
 
 use super::super::{edit_copy, open_copy};
@@ -203,6 +203,8 @@ pub enum Open {
     Mirror { page: PageRef, symbols: Vec<u64>, mirror: bool },
     /// Colour, cross-section, type and class of several wires: only the fields given, the others stay as each wire has them.
     Wires { page: PageRef, wires: Vec<u64>, color: Option<String>, cross_section: Option<String>, wire_type: Option<String>, class: Option<String> },
+    /// Values of several connection definition points; the wires of their connections take them.
+    Points { page: PageRef, points: Vec<u64>, change: conndef::Change },
     Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
     /// The number of a connection: its wires as (page, wire id).
     WireNumber { wires: Vec<(PageRef, u64)>, number: String },
@@ -346,6 +348,14 @@ impl Open {
                         }
                     }
                 }
+            }
+            Open::Points { page, points, change } => {
+                let pi = page_at(prj, page)?;
+                if let Some(id) = points.iter().find(|id| !prj.pages[pi].conn_defs.iter().any(|c| c.id == **id)) {
+                    return Err(tr_fmt!("No connection definition point {}", id));
+                }
+                let open = openecraft_core::netlist::Netlist::build(prj, false);
+                conndef::change_points(prj, &open, pi, &points, &change);
             }
             Open::Wire { page, wire, before, after } => {
                 let (pi, wi) = wire_at(prj, page, wire)?;

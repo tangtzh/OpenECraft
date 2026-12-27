@@ -2,6 +2,7 @@
 (any)	(dowolna)
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
+(part not in project – synchronize parts)	(brak artykułu w projekcie – zsynchronizuj artykuły)
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
 10 · Pump room	10 · Pompownia
@@ -45,6 +46,7 @@ A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Trwa scalanie, rebase lub cherry-pick: najpierw je przerwij (git merge --abort, git rebase --abort lub git cherry-pick --abort), potem uruchom resolve_client_clash
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
+A new row needs a value in the column {}	Nowy wiersz wymaga wartości w kolumnie {}
 A page named {} already exists	Strona o nazwie {} już istnieje
 A page needs a name	Strona musi mieć nazwę
 A pair the current passes through joins connection point {} to itself	Para, przez którą przepływa prąd, łączy punkt połączenia {} z nim samym
@@ -56,6 +58,7 @@ A reflectance lies between 0 and 1	Współczynnik odbicia mieści się między 0
 A region cannot belong to a model option	Obszar nie może należeć do opcji modelu
 A region has at most {} corners	Obszar ma co najwyżej {} narożników
 A region needs at least 3 corners	Obszar wymaga co najmniej 3 narożników
+A report scheme needs a report	Schemat raportu wymaga raportu
 A room goes before or after another room	Pomieszczenie można przenieść tylko przed inne pomieszczenie lub za nie
 A room needs at least four walls	Pomieszczenie wymaga co najmniej czterech ścian
 A save of the project was stopped: open the project once, which finishes it	Zapis projektu został przerwany: otwórz projekt raz, co go dokończy
@@ -196,6 +199,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawcz
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
 Bonding {}	Połączenie wyrównawcze {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Zakładki według drzewa stron (structure, domyślnie) lub w grupie na typ strony (page_type)
 Both ends	Oba końce
 Bounce time	Czas drgań styków
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
@@ -211,6 +215,7 @@ Bridge rectifier block	Prostownik mostkowy (blok)
 Bridge rectifier, form B	Prostownik mostkowy, forma B
 Bridge rectifier, form C	Prostownik mostkowy, forma C
 Bridge rectifier, form D	Prostownik mostkowy, forma D
+Brought forward	Z przeniesienia
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Zbuduj rzuty z arkuszy jako budynek z poziomami i pomieszczeniami w przestrzeni montażowej, z ich drzwiami i urządzeniami; taki arkusz staje się stroną planu instalacji swojego poziomu
 Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
 Building 1	Budynek 1
@@ -282,6 +287,7 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Carried forward	Do przeniesienia
 Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
@@ -354,6 +360,8 @@ Column Segment is missing	Brak kolumny Segment
 Column by column	Kolumna po kolumnie
 Column of the main function	Kolumna funkcji głównej
 Column {} cannot be changed	Nie można zmienić kolumny {}
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolumny w kolejności, rozdzielone ;, według nazwy lub klucza właściwości, każda z własnym nagłówkiem po = (domyślnie: wszystkie kolumny)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolumny tylko informacyjne, rozdzielone ;: ich zmiana w pliku nie jest stosowana
 Commercial kitchen	Kuchnia gastronomiczna
 Commissioning date	Data uruchomienia
 Communication	Komunikacja
@@ -374,12 +382,14 @@ Conduit	Rura instalacyjna
 Connected	Zajęte
 Connection definition point on page {} is not on a wire	Punkt definicji połączenia na stronie {} nie leży na przewodzie
 Connection list	Lista połączeń
+Connection path	Droga połączenia
 Connection point descriptions	Opisy punktów połączeń
 Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
 Connection point {} is not on the {} mm grid.	Punkt połączenia {} nie leży na siatce {} mm.
 Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
 Connection symbols	Symbole połączeń
+Connection tracking	Śledzenie połączeń
 Connection type	Rodzaj przyłącza
 Connection {}	Połączenie {}
 Connection {} has contradicting connection definition points	Połączenie {} ma sprzeczne punkty definicji połączenia
@@ -447,6 +457,7 @@ Counter contact NO	Styk licznika, zwierny
 Counter contact NO, cam operated	Styk licznika, zwierny, sterowany krzywką
 Counter switch NC	Łącznik licznikowy, rozwierny
 Counter switch NO	Łącznik licznikowy, zwierny
+Counterpart	Odpowiednik
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
 Cover and front matter	Strona tytułowa i część wstępna
@@ -541,7 +552,6 @@ Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak
 Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} nie może zawierać spacji ani separatorów ; | , :
 Device tag {} must not contain the reserved character {}	Oznaczenie urządzenia {} nie może zawierać zastrzeżonego znaku {}
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
-Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
 Devices and connection points	Urządzenia i punkty połączeń
 Devices by structure	Urządzenia według struktury
@@ -603,6 +613,7 @@ Downward shift of the connection point designations	Przesunięcie oznaczeń punk
 Downwards	W dół
 Drag chain	Prowadnik kablowy
 Drawing number	Numer rysunku
+Drawn	Rysowany
 Drilling	Wiercenie
 Drilling and milling centre	Centrum wiertarsko-frezarskie
 Drilling data	Dane wiercenia
@@ -698,6 +709,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Droga ewakuacyjna {}: {} lx w najciemniejszym punkcie jej pasa środkowego podczas pracy awaryjnej, wymagane jest {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Droga ewakuacyjna {}: {} m jej długości leży poza pomieszczeniami jej poziomu lub w meblach i nie jest obliczane
 Estimated	Oszacowany
+Every label this often (default: as the scheme says)	Każda etykieta tyle razy (domyślnie: według schematu)
 Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
 Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Excel workbook	Skoroszyt programu Excel
@@ -768,7 +780,6 @@ Flow switch NO (NFPA)	Czujnik przepływu, zwierny (NFPA)
 Fluid	Płyn
 Fluid component	Element płynowy
 Fluid port connected to an electrical connection point: {}	Przyłącze płynowe połączone z elektrycznym punktem połączenia: {}
-Fluid power	Technika płynowa
 Fluid power (ISO 1219)	Napędy płynowe (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Technika płynowa i elektryka w jednym projekcie: schemat pneumatyczny z zespołem przygotowania powietrza, wyspą zaworową, zaworami 5/2, zaworami dławiąco-zwrotnymi i siłownikami; cewki elektrozaworów i wyłączniki krańcowe są powiązane z zaworami i siłownikami.
 Fluid power and process	Technika płynowa i procesowa
@@ -782,6 +793,7 @@ Force	Siła
 Fork terminal	Końcówka widełkowa
 Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
+Forms documentation	Dokumentacja formularzy
 Foundation earth electrode	Uziom fundamentowy
 Frame size	Wielkość mechaniczna
 Free	Swobodnie
@@ -1074,6 +1086,7 @@ Kilowatt	Kilowat
 Kilowatt-hour	Kilowatogodzina
 Kitchen	Kuchnia
 LED	LED
+Labeling file of a scheme (text or XML)	Plik oznaczeń schematu (tekst lub XML)
 Labeling scheme (default: the scheme selected in the project)	Schemat oznaczania (domyślnie: schemat wybrany w projekcie)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schemat oznaczania {} pochodzi z normy {}, niżej na liście niż {}
 Labeling schemes	Schematy oznaczania
@@ -1184,6 +1197,7 @@ Manual switch NC, latching	Łącznik ręczny, rozwierny, z zatrzaskiem
 Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manufacturer's table	Tabela producenta
+Manufacturers and suppliers	Producenci i dostawcy
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
 Marker {}	Oznacznik {}
 Marking (CSV)	Oznaczenia (CSV)
@@ -1336,6 +1350,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Przewody neutralne m
 New own item of the visual inspection	Nowy własny punkt oględzin
 No blind is \"{}\": {}	Żadna osłona nie jest \"{}\": {}
 No client number is left for this working copy	Nie pozostał żaden numer klienta dla tej kopii roboczej
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Żadna kolumna pliku nie należy do tabeli: plik zapisany ze schematem wczytaj z tym schematem
 No connection between {} and {}	Brak połączenia między {} a {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
@@ -1552,13 +1567,13 @@ PV strings	Łańcuchy PV
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
-Page name	Nazwa strony
 Page number	Numer strony
 Page numbers used more than once	Numery stron użyte więcej niż raz
 Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page types	Typy stron
+Page {} already exists	Strona {} już istnieje
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
@@ -1601,6 +1616,7 @@ Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan 
 Partial	Częściowa
 Partition {}	Przegroda {}
 Partly cloudy sky	Niebo częściowo zachmurzone
+Parts list (per device)	Lista artykułów (według urządzeń)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artykuły wymagają danych o stratach mocy do weryfikacji przyrostu temperatury (IEC 61439-1, 10.10)
 Pascal	Paskal
 Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
@@ -1627,6 +1643,7 @@ Pilot line	Przewód sterujący
 Pin connection diagram	Schemat podłączeń pinów
 Pin side (male)	Strona pinów (męska)
 Pin terminal	Końcówka sztyftowa
+Pins	Piny
 Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
@@ -1638,12 +1655,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
 Plate {}	Płyta {}
+Plot frame documentation	Dokumentacja ramek rysunku
 Plot frame of the page	Ramka rysunku strony
 Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
 Plug male pin	Pin męski wtyku
+Plug overview	Przegląd wtyków
 Plug pin and socket	Pin i gniazdo wtyku
 Plug pin {}	Pin wtyku {}
 Plug pins	Piny wtyków
@@ -1738,6 +1757,7 @@ Program default	Domyślne programu
 Project description	Opis projektu
 Project description on one line	Opis projektu w jednym wierszu
 Project number	Numer projektu
+Project options overview	Przegląd opcji projektu
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Właściwości projektu, ustawienia, formularze, symbole i artykuły; jedna pusta strona, bez urządzeń i kabli
 Project property of the property database (by key)	Właściwość projektu z bazy danych właściwości (według klucza)
 Project revision	Rewizja projektu
@@ -1854,11 +1874,13 @@ Replacement part number	Numer artykułu zamiennego
 Replacement table {} comes from standard {}, further down the list than {}	Tabela zamian {} pochodzi z normy {}, niżej na liście niż {}
 Replacement tables	Tabele zamian
 Report block {} stays out of date: {}	Blok raportu {} pozostaje nieaktualny: {}
+Report definition	Definicja raportu
 Report definition {} comes from standard {}, further down the list than {}	Definicja raportu {} pochodzi z normy {}, niżej na liście niż {}
 Report definitions	Definicje raportów
 Report form	Formularz raportu
 Report kind	Rodzaj raportu
 Report pages	Strony raportów
+Report scheme	Schemat raportu
 Report scheme {} comes from standard {}, further down the list than {}	Wzorzec raportu {} pochodzi z normy {}, niżej na liście niż {}
 Report schemes	Schematy raportów
 Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
@@ -2046,7 +2068,6 @@ Signal	Sygnał
 Signal and operating devices	Aparatura sygnalizacyjna i sterownicza
 Signal devices	Aparatura sygnalizacyjna
 Signal name	Nazwa sygnału
-Signal range	Zakres sygnału
 Signed by	Podpisał
 Signed on	Data podpisu
 Silencer	Tłumik
@@ -2133,6 +2154,7 @@ Station {} is not connected to bus {}	Stacja {} nie jest połączona z magistral
 Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie istnieje
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
+Step no.	Nr kroku
 Stock	Stan magazynowy
 Stock length (mm)	Długość handlowa (mm)
 Stop category	Kategoria zatrzymania
@@ -2208,6 +2230,7 @@ Switches, pushbuttons	Łączniki, przyciski
 Switchgear assembly {}	Rozdzielnica {}
 Switching frequency	Częstość łączeń
 Switching output	Wyjście łączeniowe
+Symbol overview	Przegląd symboli
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nie należy do żadnego urządzenia: nie jest umieszczeniem funkcji
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbol {} normy {} ma inną funkcję niż dostarczony symbol, który zastępuje: sieci jego stron mogą być inne
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbol {} normy {} ma inne punkty połączeń niż dostarczony symbol, który zastępuje: przewody mogą już do niego nie dochodzić
@@ -2216,6 +2239,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	Symbole {} i {} mają ten sam numer elementu {}
 Syntax error in the formula at {}	Błąd składni w formule w miejscu {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabela do edycji w arkuszu (CSV), kolumny według schematu
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabela do edycji w arkuszu (Excel), kolumny według schematu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
 Tank	Zbiornik
@@ -2280,12 +2305,14 @@ The board has no outline on the layer Edge.Cuts	Płytka nie ma obrysu na warstwi
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Szereg szaf w swoim pomieszczeniu: rzut w kształcie litery L, ściana wewnętrzna, drzwi i okno, szereg szaf na swoim miejscu, szyna z gniazdem na ścianie, oprawa awaryjna montowana na ścianie i korytko kablowe pod sufitem.
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
 The change would change what {} stands for in another element	Zmiana zmieniłaby znaczenie {} w innym elemencie
+The character set {} does not have: {}	Zestaw znaków {} nie zawiera: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego schematu kontroli nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The comment does not end	Komentarz nie jest zakończony
 The comparison scheme {} has more than one rule for the kind {}	Schemat porównania {} ma więcej niż jedną regułę dla rodzaju {}
 The comparison scheme {} has no usable matching key for the kind {}	Schemat porównania {} nie ma użytecznego klucza dopasowania dla rodzaju {}
 The computer ID does not belong to project {}	Identyfikator komputera nie należy do projektu {}
+The condition of the report block {} fails: {}	Warunek bloku raportu {} nie działa: {}
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
@@ -2416,6 +2443,7 @@ The revision is not in review	Rewizja nie jest w przeglądzie
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego stylu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The scale must be greater than 0	Skala musi być większa od 0
+The scheme has the column {} twice	Schemat zawiera kolumnę {} dwa razy
 The scheme needs a name	Schemat wymaga nazwy
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
@@ -2494,6 +2522,7 @@ Tonne	Tona
 Total length (m)	Długość całkowita (m)
 Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
+Total {}	Suma {}
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
 Trade	Branża
@@ -2539,6 +2568,7 @@ Twin ferrule with (from)	Tulejka podwójna z (od)
 Twin ferrule with (to)	Tulejka podwójna z (do)
 Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
+Two columns of the scheme have the heading {}	Dwie kolumny schematu mają nagłówek {}
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
 Two pages would get the same name	Dwie strony miałyby tę samą nazwę
@@ -2569,6 +2599,7 @@ Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
+Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'
@@ -2576,6 +2607,7 @@ Unknown tool {}	Nieznane narzędzie {}
 Unknown type {}	Nieznany typ {}
 Unknown use of a room: {}	Nieznane przeznaczenie pomieszczenia: {}
 Unknown variable {}	Nieznana zmienna {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Nieznane powiększenie {}: keep, page lub od 10 do 1600 procent
 Unused connection points	Nieużywane punkty przyłączeniowe
 Upper limit of the setting range	Górna granica zakresu nastawy
 Upstream	Przed
@@ -2641,12 +2673,12 @@ Wavemeter	Falomierz
 Wearing part	Część zużywająca się
 Weld stud	Kołek do przyspawania
 Wetted material	Materiał w kontakcie z medium
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Co pokazuje łącze do miejsca na stronie: keep (powiększenie przeglądarki, domyślnie), page (cała strona) lub procent rozmiaru rysunku, np. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	To, co zabrudzenie pozostawia ze światła dziennego na szybie, jest powyżej 0 i co najwyżej 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	To, co arkusze rzutów rysują obok swoich pomieszczeń, np. legendy i uwagi
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Gdzie biegną dalej przewody kończące się na odsyłaczu ({}): żaden odsyłacz drugiego arkusza nie wskazuje z powrotem
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Który odsyłacz kontynuuje przewód na drugim arkuszu: pary odsyłaczy połączone według kolejności: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kto zatwierdził ostatnią rewizję (przegląd); {rev.2.approved_by}: poprzednią
-Width (mm)	Szerokość (mm)
 Winding connection	Układ połączeń uzwojenia
 Wire assigned to unknown cable {}	Przewód przypisany do nieznanego kabla {}
 Wire colour GNYE is reserved for protective conductors ({})	Kolor przewodu GNYE jest zarezerwowany dla przewodów ochronnych ({})
@@ -2704,6 +2736,7 @@ coding key	klucz kodujący
 contains	zawiera
 cooling unit {} W	klimatyzator {} W
 cut from {} to {} poles	skrócony z {} do {} biegunów
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (domyślnie), connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
 direct (no ducts)	bezpośrednio (bez kanałów)
 disturbing	przeszkadzające
 does not contain	nie zawiera
@@ -2835,6 +2868,7 @@ yellow	żółty
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
 {} has no part {}	{} nie ma artykułu {}
+{} has no symbol for a function text	{} nie ma symbolu dla tekstu funkcji
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ma projekt otwarty w OpenECraft {} (wersja połączenia {}), ten program to OpenECraft {} (wersja połączenia {}): wszyscy, którzy współdzielą folder, muszą używać tej samej wersji
 {} has three phases: it needs a three-phase protective device	{} ma trzy fazy: wymaga trójfazowego urządzenia zabezpieczającego
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} zawiera konflikt scalania git: dwie kopie robocze wzięły ten sam numer klienta. Przerwij scalanie (git merge --abort), uruchom resolve_client_clash w kopii jednej z dwóch gałęzi, zatwierdź i scal ponownie (scalanie, nie rebase: git pull --no-rebase); skonfiguruj sterownik scalania; wybór jednej wersji pozostawiłby identyfikatory użyte dwukrotnie
@@ -2958,6 +2992,7 @@ yellow	żółty
 {}: PV arrays {} and {} lie over each other	{}: instalacje PV {} i {} nachodzą na siebie
 {}: \"{}\" is not one of {}	{}: \"{}\" nie należy do {}
 {}: a TT system needs a residual current device	{}: układ TT wymaga wyłącznika różnicowoprądowego
+{}: a new row cannot make a page of the type {}	{}: nowy wiersz nie może utworzyć strony typu {}
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: numer zacisku z piętrem ustawia set_terminal, tabela zacisków lub właściwości edytora
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: przewód {} mm² jest grubszy, niż przyjmuje punkt połączenia (najwyżej {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: przewód {} mm² jest cieńszy, niż przyjmuje punkt połączenia (co najmniej {} mm²)
@@ -2976,6 +3011,7 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolumna {} jest tłumaczeniem: zmień je w słowniku projektu
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
 {}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})
@@ -2996,6 +3032,7 @@ yellow	żółty
 {}: cutouts of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: wycięcia elementów {} i {} na {} są zbyt blisko siebie (mostek {} mm, co najmniej {} mm)
 {}: designation '{}' used more than once	{}: oznaczenie '{}' użyte więcej niż raz
 {}: device tag without device name	{}: oznaczenie urządzenia bez nazwy urządzenia
+{}: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out	{}: narysowane jako urządzenie zabezpieczające, ale żaden z jego artykułów nie jest takim z prądem znamionowym, obliczenia zabezpieczeń je pomijają
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: uziom {} nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: earth rod {} stands inside the walls of the building	{}: uziom pionowy {} stoi wewnątrz ścian budynku
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: prąd zwarciowy {} A w {} nie powoduje wyłączenia w ciągu {} s (wymagane {} A)
@@ -3103,6 +3140,8 @@ yellow	żółty
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: pary, przez które przepływa prąd, nie pasują do punktów połączenia jego definicji funkcji, obliczenia zatrzymują się tam
+{}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: prąd znamionowy \"{}\" ustawiony dla urządzenia nie jest liczbą większą od 0, obliczenia biorą prąd jego artykułu
+{}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: moc znamionowa \"{}\" ustawiona dla urządzenia nie jest liczbą większą od 0, obliczenia biorą moc jego artykułu
 {}: the representation type {} is not active in this project	{}: typ reprezentacji {} nie jest aktywny w tym projekcie
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
@@ -3170,3 +3209,4 @@ yellow	żółty
 {}{} has to be reworked: {}	{}{} wymaga poprawki: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
+… {} more rows	… jeszcze {} wierszy

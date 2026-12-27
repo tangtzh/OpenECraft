@@ -51,6 +51,11 @@ page)** place une macro de fenêtre à la souris, **➕ Insérer comme nouvelle 
 une macro de page après la page ouverte, et **Supprimer la macro** retire la macro de la
 bibliothèque.
 
+Une macro de fenêtre reste au curseur après un clic, pour être placée plusieurs fois : chaque placement est une boîte de
+macro avec ses propres repères et sa propre étape d'annulation. Tab (*Paramètres › Raccourcis clavier*) passe l'aperçu à la variante
+suivante, dont le nom figure dans l'indication ; les variantes qui n'acceptent pas les valeurs données sont passées. Échap ou
+un clic droit termine et sélectionne la macro placée en dernier.
+
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
 (*Mettre à jour les macros 3D placées*) donne à chacun de ses ensembles les nouveaux
@@ -96,6 +101,48 @@ variante indiquée.
 En ligne de commande, `insert_library_macro` prend un `segment` au lieu d'une `page`, et
 `list_macros` indique les types de représentation de chaque macro (`representations`).
 
+**Paramètres** : une macro peut représenter toute une famille de composants. Elle a alors
+des paramètres, choisis à l'insertion, et les combinaisons de leurs valeurs qui existent,
+chacune avec son article. Une prise à un socle, ou à trois avec USB :
+
+```json
+{
+  "parameters": [
+    {"name": "outlets", "kind": "number", "default": "1", "values": ["1", "3"]},
+    {"name": "usb", "kind": "bool", "default": "false"}
+  ],
+  "combinations": [
+    {"values": {"outlets": "1", "usb": "false"}, "part": "SO-1"},
+    {"values": {"outlets": "3", "usb": "true"}, "part": "SO-3U"}
+  ],
+  "bindings": [
+    {"child": "x1", "property": "function.function_text", "value": "if(usb, \"With USB\", \"\")"}
+  ]
+}
+```
+
+Les valeurs atteignent la macro de trois façons. Une entrée de symbole du nom d'un
+paramètre prend sa valeur : `outlets` dessine donc les socles du symbole. Une liaison écrit
+une propriété d'un symbole ou d'un texte (`child`, sa clé) avec une expression sur les
+paramètres : `input.<name>`, `part`, `text` ou une clé de la liste des propriétés ; sans
+`child`, `variant` choisit le dessin. L'article de la combinaison va à l'appareil de la
+macro.
+
+Des valeurs sans combinaison sont refusées avec celles qui existent, et une valeur qu'une
+seule combinaison laisse ouverte suit : trois socles amènent l'USB. Un jeu de valeurs de la
+macro est un préréglage. Les champs sous *Insérer avec* montrent les paramètres avant les
+espaces réservés, et le configurateur passe ses valeurs de la
+même façon ; la préplanification prend les valeurs par défaut. La commande `define_macro` (`macro`, avec `parameters`, `combinations`,
+`bindings`, `presets` et `children`) vérifie le tout et renvoie la macro en JSON, à ouvrir
+comme bibliothèque de macros ; une sélection enregistrée sur une telle macro garde ses
+paramètres. OpenECraft 0.1.7 et les versions antérieures les perdent en enregistrant la
+bibliothèque.
+
+Une boîte de macro placée garde les valeurs données. Quand la macro change, la mise à jour
+donne à ses appareils l'article et les propriétés liées qui en découlent maintenant, aussi
+à la place de ceux modifiés à la main ; une boîte dont la macro n'accepte plus les valeurs
+reste telle quelle et est nommée.
+
 ## Configurateur
 
 **Configurateur** (*Données de projet › Configurateur…*) : des options avec leurs choix
@@ -120,6 +167,17 @@ appareil entraîne ses données de bornier, de connecteur et de carte API.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
 écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son
-contenu) ; les tableaux de rapport s'exportent comme classeurs Excel depuis la
+contenu). Une **nouvelle ligne** crée un nouvel objet : une ligne sans clé, ou une ligne copiée
+avec un nouveau repère, nom ou numéro, devient un appareil sans symbole (il reste dans le
+tableau et peut être placé plus tard), un câble, une page après la page de la ligne
+précédente ou un article, avec les valeurs de ses cellules ; une ligne dont l'objet a été
+supprimé entre-temps est signalée et non appliquée. Le tout est une seule étape d'annulation.
+Un **schéma** (*Schéma* dans le tableau) choisit les colonnes affichées et écrites dans un fichier, leur ordre, des
+titres propres, un filtre et la langue du fichier ; les colonnes *informatives seulement* sont écrites, mais leur
+modification dans le fichier n'est pas appliquée. Le fichier est relu avec le schéma avec lequel il a été écrit. Un texte
+que le fichier contient dans une traduction n'est pas modifié par lui : cela se fait dans le dictionnaire. Un schéma est un
+profil d'exportation des exportations `table` (Excel) et `table_csv` : `export --profile List --path list.xlsx`, puis
+`table_import --table devices --path list.xlsx --scheme List`.
+Les tableaux de rapport s'exportent comme classeurs Excel depuis la
 fenêtre Rapports et avec `report --format xlsx --path …` (ligne d'en-tête en gras et
 figée avec filtre, nombres comme nombres, codes tels que `007` conservés comme texte).

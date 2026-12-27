@@ -378,6 +378,10 @@ impl App {
                 if let Some((name, bytes)) = out.xlsx {
                     self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
                 }
+                if let Some(p) = out.profile {
+                    let e = self.plugins.exporter(&p.exporter).cloned();
+                    self.run_profile(&ctx, &p, e.as_ref());
+                }
                 if let Some(kind) = out.import {
                     self.io.open(&ctx, Purpose::Table(kind));
                 }
@@ -473,8 +477,22 @@ impl App {
                 if let Some(n) = out.note {
                     self.notify_ok(&ctx, n);
                 }
-                if let Some((name, ext, content)) = out.save {
-                    self.export_bytes(&ctx, name, (tr("CNC programs"), ext), &content);
+                match out.save {
+                    // Only a list that was saved counts as exported.
+                    Some((name, ext, content)) if out.record_wires => {
+                        if self.may_export(&ctx) {
+                            match self.io.save_bytes_as(&name, (tr("Wire list"), ext), &content) {
+                                Ok(Some(_)) => match super::machining_ui::record_wires(&mut self.session, &self.plugins) {
+                                    Ok(n) => self.notify_ok(&ctx, n),
+                                    Err(e) => self.notify_error(&ctx, e),
+                                },
+                                Ok(None) => {}
+                                Err(e) => self.notify_error(&ctx, tr_fmt!("Export failed: {}", e)),
+                            }
+                        }
+                    }
+                    Some((name, ext, content)) => self.export_bytes(&ctx, name, (tr("Production files"), ext), &content),
+                    None => {}
                 }
             }
             T::Plugs => {
@@ -1093,6 +1111,9 @@ impl App {
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
         }
+        if let Some(req) = out.place_stored {
+            self.place_stored(&ctx, req);
+        }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
         }
@@ -1254,7 +1275,7 @@ impl App {
                 }
             }
             // The definition of the placed symbol, in the symbol editor; another symbol for it.
-            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation, Cmd::UnplaceFunction].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
             for c in &symbol {
                 self.cmd_button(ui, *c);
             }

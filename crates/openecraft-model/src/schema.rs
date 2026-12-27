@@ -101,9 +101,9 @@ pub fn applies(d: &PropDef, kind: ObjectClass) -> bool {
 
 /// Gives a user defined property a new key. Its id stays and so do its values and
 /// the property texts placed on pages; the formats of block properties and report
-/// and view definitions that read it name it anew, as do the property arrangements, title blocks,
-/// plot frames, report forms, page templates, symbols and comparison schemes of the project and of all its standards, the
-/// free texts of the pages and the conditions of the project's rules. Returns the number of values moved.
+/// and view definitions that read it name it anew, as do the free texts of the pages with their translations, the
+/// stamp, the conditions of the project's rules and the property arrangements, title blocks, plot frames, report forms,
+/// page templates, symbols and comparison schemes of the project and of all its standards. Returns the number of values moved.
 pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, String> {
     let Some(old) = Schema::of(prj).by_id(id).filter(|d| !d.builtin).map(|d| d.key.clone()) else {
         return Err(tr_fmt!("No user defined property {}", id.0));
@@ -241,7 +241,17 @@ impl NewKey<'_> {
     }
 }
 
-/// [`rename`] in the free texts of the pages and the conditions of the project's rules.
+/// [`rename`] in the lines of the dictionary, which are found by the text: those that name the property.
+fn rename_lines<V>(lines: &mut std::collections::BTreeMap<String, V>, names: NewKey) {
+    let moved: Vec<(String, String)> = lines.keys().filter_map(|line| Some((line.clone(), names.filled(line)?))).collect();
+    for (line, to) in moved {
+        if let Some(entry) = lines.remove(&line) {
+            lines.entry(to).or_insert(entry);
+        }
+    }
+}
+
+/// [`rename`] in the free texts of the pages with their translations, the stamp and the conditions of the project's rules.
 fn rename_in_texts_and_rules(prj: &mut Project, names: NewKey) {
     let refilled = |x: &mut crate::model::TextItem| {
         if let Some(t) = names.filled(&x.text) {
@@ -256,6 +266,21 @@ fn rename_in_texts_and_rules(prj: &mut Project, names: NewKey) {
             refilled(x);
         }
     });
+    let languages = &mut prj.languages;
+    rename_lines(&mut languages.dictionary, names);
+    rename_lines(&mut languages.machine, names);
+    rename_lines(&mut languages.keep, names);
+    for text in languages.dictionary.values_mut().flat_map(|entry| entry.values_mut()) {
+        if let Some(t) = names.filled(text) {
+            *text = t;
+        }
+    }
+    let stamp = &mut prj.forms.stamp;
+    for text in [&mut stamp.draft, &mut stamp.review, &mut stamp.approved, &mut stamp.released] {
+        if let Some(t) = names.filled(text) {
+            *text = t;
+        }
+    }
     // A condition names a property of the project as `prop:key`, by its full key alone.
     for check in prj.electrical.rule_sets.iter_mut().flat_map(|set| set.checks.iter_mut()) {
         for condition in check.when.iter_mut().chain(std::iter::once(&mut check.require)) {

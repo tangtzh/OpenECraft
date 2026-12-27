@@ -482,6 +482,33 @@ fn a_device_on_a_point_of_a_face_stays_when_the_rail_under_its_clip_moves() {
 }
 
 #[test]
+fn a_device_on_a_point_of_a_face_is_not_seated_on_the_rail_under_its_clip_when_the_project_opens() {
+    let mut e = surfaces();
+    e.items[2].rail_mount.clip_on = 7.5;
+    mount(&mut e, &[], 3, Some(0), "middle", "middle", None).unwrap();
+    let at = e.items[2].rail_anchor_for(false);
+    e.items[1] = rail(2, at.x - 100.0, at.y - 17.5, 200.0, 35.0);
+    assert!(e.items[2].seated_on(&e.items[1]) && !e.items[2].seated_on_rail);
+    let mut prj = Project::default();
+    prj.layout.enclosures = vec![e.clone()].into();
+    prj.refresh_rail_mounts();
+    assert_eq!(prj.layout.enclosures[0].items[2], e.items[2]);
+}
+
+#[test]
+fn a_profile_of_another_width_keeps_the_pair_of_its_centre_line_only() {
+    for (handle, stays) in [("left", true), ("top_left", false)] {
+        let mut e = surfaces();
+        mount(&mut e, &[], 2, Some(1), handle, "top_left", None).unwrap();
+        let mut prj = Project::default();
+        prj.parts.push(Part { number: "WIDE".into(), height: 75.0, depth: 15.0, ..Default::default() });
+        prj.layout.enclosures = vec![e].into();
+        assert!(crate::panel::change_profile(&mut prj, 0, 2, "WIDE"));
+        assert_eq!(!prj.layout.enclosures[0].item(2).unwrap().pair.is_empty(), stays, "{handle}");
+    }
+}
+
+#[test]
 fn a_pair_by_a_hole_ends_when_the_device_snaps_onto_a_rail_or_loses_its_support() {
     let parts = [drilled("P")];
     let mut e = surfaces();
@@ -495,6 +522,20 @@ fn a_pair_by_a_hole_ends_when_the_device_snaps_onto_a_rail_or_loses_its_support(
     mount(&mut e, &[], 2, Some(1), "left", "top_left", None).unwrap();
     crate::panel::remove_items(&mut e, &[1]);
     assert!(e.items.iter().all(|i| i.pair.is_empty() && i.mounted_on == 0));
+}
+
+#[test]
+fn a_device_once_on_a_plate_is_on_the_face_when_it_leaves_a_rail() {
+    let mut e = surfaces();
+    mount(&mut e, &[], 3, Some(1), "middle", "middle", None).unwrap();
+    let mut item = e.item(3).unwrap().clone();
+    assert!(item.mounting_explicit);
+    (item.x, item.y) = (500.0, 670.0);
+    crate::panel::snap_to_rail(&e, &mut item);
+    assert_eq!((item.mounted_on, item.z), (2, 5.5));
+    (item.x, item.y) = (500.0, 300.0);
+    crate::panel::snap_to_rail(&e, &mut item);
+    assert_eq!((item.mounted_on, item.z, item.mounting_explicit), (0, 0.0, false));
 }
 
 #[test]

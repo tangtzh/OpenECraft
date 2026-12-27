@@ -57,7 +57,6 @@ Block ball valves	Blokkugleventiler
 Body	Korpus
 Brake motor	Bremsemotor
 Built into the part	Indbygget i artiklen
-Built-in	Indbygget
 Bundled catalogs	Medfølgende kataloger
 Bunker	Bunker
 Busbar cover	Afdækning til samleskinner
@@ -278,7 +277,6 @@ Measurement system	Målesystem
 Measuring connection points	Måletilslutninger
 Measuring couplings	Målekoblinger
 Measuring instruments, test devices	Måleinstrumenter, prøveudstyr
-Mechanics	Mekanik
 Members	Medlemmer
 Metering hopper	Doseringstragt
 Miscellaneous	Diverse
@@ -358,7 +356,6 @@ PV rail connector	Skinnesamler til solceller
 Part (source)	Artikel (kilde)
 Part (target)	Artikel (mål)
 Part files (documents, images, models, macros)	Artikelfiler (dokumenter, billeder, modeller, makroer)
-Part {} exists already	Artiklen {} findes allerede
 Part {} not found	Varen {} blev ikke fundet
 Parts import failed: {}	Artikelimporten mislykkedes: {}
 Parts per catalog	Artikler pr. katalog

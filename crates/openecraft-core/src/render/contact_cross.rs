@@ -68,7 +68,7 @@ pub(super) fn origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolIn
     let cross = Cross::of(rows, SMALL_SIZE);
     let bounds = s.bounds(def);
     match s.contact_image_place.unwrap_or(prj.xref.contact_image_place) {
-        ContactImagePlace::Symbol => {
+        ContactImagePlace::Symbol | ContactImagePlace::None => {
             let x = if s.rot.is_multiple_of(2) { pins_right(def, s) + 1.5 + cross.left() } else { bounds.center().x };
             p(x, bounds.max.y + 1.5 + HEAD)
         }
@@ -79,11 +79,10 @@ pub(super) fn origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolIn
     }
 }
 
-/// Draws the cross with its origin at `o` (shifted by the arrangement entry `at` already)
-/// at text size `size`.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&ArrangedText>, o: P, rows: &[ContactRow], size: f32, ink: Ink) {
-    let cross = Cross::of(rows, size);
+/// Draws the cross in the settings of its arrangement entry `at`.
+pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&ArrangedText>, image: &ContactImage, ink: Ink) {
+    let (o, size) = (image.origin + image.shift, image.size);
+    let cross = Cross::of(&image.rows, size);
     let layer = at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty());
     let line_ink = if ink == Ink::Text { Ink::Line } else { ink };
     let w = 0.18;
@@ -95,19 +94,15 @@ pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Ar
         d.line(p(x, o.y - HEAD * 0.8), p(x, o.y + depth), w, line_ink, false);
     }
     for (i, column) in cross.columns.iter().enumerate() {
-        mirror_glyph(d, cross.column_at(o, i) + p(0.0, -1.8), column.kind, line_ink);
+        contact_rows::mirror_glyph(d, cross.column_at(o, i) + p(0.0, -1.8), column.kind, false, line_ink);
     }
     d.layer(None);
     for (i, column) in cross.columns.iter().enumerate() {
         let c = cross.column_at(o, i);
         for (j, row) in column.rows.iter().enumerate() {
-            let Some((r, page, id)) = &row.reference else { continue };
+            let Some(reference) = &row.reference else { continue };
             let q = c + p(0.0, cross.pitch * (j as f32 + 0.6));
-            arranged_text(d, prj, export, at, q, r, size, Anchor::Center, VAnchor::Middle, Ink::CrossRef);
-            d.layer(layer);
-            d.link_symbol(*id);
-            link_text(d, q, r, size, Anchor::Center, *page);
-            d.layer(None);
+            contact_rows::draw_reference(d, prj, export, contact_rows::underlined(at, row, &image.style.options).as_ref(), q, reference, size, Anchor::Center);
         }
     }
 }

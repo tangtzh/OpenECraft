@@ -391,6 +391,40 @@ fn macro_insertion_waits_for_the_click() {
 }
 
 #[test]
+fn a_macro_is_placed_until_esc_or_a_right_click_and_the_hint_names_its_variant() {
+    let mut prj = demo_project();
+    let coil: BTreeSet<u64> = prj.pages[1].symbols.iter().filter(|s| s.tag == "-K1").map(|s| s.id).collect();
+    let mut m = openecraft_core::macros::capture(&prj, 1, Some(&coil), "Starter").unwrap();
+    let clip = m.clip.clone();
+    m.set_variant("B", String::new(), clip, String::new());
+    let boxes = prj.pages[1].macro_boxes.len();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    frame(&mut ed, &ctx, &mut prj, 1, vec![]);
+    ed.start_macro(&prj, 1, m.clone(), "", Default::default()).unwrap();
+    click(&mut ed, &ctx, &mut prj, 1, p(60.0, 60.0));
+    // Turning and deleting are for what is selected, not for the macro just placed.
+    let before = prj.clone();
+    frame(&mut ed, &ctx, &mut prj, 1, vec![key(Key::R), key(Key::Delete)]);
+    assert_eq!(prj, before);
+    // The window takes Tab before egui moves the focus with it (`App::raw_input_hook`).
+    ed.next_variant(&prj, 1);
+    assert!(ed.hint().contains("(variant B)"), "{}", ed.hint());
+    click(&mut ed, &ctx, &mut prj, 1, p(120.0, 60.0));
+    let placed: Vec<&str> = prj.pages[1].macro_boxes[boxes..].iter().map(|b| b.variant.as_str()).collect();
+    assert_eq!(placed, ["", "B"]);
+    frame(&mut ed, &ctx, &mut prj, 1, vec![key(Key::Escape)]);
+    assert!(ed.tool == Tool::Select && ed.insert.is_none());
+    assert_eq!(ed.selection.len(), coil.len(), "the macro placed last is selected");
+    ed.start_macro(&prj, 1, m, "", Default::default()).unwrap();
+    let at = ed.w2s(SCREEN, p(60.0, 120.0));
+    frame(&mut ed, &ctx, &mut prj, 1, vec![Event::PointerMoved(at), secondary_button(at, true, Modifiers::default())]);
+    frame(&mut ed, &ctx, &mut prj, 1, vec![secondary_button(at, false, Modifiers::default())]);
+    assert_eq!(ed.tool, Tool::Select);
+    assert_eq!(prj.pages[1].macro_boxes.len(), boxes + 2);
+}
+
+#[test]
 fn released_pages_are_not_edited() {
     let mut prj = demo_project();
     let page = 1;
@@ -1063,6 +1097,28 @@ fn typed_points_place_connection_definitions() {
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
+/// F06.5: the tool dragged across wires places a point on each and selects them.
+#[test]
+fn a_drag_across_wires_places_a_definition_point_on_each() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::ConnDef);
+    drag(&mut ed, &ctx, &mut prj, 0, p(80.0, 30.0), p(80.0, 90.0));
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!(points.iter().map(|c| (c.line, c.pos)).collect::<Vec<_>>(), [(1, p(80.0, 40.0)), (2, p(80.0, 60.0)), (3, p(80.0, 80.0))]);
+    assert_eq!(ed.selection, points.iter().map(|c| c.id).collect());
+    assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next line");
+    // Beside the wires nothing is placed.
+    drag(&mut ed, &ctx, &mut prj, 0, p(140.0, 30.0), p(140.0, 90.0));
+    assert_eq!(prj.pages[0].conn_defs.len(), 3);
+}
+
 #[test]
 fn texts_are_placed_one_after_the_other() {
     let mut prj = Project::default();
@@ -1302,6 +1358,23 @@ fn the_crossing_tool_connects_crossing_wires_and_turns_with_r() {
     assert_eq!((ed.symbol_proto.kind, ed.symbol_proto.dir), (JunctionKind::Bridge, TeeDir::Up));
 }
 
+/// F06.1: the tool removes the connection drawn through the point clicked.
+#[test]
+fn the_break_point_tool_interrupts_a_wire() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(120.0, 60.0), ..Default::default() });
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Break));
+    ed.typed = Some(p(80.0, 60.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert!(prj.pages[0].wires.is_empty());
+    assert_eq!(prj.pages[0].junctions.iter().map(|j| (j.kind, j.pos)).collect::<Vec<_>>(), [(JunctionKind::Break, p(80.0, 60.0))]);
+    assert!(out.message.is_some());
+}
+
 #[test]
 fn a_placed_connection_symbol_keeps_its_routing_when_the_next_one_changes() {
     // Regression (#96): changing the orientation after a placement changed the
@@ -1379,7 +1452,7 @@ fn the_designation_of_a_device_connection_point_is_dragged_into_place() {
     ed.selection.insert(id);
     let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().clone();
     let def = prj.symbol(&s.sym).unwrap();
-    let label = render::pin_label_bounds(&def, &s).unwrap();
+    let label = render::pin_label_places(&prj, &openecraft_core::index::Index::build(&prj), 0, &def, &s)[0].bounds;
     drag(&mut ed, &ctx, &mut prj, 0, label.center(), label.center() + p(6.0, 10.0));
     let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
     assert_eq!(s.pos, p(88.0, 80.0), "the point stays");
@@ -1689,7 +1762,7 @@ fn a_dropped_symbol_is_placed_once_and_the_tool_stays() {
     let ctx = egui::Context::default();
     let mut prj = demo_project();
     let page = 1;
-    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let terminals = |prj: &Project| prj.pages[page].symbols.iter().filter(|s| s.sym == "term").count();
     // Regression: the snapping took the released payload, so the drop placed nothing.
     let mut ed = Editor::default();
@@ -4199,7 +4272,7 @@ fn a_click_asks_for_the_armed_function_in_another_representation() {
     ed.place_at(&mut prj, 2, "sl_cb", p(60.0, 60.0), &mut out);
     assert_eq!(out.place_function.map(|a| a.symbol).as_deref(), Some("cb3"), "an overview page draws the function's own symbol");
     arm(&mut ed);
-    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let mut out = CanvasOutput::default();
     ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
     assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
@@ -4495,7 +4568,7 @@ fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them
     let mut prj = openecraft_core::sample::demo_project();
     let page = prj.pages.iter().position(|p| p.is_editable() && !p.symbols.is_empty()).unwrap();
     let mut ed = Editor { autoconnect: false, ..Default::default() };
-    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect() };
+    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect(), stored: 0 };
     ed.place_in_sequence(vec![of("coil", "A1-A2"), of("no", "13-14"), of("nc", "21-22")]);
     let mut placed = Vec::new();
     for n in 0..3 {
@@ -4505,7 +4578,7 @@ fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them
         placed.push(out.placed.unwrap());
         if n == 0 {
             // A symbol dropped in between is no part of the sequence.
-            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(40.0, 240.0), &mut CanvasOutput::default());
+            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(40.0, 240.0), &mut CanvasOutput::default());
             assert_eq!(ed.queued(), 1);
         }
     }

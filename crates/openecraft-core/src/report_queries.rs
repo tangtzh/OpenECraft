@@ -98,8 +98,8 @@ fn rest(prj: &Project) -> Project {
     r.info = Default::default();
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
-    // The standards hold items of the forms left out here too.
-    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme"]);
+    // The standards hold items of the kinds left out here too.
+    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "check_scheme", "revision_style", "revision_index_scheme"]);
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
@@ -574,6 +574,12 @@ impl ReportDb {
     /// The table report `id` had last, of whichever analysis ([`Analysis::behind`]).
     pub(crate) fn last(&self, id: ReportId) -> Option<Arc<Table>> {
         self.1.lock().ok()?.get(&id).cloned()
+    }
+
+    pub(crate) fn forget_last(&self) {
+        if let Ok(mut last) = self.1.lock() {
+            last.clear();
+        }
     }
 
     pub(crate) fn keep_last(&self, id: ReportId, table: &Arc<Table>) {

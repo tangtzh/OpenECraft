@@ -160,7 +160,8 @@ impl MoveDrag {
                 false
             });
         }
-        MoveDrag { start, originals, carried, held, ..Default::default() }
+        let taken = held.as_ref().and_then(|(id, _)| e.item(*id).cloned());
+        MoveDrag { start, originals, carried, held, taken, ..Default::default() }
     }
 
     pub(super) fn of_end(start: P, resize: ProfileResize) -> MoveDrag {
@@ -175,6 +176,17 @@ impl MoveDrag {
     /// Puts the items `raw` mm from where they were taken, on the grid, or with the handle on
     /// the mounting point that catches it. The pair itself is made by [`Self::finish`].
     pub(super) fn place(&mut self, e: &mut Enclosure, parts: &[Part], raw: (f32, f32), scale: f32) {
+        // What the item was over on the way leaves nothing behind.
+        if let Some(from) = &self.taken {
+            if let Some(it) = e.items.iter_mut().find(|i| i.id == from.id) {
+                it.z = from.z;
+                it.mounted_on = from.mounted_on;
+                it.mounting_explicit = from.mounting_explicit;
+                it.seated_on_rail = from.seated_on_rail;
+                it.rail_vertical = from.rail_vertical;
+                it.pair = from.pair.clone();
+            }
+        }
         let put = |e: &mut Enclosure, dx: f32, dy: f32| {
             for (id, x0, y0) in &self.originals {
                 if let Some(it) = e.items.iter_mut().find(|i| i.id == *id) {
@@ -209,11 +221,8 @@ impl MoveDrag {
     /// Ends the move: the item is mounted on the point that caught it.
     pub(super) fn finish(&self, e: &mut Enclosure, parts: &[Part]) -> Result<(), String> {
         let caught = self.aim.as_ref().and_then(|a| Some((a.handle.as_str(), a.caught.as_ref()?)));
-        if let (Some((id, _)), Some(_), None) = (&self.held, &self.aim, caught) {
-            let from = self.originals.iter().find(|o| o.0 == *id).zip(e.item(*id)).map(|(o, it)| p(o.1 + it.w / 2.0, o.2 + it.h / 2.0));
-            if let Some(from) = from {
-                pairs::leave_support(e, parts, *id, from);
-            }
+        if let (Some(from), None) = (&self.taken, caught) {
+            pairs::leave_support(e, parts, from.id, from.center());
         }
         let changed = self.resize.as_ref().map_or_else(|| self.ids(), |r| vec![r.id]);
         panel::capture_anchors(e, &changed);
@@ -623,11 +632,12 @@ fn offered(e: &Enclosure, parts: &[Part], item: &PanelItem, handle: &str) -> Vec
     out
 }
 
-/// The items with the devices on the rails among them: those move with their rail.
+/// The items with the devices on the rails among them: those move with their rail. One on a
+/// point of the face behind a rail is not on that.
 pub(super) fn with_rail_devices(e: &Enclosure, mut ids: BTreeSet<u64>) -> BTreeSet<u64> {
     let rails: Vec<&PanelItem> = e.items.iter().filter(|i| i.kind == ItemKind::Rail && ids.contains(&i.id)).collect();
     for rail in rails {
-        ids.extend(e.items.iter().filter(|i| i.seated_on(rail)).map(|i| i.id));
+        ids.extend(e.items.iter().filter(|i| i.seated_on(rail) && !pairs::on_face_point(i)).map(|i| i.id));
     }
     ids
 }

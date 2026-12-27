@@ -42,6 +42,11 @@ fills one in. **➕ Insert (click into the page)** places a window macro with th
 **➕ Insert as new page** inserts a page macro after the open page, and **Delete macro**
 removes the macro from the library.
 
+A window macro stays on the cursor after a click, so that it can be placed several times: every placement is a macro box
+with device tags and an undo step of its own. Tab (*Settings › Keyboard shortcuts*) changes the preview to the next variant, with the
+name of the variant in the hint; variants that do not take the values given are passed over. Esc or a right click finishes
+and selects the macro placed last.
+
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
 or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every
@@ -82,6 +87,46 @@ page as a macro of the same name to replace it in the variant you name.
 On the command line `insert_library_macro` takes a `segment` instead of a `page`, and
 `list_macros` names the representation types of every macro (`representations`).
 
+**Parameters**: a macro can stand for a whole family of components. It then has
+parameters that are chosen when it is inserted, and the combinations of their values that
+exist, each with its part. A socket outlet with one outlet, or with three and USB:
+
+```json
+{
+  "parameters": [
+    {"name": "outlets", "kind": "number", "default": "1", "values": ["1", "3"]},
+    {"name": "usb", "kind": "bool", "default": "false"}
+  ],
+  "combinations": [
+    {"values": {"outlets": "1", "usb": "false"}, "part": "SO-1"},
+    {"values": {"outlets": "3", "usb": "true"}, "part": "SO-3U"}
+  ],
+  "bindings": [
+    {"child": "x1", "property": "function.function_text", "value": "if(usb, \"With USB\", \"\")"}
+  ]
+}
+```
+
+The values reach the macro in three ways. A symbol input with the name of a parameter
+takes its value, so `outlets` draws the outlets of the symbol. A binding writes one
+property of a symbol or text (`child`, its key) with an expression over the parameters:
+`input.<name>`, `part`, `text` or a key of the property list; without a `child`, `variant`
+chooses the drawing. The part of the combination goes to the device of the macro.
+
+Values without a combination are refused with the ones there are, and a value that only
+one combination leaves open follows: three outlets bring USB. A value set of the macro is a
+preset. The fields below *Insert with* list the parameters before the placeholders, and
+the configurator passes its values the same way; pre-planning takes the defaults. The command
+`define_macro` (`macro`, with `parameters`, `combinations`, `bindings`, `presets` and
+`children`) checks all of it and returns the macro as JSON, to be opened as a macro
+library; saving a selection over such a macro keeps its parameters. OpenECraft 0.1.7 and
+older drop them when they save the library.
+
+A placed macro box keeps the values that were given. When the macro changes, *Update
+changed macros* gives its devices the part and the bound properties that follow now, also
+in place of ones changed by hand; a box whose values the macro no longer takes is left as
+it is and named.
+
 ## Configurator
 
 **Configurator** (*Project data › Configurator…*): options with their choices (e.g.
@@ -104,6 +149,15 @@ stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);
+A **new row** makes a new object: a row without a key, or a copied row with a new tag, name
+or number, becomes a device without a symbol (it stays in the table and can be placed
+later), a cable, a page after the page of the row before it, or a part, with the values of
+its cells; a row whose object was deleted meanwhile is reported and not applied. All of it is one undo step.
+A **scheme** (*Scheme* in the table) chooses the columns shown and written to a file, their order, headings of
+their own, a filter and the language of the file; columns that *only inform* are written, but a change of them in the
+file is not applied. The file is read back with the scheme it was written with. A text the file has in a translation is
+not changed by it: that is done in the dictionary. A scheme is an export profile of the exports `table` (Excel) and
+`table_csv`: `export --profile List --path list.xlsx`, then `table_import --table devices --path list.xlsx --scheme List`.
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

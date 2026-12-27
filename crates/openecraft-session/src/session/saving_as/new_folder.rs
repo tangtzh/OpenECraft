@@ -7,8 +7,11 @@ use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, ErrorKind};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard};
+use std::time::{Duration, Instant};
+
+/// How long apart the tries of [`NewFolder::finish_within`] are.
+const AGAIN: Duration = Duration::from_millis(250);
 
 /// The file system of the job: it notes what the job makes, refuses to change what somebody else made, and keeps the
 /// manifest under another name until the project moves ([`NewFolder::finish`]). No program can open the folder before,
@@ -19,23 +22,21 @@ pub(super) struct NewFolder {
     manifest: PathBuf,
     aside: PathBuf,
     made: Mutex<Made>,
-    /// Every file is there: the manifest waits for its name.
-    written: AtomicBool,
 }
 
 /// Why the manifest did not get its name ([`NewFolder::finish`]).
-pub(super) enum Unnamed {
+enum Unnamed {
     /// Another program holds the file, or the share does not answer: worth another try.
     ForNow(String),
     Failed(String),
 }
 
-impl Unnamed {
-    pub(super) fn why(self) -> String {
-        match self {
-            Unnamed::ForNow(why) | Unnamed::Failed(why) => why,
-        }
-    }
+/// An error of a share that does not answer now. Windows tells some only by their number (network path, name or
+/// connection gone, time-out, no network).
+fn is_out_of_reach(e: &io::Error) -> bool {
+    use ErrorKind::*;
+    matches!(e.kind(), TimedOut | Interrupted | WouldBlock | ConnectionReset | ConnectionAborted | ConnectionRefused | NotConnected | BrokenPipe | HostUnreachable | NetworkUnreachable | NetworkDown)
+        || (cfg!(windows) && matches!(e.raw_os_error(), Some(53 | 54 | 59 | 64 | 67 | 121 | 1231 | 1232 | 1236)))
 }
 
 #[derive(Debug, Default)]
@@ -59,15 +60,7 @@ impl NewFolder {
     pub(super) fn new(fs: Fs, manifest: &Path) -> NewFolder {
         let mut aside = manifest.as_os_str().to_owned();
         aside.push(layout::SAVING);
-        NewFolder { fs, manifest: manifest.to_path_buf(), aside: aside.into(), made: Mutex::default(), written: AtomicBool::new(false) }
-    }
-
-    pub(super) fn set_written(&self) {
-        self.written.store(true, Ordering::Release);
-    }
-
-    pub(super) fn is_written(&self) -> bool {
-        self.written.load(Ordering::Acquire)
+        NewFolder { fs, manifest: manifest.to_path_buf(), aside: aside.into(), made: Mutex::default() }
     }
 
     fn made(&self) -> MutexGuard<'_, Made> {
@@ -120,7 +113,7 @@ impl NewFolder {
     }
 
     /// Makes the folder a project: the manifest gets its name, unless something has it by now.
-    pub(super) fn finish(&self) -> Result<(), Unnamed> {
+    fn finish(&self) -> Result<(), Unnamed> {
         let why = |e: &io::Error| tr_fmt!("Cannot write {}: {}", self.manifest.display(), io_error(e));
         // One that cannot be told is not known to have failed.
         let unknown = |e: io::Error| Unnamed::ForNow(why(&e));
@@ -130,7 +123,7 @@ impl NewFolder {
             }
             if let Err(e) = self.fs.rename(&self.aside, &self.manifest) {
                 if !self.is_named().map_err(unknown)? {
-                    return Err(if openecraft_core::fsys::held(&e) { Unnamed::ForNow(why(&e)) } else { Unnamed::Failed(why(&e)) });
+                    return Err(if openecraft_core::fsys::held(&e) || is_out_of_reach(&e) { Unnamed::ForNow(why(&e)) } else { Unnamed::Failed(why(&e)) });
                 }
             }
         }
@@ -140,17 +133,46 @@ impl NewFolder {
         Ok(())
     }
 
-    /// Removes the files the job wrote that still have its content, and the folders it made that are empty then.
+    /// [`NewFolder::finish`], tried again for `patience` while another program holds the manifest or the share does not
+    /// answer. In the job: a call to a share may take long.
+    pub(super) fn finish_within(&self, patience: Duration) -> Result<(), String> {
+        // The browser has no clock here.
+        let start = (!patience.is_zero()).then(Instant::now);
+        loop {
+            match self.finish() {
+                Ok(()) => return Ok(()),
+                Err(Unnamed::ForNow(_)) if start.is_some_and(|start| start.elapsed() < patience) => std::thread::sleep(AGAIN),
+                Err(Unnamed::ForNow(why) | Unnamed::Failed(why)) => return Err(why),
+            }
+        }
+    }
+
+    /// Whether something is in the folder the job did not make: a program may have opened the project.
+    pub(super) fn is_touched(&self) -> bool {
+        let entries = self.manifest.parent().map(|dir| self.fs.list(dir).unwrap_or_default()).unwrap_or_default();
+        let made = self.made();
+        entries.iter().any(|entry| entry.path != self.manifest && !made.files.contains_key(&entry.path) && !made.folders.contains(&entry.path))
+    }
+
+    /// Removes the files the job wrote that still have its content, and the folders it made that are empty then. They stay
+    /// on a share out of reach.
     pub(super) fn clear(&self) {
-        self.written.store(false, Ordering::Release);
         let Made { mut files, folders } = std::mem::take(&mut *self.made());
+        // The next Save as to this folder writes every file again, also those with the content of now.
+        layout::forget(&self.fs, &self.manifest);
         // Renamed after all, on a share that did not say so.
         if let Some(manifest) = files.get(&self.aside).copied() {
             files.insert(self.manifest.clone(), manifest);
         }
         for (path, written) in files {
-            if self.fs.link_target(&path).is_none() && self.fs.read(&path).is_ok_and(|bytes| hash(&bytes) == written) {
-                _ = self.fs.remove_file(&path);
+            let removed = match self.fs.read(&path) {
+                Ok(bytes) if hash(&bytes) == written && self.fs.link_target(&path).is_none() => self.fs.remove_file(&path),
+                Ok(_) => Ok(()),
+                Err(e) => Err(e),
+            };
+            // Each further call would take as long.
+            if removed.is_err_and(|e| is_out_of_reach(&e)) {
+                return;
             }
         }
         // Those inside others were made after them.

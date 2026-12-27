@@ -146,6 +146,11 @@ impl QueryDb {
         self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name)
     }
 
+    /// Another project comes: a report page of it does not show the last table of the one before ([`Analysis::behind`]).
+    pub fn forget_last_tables(&mut self) {
+        self.reports.forget_last();
+    }
+
     /// How many report tables were computed (not counting kept ones).
     pub fn reports_recomputed(&self) -> usize {
         self.reports.recomputed()

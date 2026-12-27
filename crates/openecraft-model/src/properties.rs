@@ -1341,10 +1341,10 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness", "route_traced",
+                "harness", "route_traced", "kind", "administration", "part", "length",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
@@ -1662,7 +1662,7 @@ pub(crate) fn device_pages(prj: &Project, only: Option<&str>) -> Vec<usize> {
 }
 
 /// The symbols of a device in the order of the project, without further placements of its functions.
-pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolInst> {
+pub fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolInst> {
     if let Some(mut places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
         places.sort_unstable();
         return places.into_iter().map(|(pi, i)| &prj.pages[pi].symbols[i]).collect();
@@ -2502,14 +2502,6 @@ fn set_function_part_index(prj: &mut Project, id: u64, value: &str) -> Result<()
 /// The key of the cross references of a function (`openecraft_core::references`).
 pub const CROSS_REFERENCES: &str = "function.cross_references";
 
-/// The cards of the PLC station whose head a function is, or the head of the station of a card, one per line.
-pub const STATION_MODULES: &str = "function.station_modules";
-
-/// A property that lists references, one per line with a link of its own: drawn as they are, not as one text.
-pub fn lists_references(key: &str) -> bool {
-    matches!(key, CROSS_REFERENCES | STATION_MODULES)
-}
-
 /// The address, the function text and the location of the n-th I/O point of a device ([`io_point`]).
 pub const IO_ADDRESS: &str = "function.io_address";
 pub const IO_DESCRIPTION: &str = "function.io_description";
@@ -2566,7 +2558,7 @@ pub fn automatic_text_error(prj: &Project, obj: &Object) -> Option<String> {
 /// ([`set_reference_text`]): the cross references of a symbol on a page and the I/O points of its device.
 static REFERENCE_TEXT: std::sync::OnceLock<ReferenceText> = std::sync::OnceLock::new();
 
-/// Installs the function the properties of [`lists_references`] and the keys of [`io_point`] are read with; the first one stays.
+/// Installs the function [`CROSS_REFERENCES`] and the keys of [`io_point`] are read with; the first one stays.
 pub fn set_reference_text(f: ReferenceText) {
     let _ = REFERENCE_TEXT.set(f);
 }
@@ -2667,8 +2659,8 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
-                "page.designation" => crate::structure::page_designation(pg),
+                "page.full_name" => format!("{}/{}", prj.page_designation(pg), pg.name),
+                "page.designation" => prj.page_designation(pg),
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
@@ -2768,7 +2760,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "function.position" => position(prj, pi, s),
                 "function.short_position" => short_position(prj, pi, s),
                 "function.page" => prj.pages[pi].name.clone(),
-                _ if lists_references(key) || io_point(key).is_some() => REFERENCE_TEXT.get().map(|f| f(prj, pi, s, key)).unwrap_or_default(),
+                _ if key == CROSS_REFERENCES || io_point(key).is_some() => REFERENCE_TEXT.get().map(|f| f(prj, pi, s, key)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
                 "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
@@ -2909,13 +2901,18 @@ pub fn position_from(prj: &Project, page: usize, pos: crate::geom::P, from: usiz
     let full = match prj.xref.structure {
         XrefStructure::Always => true,
         XrefStructure::Never => false,
-        XrefStructure::Different => crate::structure::page_designation(there) != crate::structure::page_designation(here),
+        XrefStructure::Different => prj.page_designation(there) != prj.page_designation(here),
     };
     let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, from))
         .then(|| crate::sections::local_name(prj, page))
         .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
-    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos);
-    if full { format!("{}{reference}", crate::structure::page_designation(there)) } else { reference }
+    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos, page == from);
+    let text = match (full, prj.xref.format.differing_aspects) {
+        (false, _) => reference,
+        (true, false) => format!("{}{reference}", prj.page_designation(there)),
+        (true, true) => format!("{}{reference}", prj.differing_designation(there, here)),
+    };
+    if prj.xref.format.parentheses { format!("({text})") } else { text }
 }
 
 /// The position of a function as a cross reference on the page it is shown on; in full where there is none, as in a report.
@@ -2927,7 +2924,7 @@ fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", prj.page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {

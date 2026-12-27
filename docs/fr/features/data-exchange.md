@@ -13,6 +13,8 @@ avec des signets par page, des références croisées et des lignes de rapport c
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles, sur demande mis à l'échelle d'un format de papier avec une marge (options
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
+avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
+pages ou par type de page (`bookmarks`),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
@@ -221,6 +223,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Propriétés d'un fichier IFC
+
+Les jeux de propriétés d'un fichier IFC (`.ifc`, IFC2x3 à IFC4.3), par exemple une maquette de bâtiment d'un
+autre corps d'état, sont lus sur les appareils du projet ouvert : *Fichier › Import › Importer dans le projet ouvert*, en ligne
+de commande et par MCP `import_into --merger ifc_properties`. L'aperçu de l'import montre d'abord chaque
+modification ; elle est appliquée en une seule étape annulable.
+
+- **Quel appareil :** un élément est trouvé par son GlobalId, celui d'un export d'OpenECraft ou celui qu'un
+  import précédent a conservé, si bien qu'un appareil renommé depuis est retrouvé. Seul un ID inconnu est associé par le repère ou le
+  nom de l'élément (ou par la propriété que nomme le paramètre `tag`), et son ID est alors conservé. Aucun appareil n'est créé :
+  un élément dont le projet n'a pas le repère est listé, les autres sont seulement comptés.
+- **Quelle propriété :** une propriété du fichier remplit celle du même nom définie dans le projet. Le
+  paramètre `map` en affecte d'autres : `Pset_Motor.Efficiency=user.class`, plusieurs séparées par des points-virgules.
+- **Valeurs :** les valeurs simples de l'élément et de son type, avec leurs unités. Un nombre dont le fichier n'indique
+  pas l'unité, ou dont l'unité n'est pas SI, et une valeur que la propriété n'accepte pas sont listés et non repris. Les listes,
+  les tableaux et les jeux de quantités ne sont pas lus, ni la géométrie, les espaces et les cheminements de câbles.
 
 ## Projets d'Elektroplanung
 

@@ -1230,6 +1230,7 @@ fn with_data(out: &mut Project, src: &Project) {
         numbering_schemes,
         comparison_schemes,
         collected_files,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1309,6 +1310,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.numbering_schemes = numbering_schemes.clone();
     out.comparison_schemes = comparison_schemes.clone();
     out.collected_files = collected_files.clone();
+    out.bill_numbers = bill_numbers.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1386,6 +1388,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         numbering_schemes,
         comparison_schemes,
         collected_files,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1464,6 +1467,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *numbering_schemes == b.numbering_schemes
         && *comparison_schemes == b.comparison_schemes
         && *collected_files == b.collected_files
+        && *bill_numbers == b.bill_numbers
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers
@@ -1581,12 +1585,6 @@ impl Shared {
             .into_iter()
             .filter(|t| !owned.contains(*t) && !self.requested.contains(t) && !self.fresh.contains(t))
             .collect()
-    }
-
-    /// `prj` has changes the server takes on saving.
-    pub fn has_changes(&self, prj: &Project) -> bool {
-        let owned = self.owned();
-        self.base.review != prj.review || self.base.inspection != prj.inspection || changes(&self.base, prj).into_iter().any(|t| owned.contains(t))
     }
 
     /// `prj` with `targets`, and what they cannot be separated from ([`with_tied`]), set back to the server's version.

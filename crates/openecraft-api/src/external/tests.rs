@@ -1803,18 +1803,22 @@ fn analyst(reads: &'static [&'static str], log: Arc<Mutex<Vec<Value>>>) -> Plugi
     p
 }
 
-/// Draws an empty device box, a symbol on no net: its page and index. Its place changes neither the connections nor the nets.
+/// Adds a symbol without a wire, away from all others (the sample has none): its page and index. Its place changes
+/// neither the connections nor the nets.
 pub(super) fn loose_symbol(prj: &mut Project) -> (usize, usize) {
     use openecraft_core::analysis::QueryDb;
-    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic");
-    let (id, sym) = (prj.new_id(), prj.pages[page].symbols.len());
-    prj.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "devbox".into(), pos: openecraft_core::geom::p(2.0, 2.0), ..Default::default() });
+    let end = QueryDb::default().analyse(prj).connections[0].a;
+    let mut loose = prj.pages[end.page].symbols[end.sym].clone();
+    loose.id = prj.new_id();
+    loose.tag = "-Z999".into();
+    (loose.pos.x, loose.pos.y) = (10_003.0, 10_007.0);
+    prj.pages[end.page].symbols.push(loose);
+    let at = (end.page, prj.pages[end.page].symbols.len() - 1);
     let mut moved = prj.clone();
-    moved.pages[page].symbols[sym].pos.x += 1.0;
+    moved.pages[at.0].symbols[at.1].pos.x += 1.0;
     let (an, now) = (QueryDb::default().analyse(prj), QueryDb::default().analyse(&moved));
-    assert!(an.netlist.nets.iter().flat_map(|n| n.pins.iter().chain(&n.view_pins)).all(|p| (p.page, p.sym) != (page, sym)));
-    assert!(now.connections == an.connections && now.netlist.nets == an.netlist.nets);
-    (page, sym)
+    assert!(now.connections == an.connections && now.netlist.nets == an.netlist.nets, "the symbol is on no net");
+    at
 }
 
 /// Plan 2.13, PR 4: what a plugin reads of the analysis is sent, and only a change of it asks again.
@@ -1873,9 +1877,9 @@ fn a_definition_of_one_step_that_reads_connections_is_kept_until_they_change() {
     let log = Arc::new(Mutex::new(Vec::new()));
     let p = analyst(&["connections"], log.clone());
     let mut prj = demo_project();
-    let (page, sym) = loose_symbol(&mut prj);
     prj.forms.report_defs.push(openecraft_core::forms::ReportDef { name: "wired".into(), code: "wiring_seen".into(), ..Default::default() });
     assert!(prj.forms.report_defs.last().unwrap().is_step());
+    let (page, sym) = loose_symbol(&mut prj);
     let mut cache = QueryDb::default();
     let mut table = |prj: &Project| {
         let mut an = cache.analyse(prj);
@@ -1914,6 +1918,7 @@ fn the_analysis_is_sent_to_reports_steps_and_runs_outside_the_queries_and_only_w
     };
     let step = plugin_steps(&p).next().unwrap().clone();
     assert_eq!(step.reads.as_ref().unwrap().areas, [Area::Parts, Area::SentConnections, Area::SentNets]);
+    assert_eq!(crate::output::step_reads(&step), Some(json!(["parts", "connections", "nets"])), "by the names of the protocol");
 
     let report = p.report("wiring_seen").unwrap();
     let table = report.reads.as_ref().unwrap()(&Reader::plain(&prj, &an)).unwrap();

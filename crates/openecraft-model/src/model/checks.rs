@@ -536,9 +536,10 @@ impl super::Project {
         self.resolve_with(KIND, name, |s| s.check_scheme.iter().find(|x| x.name == name))
     }
 
-    /// The name of the check scheme with the ID `key`, else of the one named `key`.
+    /// The name of the check scheme with the ID `key`, else of the one named `key`; none for one only a standard has
+    /// that is not on the list.
     pub fn find_check_scheme(&self, key: &str) -> Option<String> {
-        self.key_of_id(KIND, key).or_else(|| self.check_scheme(key).map(|s| s.name.clone()))
+        self.key_of_id(KIND, key).filter(|name| self.check_scheme(name).is_some()).or_else(|| self.check_scheme(key).map(|s| s.name.clone()))
     }
 
     /// The check settings to change the scheme the project uses ([`CheckSettings::active_mut`]); refused while that

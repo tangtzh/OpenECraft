@@ -158,6 +158,8 @@ struct MoveDrag {
     carried: Vec<(u64, u64, [f32; 3])>,
     /// The single item moved by a handle, and what that is near to.
     held: Option<(u64, String)>,
+    /// That item as it was taken.
+    taken: Option<PanelItem>,
     aim: Option<pairs_ui::Aim>,
 }
 
@@ -1292,7 +1294,7 @@ impl PanelUi {
     /// again while a change of the layout is in progress (a drag).
     fn findings(&self, prj: &Project, an: &Analysis, ei: usize) -> Arc<Vec<panel::Finding>> {
         match prj.layout.enclosures.get(ei) {
-            Some(e) if self.busy() => Arc::new(panel::validate(prj, e)),
+            Some(e) if self.layout_changing() => Arc::new(panel::validate(prj, e)),
             _ => an.layout_findings(prj, ei),
         }
     }
@@ -1312,6 +1314,11 @@ impl PanelUi {
     /// True while a gesture is in progress (no undo step yet).
     pub fn busy(&self) -> bool {
         self.start.is_some() || self.drag.is_some() || self.drag_3d.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some() || self.plane_drag.is_some()
+    }
+
+    /// A gesture changes the layout as it goes; a drag in the 3D view writes it when it ends.
+    fn layout_changing(&self) -> bool {
+        self.busy() && self.drag_3d.is_none()
     }
 
     fn select_item(&mut self, id: u64) {
@@ -1632,9 +1639,13 @@ impl PanelUi {
         if matches!(t, Tool::Plane(_)) {
             return !self.in_room;
         }
-        // Routing paths and reservations are drawn over the mounting plate.
-        if matches!(t, Tool::RoutingPath | Tool::Reservation) {
+        // Reservations are drawn over the mounting plate, routing paths on the inside of
+        // the door, the walls and the mounting planes too.
+        if *t == Tool::Reservation {
             return self.face == Face::Plate;
+        }
+        if *t == Tool::RoutingPath {
+            return self.face == Face::Plate || (!self.in_room && (self.face != Face::Door || self.door_inside));
         }
         if matches!(t, Tool::Walls | Tool::InnerWalls | Tool::Opening(_)) {
             return self.in_room;
@@ -1755,6 +1766,9 @@ impl PanelUi {
             self.cam = None;
         }
         self.enclosure = enclosure;
+        if self.face != it.face {
+            self.path_points.clear();
+        }
         self.face = it.face;
         self.select_item(id);
         let at = if it.face == Face::Door {
@@ -1778,6 +1792,9 @@ impl PanelUi {
         }
         self.enclosure = ei;
         self.in_room = e.is_room();
+        if self.face != it.face {
+            self.path_points.clear();
+        }
         self.face = it.face;
         self.select_item(it.id);
         self.fit_pending = true;
@@ -2107,6 +2124,9 @@ impl PanelUi {
                     f => format!("{}  ({})", it.tag, e.face_title(f)),
                 };
                 if ui.selectable_label(self.selection.contains(&it.id), text).clicked() {
+                    if self.face != it.face {
+                        self.path_points.clear();
+                    }
                     self.face = it.face;
                     self.select_item(it.id);
                 }
@@ -2256,6 +2276,7 @@ impl PanelUi {
                         it.y -= shift.y;
                         it.z = if it.kind == ItemKind::Accessory { before_item.z.min(0.0) } else { 0.0 };
                         it.anchor = Anchor::default();
+                        self.path_points.clear();
                         self.face = it.face;
                         self.door_inside = false;
                     }
@@ -2427,6 +2448,12 @@ impl PanelUi {
                     ui.end_row();
                 }
                 if it.kind == ItemKind::Duct {
+                    ui.label("");
+                    ui.checkbox(&mut it.closed, tr("Closed: nothing is routed along it"));
+                    ui.end_row();
+                    ui.label("");
+                    ui.checkbox(&mut it.preferred, tr("Preferred: the routing takes a longer way along it"));
+                    ui.end_row();
                     let limit = prj.layout.duct_fill_limit;
                     match an.duct_fill.iter().find(|f| f.enclosure == ei && f.duct == it.id) {
                         Some(f) => {
@@ -2478,7 +2505,7 @@ impl PanelUi {
             } else if !it.anchor.is_free() && (it.x, it.y, it.w, it.h) != (before_item.x, before_item.y, before_item.w, before_item.h) {
                 it.anchor = it.anchor.capture(&it, e.face_size(it.face));
             }
-            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h, i.rotation);
+            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h, i.rotation, i.pattern.clone());
             if place(&it) != place(&before_item) {
                 panel::pairs::drop_broken(e, &mut it, &prj.parts);
             }
@@ -4666,6 +4693,8 @@ impl PanelUi {
     /// Shows a face in the front view.
     fn show_face(&mut self, face: Face, inside: bool) {
         if self.face != face {
+            // The corners of a routing path under way lie on the face shown before.
+            self.path_points.clear();
             self.selection.clear();
             self.selected_wire = None;
             self.fit_pending = true;
@@ -5043,6 +5072,8 @@ impl PanelUi {
             self.draw_rule_pick(&painter, prj, ei, plate, &to_screen);
         } else if self.in_room {
             self.draw_pipe_runs(&painter, prj, ei, &to_screen);
+        } else if self.face != Face::Door || self.door_inside {
+            self.draw_routing_paths(&painter, e, &to_screen);
         }
         if self.routes_on_face(prj, ei) {
             self.draw_routes_2d(&painter, prj, an, ei, &to_screen);

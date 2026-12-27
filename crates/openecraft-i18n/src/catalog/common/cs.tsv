@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
 Access token	Přístupový token
 Accessories	Příslušenství
 Accessory	Příslušenství
+Active	Aktivní
 Actuated	Aktivováno
 Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
@@ -57,7 +58,9 @@ Breaking capacity	Vypínací schopnost
 Breaking capacity of {} below the fault current at the origin	Vypínací schopnost {} pod poruchovým proudem v předávacím místě
 Bridge	Most
 Building	Budova
+Building installation	Elektroinstalace budov
 Buildings	Budovy
+Built-in	Vestavěná
 Built-in scheme: copy it to change it.	Vestavěné schéma: chcete-li jej změnit, zkopírujte jej.
 Bundles	Svazky
 Busbar	Přípojnice
@@ -112,6 +115,8 @@ Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
 Collision class	Třída kolize
 Colour	Barva
+Column numbering	Číslování sloupců
+Columns	Sloupce
 Comment	Komentář
 Commercial data	Obchodní údaje
 Compacting the database…	Komprimace databáze…
@@ -183,16 +188,19 @@ Depth	Hloubka
 Descending	Sestupně
 Description	Popis
 Description (page macros: default the page description)	Popis (makra stránek: výchozí je popis stránky)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Popis vytvořených stránek; {report}, {group}, {from}, {to}, {page}, {pages} a názvy sloupců ve složených závorkách se nahradí; prázdné: název výkazu se skupinou
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
 Device box	Box zařízení
+Device boxes	Boxy zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
 Device tag of the board (default: the next free one)	Označení přístroje desky (výchozí: další volné)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Zařízení, ke kterému vede uzemňovací vodič konstrukce (uzemňovací nebo ekvipotenciální přípojnice); prázdné: žádné
 Device {}	Přístroj {}
+Device {} already exists	Přístroj {} již existuje
 Devices	Přístroje
 Diameter (mm)	Průměr (mm)
 Dimensions	Rozměry
@@ -226,6 +234,7 @@ Editor	Editor
 Electrical engineering	Elektrotechnika
 Electrical separation	Elektrické oddělení
 Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
+Elements	Prvky
 Email	E-mail
 Emergency stop	Nouzové zastavení
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Prázdné: výchozí hodnota. Nastavte jiné hodnoty tam, kde se vydání normy, podle které se instalace ověřuje, liší.
@@ -269,7 +278,9 @@ Floor plan	Půdorys
 Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
+Fluid power	Tekutinová technika
 Format	Formát
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Frame	Rámeček
 Frequency	Kmitočet
 Frequency converter	Frekvenční měnič
@@ -373,10 +384,11 @@ Legal and privacy	Právní informace a ochrana osobních údajů
 Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Délka v mm počítaná pro vodiče a hadice mezi kabelovými kanály (0: jak je nakresleno)
+Length counted for what runs along it, in mm (0: as drawn)	Délka v mm počítaná pro vše, co po ní vede (0: jak je nakresleno)
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
+Library	Knihovna
 Library items	Položky knihovny
 Lifecycle	Životní cyklus
 Light	Světlý
@@ -460,6 +472,7 @@ Name of the title block	Název rohového razítka
 Net	Síť
 Never	Nikdy
 New group	Nová skupina
+New identifier	Nový identifikátor
 New installation	Nová instalace
 New name	Nový název
 New part number	Nové číslo artiklu
@@ -559,6 +572,8 @@ Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Jen skupiny odpovídající těmto vzorům, např. -X* (oddělené čárkami); prázdné: všechny
+Only the rows that lead to an item of this page	Jen řádky vedoucí k položce této stránky
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
@@ -566,6 +581,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Otvor
 Operating pressure	Provozní tlak
 Operations	Operace
+Option	Volba
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
@@ -587,12 +603,12 @@ PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartác
 PLC address {} used {} times on card {}	Adresa PLC {} použita {}krát na kartě {}
 PLC card	Karta PLC
 PLC channels	Kanály PLC
-PLC modules of the station	Moduly PLC stanice
 PV array	FV pole
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
+Page name	Název stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
@@ -617,6 +633,7 @@ Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Part {} exists already	Artikl {} již existuje
 Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -659,6 +676,7 @@ Power (kW)	Výkon (kW)
 Power loss	Ztrátový výkon
 Power supply unit	Napájecí zdroj
 Pre-planning	Předběžné plánování
+Preferred: the routing takes a longer way along it	Upřednostněno: vedení kvůli tomu volí i delší cestu
 Press	Lis
 Previous page	Předchozí stránka
 Price	Cena
@@ -734,6 +752,7 @@ Remove the level	Odebrat úroveň
 Remove the lightning protection system	Odstranit ochranu před bleskem
 Remove the reference point	Odstranit referenční bod
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Odstraněno {} záznamů historie a {} souborů; databáze má {} MB místo {} MB
+Removes the point	Odebere bod
 Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Repair	Oprava
 Report	Výkaz
@@ -763,6 +782,7 @@ Role	Role
 Roof	Střecha
 Room	Místnost
 Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např. +ROOM1); bez zadání: každá místnost
+Room for so many rows; more of them are counted below the table	Místo pro tolik řádků; další se počítají pod tabulkou
 Rooms	Místnosti
 Rotation	Otočení
 Round	Kruhový
@@ -770,6 +790,7 @@ Round punch	Kruhový razník
 Route	Vést
 Routing	Vedení
 Routing rules	Pravidla vedení
+Rows	Řady
 Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
 Rule	Pravidlo
 Rule set	Sada pravidel
@@ -816,6 +837,7 @@ Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudf
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
+Signal range	Rozsah signálu
 Signal type	Druh signálu
 Signature	Podpis
 Signed	Podepsáno
@@ -893,6 +915,7 @@ The PLC plugin is switched off	Plugin PLC je vypnutý
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The export profile {} is no scheme of a table	Profil exportu {} není schématem tabulky
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
@@ -902,6 +925,7 @@ The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The pages of a group take the function and location of its device tag instead of those of the block	Stránky skupiny převezmou funkci a umístění jejího označení místo těch z bloku
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
 The plugin of the lighting calculation is switched off	Plugin výpočtu osvětlení je vypnutý
@@ -924,6 +948,7 @@ Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
+Title	Název
 Title block	Rohové razítko
 Title blocks	Rohová razítka
 To	Do
@@ -964,6 +989,7 @@ Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
+Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}
@@ -973,6 +999,7 @@ Unknown segment: {}	Neznámý úsek: {}
 Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
+Unknown table: {}	Neznámá tabulka: {}
 Unknown view: {}	Neznámý pohled: {}
 Unplaced	Neumístěné
 Update	Aktualizovat
@@ -1002,11 +1029,13 @@ Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
+Width (mm)	Šířka (mm)
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Window	Okno
 Wire	Vodič
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
 Wire colours	Barvy vodičů
+Wire list	Seznam vodičů
 Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů
 Wired	Zapojeno

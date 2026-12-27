@@ -36,7 +36,6 @@ Before you switch	Mielőtt váltana
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Anyagjegyzék, sorkapocs-, kábel- és csatlakozótervek naprakészen tartott oldalakként, saját rajzolt űrlapok és minden változást követő projektellenőrzés.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Mindkettő ingyenes és nyílt forráskódú. A QElectroTech régóta bevált program villamos kapcsolási rajzok rajzolásához. Az OpenECraft fiatalabb és készülékorientált: a kapcsolási rajz egy modell, amely megírja a kimutatásokat, ellenőrzi önmagát, és a szekrényelrendezésben folytatódik.
 Browse the symbols	Szimbólumok böngészése
-Building installation	Épületinstalláció
 Built for scripts and AI agents	Szkriptekhez és MI-ügynökökhöz készült
 Cable diagrams	Kábeltervek
 Cable length and voltage drop	Kábelhossz és feszültségesés
@@ -517,7 +516,6 @@ Why people look at OpenECraft	Miért figyelnek fel az OpenECraftra
 Width × height × depth (mm)	Szélesség × magasság × mélység (mm)
 Windows, Linux and macOS	Windows, Linux és macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS és a webböngésző
-Wire list	Vezetéklista
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Vezetéklisták nyomvonal szerinti hosszakkal, csupaszítási hosszakkal és DIN 46228-4 szerinti érvéghüvelyekkel, a vezetékek vezetékmegmunkáló gépek számára rendezve, furatképek és a szerelőlapok NC-adatai.
 Wires, cables, potentials	Vezetékek, kábelek, potenciálok
 Wiring and harnesses	Huzalozás és kábelkötegek

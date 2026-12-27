@@ -11,7 +11,9 @@ referencias cruzadas y filas de informes en las que se puede hacer clic (los enl
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
-`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), **DXF** y **DWG**
+`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
+abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
+(`bookmarks`), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
@@ -213,6 +215,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Propiedades de un archivo IFC
+
+Los conjuntos de propiedades de un archivo IFC (`.ifc`, IFC2x3 a IFC4.3), por ejemplo un modelo de edificio de
+otra disciplina, se leen en los dispositivos del proyecto abierto: *Archivo › Importación › Importar en el proyecto abierto*, en la línea de
+comandos y por MCP `import_into --merger ifc_properties`. La vista previa de la importación muestra primero cada
+cambio; se aplica como un solo paso que se puede deshacer.
+
+- **Qué dispositivo:** un elemento se encuentra por su GlobalId, el de una exportación de OpenECraft o el que
+  conservó una importación anterior, de modo que se vuelve a encontrar un dispositivo renombrado. Solo un ID desconocido se asocia por el
+  identificador o el nombre del elemento (o por la propiedad que nombra el parámetro `tag`), y entonces se conserva su ID. No se crea ningún dispositivo:
+  un elemento con un identificador que el proyecto no tiene se enumera; los demás solo se cuentan.
+- **Qué propiedad:** una del archivo rellena la propiedad del mismo nombre definida en el proyecto. El
+  parámetro `map` asigna otras: `Pset_Motor.Efficiency=user.class`, varias separadas por punto y coma.
+- **Valores:** los valores simples del elemento y de su tipo, con sus unidades. Un número cuya unidad no indica el
+  archivo, o que no es una unidad SI, y un valor que la propiedad no acepta se enumeran y no se toman. No se leen listas,
+  tablas ni conjuntos de cantidades, tampoco geometría, espacios ni recorridos de cables.
 
 ## Proyectos de Elektroplanung
 

@@ -42,7 +42,8 @@ pub enum Kind {
 }
 
 /// How the text of a query is read.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Mode {
     /// As it is written, anywhere in a text.
     #[default]
@@ -94,7 +95,8 @@ impl Kind {
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Query {
     pub text: String,
     pub mode: Mode,
@@ -108,7 +110,9 @@ pub struct Query {
     /// With `property`: instead of the text, the values that satisfy this comparison
     /// (`> 2 kW`, in the units of the property). Check with [`check`].
     pub compare: String,
-    /// Only what is on the pages with these ids; empty = the whole project.
+    /// Only what is on the pages with these ids; empty = the whole project. Not kept with a saved
+    /// search: the ids are those of one project.
+    #[serde(skip)]
     pub pages: Vec<u64>,
     /// Only what lies in this structure node (`=A1`, `=A1+L1`): devices, terminals and cables by their
     /// tag, everything else by its page; empty = everywhere.

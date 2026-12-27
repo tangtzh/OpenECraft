@@ -352,12 +352,8 @@ pub(crate) fn wire_number(prj: &Project, net: &Net) -> String {
 }
 
 /// Different numbers of one connection (e.g. after joining two): those of its points
-/// placed by hand, else those of its points placed for a number, and of its wires.
-pub fn numbers_of(prj: &Project, net: &Net) -> Vec<String> {
-    numbers_in(prj, &crate::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0)), net)
-}
-
-/// [`numbers_of`] with the definition points of `index` (built once for many).
+/// placed by hand, else those of its points placed for a number, and of its wires. `index`
+/// has the definition points (built once for many).
 #[allow(deprecated)]
 pub fn numbers_in(prj: &Project, index: &crate::model::connection::Index, net: &Net) -> Vec<String> {
     let points = crate::model::connection::definition_points_of(index, &net.wires);
@@ -798,6 +794,33 @@ pub fn plan<'a>(prj: &Project, open: &'a Netlist, bridged: &Netlist, run: &Run) 
         numbers.push((st.net, number));
     }
     Plan { units, numbers, skipped, kept, overridden }
+}
+
+/// The next number after `after` that no connection has, drawn or planned: its last digits
+/// counted on, as wide as they are; without `after` the counted numbers of the numbering from
+/// their start.
+pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
+    let points = crate::model::connection::Index::all(prj);
+    let mut used: HashSet<String> = units(prj, open).iter().map(|u| number_in(prj, &points, u)).collect();
+    used.extend(prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some()).map(|c| c.number.clone()));
+    let settings = &prj.wire_numbering;
+    let after = after.trim();
+    let digits = after.len() - after.bytes().rev().take_while(u8::is_ascii_digit).count();
+    let (head, count) = after.split_at(digits);
+    let step = u64::from(settings.step.max(1));
+    let (head, mut n, width) = match count.parse::<u64>() {
+        _ if after.is_empty() => (settings.prefix.as_str(), u64::from(settings.start), usize::from(settings.digits)),
+        Ok(n) => (head, n.saturating_add(step), count.len()),
+        // No digits at the end, or more than count: a counter of its own behind it.
+        Err(_) => (after, 1, 0),
+    };
+    loop {
+        let number = format!("{head}{n:0width$}");
+        if !used.contains(&number) || n == u64::MAX {
+            return number;
+        }
+        n = n.saturating_add(step);
+    }
 }
 
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing

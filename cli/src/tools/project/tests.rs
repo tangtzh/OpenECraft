@@ -938,3 +938,98 @@ fn an_unattended_run_generates_the_report_blocks_of_each_project_once_more() {
     run(&mut s, "open_project", json!({ "path": file, "discard": true })).unwrap();
     assert_eq!(device_list(&mut s), (false, pages + 1));
 }
+
+/// Runs a batch of `steps`; gives the warnings of its answer.
+fn batch_warnings(s: &mut Session, steps: Value) -> Vec<String> {
+    let done = run(s, "batch", json!({ "steps": steps })).unwrap();
+    done["warning"].as_str().map(|w| w.lines().map(String::from).collect()).unwrap_or_default()
+}
+
+#[test]
+fn a_locked_report_page_is_named_after_the_first_batch_only() {
+    let mut s = with_device_list(true);
+    let lock = |s: &mut Session, locked: bool| {
+        // A person: a program does not unlock a released page.
+        s.origin = openecraft_core::engine::Origin::Editor;
+        s.edit_typed("lock_page", |p| {
+            let mut next = p.clone();
+            next.pages.iter_mut().filter(|p| p.report.is_some()).for_each(|p| p.locked = locked);
+            Ok((next, ()))
+        })
+        .unwrap();
+        s.origin = openecraft_core::engine::Origin::Cli;
+    };
+    lock(&mut s, true);
+    for (from, named) in [(0, 1), (4, 0)] {
+        let warnings = batch_warnings(&mut s, coils(from, 4));
+        assert_eq!(warnings.iter().filter(|w| w.contains("Devices")).count(), named, "{warnings:?}");
+        assert!(device_list(&mut s).0, "it stays out of date");
+    }
+    // Generated once more, the same reason is news again.
+    lock(&mut s, false);
+    assert_eq!(batch_warnings(&mut s, coils(8, 1)), Vec::<String>::new());
+    assert!(!device_list(&mut s).0);
+    lock(&mut s, true);
+    assert_eq!(batch_warnings(&mut s, coils(9, 4)).len(), 1);
+}
+
+#[test]
+fn report_pages_deleted_in_a_batch_come_back_and_a_block_never_generated_gets_its_pages() {
+    let mut s = with_device_list(true);
+    let pages = device_list(&mut s).1;
+    let last = s.project().unwrap().pages.iter().rfind(|p| p.report.is_some()).unwrap().name.clone();
+    run(&mut s, "batch", json!({ "steps": [{ "command": "delete_page", "args": { "page": last } }, { "command": "set_report_block", "args": { "name": "New", "kind": "device_list", "per_group": false } }] })).unwrap();
+    assert_eq!(device_list(&mut s), (false, pages));
+    assert!(s.project().unwrap().pages.iter().any(|p| p.report.as_ref().is_some_and(|r| r.block == "New")));
+}
+
+/// Roadmap 4.11: new report pages need the right to edit the project; the batch that may only edit pages stands.
+#[test]
+fn a_batch_without_the_right_to_new_report_pages_names_the_block_once() {
+    use openecraft_core::collab::{ProjectRight, Rights};
+    let mut s = with_device_list(true);
+    coils(0, 4).as_array().unwrap().iter().for_each(|c| _ = run(&mut s, "place_symbol", c["args"].clone()).unwrap());
+    s.plugins.set_rights(Rights { project: Some([ProjectRight::View, ProjectRight::EditPages].into()), functions: None });
+    for (text, named) in [("One", 1), ("Two", 0)] {
+        let warnings = batch_warnings(&mut s, json!([{ "command": "set_page", "args": { "page": "S1", "description": text } }]));
+        assert_eq!((warnings.len(), warnings.iter().filter(|w| w.contains("Devices")).count()), (named, named), "{warnings:?}");
+        assert!(s.project().unwrap().pages.iter().any(|p| p.name == "S1" && p.description == text));
+        assert!(device_list(&mut s).0, "it stays out of date");
+    }
+}
+
+/// Adds the device -K950 once -K900 is there.
+struct Adder;
+
+impl openecraft_api::Plugin for Adder {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "adder".into(), name: openecraft_api::Text::Borrowed("Adder"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.on_change_edit("add", Default::default(), |prj, _| {
+            let has = |tag: &str| prj.pages.iter().any(|p| p.symbols.iter().any(|s| s.tag == tag));
+            let batch = prj.pages.iter().any(|p| p.name == "S1") && has("-K900");
+            Ok(if batch && !has("-K950") { vec![json!({ "command": "place_symbol", "args": { "page": "S1", "symbol": "coil", "x": 200, "y": 160, "tag": "-K950" } })] } else { Vec::new() })
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn report_blocks_are_up_to_date_after_the_answer_of_an_event_handler_to_a_batch() {
+    let mut s = with_device_list(true);
+    s.plugins.add(&Adder, openecraft_api::Origin::BuiltIn).unwrap();
+    let answered = |s: &Session| s.project().unwrap().pages.iter().any(|p| p.symbols.iter().any(|y| y.tag == "-K950"));
+    let list = |s: &Session| s.project().unwrap().pages.iter().filter(|p| p.report.is_some()).count();
+    let (before, pages) = (s.project().unwrap().clone(), list(&s));
+    run(&mut s, "batch", json!({ "steps": coils(0, 2) })).unwrap();
+    assert!(answered(&s) && !device_list(&mut s).0);
+    // Two undo steps: the answer with the pages that follow it, and the batch with its own. Not by the command `undo`,
+    // which the handler would answer again.
+    assert!(s.undo().unwrap());
+    assert!(!answered(&s));
+    assert_eq!(list(&s), pages + 1, "the list of the batch");
+    assert!(s.undo().unwrap());
+    assert!(*s.project().unwrap() == before);
+}

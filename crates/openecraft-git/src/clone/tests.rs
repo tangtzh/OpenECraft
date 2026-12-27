@@ -110,9 +110,12 @@ fn a_clone_that_ends_early_leaves_only_what_was_there() {
     for name in ["empty", "mine"] {
         assert!(clone(&address, &place, name, &|| false).unwrap_err().contains("is there already"));
     }
-    // Cancelled once git has begun.
+    // Cancelled once git has begun, at a server that never answers: git cannot be done before.
+    let silent = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let waits = Address { text: format!("git://{}/plant.git", silent.local_addr().unwrap()), transports: "git" };
     let begun = place.join("copy/.git");
-    assert_eq!(clone(&address, &place, "copy", &|| begun.exists()).unwrap_err(), cancelled_text());
+    assert_eq!(clone(&waits, &place, "copy", &|| begun.exists()).unwrap_err(), cancelled_text());
+    assert!(!begun.exists());
     // No repository, and one whose files cannot all be written.
     let failed = clone(&Address::of_folder(&repo.0.join("nothing")), &place, "copy", &|| false).unwrap_err();
     assert!(failed.starts_with("git clone failed: "), "{failed}");

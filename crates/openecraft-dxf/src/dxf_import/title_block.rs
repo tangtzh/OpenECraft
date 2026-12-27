@@ -146,7 +146,7 @@ impl Walk<'_> {
     /// The colour of `e`: its own, by layer (256 or none) that of `layer`, by block (0) `block`.
     fn color(&self, e: &Entity, layer: &str, block: Color) -> Color {
         // The layers of an export have the colours the forms draw with.
-        let of_layer = get(e, 62).is_none() && get(e, 420).is_none();
+        let of_layer = matches!(get(e, 62).map(str::trim), None | Some("256")) && get(e, 420).is_none();
         if of_layer && layer.starts_with("OEC_") {
             return None;
         }
@@ -510,32 +510,33 @@ fn pieces(d: &Drawing, ents: &[Entity], map: &HashMap<String, String>, widths: H
 /// `items` with a QR code for every square that has a text after [`QR_MARK`] in it, and a picture without its data for
 /// every rectangle with one after [`IMAGE_MARK`].
 fn with_boxes(mut items: Vec<FormItem>) -> Vec<FormItem> {
-    let mut k = 0;
-    while k < items.len() {
-        let boxed = if let FormItem::Text { pos, text, .. } = &items[k] {
-            let after = |mark: &str| text.get(..mark.len()).filter(|m| m.eq_ignore_ascii_case(mark)).map(|_| text[mark.len()..].trim()).filter(|t| !t.is_empty());
-            if let Some(content) = after(QR_MARK) {
-                box_around(&items, *pos, true).map(|(r, sides)| (FormItem::qr(r.min, r.width(), content), sides))
-            } else if let Some(name) = after(IMAGE_MARK) {
-                let picture = Picture { file: Document::new(&file_name(name), &[]), px: [0, 0] };
-                box_around(&items, *pos, false).map(|(r, sides)| (FormItem::image(r.min, r.max, Some(picture)), sides))
-            } else {
-                None
-            }
+    let mut boxed: Vec<(usize, FormItem)> = Vec::new();
+    // Boxes on one place share their lines, which the reader takes once: they go when all are found.
+    let mut lines: BTreeSet<usize> = BTreeSet::new();
+    for (k, item) in items.iter().enumerate() {
+        let FormItem::Text { pos, text, .. } = item else { continue };
+        let after = |mark: &str| text.get(..mark.len()).filter(|m| m.eq_ignore_ascii_case(mark)).map(|_| text[mark.len()..].trim()).filter(|t| !t.is_empty());
+        let made = if let Some(content) = after(QR_MARK) {
+            box_around(&items, *pos, true).map(|(r, sides)| (FormItem::qr(r.min, r.width(), content), sides))
+        } else if let Some(name) = after(IMAGE_MARK) {
+            let picture = Picture { file: Document::new(&file_name(name), &[]), px: [0, 0] };
+            box_around(&items, *pos, false).map(|(r, sides)| (FormItem::image(r.min, r.max, Some(picture)), sides))
         } else {
             None
         };
-        if let Some((item, sides)) = boxed {
-            items[k] = item;
-            k -= sides.iter().filter(|&&i| i < k).count();
-            let mut i = 0;
-            items.retain(|_| {
-                i += 1;
-                !sides.contains(&(i - 1))
-            });
+        if let Some((item, sides)) = made {
+            lines.extend(sides);
+            boxed.push((k, item));
         }
-        k += 1;
     }
+    for (k, item) in boxed {
+        items[k] = item;
+    }
+    let mut i = 0;
+    items.retain(|_| {
+        i += 1;
+        !lines.contains(&(i - 1))
+    });
     items
 }
 
@@ -641,7 +642,8 @@ fn same(a: &FormItem, b: &FormItem, d: P) -> bool {
 /// A corner of an element, to find where it moved to.
 fn corner(item: &FormItem) -> P {
     match item {
-        FormItem::Line { a, .. } | FormItem::Rect { a, .. } | FormItem::Image { a, .. } | FormItem::Qr { a, .. } => *a,
+        FormItem::Line { a, b, .. } => p(a.x.min(b.x), a.y.min(b.y)),
+        FormItem::Rect { a, .. } | FormItem::Image { a, .. } | FormItem::Qr { a, .. } => *a,
         FormItem::Text { pos, .. } => *pos,
         FormItem::Area { pts, .. } => pts.iter().copied().reduce(|a, b| p(a.x.min(b.x), a.y.min(b.y))).unwrap_or_default(),
     }
@@ -658,7 +660,11 @@ fn merged(held: Vec<FormItem>, found: Vec<FormItem>) -> Vec<FormItem> {
     let mut held: Vec<_> = held.into_iter().map(|item| (drawn(&item), item)).collect();
     // Two elements can share a line, which the reader takes once.
     let mut kept: Vec<bool> = held.iter_mut().map(|(parts, item)| {
-        let at = place(parts, p(0.0, 0.0), None);
+        // Pictures are never taken once for two: each its own, the one of its content first.
+        let at = match parts.as_slice() {
+            [part @ FormItem::Image { .. }] => (0..found.len()).filter(|&i| !used[i] && same(part, &found[i], p(0.0, 0.0))).min_by_key(|&i| !may_be(item, &found[i])).map(|i| vec![i]),
+            _ => place(parts, p(0.0, 0.0), None),
+        };
         at.iter().flatten().for_each(|&i| {
             used[i] = true;
             take_picture(item, &found[i]);
@@ -667,15 +673,20 @@ fn merged(held: Vec<FormItem>, found: Vec<FormItem>) -> Vec<FormItem> {
     }).collect();
     let mut gone: Vec<FormItem> = Vec::new();
     let mut out = Vec::new();
+    // How far the elements that took a line were moved: others moved as far can share it.
+    let mut shift: Vec<Option<P>> = vec![None; found.len()];
     for ((parts, mut item), kept) in held.into_iter().zip(&mut kept) {
         if !*kept {
-            let moved = (0..found.len()).filter(|&i| !used[i] && may_be(&item, &found[i])).find_map(|i| {
+            let moved = (0..found.len()).filter(|&i| (!used[i] || shift[i].is_some()) && may_be(&item, &found[i])).find_map(|i| {
                 let d = corner(&found[i]) - corner(&parts[0]);
-                place(&parts, d, Some(&used)).map(|at| (d, at))
+                let shared = |k: usize| matches!(found[k], FormItem::Line { .. }) && shift[k].is_some_and(|s| s.dist(d) < 0.02);
+                let taken: Vec<bool> = (0..found.len()).map(|k| used[k] && !shared(k)).collect();
+                place(&parts, d, Some(&taken)).map(|at| (d, at))
             });
             if let Some((d, at)) = moved {
                 at.into_iter().for_each(|i| {
                     used[i] = true;
+                    shift[i] = Some(d);
                     take_picture(&mut item, &found[i]);
                 });
                 item.translate(d);

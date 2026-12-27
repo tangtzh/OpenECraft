@@ -32,8 +32,14 @@ pub(in crate::session) struct Gate {
     pub(in crate::session) fail_once: bool,
     /// Another program holds this file: it is not renamed.
     pub(in crate::session) held: Option<PathBuf>,
-    /// The next rename by the window is done, but its answer is lost.
+    /// The share: the manifest of a Save as gets its name, but the answer is lost; so many tries fail, as the share is
+    /// out of reach; the call does not return.
     pub(in crate::session) unanswered: bool,
+    pub(in crate::session) unreachable: usize,
+    pub(in crate::session) frozen: bool,
+    /// A file read by a job does not come back; or it fails, as the share is out of reach, and is counted.
+    pub(in crate::session) stuck: bool,
+    pub(in crate::session) lost: Option<usize>,
     /// This folder cannot be listed.
     pub(in crate::session) unlisted: Option<PathBuf>,
 }
@@ -46,6 +52,10 @@ impl Gated {
     pub(in crate::session) fn set(&self, f: impl FnOnce(&mut Gate)) {
         f(&mut self.gate.lock().unwrap());
         self.moved.notify_all();
+    }
+
+    pub(in crate::session) fn reads_lost(&self) -> Option<usize> {
+        self.gate.lock().unwrap().lost
     }
 
     pub(in crate::session) fn open(&self) {
@@ -92,6 +102,16 @@ impl Gated {
 
 impl FileSystem for Gated {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        // Poisoned by one of the tests.
+        let mut g = self.gate.lock().unwrap_or_else(|e| e.into_inner());
+        if g.stuck && std::thread::current().id() != self.window {
+            g = self.moved.wait_timeout_while(g, PATIENCE, |g| g.stuck).unwrap().0;
+        }
+        if let Some(n) = &mut g.lost {
+            *n += 1;
+            return Err(io::ErrorKind::TimedOut.into());
+        }
+        drop(g);
         self.fs.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
@@ -107,8 +127,17 @@ impl FileSystem for Gated {
         if self.gate.lock().unwrap().held.as_deref() == Some(from) {
             return Err(io::Error::new(io::ErrorKind::PermissionDenied, "another program has the file"));
         }
+        if !from.to_string_lossy().ends_with(openecraft_core::store::layout::SAVING) {
+            return self.fs.rename(from, to);
+        }
+        let mut g = self.moved.wait_timeout_while(self.gate.lock().unwrap(), PATIENCE, |g| g.frozen).unwrap().0;
+        if g.unreachable > 0 {
+            g.unreachable -= 1;
+            // The network name is no longer available.
+            return Err(if cfg!(windows) { io::Error::from_raw_os_error(64) } else { io::ErrorKind::TimedOut.into() });
+        }
         self.fs.rename(from, to)?;
-        if std::thread::current().id() == self.window && std::mem::take(&mut self.gate.lock().unwrap().unanswered) {
+        if std::mem::take(&mut g.unanswered) {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "the share does not answer"));
         }
         Ok(())

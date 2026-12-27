@@ -879,3 +879,68 @@ fn archiving_copying_and_converting_a_project_folder_name_the_links_left_out() {
     assert_eq!(run(&mut s, "copy_project", json!({ "folder": to("files"), "files": file })).unwrap()[0]["left_out"], left_out);
     assert_eq!(run(&mut s, "convert_project", json!({ "path": file, "format": "oecz", "output": to("converted.oecz") })).unwrap()["left_out"], left_out);
 }
+
+/// F02.4: pages of a project with other structure settings come without the aspects this one lacks,
+/// and a second copy replaces the first.
+#[test]
+fn copy_pages_from_project_fits_the_structure_and_replaces_pages() {
+    let mut from = openecraft_core::sample::demo_project();
+    let i = from.pages.iter().position(|p| !p.symbols.is_empty() && transfer::copies(p.kind)).unwrap();
+    let name = from.page_full_name(&from.pages[i]);
+    from.pages[i].description = "First".into();
+    let dir = temp_dir("mgmt-adapt-pages");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    std::fs::write(&path, from.to_json()).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let args = json!({ "path": path.display().to_string(), "pages": name, "fit_structure": true, "function": "PLANT", "adapt": [{ "page": name, "name": "50" }] });
+    run(&mut s, "copy_pages_from_project", args.clone()).unwrap();
+    let count = s.project().unwrap().pages.len();
+    assert_eq!(s.project().unwrap().pages[count - 1].function, "PLANT");
+    from.pages[i].description = "Second".into();
+    std::fs::write(&path, from.to_json()).unwrap();
+    assert!(run(&mut s, "copy_pages_from_project", args.clone()).is_err(), "page 50 exists");
+    let mut again = args;
+    again["overwrite"] = true.into();
+    run(&mut s, "copy_pages_from_project", again).unwrap();
+    let pages = &s.project().unwrap().pages;
+    assert_eq!((pages.len(), pages[count - 1].description.as_str(), pages[count - 1].name.as_str()), (count, "Second", "50"));
+}
+
+#[test]
+fn copied_pages_take_new_tags_and_leave_parts_behind() {
+    let dir = temp_dir("mgmt-copy-tags");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    let demo = openecraft_core::sample::demo_project();
+    std::fs::write(&path, demo.to_json()).unwrap();
+    let copy = |more: Value| {
+        let mut s = session();
+        run(&mut s, "new_project", json!({})).unwrap();
+        let mut args = json!({ "path": path.display().to_string(), "pages": "2" });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        run(&mut s, "copy_pages_from_project", args).map(|out| (out, s.project().unwrap().clone()))
+    };
+    let tags = |prj: &openecraft_core::model::Project| prj.pages.last().unwrap().symbols.iter().map(|s| s.tag.clone()).filter(|t| !t.is_empty()).collect::<std::collections::BTreeSet<_>>();
+    let (_, plain) = copy(json!({})).unwrap();
+    let with_part = |prj: &openecraft_core::model::Project| tags(prj).into_iter().filter(|t| prj.devices.get(t.as_str()).is_some_and(|d| !d.parts.is_empty())).collect::<Vec<_>>();
+    let old = with_part(&plain)[0].clone();
+    let new = format!("{old}99");
+    let (out, mapped) = copy(json!({ "tag_map": format!("{old}={new}") })).unwrap();
+    assert!(tags(&mapped).contains(&new) && !tags(&mapped).contains(&old), "{out}");
+    assert!(with_part(&mapped).contains(&new), "the part goes with its device");
+    let (out, bare) = copy(json!({ "without_parts": true })).unwrap();
+    assert_eq!(tags(&bare), tags(&plain));
+    assert!(with_part(&bare).is_empty() && out["copied_definitions"]["parts"] == json!([]), "{out}");
+    assert!(!bare.cables.is_empty() && bare.cables.iter().all(|c| c.part.is_empty() && !c.cores.is_empty()), "cables keep their cores");
+    assert!(copy(json!({ "tag_map": "-NOPE=-K1" })).unwrap_err().contains("-NOPE"));
+    assert!(copy(json!({ "tag_map": old })).is_err());
+    assert!(copy(json!({ "tag_map": format!("{old}=K 1") })).is_err(), "no valid tag");
+    // A tag with a structure has the sign of a pair itself.
+    let mut from = demo.clone();
+    map_tags(&mut from, &format!("{old}==A7+CAB7-K77")).unwrap();
+    map_tags(&mut from, "=A7+CAB7-K77=-K78").unwrap();
+    let left = openecraft_core::structure::device_tags(&from);
+    assert!(left.contains("-K78") && !left.contains(&old), "{left:?}");
+}

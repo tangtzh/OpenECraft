@@ -52,6 +52,16 @@ lengths and ferrules those of the wire ends; of a twin ferrule the list names th
 the first of its two wires. Connections the panel layout could not route have no length and
 are not listed: check the open wires first.
 
+**Only what is new:** the project can keep which wires the machine got. *Save new wires…* in
+*Layout space › Machining* saves the wires that are new or changed since the last list and
+records them (parameter `scope=new` of the four lists, then `mark_wires_exported`). A wire
+counts as changed when its number, colour, cross-section, cut length, stripping lengths,
+terminals or seals differ, not when a device is renamed. `wire_removals` lists the exported
+wires that are of no use any more: `deleted`, `changed` (the state made before) and
+`not_routed` (still connected, but without a way in the panel layout now). *Taken out*
+(`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
+them all. The production wire list (`wire_list`) always holds every wire.
+
 ## Nailboard drawings
 
 Formboards to scale: the bundle as branches from a common node to the connectors, each

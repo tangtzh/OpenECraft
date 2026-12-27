@@ -51,7 +51,7 @@ pub struct FormsUi {
     /// Edited report scheme; empty: the report's form.
     pub scheme: String,
     /// Part of a drawn report form being edited: the row drawing (or the page graphics).
-    pub layout_row: bool,
+    pub layout_area: super::form_layout_ui::LayoutArea,
     /// Textures of the pictures in the previews.
     pub textures: Textures,
     /// The selected image element asks for a file.
@@ -153,7 +153,7 @@ pub enum Put {
     /// The project's title block of that name (the first of it).
     TitleBlock(String, Form),
     /// The form of a report, or of its scheme of that name.
-    Report(ReportId, String, ReportForm),
+    Report(ReportId, String, Box<ReportForm>),
     Stamp(Stamp),
 }
 
@@ -173,13 +173,13 @@ pub fn put(forms: &mut Forms, put: Put) -> Result<(), String> {
     match put {
         Put::TitleBlock(name, form) => *forms.title_blocks.iter_mut().find(|f| f.name == name).ok_or_else(|| tr_fmt!("No title block of the project named {}", name))? = form,
         Put::Report(kind, scheme, form) if scheme.is_empty() => {
-            if form == ReportForm::default() {
+            if *form == ReportForm::default() {
                 forms.reports.remove(&kind);
             } else {
-                forms.reports.insert(kind, form);
+                forms.reports.insert(kind, *form);
             }
         }
-        Put::Report(kind, scheme, form) => forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme))?.form = form,
+        Put::Report(kind, scheme, form) => forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme))?.form = *form,
         Put::Stamp(stamp) => forms.stamp = stamp,
     }
     Ok(())
@@ -438,6 +438,34 @@ pub fn sort_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], t
     if icons::text_button(ui, Icon::Plus, tr("Add sort key")).clicked() {
         form.sort.push(forms::SortKey { column: headers.first().map(|h| h.to_string()).unwrap_or_default(), descending: false });
         edit.clicked(true, "add_sort_key");
+    }
+    edit
+}
+
+/// The columns that stand in headings above the rows, outermost first.
+pub fn headings_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str]) -> Edit {
+    ui.label(RichText::new(tr("Headings")).strong()).on_hover_text(tr("Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them"));
+    let mut edit = Edit::None;
+    let mut remove = None;
+    for (i, h) in form.headings.iter_mut().enumerate() {
+        ui.horizontal(|ui| {
+            edit.changed(column_combo(ui, ("rfheading", i), h, headers, titles));
+            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                remove = Some(i);
+            }
+        });
+    }
+    if let Some(i) = remove {
+        form.headings.remove(i);
+        edit.clicked(true, "remove_report_heading");
+    }
+    let free = headers.iter().find(|h| !form.headings.iter().any(|x| x == **h));
+    if let (Some(free), true) = (free, icons::text_button(ui, Icon::Plus, tr("Add heading")).clicked()) {
+        form.headings.push(free.to_string());
+        edit.clicked(true, "add_report_heading");
+    }
+    if !form.headings.is_empty() {
+        edit.changed(ui.checkbox(&mut form.subtotals, tr("Subtotals")).on_hover_text(tr("The sums of the total row below the rows of every heading")).changed());
     }
     edit
 }
@@ -1495,6 +1523,9 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 ui.label("");
                 edit.changed(ui.checkbox(&mut form.shade_rows, tr("Shade every second row")).changed());
                 ui.end_row();
+                ui.label("");
+                edit.changed(ui.checkbox(&mut form.carry, tr("Carry the sums over to the next page")).on_hover_text(tr("The sums so far below the last row of a page that continues and above the first row of the next one")).changed());
+                ui.end_row();
                 if kind == ReportId::from(ReportKind::BillOfMaterials) || table.sum_rows > 0 {
                     ui.label("");
                     let mut sums = !form.hide_sums;
@@ -1527,7 +1558,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
         if let Some(layout) = &mut form.layout {
             card(ui, |ui| {
                 let page = session.page.min(prj.pages.len().saturating_sub(1));
-                edit.and(super::form_layout_ui::layout_editor(ui, fu, prj, page, layout, &table, &kind_title));
+                edit.and(super::form_layout_ui::layout_editor(ui, fu, prj, page, layout, form.headings.len(), &table, &kind_title));
             });
             ui.add_space(6.0);
         }
@@ -1549,6 +1580,8 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 edit.and(filter_editor(ui, &mut form, &all_headers, &all_titles));
                 ui.add_space(8.0);
                 edit.and(sort_editor(ui, &mut form, &all_headers, &all_titles));
+                ui.add_space(8.0);
+                edit.and(headings_editor(ui, &mut form, &all_headers, &all_titles));
             });
         });
         ui.add_space(6.0);
@@ -1568,7 +1601,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
             edit.clicked(true, "move_report_column");
         }
     }
-    let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), form))];
+    let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), Box::new(form)))];
     out.errors = forms_write(session, fu, edits, steps);
     out.typed = name;
     if let Some(args) = command {

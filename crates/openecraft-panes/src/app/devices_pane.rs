@@ -4,6 +4,7 @@
 //! the language changed ([`DevicesPane::update`]), so an idle frame evaluates no row; the titles
 //! and places of a device are made only for its lines on screen.
 
+use super::fault_marks::FaultMarks;
 use super::pane_views::{self, PaneViews};
 use super::remote_ui::kept;
 use super::*;
@@ -147,9 +148,9 @@ impl DevicesPane {
 
     /// The toolbar and the lines on screen. `placing`: the device being placed, `selected` the one
     /// selected, scrolled to when `scroll`; `sections`: what working sections keep, asked for the lines on screen;
-    /// `can_create`: devices can be made.
+    /// `faults`: the errors and warnings of the devices; `can_create`: devices can be made.
     #[allow(clippy::too_many_arguments)]
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, area: &str, placing: Option<&str>, selected: Option<&str>, scroll: bool, sections: &[Arc<ReadOnly>], can_create: bool) -> DevicesOut {
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, area: &str, placing: Option<&str>, selected: Option<&str>, scroll: bool, sections: &[Arc<ReadOnly>], faults: &FaultMarks, can_create: bool) -> DevicesOut {
         let mut out = DevicesOut::default();
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             openecraft_ui::ui_kit::row_from_right(ui, |ui| {
@@ -183,7 +184,7 @@ impl DevicesPane {
                 let top = ui.max_rect().top() + (i as f32 - range.start as f32) * step;
                 ui.scroll_to_rect(Rect::from_min_size(egui::pos2(ui.max_rect().left(), top), egui::vec2(ui.max_rect().width(), row_h)), None);
             }
-            let shown = Shown { prj, def: &self.def, idx, tags: &kept.tags, placing, selected, sections };
+            let shown = Shown { prj, def: &self.def, idx, tags: &kept.tags, placing, selected, sections, faults };
             for line in &kept.lines[range] {
                 if let Some(c) = shown.line(ui, row_h, line, &mut out) {
                     changed = Some(c);
@@ -239,6 +240,7 @@ struct Shown<'a> {
     placing: Option<&'a str>,
     selected: Option<&'a str>,
     sections: &'a [Arc<ReadOnly>],
+    faults: &'a FaultMarks,
 }
 
 impl Shown<'_> {
@@ -269,11 +271,23 @@ impl Shown<'_> {
                 if self.selected == Some(tag.as_str()) {
                     text = text.background_color(ui.visuals().selection.bg_fill);
                 }
-                let (response, changed) = header(ui, rect, *id, *open, false, text.into());
+                let faults = self.faults.device(tag);
+                let text = match faults {
+                    Some(f) => {
+                        let mut job = egui::text::LayoutJob::default();
+                        text.append_to(&mut job, ui.style(), egui::FontSelection::Default, egui::Align::Center);
+                        let (mark, style) = f.mark(egui::TextFormat { font_id: egui::TextStyle::Monospace.resolve(ui.style()), ..Default::default() });
+                        job.append(mark, 8.0, style);
+                        job.into()
+                    }
+                    None => text.into(),
+                };
+                let (response, changed) = header(ui, rect, *id, *open, false, text);
                 // A device with further designations is shown in several groups.
                 let further = structure::further_designations(self.prj, tag);
                 let response = if further.is_empty() { response } else { response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
                 let response = if let Some(why) = why { response.on_hover_text(why) } else { response };
+                let response = if let Some(f) = faults { response.on_hover_text(f.text()) } else { response };
                 response.context_menu(|ui| {
                     let keeps = drawing_ui::MenuKeeps {
                         place: kept(self.sections, |l| l.symbols(tag)),

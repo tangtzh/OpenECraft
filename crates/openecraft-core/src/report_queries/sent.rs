@@ -63,6 +63,10 @@ pub struct Connection {
     pub color: String,
     pub cross_section: String,
     pub wire_type: String,
+    /// Part number of the wire, set by hand; empty: none.
+    pub part: String,
+    /// Length set by hand, in metres; 0: none.
+    pub length: f32,
     pub cable: String,
     pub core: String,
     pub harness: String,
@@ -106,6 +110,8 @@ fn connections(prj: &Project, connections: &[crate::netlist::Connection]) -> Vec
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: c.wire_type.clone(),
+            part: c.part.clone(),
+            length: c.length,
             cable: c.cable.clone(),
             core: c.core.clone(),
             harness: c.harness.clone(),

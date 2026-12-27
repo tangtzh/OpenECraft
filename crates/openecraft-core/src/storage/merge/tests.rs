@@ -1746,6 +1746,24 @@ fn report_blocks_of_two_branches_merge_one_by_one_and_keep_their_pages() {
     }
 }
 
+/// A version that does not know the IDs saved one side: its blocks keep the IDs the other side has.
+#[test]
+fn a_side_that_lost_the_ids_of_its_report_blocks_merges_with_the_other() {
+    let mut base = with_blocks(&["A"], true);
+    let id = base.new_id();
+    base.report_blocks[0].id = id;
+    base.settle_report_blocks();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.report_blocks[0].id = 0;
+    ours.report_blocks[0].groups = "-X1".into();
+    theirs.report_blocks[0].function = "=F1".into();
+    let (mut merged, _) = merge_projects(&base, &ours, &theirs);
+    merged.normalize();
+    assert_eq!(blocks_of(&merged), (vec!["A".to_string()], vec![("A".to_string(), "A".to_string())]));
+    let block = &merged.report_blocks[0];
+    assert_eq!((block.id, block.groups.as_str(), block.function.as_str()), (id, "-X1", "=F1"));
+}
+
 /// Both branches added rows and generated the block: its next generation leaves one page for each part of the report.
 #[test]
 fn pages_generated_on_both_branches_are_there_once_after_the_next_generation() {

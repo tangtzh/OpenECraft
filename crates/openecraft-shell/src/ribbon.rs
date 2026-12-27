@@ -91,11 +91,11 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteKeepTags), S(C::Cut), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteKeepTags), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
-                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
+                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::PastePagesAdapted), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
             ),
             g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::UndoRest), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::BringToFront), S(C::SendToBack), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
             g("find", tr_const!("Find"), &[L(C::Find), S(C::NextHit), S(C::PreviousHit), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll), S(C::SelectSameType)]),
@@ -113,11 +113,11 @@ pub static TABS: &[Tab] = &[
             g(
                 "connections",
                 tr_const!("Connections"),
-                &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint)],
+                &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::BreakPointTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint)],
             ),
             g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool), S(C::RegionTool)]),
             g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro)]),
-            g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText)]),
+            g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText), S(C::ReportTable)]),
             g(
                 "graphics",
                 tr_const!("Graphics"),
@@ -209,7 +209,7 @@ pub static TABS: &[Tab] = &[
             g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::SelectCableParts), S(C::RenameCable), S(C::AlignCoreLabels)]),
-            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses)]),
+            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses), S(C::TrackNet), S(C::TrackSignal), S(C::TrackPotential)]),
             g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
             g("marking", tr_const!("Marking"), &[L(C::Marking)]),
@@ -224,7 +224,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'P',
         context: false,
         groups: &[
-            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
+            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::NextMessage), S(C::PreviousMessage), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner), S(C::WorkingSections)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests), S(C::Branches), S(C::Git), S(C::GitSetUp), S(C::GitCommit), S(C::GitSync), S(C::GitBranches), S(C::GitPullRequest)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
@@ -260,7 +260,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'M',
         context: false,
         groups: &[
-            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
+            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::UnplaceFunction), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("library", tr_const!("Library"), &[L(C::LibraryItems), S(C::Standards), S(C::SyncLibrary), S(C::CheckLibraryFiles)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),

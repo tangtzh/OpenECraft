@@ -234,6 +234,17 @@ opens to its devices: their quantity is changed there, the part replaced, and a 
 tag goes to the device. Cables, enclosures, wiring and marking material are named without a
 quantity of their own to edit. Command: `list_bill_of_materials`.
 
+*Position numbers* in that pane gives every part a number that stays when parts are added or
+removed: with start, step, order and a count that begins again per manufacturer or product
+group. *Keep the numbers given* numbers only the parts without one, a single number is changed at
+its part. The report shows the numbers as position. A part without one has no position there,
+and the check `bill_numbers` names it, as well as a number given twice. Commands:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Parts without a device* at the end of the pane lists what the project holds without using it.
+Dragged onto a schematic page, a part becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
+
 ## Import and export
 
 - **CSV** (`;` separated, header names) and **JSON**, import and export.

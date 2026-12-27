@@ -116,6 +116,10 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
+
+**Hallazgos de una regleta**: la ventana de regletas lista lo que la comprobación del proyecto encontró sobre los bornes de la regleta, entre ello puentes y niveles que no encajan; un clic lleva al borne. Mientras los hallazgos son de un estado anterior, la ventana lo dice, y *Comprobar esta regleta* actualiza los de esta regleta. En la línea de comandos y MCP: `check` con `device` y la identificación de la regleta.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
@@ -261,3 +265,15 @@ texto y Excel; tablas de importación integradas para Phoenix Contact CLIP PROJE
 Weidmüller M-Print PRO, Brady, Murrplastik y Partex (puntos de partida – cópielos y
 ajústelos a la versión del programa), los esquemas propios se guardan en el proyecto; el de una norma del proyecto tiene prioridad y se copia para cambiarlo (comandos `marking_schemes`, `set_marking_scheme`, `move_marking_column`,
 exportadores `marking` / `marking_xlsx` con `scheme`).
+**Archivos de rotulación**: un esquema también puede escribir un archivo con textos propios
+(*Archivo de rotulación* en el panel de rotulación, exportación `labeling`,
+`set_marking_scheme` con `file`): una cabecera, una etiqueta y un pie con marcadores para las
+columnas (`{Text}`, `{Enclosure}` …), el proyecto (`{project}`, `{date}`), el número de
+etiquetas (`{labels}`) y la página del archivo (`{file.page}`, `{file.pages}`). Las etiquetas
+son los rótulos o las filas de cualquier informe, filtradas y ordenadas por un esquema de
+informe (`{Device tag}`, `{Function text}` …); van una debajo de otra o una junto a otra, en
+páginas con un límite de filas, cada una tantas veces como se quiera (`repeat` de la
+exportación tiene prioridad). El archivo es texto o XML, en UTF-8, UTF-16 o Windows-1252; un
+carácter que el juego no tiene detiene la exportación y se nombra. El idioma es el de la
+exportación (`language`). Los esquemas integrados *XML* y *Text, 4 x 10* son ejemplos para
+copiar.

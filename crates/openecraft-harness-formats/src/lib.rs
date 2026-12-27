@@ -9,3 +9,4 @@ use openecraft_core::{options, sample, testkit};
 pub mod kbl;
 pub mod harness_export;
 pub mod wire_machines;
+pub mod wire_record;

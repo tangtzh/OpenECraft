@@ -790,6 +790,34 @@ fn a_released_page_keeps_the_arrangement_its_symbols_were_placed_by() {
 }
 
 #[test]
+fn a_released_page_an_option_switched_off_keeps_its_arrangement_too() {
+    use openecraft_core::options;
+    let (mut s, symbol) = chosen_by_id();
+    let prj = s.project_mut().unwrap();
+    let at = prj.pages.iter().position(|p| p.symbols.iter().any(|x| x.id == symbol)).unwrap();
+    let (page, name) = (prj.pages[at].id, prj.pages[at].name.clone());
+    options::define(prj, "Spare", "", "").unwrap();
+    options::assign(prj, "Spare", &[page]).unwrap();
+    prj.pages[at].locked = true;
+    options::set_active(prj, "Spare", false).unwrap();
+    assert!(prj.pages.iter().all(|p| p.id != page), "switched off");
+    let before = s.project().unwrap().clone();
+    let e = run(&mut s, "remove_library_item", json!({ "kind": "property_scheme", "key": "A", "standard": "acme" })).unwrap_err();
+    assert!(e.contains(&name), "{e}");
+    assert_eq!(s.project().unwrap().model_options, before.model_options);
+}
+
+#[test]
+fn a_check_scheme_of_a_standard_off_the_list_is_not_found_by_its_id() {
+    let (mut s, _) = chosen_by_id();
+    let prj = s.project_mut().unwrap();
+    let id = prj.standard_library_id("acme", "check_scheme", "A");
+    assert_eq!(prj.find_check_scheme(&id).as_deref(), Some("A"));
+    prj.standards.order.clear();
+    assert_eq!(prj.find_check_scheme(&id), None);
+}
+
+#[test]
 fn a_sync_takes_a_chosen_item_under_its_new_name() {
     use openecraft_core::fsys::{Fs, MemoryFs};
     use openecraft_core::store::layout::ProjectFolderStore;

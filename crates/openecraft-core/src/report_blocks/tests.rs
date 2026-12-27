@@ -375,13 +375,13 @@ fn a_block_without_rows_has_a_page_when_it_says_so() {
         assert_eq!(stale_blocks(&prj, || analysis_of(&prj, &reports)), (vec![], vec![]));
         rows.len()
     };
-    assert_eq!([count(true, None), count(true, Some(true)), count(true, Some(false))], [0, 1, 0]);
-    assert_eq!([count(false, None), count(false, Some(true)), count(false, Some(false))], [1, 1, 0]);
+    assert_eq!([count(true, false), count(true, true)], [0, 1]);
+    assert_eq!([count(false, false), count(false, true)], [1, 1]);
 }
 
 #[test]
 fn an_empty_result_leaves_frozen_pages_and_the_last_page_of_the_project() {
-    let (mut prj, reports) = with_rows(&["a"], ReportBlock { empty_page: Some(false), ..Default::default() });
+    let (mut prj, reports) = with_rows(&["a"], ReportBlock { per_group: true, ..Default::default() });
     generate_all_with(&mut prj, reports.clone()).unwrap();
     let (_, none) = with_rows(&[], ReportBlock::default());
     // The page fixed for itself stays, that of the block goes.

@@ -52,6 +52,11 @@ einen ein. **➕ Einfügen (in die Seite klicken)** platziert ein Fenstermakro m
 **➕ Als neue Seite einfügen** fügt ein Seitenmakro nach der offenen Seite ein, und
 **Makro löschen** entfernt das Makro aus der Bibliothek.
 
+Ein Fenstermakro bleibt nach einem Klick am Cursor, sodass es mehrmals platziert werden kann: Jede Platzierung ist ein
+Makrokasten mit eigenen Betriebsmittelkennzeichen und einem eigenen Rückgängig-Schritt. Tab (*Einstellungen ›
+Tastenkürzel*) wechselt die Vorschau zur nächsten Variante, deren Name im Hinweis steht; Varianten, die die angegebenen Werte
+nicht annehmen, werden übergangen. Esc oder ein Rechtsklick beendet und wählt das zuletzt platzierte Makro aus.
+
 **3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
 das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
 speichern…*) oder durch *Bibliothek abgleichen*
@@ -97,6 +102,47 @@ die Seite als Makro mit demselben Namen, um sie in der genannten Variante zu ers
 Auf der Kommandozeile nimmt `insert_library_macro` ein `segment` statt einer `page`, und
 `list_macros` nennt die Darstellungsarten jedes Makros (`representations`).
 
+**Parameter**: ein Makro kann für eine ganze Familie von Komponenten stehen. Es hat dann
+Parameter, die beim Einfügen gewählt werden, und die Kombinationen ihrer Werte, die es
+gibt, jede mit ihrem Artikel. Eine Steckdose mit einem Auslass, oder mit drei und USB:
+
+```json
+{
+  "parameters": [
+    {"name": "outlets", "kind": "number", "default": "1", "values": ["1", "3"]},
+    {"name": "usb", "kind": "bool", "default": "false"}
+  ],
+  "combinations": [
+    {"values": {"outlets": "1", "usb": "false"}, "part": "SO-1"},
+    {"values": {"outlets": "3", "usb": "true"}, "part": "SO-3U"}
+  ],
+  "bindings": [
+    {"child": "x1", "property": "function.function_text", "value": "if(usb, \"With USB\", \"\")"}
+  ]
+}
+```
+
+Die Werte erreichen das Makro auf drei Wegen. Ein Symboleingang mit dem Namen eines
+Parameters nimmt dessen Wert an, `outlets` zeichnet also die Auslässe des Symbols. Eine
+Bindung schreibt eine Eigenschaft eines Symbols oder Texts (`child`, sein Schlüssel) mit
+einem Ausdruck über die Parameter: `input.<name>`, `part`, `text` oder einen Schlüssel der
+Eigenschaftsliste; ohne `child` wählt `variant` die Zeichnung. Der Artikel der Kombination
+geht an das Betriebsmittel des Makros.
+
+Werte ohne Kombination werden mit den vorhandenen abgelehnt, und ein Wert, den nur eine
+Kombination offen lässt, folgt: drei Auslässe bringen USB mit. Ein Wertesatz des Makros ist
+eine Voreinstellung. Die Felder unter *Einfügen mit* zeigen die Parameter vor den
+Platzhaltern, und der Konfigurator gibt seine Werte ebenso weiter; die Vorplanung nimmt die Vorgaben. Der Befehl
+`define_macro` (`macro`, mit `parameters`, `combinations`, `bindings`, `presets` und
+`children`) prüft alles und gibt das Makro als JSON zurück, das als Makrobibliothek
+geöffnet wird; eine über ein solches Makro gespeicherte Auswahl behält seine Parameter.
+OpenECraft 0.1.7 und älter lassen sie beim Speichern der Bibliothek weg.
+
+Ein platzierter Makrokasten behält die angegebenen Werte. Ändert sich das Makro, gibt die
+Aktualisierung seinen Betriebsmitteln den Artikel und die gebundenen Eigenschaften, die
+jetzt folgen, auch anstelle von Hand geänderter; ein Kasten, dessen Werte das Makro nicht
+mehr annimmt, bleibt unverändert und wird genannt.
+
 ## Konfigurator
 
 **Konfigurator** (*Projektdaten › Konfigurator…*): Optionen mit ihren Auswahlwerten (z. B.
@@ -127,6 +173,17 @@ Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportie
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am
 Inhalt erkannt);
+Eine **neue Zeile** legt ein neues Objekt an: Eine Zeile ohne Schlüssel oder eine kopierte
+Zeile mit neuem Kennzeichen, Namen oder neuer Nummer wird ein Betriebsmittel ohne Symbol (es bleibt in der
+Tabelle und kann später platziert werden), ein Kabel, eine Seite nach der Seite der Zeile
+davor oder ein Artikel, mit den Werten ihrer Zellen; eine Zeile, deren Objekt inzwischen
+gelöscht wurde, wird gemeldet und nicht übernommen. Alles zusammen ist ein Schritt für Rückgängig.
+Ein **Schema** (*Schema* in der Tabelle) wählt die angezeigten und in eine Datei geschriebenen Spalten, ihre
+Reihenfolge, eigene Überschriften, einen Filter und die Sprache der Datei; Spalten *nur zur Information* werden
+geschrieben, eine Änderung in der Datei wird aber nicht übernommen. Die Datei wird mit dem Schema eingelesen, mit dem sie
+geschrieben wurde. Einen Text, den die Datei in einer Übersetzung enthält, ändert sie nicht: das geschieht im Wörterbuch.
+Ein Schema ist ein Exportprofil der Exporte `table` (Excel) und `table_csv`: `export --profile List --path list.xlsx`,
+dann `table_import --table devices --path list.xlsx --scheme List`.
 Berichtstabellen werden aus dem Fenster Berichte und mit `report
 --format xlsx --path …` als Excel-Arbeitsmappen exportiert (fette, fixierte Kopfzeile mit
 Filter, Zahlen als Zahlen,

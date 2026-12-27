@@ -34,6 +34,7 @@
 0 = not limited	0 = bez ograniczenia
 0 = rated diversity factor of IEC 61439-1, table 101	0 = znamionowy współczynnik obciążenia wg IEC 61439-1, tabela 101
 0 = typical value of the rated power	0 = wartość typowa dla mocy znamionowej
+0: all labels on one page	0: wszystkie etykiety na jednej stronie
 0: by the size of the room	0: według rozmiaru pomieszczenia
 0: no wrapping	0: bez zawijania
 0: that of the use	0: wartość dla przeznaczenia
@@ -71,6 +72,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
+A change of this column in the file is not applied	Zmiana tej kolumny w pliku nie jest stosowana
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Zmieniony kod czyni system własnym systemem projektu; szablon projektu przekazuje go dalej. Urządzenia zachowują oznaczenia, dopóki nie zostaną przemianowane.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Punkt kontrolny zachowuje cały projekt (strony, urządzenia, artykuły, ustawienia) bez wydawania rewizji. Wydanie rewizji również go zachowuje.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Punkt przyłączenia ustawiony jako źródło lub cel jest tym końcem każdego ze swoich połączeń, niezależnie od opcji projektu
@@ -87,6 +89,7 @@ A format that gives true for the objects listed; empty: all of them	Format, któ
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rama za drzwiami, która wychyla się na zawiasach: kliknij szafę w widoku 3D (albo pokazaną powierzchnię), aby ją wstawić, a potem przeciągnij uchwyty, aby ją przesunąć
 A further view of the model beside the others, at the same scale	Kolejny widok modelu obok pozostałych, w tej samej skali
 A grid size the page keeps as its own; (your grid size): the page uses yours	Rozmiar siatki, który strona zachowuje jako własny; (Twój rozmiar siatki): strona używa Twojego
+A heading cannot contain {}: {}	Nagłówek nie może zawierać {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Duży tekst na każdej stronie, np. PROJEKT, gdy przygotowywana jest rewizja; teksty przyjmują symbole zastępcze, pusty: brak stempla.
 A level on top of the highest one	Kondygnacja nad najwyższą
 A local file opens locally, a server project is opened on the project server again	Plik lokalny otwiera się lokalnie, projekt z serwera jest ponownie otwierany na serwerze projektów
@@ -102,6 +105,7 @@ A new release is downloaded in the background and replaces this installation; it
 A new release is shown in the status bar; Install update downloads and installs it.	Nowa wersja pojawia się na pasku stanu; Zainstaluj aktualizację pobiera ją i instaluje.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numerowana sekcja zawierająca strony jak katalog; nazwy stron zaczynają się od jej numeru (2.3.1)
 A page for every level that has none yet	Strona dla każdego poziomu, który jeszcze jej nie ma
+A page without rows while no group has any	Strona bez wierszy, dopóki żadna grupa ich nie ma
 A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, np. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A profile needs a name that no other profile has	Profil potrzebuje nazwy, której nie ma żaden inny profil
@@ -139,7 +143,6 @@ Above the project name	Nad nazwą projektu
 Accept as checked	Zaakceptuj jako sprawdzone
 Accepted messages ({})	Zaakceptowane komunikaty ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Zaakceptowane komunikaty, których już nie znaleziono, znikają; pozostałe komunikaty zostają bez zmian
-Active	Aktywna
 Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
 Add a command	Dodaj polecenie
@@ -153,6 +156,7 @@ Add filter	Dodaj filtr
 Add folder…	Dodaj folder…
 Add furniture	Dodaj meble
 Add group	Dodaj grupę
+Add heading	Dodaj nagłówek
 Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu przykładowego
 Add observer	Dodaj obserwatora
 Add pane	Dodaj panel
@@ -192,6 +196,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
 Affected pages ({})	Strony, których dotyczy ({})
+After this row	Po tym wierszu
 Agent	Agent
 Agents set up with the old token lose access	Agenci skonfigurowani ze starym tokenem tracą dostęp
 Agents that start a program (Claude Desktop)	Agenci uruchamiający program (Claude Desktop)
@@ -420,6 +425,7 @@ Calling {}…	Wywoływanie {}…
 Cancel / select tool / clear selection	Anuluj / wybierz narzędzie / wyczyść zaznaczenie
 Card	Karta
 Cards without station: {}	Karty bez stacji: {}
+Carry the sums over to the next page	Przenoś sumy na następną stronę
 Cell temperatures of the strings	Temperatury ogniw łańcuchów
 Centre	Środek
 Centre on horizontal axis	Wyśrodkuj na osi poziomej
@@ -592,9 +598,7 @@ Colours	Kolory
 Column	Kolumna
 Column / row strips	Paski kolumn / wierszy
 Column labels	Etykiety kolumn
-Column numbering	Numeracja kolumn
 Column {}  Row {}	Kolumna {}  Wiersz {}
-Columns	Kolumny
 Columns / rows	Kolumny / wiersze
 Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
@@ -860,6 +864,7 @@ Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
+Distance from the last page before the block; 1: the next number	Odstęp od ostatniej strony przed blokiem; 1: następny numer
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
 Distance of the opening from the left end of the wall, seen from inside the room	Odległość otworu od lewego końca ściany, patrząc z wnętrza pomieszczenia
 Distance of the points	Odstęp między punktami
@@ -879,6 +884,7 @@ Do the gesture…	Wykonaj gest…
 Dock	Zadokuj
 Dock pane	Zadokuj panel
 Document {} embedded ({})	Osadzono dokument {} ({})
+Does not apply to this project	Nie dotyczy tego projektu
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nie instaluje pobranej aktualizacji przy tym zamknięciu OpenECraft; zostanie ponownie zaproponowana przy następnym uruchomieniu
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nie proponuje już tej wersji OpenECraft; nowsza jest proponowana jak dotąd
 Done ones too	Także zakończone
@@ -998,7 +1004,6 @@ Electrical calculations	Obliczenia elektryczne
 Electrical devices	Urządzenia elektryczne
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Urządzenia elektryczne, które uruchamiają lub monitorują urządzenie płynowe (cewki elektromagnetyczne, łączniki pozycyjne i presostaty); oba schematy pokazują wzajemne odsyłacze.
 Electro-fluid	Elektryczno-płynowe
-Elements	Elementy
 Ellipse	Elipsa
 Embed as document page	Osadź jako stronę dokumentu
 Embeds a file (PDF, Word, Excel, image …) as a page	Osadza plik (PDF, Word, Excel, obraz …) jako stronę
@@ -1006,6 +1011,7 @@ Embeds the file in the project (replaces the current one)	Osadza plik w projekci
 Emergency	Praca awaryjna
 Emergency lighting	Oświetlenie awaryjne
 Emergency unit	Moduł awaryjny
+Empty: the title of the report	Puste: tytuł raportu
 Enclosure system	System obudów
 Enclosure {} added	Dodano obudowę {}
 Enclosure {} added in room {}	Dodano obudowę {} w pomieszczeniu {}
@@ -1035,6 +1041,7 @@ Every command of the editor and of the plugins by name	Każde polecenie edytora 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
 Every library item that can be judged is used.	Każdy element biblioteki, który można ocenić, jest używany.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Każda nowa wartość kolumny stoi w nagłówku nad swoimi wierszami, pierwsza kolumna najbardziej zewnętrzna; wiersze są według nich sortowane
 Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Każde uruchomienie zaczyna się bez projektu: ostatnie projekty, projekty demonstracyjne i przykładowe oraz samouczek
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
@@ -1072,6 +1079,7 @@ Export symbol table (CSV)…	Eksportuj tablicę symboli (CSV)…
 Export the messages as CSV	Eksportuj komunikaty jako CSV
 Export this workspace	Eksportuj ten obszar roboczy
 Export workspaces…	Eksportuj obszary robocze…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Eksport › Plik oznaczeń zapisuje etykiety według tych tekstów; {…} oznacza kolumnę lub wartość projektu
 Exported {}	Wyeksportowano {}
 Exporting {}	Eksportowanie {}
 Export…	Eksportuj…
@@ -1139,6 +1147,7 @@ Fluid and process	Płyny i procesy
 Follows its condition: use Apply conditions	Zgodnie z warunkiem: użyj polecenia Zastosuj warunki
 Font	Czcionka
 Foot	Początek
+Footer area	Obszar stopki
 For	Dla
 For pages that choose none; before the plot frame's title block and the project default.	Dla stron, które żadnej nie wybierają; przed tabliczką ramki rysunku i domyślną projektu.
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
@@ -1198,6 +1207,7 @@ Furniture	Meble
 Furniture and task areas	Meble i obszary zadania wzrokowego
 Furniture, task areas and observers	Meble, obszary zadania wzrokowego i obserwatorzy
 Further devices	Dalsze urządzenia
+Further pages of a group as subpages (60.1, 60.2)	Dalsze strony grupy jako podstrony (60.1, 60.2)
 Further placement of the function on page {}	Kolejne umieszczenie funkcji ze strony {}
 Further project settings	Dalsze ustawienia projektu
 Gap	Odstęp
@@ -1260,7 +1270,11 @@ Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie 
 Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół oznaczenia: usuń je
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header	Nagłówek
+Header area	Obszar nagłówka
 Header row	Wiersz nagłówka
+Heading in the file	Nagłówek w pliku
+Heading {}	Nagłówek {}
+Headings	Nagłówki
 Heat map	Mapa cieplna
 Heated to {} % of what trips it	Nagrzanie: {} % progu wyzwolenia
 Heating elements, heating circuit manifolds and control boxes	Elementy grzejne, rozdzielacze ogrzewania i skrzynki regulacyjne
@@ -1319,6 +1333,7 @@ How far outside the outer walls	Jak daleko na zewnątrz ścian zewnętrznych
 How far the blind is lowered from the upper edge of the window	Jak nisko osłona jest opuszczona od górnej krawędzi okna
 How far the enclosure door opens in the 3D view of the panel layout	Jak szeroko otwierają się drzwi obudowy w widoku 3D układu szafy
 How fast the time of the simulation runs: slower to watch relays and timers	Jak szybko płynie czas symulacji: wolniej, aby obserwować przekaźniki i przekaźniki czasowe
+How often every label is written	Ile razy zapisywana jest każda etykieta
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Jak otwiera się skrzydło: zawiasy przy lewej lub prawej krawędzi (patrząc z wnętrza pomieszczenia), do wewnątrz lub na zewnątrz pomieszczenia, albo przesuwnie wzdłuż ściany
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Jak przewód jest zakończony na tym końcu; domyślnie jak wybrano dla punktu przyłączenia lub jego urządzenia, w przeciwnym razie według ustawienia tulejek w układzie
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Jak grube są ściany zewnętrzne pomieszczenia: tak głębokie są otwory jego okien i zasłaniają część nieba
@@ -1489,7 +1504,9 @@ KiCad netlist	Lista połączeń KiCad
 LM Studio (on this computer)	LM Studio (na tym komputerze)
 Label (grey)	Etykieta (szara)
 Label field	Pole etykiety
+Labeling file	Plik oznaczeń
 Labeling scheme	Schemat oznaczania
+Labels side by side	Etykiety obok siebie
 Landscape	Poziomo
 Large dot	Duża kropka
 Larger texts and buttons for a touch screen at the workbench	Większe teksty i przyciski dla ekranu dotykowego przy stole roboczym
@@ -1544,7 +1561,6 @@ Level on top	Kondygnacja na górze
 Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do budynku {}; nowe pomieszczenia trafią na nią
 Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
-Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Obliczenia oświetlenia: pomieszczenia poziomu z ich oprawami i obliczonym natężeniem oświetlenia w postaci mapy
 Lighting data	Dane oświetlenia
@@ -1651,6 +1667,7 @@ Measure	Zmierz
 Measure in the site plan: click two points for the distance, how far east and north and the direction from north	Pomiar na planie sytuacyjnym: kliknij dwa punkty, aby uzyskać odległość, przesunięcie na wschód i północ oraz kierunek od północy
 Measured	Zmierzony
 Measures against common cause failure (at least 65 points)	Środki przeciwko uszkodzeniom spowodowanym wspólną przyczyną (co najmniej 65 punktów)
+Mechanics	Mechanika
 Median illuminance outside	Mediana natężenia oświetlenia na zewnątrz
 Merge a symbol library file	Scal plik biblioteki symboli
 Merge devices	Połącz urządzenia
@@ -1820,6 +1837,7 @@ Newer version: {}	Nowsza wersja: {}
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next handle of the layout item being moved or placed	Następny punkt chwytu przesuwanego lub umieszczanego elementu zabudowy
 Next item	Następny element
+Next multiple of	Następna wielokrotność
 Next open pane	Następny otwarty panel
 Next page tab	Następna karta strony
 Next pane	Następny panel
@@ -1943,6 +1961,7 @@ Number devices	Numeruj urządzenia
 Number of points	Liczba punktów
 Number prefix	Prefiks numeru
 Number the legend	Numeruj legendę
+Number the pages with every generation	Numeruj strony przy każdym generowaniu
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
 Numbering	Numeracja
@@ -1953,6 +1972,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ś
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Wył.: zegary chodzą w strefie czasowej, w której leży długość geograficzna działki. Wł.: wpisuje się, o ile wyprzedzają UTC, wliczając czas letni
 Offer it again	Proponuj ponownie
+Offset for every group	Przesunięcie dla każdej grupy
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Przesunięcie od jednego wiersza do następnego: w dół dla list, w bok dla wierszy obok siebie
 Older version: {}	Starsza wersja: {}
 Ollama (on this computer)	Ollama (na tym komputerze)
@@ -1974,7 +1994,9 @@ Only a join has separators	Tylko join ma separatory
 Only a project folder (.oecproj) has a project ID	Tylko folder projektu (.oecproj) ma identyfikator projektu
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
+Only informs	Tylko informacyjna
 Only messages of the current page	Tylko komunikaty bieżącej strony
+Only of this page	Tylko z tej strony
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
@@ -2048,7 +2070,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
-Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
@@ -2100,6 +2121,7 @@ PV array {} lies outside the protection of the air-termination system	Pole PV {}
 PV array {} of building {}: {} modules	Pole PV {} budynku {}: {} modułów
 PV array {} of building {}: {} modules, {} kWp	Pole PV {} budynku {}: {} modułów, {} kWp
 PV arrays	Instalacje PV
+Page 47 and an offset of 10 give 60 for 10; 0: any number	Strona 47 i przesunięcie 10 dają 60 dla 10; 0: dowolny numer
 Page back to main window	Strona z powrotem w oknie głównym
 Page beside the 3D view	Strona obok widoku 3D
 Page conditions	Warunki stron
@@ -2112,6 +2134,7 @@ Page macro	Makro strony
 Page macro {} inserted as page {}	Makro strony {} wstawiono jako stronę {}
 Page macro: {}	Makro strony: {}
 Page name / number	Nazwa / numer strony
+Page numbers	Numery stron
 Page numbers count	Numeracja stron
 Page of the target	Strona celu
 Page properties…	Właściwości strony…
@@ -2126,6 +2149,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Strona {} jest zablokowa
 Page {} is now page {}	Strona {} jest teraz stroną {}
 Page {} locked	Strona {} zablokowana
 Pages and templates using the frame follow	Strony i szablony używające tej ramki podążają za zmianą
+Pages in the structure of their group	Strony w strukturze swojej grupy
 Pages of revision {}	Strony rewizji {}
 Pages of the panel layout and of buildings stay in their project	Strony zabudowy szafy i budynków pozostają w swoim projekcie
 Pages of the selected block	Strony wybranego bloku
@@ -2223,11 +2247,11 @@ Placeholders are filled, e.g. a link with {project} and {page}	Symbole zastępcz
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Symbole zastępcze, takie jak {MOTOR}, w oznaczeniach, tekstach i tekstach funkcji są wypełniane podczas wstawiania.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Symbole zastępcze: {n} licznik (liczony osobno dla każdej wartości reszty), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Bez {n} połączenia o tym samym tekście mają wspólny numer.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Symbole zastępcze: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
-Placeholders: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}	Symbole zastępcze: {tag}, {description}, {ref}, {rack}, {slot}, {addresses}, {part}
 Placement schemes	Schematy rozmieszczenia
 Placements: {} of {} checked	Umieszczenia: zaznaczono {} z {}
 Places	Miejsca
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Umieszcza naraz wszystkie urządzenia z listy, każde obok poprzedniego. Ctrl+kliknięcie lub Shift+kliknięcie na liście wybiera niektóre z nich.
+Places the table of a report on the page; it follows the project	Umieszcza tabelę raportu na stronie; podąża za projektem
 Placing symbols	Umieszczanie symboli
 Placing {}	Umieszczanie {}
 Placing {} devices in a row	Umieszczanie {} urządzeń w rzędzie
@@ -2448,7 +2472,7 @@ Removes the definitions no page or device uses	Usuwa definicje, których nie uż
 Removes the list of this kind: its items are looked up in the project's list again	Usuwa listę tego rodzaju: jego elementy są znów szukane na liście projektu
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
-Removes the point	Usuwa punkt
+Removes this drawing and those of the levels below it	Usuwa ten rysunek i rysunki niższych poziomów
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń
@@ -2457,7 +2481,6 @@ Rename in the whole project	Zmień nazwę w całym projekcie
 Rename property	Zmień nazwę właściwości
 Renames the code on all pages	Zmienia nazwę kodu na wszystkich stronach
 Renames the devices (all their functions, also on other pages)	Zmienia nazwy urządzeń (wszystkich ich funkcji, także na innych stronach)
-Renames the identifier and the levels below it on all pages and in all device tags	Zmienia nazwę identyfikatora i poziomów poniżej niego na wszystkich stronach i we wszystkich oznaczeniach urządzeń
 Rename…	Zmień nazwę…
 Renumber 1 … n	Przenumeruj 1 … n
 Renumber contact	Przenumeruj styk
@@ -2466,6 +2489,7 @@ Renumber pages…	Przenumeruj strony…
 Reopen last project	Otwórz ponownie ostatni projekt
 Repair {} findings	Napraw usterki ({})
 Repeat	Powtórz
+Repetitions	Powtórzenia
 Replace	Zastąp
 Replace all	Zamień wszystko
 Replace part…	Zastąp artykuł…
@@ -2495,6 +2519,7 @@ Report blocks updated: {} pages	Zaktualizowano bloki raportów: strony: {}
 Report blocks…	Bloki raportów…
 Report designer	Projektant raportów
 Report name (page heading)	Nazwa raportu (nagłówek strony)
+Report table	Tabela raportu
 Report with all harness wires	Raport ze wszystkimi przewodami wiązki
 Representation	Przedstawienie
 Representation {} added to macro {}	Dodano reprezentację {} do makra {}
@@ -2579,7 +2604,6 @@ Row	Wiersz
 Row distance	Odstęp rzędów
 Row drawing	Rysunek wiersza
 Row labels	Etykiety wierszy
-Rows	Rzędy
 Rows of tables behind each other	Rzędy stołów jeden za drugim
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rzędy pochylonych stołów na słupach przed tym, co stoi w instalacji, zwrócone do przodu; przesuń je na miejsce
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Nie można zmieniać wierszy na wydanych stronach. Podział wiersza w tekście zapisuje się jako \\n.
@@ -2956,9 +2980,11 @@ Subproject saved as {}: its pages are locked until it is inserted	Zapisano podpr
 Subproject {} inserted: {} pages replaced by {}	Wstawiono podprojekt {}: {} stron zastąpiono przez {}
 Subprojects	Podprojekty
 Subsystem {}	Podsystem {}
+Subtotals	Sumy częściowe
 Suggested texts	Proponowane teksty
 Sum of the prices	Suma cen
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
+Sums {}	Sumy {}
 Sun	Słońce
 Sun in the room on this day	Słońce w pomieszczeniu tego dnia
 Sun on the working plane	Słońce na płaszczyźnie roboczej
@@ -3043,7 +3069,9 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
+Text height of the rows	Wysokość tekstu wierszy
 Text of a line	Tekst wiersza
+Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu
 Text size	Rozmiar tekstu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal umożliwia tylko wyszukiwanie i odczyt artykułów: otwórz okno portalu danych, aby dodać jego artykuły.
@@ -3069,6 +3097,7 @@ The check warns about cable ducts filled above this level	Kontrola ostrzega prze
 The checkpoints changed meanwhile	Punkty kontrolne zmieniły się w międzyczasie
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrole zachowują odstępy między klasami i pozwalają klasom nakładać się zgodnie z ustawieniami w Kontrolach zabudowy
 The column holds device tags	Kolumna zawiera oznaczenia urządzeń
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Kolumny pokazywane i zapisywane do pliku, ich kolejność i język pliku; plik wczytuje się ze schematem, z którym go zapisano
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Polecenia wszystkich wtyczek według wtyczki, z wyszukiwaniem; gwiazdka przypina polecenie do karty Wtyczki
 The comment or markup is no longer in the project	Komentarza lub oznaczenia nie ma już w projekcie
 The connection runs from {} to {} now	Połączenie biegnie teraz od {} do {}
@@ -3095,6 +3124,8 @@ The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The distance must be a finite number	Odległość musi być liczbą skończoną
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Rysunek nagłówków tego poziomu; {heading} to ich tekst. Pierwsze kliknięcie go dodaje
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Rysunek sum częściowych tego poziomu; pierwszy jest też rysunkiem sumy i sum przeniesionych. Pierwsze kliknięcie go dodaje
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Nie można odczytać rysunku tej strony i nie będzie on zapisywany, dopóki plik nie zostanie naprawiony: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D
@@ -3138,7 +3169,6 @@ The linked file is not found; the embedded copy is drawn	Nie znaleziono powiąza
 The list changed since it was shown	Lista zmieniła się od czasu jej wyświetlenia
 The list changed since it was shown. Try again.	Lista zmieniła się od czasu jej wyświetlenia. Spróbuj ponownie.
 The list changed since it was shown; nothing was changed.	Lista zmieniła się od czasu wyświetlenia; nic nie zostało zmienione.
-The list of its cards at a CPU, a line per card	Lista kart przy CPU, jeden wiersz na kartę
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -3251,6 +3281,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Pomieszczenia poziomu z ich oprawami i obliczonym natężeniem oświetlenia w postaci mapy; oprawy na suficie są tu przesuwane
 The rooms of the level side by side; click the level again for all of the plant	Pomieszczenia kondygnacji obok siebie; kliknij kondygnację ponownie, aby zobaczyć całą instalację
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Pomieszczenia z wymaganym i osiągniętym natężeniem oświetlenia i równomiernością; kliknięcie pokazuje pomieszczenie
+The scheme needs a column	Schemat wymaga kolumny
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca
@@ -3281,6 +3312,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stany urządzeń i wartości w punktach pomiarowych w czasie symulacji
 The status bar counts the coordinates in steps of the grid instead of mm	Pasek stanu liczy współrzędne w krokach siatki zamiast w mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok klawiszy strzałek przesuwających zaznaczenie lub kursor klawiatury: rozmiar siatki lub własny krok
+The sums of the total row below the rows of every heading	Sumy wiersza podsumowania pod wierszami każdego nagłówka
+The sums so far below the last row of a page that continues and above the first row of the next one	Dotychczasowe sumy pod ostatnim wierszem strony, która ma ciąg dalszy, i nad pierwszym wierszem następnej
 The sun does not rise or set on this day	Słońce tego dnia nie wschodzi ani nie zachodzi
 The sun is below the horizon	Słońce jest pod horyzontem
 The sun is seen from a seat	Słońce jest widoczne z miejsca siedzącego
@@ -3342,7 +3375,6 @@ Time zone	Strefa czasowa
 Time: {} s	Czas: {} s
 Timing diagram	Wykres czasowy
 Timing diagram (SVG)	Wykres czasowy (SVG)
-Title	Tytuł
 Title block by page type	Tabliczka według typu strony
 Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo
@@ -3567,6 +3599,8 @@ Withdraw	Wycofaj
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez punktu odniesienia instalacja jest mierzona od początku układu, północ do tyłu.
 Without approvers a new revision is released directly.	Bez zatwierdzających nowa rewizja jest wydawana od razu.
 Without bus system	Bez systemu magistrali
+Without it, a report with no rows has no page. A block without groups always has one.	Bez niej raport bez wierszy nie ma strony. Blok bez grup zawsze ma jedną.
+Without it, pages keep the names they have	Bez tego strony zachowują swoje nazwy
 Without picture	Bez obrazu
 Without power loss data: {}	Bez danych o stratach mocy: {}
 Work area	Obszar roboczy
@@ -3613,6 +3647,7 @@ along z	wzdłuż z
 always	zawsze
 always last	zawsze ostatnia
 any	dowolnie
+automatic, or e.g. {report} {from} – {to}	automatycznie lub np. {report} {from} – {to}
 both ends	oba końce
 built-in	wbudowany
 by hand	ręcznie
@@ -3785,6 +3820,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	Kable: {}, {} %
 {} catalog parts added	Dodano artykuły katalogowe: {}
 {} cells changed	Zmienione komórki: {}
+{} cells changed, new: {}	Zmienione komórki: {}, nowe: {}
+{} cells changed, new: {}, {} problems: {}	Zmienione komórki: {}, nowe: {}, problemy ({}): {}
 {} cells changed, {} problems: {}	Zmienione komórki: {}, problemy: {}: {}
 {} change requests added, {} updated	Dodane wnioski o zmianę: {}, zaktualizowane: {}
 {} changed since mounted · {} problems	Zmienione od montażu: {} · problemy: {}
@@ -3968,6 +4005,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
 {} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
 {} was taken there and is now {}.	{} było tam już zajęte i teraz to {}.
+{} was written without what another program changed, and the project stays where it was: {}	{} zapisano bez zmian wprowadzonych przez inny program, a projekt pozostaje tam, gdzie był: {}
 {} windows	Okna: {}
 {} wire pieces joined	Scalone odcinki przewodów: {}
 {} wires changed	Zmienione przewody: {}

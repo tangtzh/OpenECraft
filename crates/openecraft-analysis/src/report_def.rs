@@ -49,7 +49,9 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
-        Some(DerivedKind::Connection | DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::Connection | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        // The PLC address behind them is that of their net.
+        Some(DerivedKind::Terminal | DerivedKind::PlugPin) => &[Area::Connections, Area::Netlist],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
         Some(DerivedKind::StripElement | DerivedKind::Safety | DerivedKind::InspectionSource) => &[],
         Some(DerivedKind::RuleCheck) => &[Area::Connections],
@@ -501,8 +503,8 @@ impl DerivedRows {
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
             DerivedKind::Connection => Self::connections(prj, rd.connections()),
-            DerivedKind::Terminal => points::terminals(prj, rd.connections()),
-            DerivedKind::PlugPin => points::plug_pins(prj, rd.connections()),
+            DerivedKind::Terminal => points::terminals(prj, rd.connections(), rd.netlist()),
+            DerivedKind::PlugPin => points::plug_pins(prj, rd.connections(), rd.netlist()),
             DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
             DerivedKind::CableCore => points::cores(prj, rd.connections()),
             DerivedKind::TerminalStrip => strips::strips(prj, rd.netlist(), rd.open()),
@@ -540,10 +542,11 @@ impl DerivedRows {
             .into_iter()
             .map(|net| {
                 let (pins, pages) = crate::reports::potential_cells(prj, net);
-                let defined = prj.potential(&net.name);
+                let name = crate::reports::potential_name(prj, net);
+                let defined = prj.potential(&name);
                 let def = defined.cloned().unwrap_or_default();
                 let values = vec![
-                    text_value(&net.name),
+                    text_value(&name),
                     Value::Bool(net.named),
                     text_value(defined.map(|d| d.kind.title()).unwrap_or_default()),
                     // The names of the variants are what the file has.
@@ -716,6 +719,10 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    text_value(c.kind()),
+                    text_value(c.administration()),
+                    text_value(&c.part),
+                    measured(c.length, UnitGroup::Length, "m"),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

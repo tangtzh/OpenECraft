@@ -956,6 +956,11 @@ fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     assert_eq!(listed.iter().collect::<std::collections::BTreeSet<_>>(), with.iter().collect());
     run(&mut s, "delete_device", json!({ "tag": "-Q95" })).unwrap();
     assert_eq!(tags(&mut s), before);
+    // A device of the plant layout has its place there.
+    let prj = s.project_mut().unwrap();
+    prj.devices.insert("-Q96".into(), DeviceData { description: "Fan".into(), ..Default::default() });
+    prj.field.places.push(openecraft_core::model::field::Place { tag: "-Q96".into(), ..Default::default() });
+    assert_eq!(tags(&mut s), before);
 }
 
 #[test]
@@ -993,6 +998,30 @@ fn project_parts_take_the_chosen_fields_of_a_database_in_one_step() {
 }
 
 #[test]
+fn the_parts_get_item_numbers_that_can_be_set_and_removed() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let numbered = step(&p, &prj, "number_bill_of_materials", json!({ "start": 100, "step": 5, "sort_by": "description" }), true, &[]);
+    let numbers: BTreeSet<u32> = numbered.bill_numbers.numbers.values().copied().collect();
+    assert_eq!(numbers.iter().copied().collect::<Vec<_>>(), (0..numbers.len() as u32).map(|i| 100 + 5 * i).collect::<Vec<_>>());
+    let part = numbered.bill_numbers.numbers.keys().next().unwrap().clone();
+    let set = step(&p, &numbered, "set_bill_position", json!({ "part": part, "number": 7 }), true, &[]);
+    assert_eq!(set.bill_numbers.numbers[&part], 7);
+    let without = step(&p, &set, "set_bill_position", json!({ "part": part }), true, &[]);
+    assert!(!without.bill_numbers.numbers.contains_key(&part));
+    assert!(step(&p, &set, "remove_bill_positions", json!({}), true, &[]).bill_numbers.is_empty());
+
+    let mut s = demo_session();
+    run(&mut s, "number_bill_of_materials", json!({ "restart": "manufacturer" })).unwrap();
+    let listed = run(&mut s, "list_bill_of_materials", json!({ "group_by": "manufacturer" })).unwrap();
+    assert!(listed.as_array().unwrap().iter().all(|g| g["parts"][0]["position"] == 1));
+    assert_eq!(run(&mut s, "number_bill_of_materials", json!({ "only_missing": true })).unwrap()["changed"], 0);
+    assert!(run(&mut s, "number_bill_of_materials", json!({ "only_missing": true, "restart": "never" })).is_err());
+    assert!(run(&mut s, "number_bill_of_materials", json!({ "start": 0 })).is_err());
+    assert!(run(&mut s, "set_bill_position", json!({ "part": "NOPE.1", "number": 3 })).unwrap_err().contains("NOPE.1"));
+}
+
+#[test]
 fn all_open_functions_of_a_device_are_placed_in_one_step() {
     let mut s = demo_session();
     let page = s.project().unwrap().pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.tag == "-K1")).unwrap().name.clone();
@@ -1010,4 +1039,22 @@ fn all_open_functions_of_a_device_are_placed_in_one_step() {
     let xs: std::collections::BTreeSet<String> = placed.iter().map(|p| p["x"].to_string()).collect();
     assert_eq!(xs.len(), open, "one beside the other");
     assert!(run(&mut s, "place_open_functions", args(20.0, 16.0)).is_err(), "nothing is open any more");
+}
+
+#[test]
+fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
+    let mut s = demo_session();
+    let mut lamp = parts::default_catalog().into_iter().find(|p| p.number == "GEN.LMP-GN-24").unwrap();
+    lamp.number = "ZZ.LAMP".into();
+    s.project_mut().unwrap().parts.push(lamp);
+    let listed = |s: &mut Session, args: Value| run(s, "list_parts_without_device", args).unwrap().as_array().unwrap().iter().map(|l| l["part"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let all = listed(&mut s, json!({}));
+    assert!(all.contains(&"ZZ.LAMP".to_string()));
+    assert!(s.project().unwrap().devices.values().flat_map(|d| &d.parts).all(|r| !all.contains(&r.number)), "none of a device");
+    assert_eq!(listed(&mut s, json!({ "part": "zz.lamp" })), ["ZZ.LAMP"]);
+    let page = s.project().unwrap().pages.iter().find(|p| p.is_editable()).unwrap().name.clone();
+    run(&mut s, "place_part", json!({ "page": page, "part": "ZZ.LAMP", "x": 20, "y": 20 })).unwrap();
+    assert!(listed(&mut s, json!({ "part": "zz.lamp" })).is_empty());
+    let bill = run(&mut s, "list_bill_of_materials", json!({ "part": "zz.lamp" })).unwrap();
+    assert_eq!(bill[0]["parts"][0]["quantity"], 1.0);
 }

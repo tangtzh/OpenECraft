@@ -3,13 +3,13 @@
 //! production, and how they are laid in rooms (surface- or flush-mounted, the
 //! installation zones).
 
-use openecraft_core::panel::{self, EnclosureExt};
+use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face};
 use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::{cable_numbering, cable_selection, cablegen};
+use openecraft_core::{cable_numbering, cable_selection, cablegen, core_rules};
 use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
@@ -131,6 +131,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("classes", Kind::Str, tr_const!("Allowed classes, comma separated: power, control, signal, fluid (default all)")),
             optional("reserve", Kind::Num, tr_const!("Share of the capacity kept free in percent")),
             optional("name", Kind::Str, tr_const!("Name")),
+            optional("face", Kind::Str, super::panel::FACE),
         ],
         run: add_routing_path,
     },
@@ -148,7 +149,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("reserve", Kind::Num, tr_const!("Share of the capacity kept free in percent")),
             optional("name", Kind::Str, tr_const!("Name")),
             optional("closed", Kind::Bool, tr_const!("Closed: nothing is routed along it")),
-            optional("length", Kind::Num, tr_const!("Length counted for wires and hoses between cable ducts, in mm (0: as drawn)")),
+            optional("length", Kind::Num, tr_const!("Length counted for what runs along it, in mm (0: as drawn)")),
+            optional("preferred", Kind::Bool, tr_const!("Preferred: the routing takes a longer way along it")),
+            optional("face", Kind::Str, super::panel::FACE),
         ],
         run: edit_routing_path,
     },
@@ -418,6 +421,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("connection", Kind::Str, tr_const!("Key of the connection as list_connections gives it; without it the core is freed")),
         ],
         run: assign_core,
+    },
+    CtxSpec {
+        name: "reassign_cores",
+        help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("all", Kind::Bool, tr_const!("Reassign all in the order of the drawing; otherwise a connection on a core that fits stays there unless another one needs it")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the cores, change nothing")),
+        ],
+        run: reassign_cores,
     },
     CtxSpec {
         name: "set_core_spare",
@@ -699,6 +712,25 @@ fn kind_arg(a: &Args) -> Result<Option<PathKind>, String> {
     a.str("kind").map(|k| PathKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown path kind: {}", k)))).transpose()
 }
 
+/// The face the points of a routing path are given on: the mounting plate by default.
+fn path_face(e: &Enclosure, a: &Args) -> Result<Face, String> {
+    Ok(super::panel::face_arg(e, a, "face")?.unwrap_or(Face::Plate))
+}
+
+/// Where the point `x`, `y` of the face, `z` above it, lies in the enclosure.
+fn from_face(e: &Enclosure, face: Face, [x, y, z]: [f32; 3]) -> [f32; 3] {
+    if face == Face::Plate { e.plate_point(openecraft_core::geom::p(x, y), z) } else { panel::face_point(e, face, [x, y, z]) }
+}
+
+/// The inverse of [`from_face`].
+fn onto_face(e: &Enclosure, face: Face, q: [f32; 3]) -> [f32; 3] {
+    if face != Face::Plate {
+        return panel::point_on_face(e, face, q);
+    }
+    let (at, above) = e.over_plate(q);
+    [at.x, at.y, above]
+}
+
 fn add_routing_path(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
@@ -706,7 +738,8 @@ fn add_routing_path(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let classes = classes_arg(a)?;
         let height = a.num("height").unwrap_or(50.0);
         let e = &prj.layout.enclosures[ei];
-        let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| e.plate_point(openecraft_core::geom::p(x, y), height)).collect();
+        let face = path_face(e, a)?;
+        let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| from_face(e, face, [x, y, height])).collect();
         if points.len() < 2 {
             return Err(tr_fmt!("A routing path needs {} points at least", 2));
         }
@@ -731,14 +764,18 @@ fn edit_routing_path(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if path.face.is_some() {
                 return Err(tr("A pipe run keeps its corners: remove it and add it anew").into());
             }
+            let face = path_face(e, a)?;
             if a.value("points").is_some() {
                 if corners.len() < 2 {
                     return Err(tr_fmt!("A routing path needs {} points at least", 2));
                 }
-                let height = height.unwrap_or_else(|| path.points.first().map_or(50.0, |q| e.over_plate(*q).1));
-                path.points = corners.into_iter().map(|[x, y]| e.plate_point(openecraft_core::geom::p(x, y), height)).collect();
+                let height = height.unwrap_or_else(|| path.points.first().map_or(50.0, |q| onto_face(e, face, *q)[2]));
+                path.points = corners.into_iter().map(|[x, y]| from_face(e, face, [x, y, height])).collect();
             } else if let Some(height) = height {
-                path.points.iter_mut().for_each(|q| *q = e.plate_point(e.over_plate(*q).0, height));
+                path.points.iter_mut().for_each(|q| {
+                    let [x, y, _] = onto_face(e, face, *q);
+                    *q = from_face(e, face, [x, y, height]);
+                });
             }
         }
         path.width = num_in(a, "width", 1.0, NO_MAX)?.unwrap_or(path.width);
@@ -752,6 +789,9 @@ fn edit_routing_path(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(closed) = a.value("closed").and_then(Value::as_bool) {
             path.closed = closed;
+        }
+        if let Some(preferred) = a.value("preferred").and_then(Value::as_bool) {
+            path.preferred = preferred;
         }
         path.length = num_in(a, "length", 0.0, NO_MAX)?.unwrap_or(path.length);
         let out = serde_json::to_value(&path).unwrap_or(Value::Null);
@@ -850,7 +890,8 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
         .iter()
         .map(|s| json!({ "cable": s.cable, "bus": s.bus, "ends": s.ends.iter().map(|e| json!({ "at": e.tag, "termination": e.termination.text() })).collect::<Vec<_>>() }))
         .collect();
-    let paths: Vec<Value> = r.paths.iter().map(|p| json!({ "enclosure": name(p.enclosure), "id": p.path, "closed": prj.layout.enclosures.get(p.enclosure).is_some_and(|e| e.paths.iter().any(|x| x.id == p.path && x.closed)), "items": p.items, "area_mm2": p.area.round(), "capacity_mm2": p.capacity.round() })).collect();
+    let is = |p: &openecraft_core::routing3d::PathUse, on: fn(&RoutingPath) -> bool| prj.layout.enclosures.get(p.enclosure).is_some_and(|e| e.paths.iter().any(|x| x.id == p.path && on(x)));
+    let paths: Vec<Value> = r.paths.iter().map(|p| json!({ "enclosure": name(p.enclosure), "id": p.path, "closed": is(p, |x| x.closed), "preferred": is(p, |x| x.preferred), "items": p.items, "area_mm2": p.area.round(), "capacity_mm2": p.capacity.round() })).collect();
     let changes: Vec<Value> = r.changes.iter().map(|c| json!({ "key": c.key, "label": c.label, "frozen_mm": c.before.round(), "now_mm": c.after.map(f32::round) })).collect();
     let problems: Vec<&str> = r.problems.iter().map(|p| p.message.as_str()).collect();
     Ok(json!({ "items": items, "bundles": bundles, "branches": branches, "shields": shields, "paths": paths, "frozen": prj.layout.frozen.len(), "changes": changes, "problems": problems }))
@@ -1867,6 +1908,42 @@ fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         row.connection = key;
         let id = row.id;
         Ok(json!({ "cable": tag, "core": core.trim(), "id": id, "connection": key.map(|k| k.to_string()) }))
+    })
+}
+
+fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = &prj.cables[cable_index(prj, &tag)?];
+    if cable.media.is_fluid() {
+        return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
+    }
+    let plan = core_rules::plan(prj, &drawn(prj), &tag, !a.flag("all"));
+    let moves = plan.iter().any(core_rules::Place::moves);
+    if moves && !a.flag("dry_run") {
+        let released = openecraft_core::ops::cable_released(prj, cable.id);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+    }
+    let why = |m| match m {
+        core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Color => "color",
+        core_rules::Misfit::CrossSection => "cross_section",
+        core_rules::Misfit::NoneFree => "none_free",
+    };
+    let answer = json!({
+        "cable": tag,
+        "moved": plan.iter().filter(|p| p.moves()).map(|p| json!({ "connection": p.key.to_string(), "from": p.was, "core": p.core })).collect::<Vec<_>>(),
+        "kept": plan.iter().filter(|p| !p.moves() && p.misfit.is_none()).count(),
+        "not_fitting": plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect::<Vec<_>>(),
+    });
+    if !moves || a.flag("dry_run") {
+        return Ok(answer);
+    }
+    ctx.edit(|prj| {
+        core_rules::apply(prj, &tag, &plan);
+        Ok(answer)
     })
 }
 

@@ -176,8 +176,13 @@ pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
 
 /// [`processing_list`] of the wires of `source`.
 pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Result<String, String> {
+    Ok(processing_text(&rows_of(prj, an, source)?))
+}
+
+/// The rows of [`rows_of`] as the processing list.
+pub fn processing_text(rows: &[Vec<String>]) -> String {
     let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in rows_of(prj, an, source)?.iter().enumerate() {
+    for (i, row) in rows.iter().enumerate() {
         out.push_str(&(i + 1).to_string());
         // Without the ID, the last field.
         for f in &row[..row.len() - 1] {
@@ -186,7 +191,7 @@ pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Resul
         }
         out.push('\n');
     }
-    Ok(out)
+    out
 }
 
 /// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing

@@ -367,6 +367,16 @@ impl Shared {
 }
 
 #[test]
+fn a_remote_in_use_keeps_its_address() {
+    let Some(shared) = Shared::new("sync-address-used") else { return };
+    let before = shared.git("mine", &["remote", "get-url", "origin"]);
+    let address = Address::parse("https://example.com/plant.git").ok().unwrap();
+    let change = |order: &Order| set_remote(order, &address, true);
+    assert!(with(&shared.dir("mine"), &shared.entry, change).unwrap_err().contains("meanwhile"));
+    assert_eq!(shared.git("mine", &["remote", "get-url", "origin"]), before);
+}
+
+#[test]
 fn a_push_sends_what_is_ahead() {
     let Some(shared) = Shared::new("sync-push") else { return };
     let ours = shared.commit("mine", 1, "Ours");

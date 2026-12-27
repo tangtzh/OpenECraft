@@ -1248,8 +1248,8 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     let pin = |sym, pin| openecraft_core::netlist::PinRef { page: first.page, sym, pin };
     let wire = |b| Connection {
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
-        net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false,
+        net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(), part: String::new(), length: 0.0,
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false, planned: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its
@@ -1390,4 +1390,22 @@ fn a_wire_in_space_leaves_a_slanted_terminal_along_it() {
     let points = &it.points;
     let (a, b) = if dist(points[0], tip) < 0.01 { (points[0], points[1]) } else { (points[points.len() - 1], points[points.len() - 2]) };
     assert!(dist(a, tip) < 0.01 && dist(norm(sub(b, a)), axis) < 0.05, "end {k}: {points:?}");
+}
+
+#[test]
+fn the_items_by_device_find_the_place_of_every_symbol() {
+    let samples = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)());
+    let mut found = 0;
+    for mut prj in samples.chain([openecraft_core::sample::demo_project()]) {
+        for by_parts in [false, true] {
+            prj.layout.enclosures.iter_mut().flat_map(|e| &mut e.items).step_by(2).for_each(|i| i.single_part = by_parts);
+            let items = DeviceItems::new(&prj.layout);
+            for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+                let at = items.locate(&prj, s);
+                found += at.is_some() as usize;
+                assert_eq!(at.map(|(ei, i)| (ei, i.id)), locate_symbol(&prj, s).map(|(ei, i)| (ei, i.id)), "{} {}", s.tag, s.label);
+            }
+        }
+    }
+    assert!(found > 100);
 }

@@ -354,6 +354,38 @@ fn a_junction_without_a_source_hands_its_other_target_on() {
 }
 
 #[test]
+fn a_junction_without_a_source_joins_two_groups_with_one_wire() {
+    // The sources of the outer junctions face each other over the middle one, whose
+    // own source is a wire end: four devices need three wires, not one for each pair.
+    let mut prj = Project::default();
+    for (tag, x, y) in [("-K1", 60.0, 70.0), ("-K2", 100.0, 90.0), ("-K3", 180.0, 90.0), ("-K4", 220.0, 70.0)] {
+        sym(&mut prj, 0, "coil", p(x, y), tag, "");
+    }
+    for (a, b) in [
+        (p(60.0, 60.0), p(60.0, 66.0)),
+        (p(60.0, 60.0), p(100.0, 60.0)),
+        (p(100.0, 60.0), p(100.0, 86.0)),
+        (p(100.0, 60.0), p(140.0, 60.0)),
+        (p(140.0, 60.0), p(140.0, 40.0)),
+        (p(140.0, 60.0), p(180.0, 60.0)),
+        (p(180.0, 60.0), p(180.0, 86.0)),
+        (p(180.0, 60.0), p(220.0, 60.0)),
+        (p(220.0, 60.0), p(220.0, 66.0)),
+    ] {
+        wire(&mut prj, 0, a, b);
+    }
+    tee(&mut prj, 0, p(100.0, 60.0), TeeDir::Down, 2);
+    tee(&mut prj, 0, p(140.0, 60.0), TeeDir::Up, 3);
+    tee(&mut prj, 0, p(180.0, 60.0), TeeDir::Down, 1);
+    let got = pairs(&prj);
+    assert_eq!(got.len(), 3, "{got:?}");
+    let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
+    assert_eq!(devices, BTreeSet::from(["-K1:A1", "-K2:A1", "-K3:A1", "-K4:A1"]));
+    let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
+    assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{msgs:?}");
+}
+
+#[test]
 fn an_arrow_inside_a_wire_carries_its_connection_over_a_junction() {
     // The arrow lies at the end of the wire (y 86) and in its middle (y 72).
     for (y, explicit, joined) in [(86.0, true, true), (72.0, true, true), (72.0, false, false)] {

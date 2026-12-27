@@ -114,7 +114,7 @@ mod requests_ui;
 mod review_ui;
 mod revisions_ui;
 mod report_blocks_ui;
-use openecraft_panes::app::{report_designer_ui, working_sections_ui};
+use openecraft_panes::app::{page_filter_ui, report_designer_ui, working_sections_ui};
 mod symbol_editor;
 mod update_ui;
 mod vault_ui;
@@ -223,6 +223,10 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
+    /// The working section the page list is limited to, evaluated.
+    page_filter: page_filter_ui::PageFilter,
+    /// The marks of the pages and devices with errors or warnings.
+    fault_marks: openecraft_panes::app::fault_marks::FaultMarks,
     structure_ui: structure_ui::StructureUi,
     properties_ui: properties_ui::PropertiesUi,
     projects_ui: projects_ui::ProjectsUi,
@@ -358,6 +362,8 @@ pub struct App {
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<transfer_ui::PageClip>,
+    /// The dialog that adapts the copied pages while they are pasted.
+    adapt_pages: Option<openecraft_panes::app::adapt_ui::AdaptPages>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -566,6 +572,7 @@ impl App {
         let mut insert_center = crate::insert_center::InsertCenter::default();
         let mut plugin_cmds = crate::plugin_commands::PluginCommands::default();
         let mut programs = Vec::new();
+        let mut saved_searches = Vec::new();
         let mut assistant = crate::assistant::Settings::default();
         let mut plc = simulation_ui::StoredPlc::default();
         let mut stored = false;
@@ -620,6 +627,7 @@ impl App {
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
             programs = stored::get(storage, openecraft_panes::app::programs_ui::STORAGE_KEY).unwrap_or_default();
+            saved_searches = stored::get(storage, find_ui::STORAGE_KEY).unwrap_or_default();
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
             plc = stored::get(storage, simulation_ui::PLC_KEY).unwrap_or_default();
             let default_projects = openecraft_client::ProjectEndpoint::default().url;
@@ -748,6 +756,8 @@ impl App {
             parts_import: None,
             master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
+            page_filter: Default::default(),
+            fault_marks: Default::default(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
             projects_ui,
@@ -802,10 +812,10 @@ impl App {
             show_cables: false,
             show_numbering: false,
             numbering_ui: Default::default(),
-            check_ui: Default::default(),
+            check_ui: check_ui::CheckUi::with_filter(&shell.message_filter),
             arrange_ui: Default::default(),
             show_xref: false,
-            find_ui: Default::default(),
+            find_ui: find_ui::FindUi::new(saved_searches),
             page_drag: Default::default(),
             eng: Default::default(),
             macro_lib: macro_lib.unwrap_or_default(),
@@ -838,6 +848,7 @@ impl App {
             page_props: None,
             page_marks: Default::default(),
             page_clip: None,
+            adapt_pages: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1396,8 +1407,10 @@ impl App {
             self.activate(crate::projects::MAIN);
         }
         self.fold_projects();
-        self.tell_saves(ctx, true);
         let close = matches!(r, Replace::Close { .. });
+        if !self.copies_done(ctx, close) {
+            return;
+        }
         let dirty = self.session.leaves_unsaved() || (close && self.parked.iter().any(|p| p.session.leaves_unsaved()));
         if let Some(r) = self.discard.request(dirty, r) {
             self.perform(ctx, r);
@@ -1438,6 +1451,10 @@ impl App {
             Replace::Copy => self.remote.copy(),
             Replace::Vault(file) => self.vault.download(*file, crate::vault::Use::Project),
             Replace::Close { restart } => {
+                // One the question about unsaved changes was asked over.
+                if !self.copies_done(ctx, true) {
+                    return;
+                }
                 self.activate(crate::projects::MAIN);
                 // The project, not a branch of it, is reopened at the next start.
                 if self.session.branch_name().is_some() {
@@ -2255,12 +2272,15 @@ impl App {
 }
 
 impl eframe::App for App {
-    /// Tab picks the next routing of the connection symbol tool while no widget has
-    /// the keyboard focus, instead of moving the focus to the first widget.
+    /// Tab picks the next routing of the connection symbol tool, or the next variant of the
+    /// macro being placed, while no widget has the keyboard focus, instead of moving the
+    /// focus to the first widget.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-        if matches!(self.editor.tool, crate::editor::Tool::Junction(_)) && ctx.memory(|m| m.focused().is_none()) {
+        let macro_placed = self.editor.tool == crate::editor::Tool::Insert && self.editor.insert_macro.is_some();
+        if (macro_placed || matches!(self.editor.tool, crate::editor::Tool::Junction(_))) && ctx.memory(|m| m.focused().is_none()) {
             for _ in 0..self.editor.shortcuts.take_tab(raw_input, crate::shortcuts::Action::NextRouting) {
                 self.editor.next_routing();
+                self.editor.next_variant(&self.session.prj, self.session.page);
             }
         }
     }
@@ -2514,6 +2534,7 @@ impl eframe::App for App {
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, openecraft_panes::app::programs_ui::STORAGE_KEY, &self.programs_ui.list);
+        stored::set(storage, find_ui::STORAGE_KEY, &self.find_ui.saved);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
         stored::set(storage, simulation_ui::PLC_KEY, &simulation_ui::StoredPlc { choice: self.simulation.sim.plc.clone(), allowed: self.simulation.allowed.clone() });
         stored::set(storage, crate::recent::KEY, &self.recent);

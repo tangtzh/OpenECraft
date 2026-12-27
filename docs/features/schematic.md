@@ -190,6 +190,20 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
+
+**Several identifiers at once.** *Edit several identifiers* in the structure management replaces a text in the
+identifiers and their descriptions, turns identifiers into upper case or defines the rows copied from a
+spreadsheet (identifier, description). It shows what changes before; a character that is not allowed is
+refused, and identifiers that get the same text become one only when *Join identifiers that get the same text*
+is on. A rename asks whether the levels below follow (`A1.1` with `A1`). A rename that would give two pages one
+full name is refused and names them. Commands: `replace_in_structure`, `upper_case_structure`,
+`paste_structure`, `rename_structure --levels_below`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a
@@ -229,6 +243,15 @@ function definition or the project). *Never* also leaves out the contact image o
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
 
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
+
+Further switches write references *In parentheses* (`(/3.4)`), with the *Row before the column* (`/3.B.4`),
+*Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
+`=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
+overviews, reports or the panel layout a mark of their own. All change every reference of the project at once.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with
@@ -244,6 +267,18 @@ if there are any) and the cross references of the contacts below it in their col
 changeover contact in both. Commands:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Table with cross references* is a ruled table with a column per kind of contact; its
+headings are the contacts themselves or texts of your own, and a contact of the part that
+is not placed yet stands there by its connection points. Further options put the cross
+references on the left, arrange the contacts vertically side by side, underline the cross
+references of the contacts that open, make the texts smaller, hide the first or second
+designation and leave out the contacts that are not placed. *Contact image with settings of
+its own* in *Property placement* gives one device its own form and options, which win over
+those of the project; *No contact image* as its place lists its contacts as cross references
+beside its tag instead, and any other place draws one although the project draws none. A
+placement scheme saved from the symbol carries these settings. Command: `set_contact_image`
+(with `id` for one device).
+
 Besides the interruption point with its open arrow the library has a compact one (*Interruption point, compact*, `intr_compact`): a short stem with a small filled arrow and its name beside the tip, for dense distribution drawings. It behaves as the other in every way: direction, chains and cross references come from its function, not from its drawing, and replacing one by the other keeps them.
 
 In a chain an outgoing interruption point (its arrow points right or down) refers only
@@ -253,6 +288,12 @@ running over many pages shows the next and the previous page instead of a long l
 When the conductor comes in at several points of the next page, the outgoing point
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
+
+*Points with this name* in the *Display* tab of an interruption point lists the points of its name in their order, shows one with a
+click and moves them up and down: the order decides the pairs, the source of the star and the way of the chain. Without an
+order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
+ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
+`list_interruption_points`, `sort_interruption_points`.
 
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}` and
@@ -661,6 +702,9 @@ Potentials and placed macros are found by name.
 Hits ticked in the list are replaced alone with *Replace chosen*; *Next hit* and *Previous
 hit* (`Ctrl+G`, `Ctrl+Shift+G`) go through the results on their pages.
 
+*Saved searches* keeps a search under a name with everything set for it and runs it again with
+one click, in every project; the searches are kept in the settings of the user.
+
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the
@@ -681,6 +725,12 @@ of the tab and *Devices › Devices* of the ribbon) creates them with tag, part 
 row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu places
 the device with the symbol of its part, selects a part or deletes the device with its data.
 Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 *Place all open functions in sequence* (context menu of a device) and *Place all in sequence*
 (at a device of the *Unplaced* tab, also for the free channels of a PLC card) place one

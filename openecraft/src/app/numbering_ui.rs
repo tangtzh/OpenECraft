@@ -105,7 +105,9 @@ impl App {
         let can = self.plugins.command("renumber_pages").is_some();
         let st = &mut self.numbering_ui;
         let plan = numbering::plan_pages(&self.session.prj, &st.pages);
-        let sectioned = !self.session.prj.sections.is_empty();
+        let clashes = numbering::page_clashes(&self.session.prj, &st.pages);
+        let prj = &self.session.prj;
+        let sectioned = !prj.sections.is_empty();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("pagenum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Start at"));
@@ -124,8 +126,9 @@ impl App {
             ui.label(RichText::new(tr("Released pages keep their name.")).weak());
             ui.separator();
             ui.label(if plan.len() == 1 { tr("1 page gets a new name").to_string() } else { tr_fmt!("{} pages get a new name", plan.len()) });
+            page_plan(ui, prj, &plan, &clashes);
             ui.horizontal(|ui| {
-                let button = ui.add_enabled(can && !plan.is_empty(), egui::Button::new(tr("Renumber pages")));
+                let button = ui.add_enabled(can && !plan.is_empty() && clashes.is_empty(), egui::Button::new(tr("Renumber pages")));
                 apply = if can { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Pages"))) }.clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });

@@ -6948,6 +6948,8 @@
                     "DO",
                     "AI",
                     "AO",
+                    "DI/DO",
+                    "AI/AO",
                     "F-DI",
                     "F-DO"
                   ]
@@ -8438,38 +8440,17 @@
           "description": "Format of the automatic function text",
           "title": "function.automatic_text_format"
         },
-        "0.538": {
-          "anyOf": [
-            {
-              "additionalProperties": false,
-              "properties": {
-                "bool": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "bool"
-              ],
-              "type": "object"
-            },
-            {
-              "$ref": "#/$defs/value"
-            }
-          ],
-          "description": "The motors behind it run together",
-          "title": "device.motors_together"
-        },
         "0.539": {
           "anyOf": [
             {
               "additionalProperties": false,
               "properties": {
-                "bool": {
-                  "type": "boolean"
+                "text": {
+                  "type": "string"
                 }
               },
               "required": [
-                "bool"
+                "text"
               ],
               "type": "object"
             },
@@ -8477,8 +8458,8 @@
               "$ref": "#/$defs/value"
             }
           ],
-          "description": "The motors behind a protective device run together",
-          "title": "project.motors_together"
+          "description": "Channel designation",
+          "title": "plc.channel_designation"
         },
         "0.54": {
           "anyOf": [
@@ -8503,6 +8484,48 @@
           ],
           "description": "EMC environment",
           "title": "project.emc"
+        },
+        "0.540": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "The motors behind it run together",
+          "title": "device.motors_together"
+        },
+        "0.541": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "The motors behind a protective device run together",
+          "title": "project.motors_together"
         },
         "0.76": {
           "anyOf": [

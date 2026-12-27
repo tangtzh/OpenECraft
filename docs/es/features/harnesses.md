@@ -53,6 +53,17 @@ del enrutado, las longitudes de pelado y las punteras las de los extremos; de un
 doble la lista nombra el artículo en el primero de sus dos hilos. Las conexiones que el
 diseño no pudo enrutar no tienen longitud y no figuran: revise antes los hilos abiertos.
 
+**Solo lo nuevo:** el proyecto puede guardar qué hilos recibió la máquina. *Guardar hilos
+nuevos…* en *Espacio de montaje › Mecanizado* guarda los hilos nuevos o modificados desde la
+última lista y los registra (parámetro `scope=new` de las cuatro listas, después
+`mark_wires_exported`). Un hilo cuenta como modificado cuando difieren su número, color,
+sección, longitud de corte, longitudes de pelado, terminales o juntas, no cuando se cambia el
+nombre de un aparato. `wire_removals` lista los hilos exportados que ya no sirven: `deleted`
+(eliminado), `changed` (el estado fabricado antes) y `not_routed` (sigue conectado, pero sin
+camino en el diseño del armario). *Retirados* (`forget_exported_wires`) quita los eliminados
+y modificados, `wire_export_status` los cuenta todos. La lista de hilos de producción
+(`wire_list`) contiene siempre todos los hilos.
+
 ## Planos de clavos
 
 Tableros de montaje a escala: el haz como ramas desde un nodo común hasta los conectores,

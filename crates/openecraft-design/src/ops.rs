@@ -207,19 +207,15 @@ pub fn add_page_in(prj: &mut Project, kind: PageKind, section: u64) -> usize {
 
 /// Inserts a schematic sub-page of page `of` (`3` → `3.1`, then `3.2`, …) after the
 /// page and its sub-pages, in the page's structure and section; returns its index.
-/// Once the project has sections, sub-pages are lettered (`3.a`, `1.2.a`), so that
-/// they cannot be mistaken for the pages of a section.
+/// The suffix follows the setting of the project ([`crate::subpages::style`]); a project
+/// without sub-pages is to be asked first ([`crate::subpages::allowed`]).
 pub fn add_subpage(prj: &mut Project, of: usize) -> usize {
     let section = sections::of_page(prj, of);
     let local = sections::local_name(prj, of);
     let main = format!("{}{}", sections::prefix(prj, section), local.split_once('.').map_or(local, |(m, _)| m));
     let sub = |name: &str| name.strip_prefix(main.as_str()).and_then(|r| r.strip_prefix('.')).filter(|r| !r.is_empty()).map(str::to_string);
     let subs: Vec<String> = (0..prj.pages.len()).filter(|&i| sections::of_page(prj, i) == section).filter_map(|i| sub(&prj.pages[i].name)).collect();
-    let next = if prj.sections.is_empty() {
-        (subs.iter().filter_map(|n| n.parse::<u32>().ok()).max().unwrap_or(0) + 1).to_string()
-    } else {
-        (0..).map(letters).find(|l| !subs.contains(l)).unwrap_or_default()
-    };
+    let next = crate::subpages::next(crate::subpages::style(prj), &subs);
     let mut at = of + 1;
     while at < prj.pages.len() && sections::of_page(prj, at) == section && sub(&prj.pages[at].name).is_some() {
         at += 1;
@@ -231,18 +227,7 @@ pub fn add_subpage(prj: &mut Project, of: usize) -> usize {
     at
 }
 
-/// `a` … `z`, `aa`, `ab` … for 0, 1, 2 …
-pub fn letters(n: usize) -> String {
-    let mut n = n + 1;
-    let mut out = Vec::new();
-    while n > 0 {
-        n -= 1;
-        out.push(b'a' + (n % 26) as u8);
-        n /= 26;
-    }
-    out.reverse();
-    String::from_utf8(out).unwrap_or_default()
-}
+pub use crate::subpages::letters;
 
 /// The key of a page's own search direction; none: the project's setting `project.search_direction`.
 pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
@@ -2054,7 +2039,7 @@ pub fn delete_page(prj: &mut Project, page: usize) -> Result<Page, &'static str>
 
 /// Renames the enclosure or room `ei` with what refers to it by its name: its copper bars and
 /// manufacturing jobs, the rooms of installation plan pages and its place in the plant layout
-/// (unless a device has that tag).
+/// (unless a device has that tag). Refused when a released page names it.
 pub fn rename_enclosure(prj: &mut Project, ei: usize, name: &str) -> Result<(), String> {
     let name = name.trim();
     if name.is_empty() {
@@ -2064,14 +2049,24 @@ pub fn rename_enclosure(prj: &mut Project, ei: usize, name: &str) -> Result<(), 
     if layout.enclosures.iter().enumerate().any(|(i, e)| i != ei && e.name == name) || layout.buildings.iter().any(|b| b.name == name) {
         return Err(tr_fmt!("{} exists already", name));
     }
-    let old = std::mem::replace(&mut prj.layout.enclosures[ei].name, name.into());
-    if old == name || old.is_empty() || prj.layout.enclosures.iter().any(|e| e.name == old) {
+    let old = layout.enclosures[ei].name.clone();
+    if old == name {
         return Ok(());
     }
+    if old.is_empty() || layout.enclosures.iter().enumerate().any(|(i, e)| i != ei && e.name == old) {
+        prj.layout.enclosures[ei].name = name.into();
+        return Ok(());
+    }
+    let shown: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].plan.rooms.contains(&old)).collect();
+    let refusal = Refusal::of(prj, shown.into_iter().map(|i| prj.pages[i].id));
+    if !refusal.is_empty() {
+        return Err(refusal.refuse());
+    }
+    prj.layout.enclosures[ei].name = name.into();
     let made = &mut prj.layout.manufacturing;
     let named = made.bars.iter_mut().map(|b| &mut b.enclosure).chain(made.jobs.iter_mut().map(|j| &mut j.enclosure));
     named.filter(|n| **n == old).for_each(|n| *n = name.into());
-    for room in prj.pages.iter_mut().filter(|page| page.plan.rooms.contains(&old)).flat_map(|page| &mut page.plan.rooms) {
+    for room in prj.whole_pages_mut_if(|page| page.plan.rooms.contains(&old)).flat_map(|page| &mut page.plan.rooms) {
         if *room == old {
             *room = name.into();
         }
@@ -2546,7 +2541,7 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     // The rows of the levels exist before they are renamed, so that they keep their ids.
     prj.sync_structure_ids();
     prj.rename_level_texts(aspect, &old, &new);
-    rename_level_devices(prj, aspect, &old, &new, &plan);
+    rename_level_devices(prj, aspect, &|id| crate::structure::renamed(aspect, id, &old, &new), &plan);
     let joined = prj.structures.rename_rows(aspect, &old, &new);
     // A level renamed onto one that exists brings its counters along: the further of two counts.
     prj.numbering.join_rows(&joined);
@@ -2554,16 +2549,16 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
 }
 
 /// The device part of [`rename_level`]: the tags (with all their data), cables, harnesses and further
-/// designations that carry the level.
-pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &str, plan: &crate::structure::DeviceRenames) {
-    for (from, to) in &plan.renames {
-        rename_device(prj, from, to);
+/// designations that carry the level; `to` as in [`crate::structure::plan_rename_by`], which made `plan`.
+pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, to: &dyn Fn(&str) -> Option<String>, plan: &crate::structure::DeviceRenames) {
+    for (from, tag) in &plan.renames {
+        rename_device(prj, from, tag);
         if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == *from) {
-            c.tag = to.clone();
-            rename_cable(prj, from, to);
+            c.tag = tag.clone();
+            rename_cable(prj, from, tag);
         }
         for h in prj.harnesses.iter_mut().filter(|h| h.tag == *from) {
-            h.tag = to.clone();
+            h.tag = tag.clone();
         }
     }
     let tags: Vec<String> = prj.devices.keys().cloned().collect();
@@ -2573,7 +2568,7 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
             .lines()
             .map(|l| {
                 let mut dt = crate::structure::Dt::parse(l.trim());
-                match crate::structure::renamed(aspect, dt.get(aspect), old, new) {
+                match to(dt.get(aspect)) {
                     Some(id) if crate::structure::is_designation(l.trim()) => {
                         *dt.get_mut(aspect) = id;
                         dt.tag()

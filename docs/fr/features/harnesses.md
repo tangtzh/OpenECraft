@@ -57,6 +57,17 @@ extrémités ; d'un embout double, la liste nomme l'article au premier de ses de
 liaisons que l'implantation n'a pas pu router n'ont pas de longueur et n'y figurent pas :
 vérifiez d'abord les fils ouverts.
 
+**Seulement le nouveau :** le projet peut retenir quels fils la machine a reçus.
+*Enregistrer les nouveaux fils…* dans *Espace de montage › Usinage* enregistre les fils
+nouveaux ou modifiés depuis la dernière liste et les note (paramètre `scope=new` des quatre
+listes, puis `mark_wires_exported`). Un fil est modifié quand son numéro, sa couleur, sa
+section, sa longueur de coupe, ses longueurs de dénudage, ses contacts ou ses joints
+diffèrent, pas quand un appareil est renommé. `wire_removals` liste les fils exportés qui ne
+servent plus : `deleted` (supprimé), `changed` (l'état fabriqué avant) et `not_routed`
+(encore relié, mais sans chemin dans l'implantation). *Retirés* (`forget_exported_wires`)
+enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
+de production (`wire_list`) contient toujours chaque fil.
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux

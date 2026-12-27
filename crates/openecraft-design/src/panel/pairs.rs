@@ -162,7 +162,7 @@ fn check(e: &Enclosure, item: &PanelItem, parts: Option<&[Part]>) -> Option<bool
 }
 
 /// The item was put on a point of its face: a rail that happens to be there does not carry it.
-pub(super) fn on_face_point(item: &PanelItem) -> bool {
+pub fn on_face_point(item: &PanelItem) -> bool {
     item.mounted_on == 0 && kind_of(&item.pair.receiver).is_some_and(|on| on != PointKind::Rail)
 }
 

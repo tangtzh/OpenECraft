@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Peste {} V: nici SELV, nici PELV
 Access token	Token de acces
 Accessories	Accesorii
 Accessory	Accesoriu
+Active	Activă
 Actuated	Acționat
 Add	Adăugare
 Add a PDF of all pages	Adăugare PDF cu toate paginile
@@ -57,7 +58,9 @@ Breaking capacity	Capacitate de rupere
 Breaking capacity of {} below the fault current at the origin	Capacitatea de rupere a {} sub curentul de defect la origine
 Bridge	Punte
 Building	Clădire
+Building installation	Instalații în clădiri
 Buildings	Clădiri
+Built-in	Încorporat
 Built-in scheme: copy it to change it.	Schemă integrată: copiați-o pentru a o modifica.
 Bundles	Mănunchiuri
 Busbar	Bară colectoare
@@ -112,6 +115,8 @@ Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
 Colour	Culoare
+Column numbering	Numerotarea coloanelor
+Columns	Coloane
 Comment	Comentariu
 Commercial data	Date comerciale
 Compacting the database…	Se compactează baza de date…
@@ -183,16 +188,19 @@ Depth	Adâncime
 Descending	Descrescător
 Description	Descriere
 Description (page macros: default the page description)	Descriere (macro-uri de pagină: implicit descrierea paginii)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrierea paginilor generate; {report}, {group}, {from}, {to}, {page}, {pages} și numele coloanelor între acolade sunt înlocuite; gol: titlul raportului cu grupul
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
 Device box	Casetă de dispozitiv
+Device boxes	Casete de dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
 Device tag of the board (default: the next free one)	Identificatorul de dispozitiv al plăcii (implicit: următorul liber)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Aparatul la care merge conductorul de împământare al structurii (bară de împământare sau de echipotențializare); gol: niciunul
 Device {}	Dispozitiv {}
+Device {} already exists	Dispozitivul {} există deja
 Devices	Dispozitive
 Diameter (mm)	Diametru (mm)
 Dimensions	Dimensiuni
@@ -226,6 +234,7 @@ Editor	Editor
 Electrical engineering	Electrotehnică
 Electrical separation	Separare electrică
 Electro-fluid cross reference	Referințe încrucișate electro-fluid
+Elements	Elemente
 Email	E-mail
 Emergency stop	Oprire de urgență
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Gol: valoarea implicită. Setați alte valori unde ediția standardului după care se verifică instalația diferă.
@@ -269,7 +278,9 @@ Floor plan	Plan
 Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
+Fluid power	Tehnică fluidică
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format al proiectului care spune dacă blocul se aplică, de ex. project.name = \"Line 1\"; un bloc care nu se aplică nu are pagini; gol: se aplică
 Frame	Cadru
 Frequency	Frecvență
 Frequency converter	Convertizor de frecvență
@@ -373,10 +384,11 @@ Legal and privacy	Informații legale și confidențialitate
 Legal notice	Informații legale
 Legal notice of the operator, disclaimer and privacy notice	Informații legale ale operatorului, declinarea răspunderii și notificarea de confidențialitate
 Length	Lungime
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lungime în mm socotită pentru fire și furtunuri între canalele de cablu (0: ca în desen)
+Length counted for what runs along it, in mm (0: as drawn)	Lungime în mm socotită pentru tot ce trece pe ea (0: ca în desen)
 Letter-code class	Clasa codului de litere
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
+Library	Bibliotecă
 Library items	Elemente de bibliotecă
 Lifecycle	Ciclu de viață
 Light	Luminos
@@ -460,6 +472,7 @@ Name of the title block	Numele cartușului
 Net	Rețea
 Never	Niciodată
 New group	Grup nou
+New identifier	Identificator nou
 New installation	Instalație nouă
 New name	Nume nou
 New part number	Număr de articol nou
@@ -559,6 +572,8 @@ Off	Dezactivat
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Numai grupurile care corespund acestor modele, de ex. -X* (separate prin virgule); gol: toate
+Only the rows that lead to an item of this page	Numai rândurile care duc la un element al acestei pagini
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
@@ -566,6 +581,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Deschidere
 Operating pressure	Presiune de lucru
 Operations	Operații
+Option	Opțiune
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Orientation	Orientare
@@ -587,12 +603,12 @@ PLC address {} used on several cards: {}	Adresa PLC {} este folosită pe mai mul
 PLC address {} used {} times on card {}	Adresa PLC {} este folosită de {} ori pe cardul {}
 PLC card	Card PLC
 PLC channels	Canale PLC
-PLC modules of the station	Modulele PLC ale stației
 PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
 Page	Pagină
 Page description	Descrierea paginii
+Page name	Nume pagină
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
 Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
@@ -617,6 +633,7 @@ Part number already exists	Numărul de articol există deja
 Part number of the luminaire	Numărul articolului corpului de iluminat
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Part {} exists already	Articolul {} există deja
 Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)
@@ -659,6 +676,7 @@ Power (kW)	Putere (kW)
 Power loss	Putere disipată
 Power supply unit	Sursă de alimentare
 Pre-planning	Preplanificare
+Preferred: the routing takes a longer way along it	Preferată: pozarea acceptă un traseu mai lung pe ea
 Press	Presă
 Previous page	Pagina anterioară
 Price	Preț
@@ -734,6 +752,7 @@ Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Au fost eliminate {} intrări de istoric și {} fișiere; baza de date are {} MB în loc de {} MB
+Removes the point	Elimină punctul
 Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Repair	Reparație
 Report	Raport
@@ -763,6 +782,7 @@ Role	Rol
 Roof	Plafon
 Room	Încăpere
 Room (location, e.g. +ROOM1); without: every room	Încăpere (loc, de ex. +ROOM1); fără: fiecare încăpere
+Room for so many rows; more of them are counted below the table	Loc pentru atâtea rânduri; restul sunt numărate sub tabel
 Rooms	Încăperi
 Rotation	Rotire
 Round	Rotund
@@ -770,6 +790,7 @@ Round punch	Poanson rotund
 Route	Traseu
 Routing	Pozare
 Routing rules	Reguli de pozare
+Rows	Rânduri
 Rows of modules (east-west: rows of pairs)	Rânduri de module (est-vest: rânduri de perechi)
 Rule	Regulă
 Rule set	Set de reguli
@@ -816,6 +837,7 @@ Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
+Signal range	Domeniu de semnal
 Signal type	Tip de semnal
 Signature	Semnătură
 Signed	Semnat
@@ -893,6 +915,7 @@ The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The export profile {} is no scheme of a table	Profilul de export {} nu este o schemă de tabel
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
@@ -902,6 +925,7 @@ The long side of the modules along the rows	Latura lungă a modulelor de-a lungu
 The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
+The pages of a group take the function and location of its device tag instead of those of the block	Paginile unui grup iau funcția și locația etichetei sale în locul celor ale blocului
 The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
 The plugin Sheets is switched off	Pluginul Foi este dezactivat
 The plugin of the lighting calculation is switched off	Pluginul calculului iluminatului este dezactivat
@@ -924,6 +948,7 @@ Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
+Title	Titlu
 Title block	Cartuș
 Title blocks	Cartușe
 To	Către
@@ -964,6 +989,7 @@ Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
+Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown representation type: {}	Tip de reprezentare necunoscut: {}
@@ -973,6 +999,7 @@ Unknown segment: {}	Segment necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
+Unknown table: {}	Tabel necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
 Unplaced	Neplasate
 Update	Actualizare
@@ -1002,11 +1029,13 @@ Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
 Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
+Width (mm)	Lățime (mm)
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Window	Fereastră
 Wire	Conductor
 Wire colour code {} is used {} times (wires, potentials, wire default)	Codul de culoare a conductorului {} este folosit de {} ori (conductoare, potențiale, implicit)
 Wire colours	Culori de conductor
+Wire list	Listă de conductoare
 Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare
 Wired	Cablat

@@ -54,8 +54,7 @@ them. The editor's steps `release_revision` and `decide_revision` have no comman
 **The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
 command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
 with a note each. An edit whose equivalent is not certain is on the list of gaps too. The largest gaps are creating and
-deleting harnesses, the revision workflow (create, submit, withdraw), reviews and change requests, the symbol editor and
-removing items from the panel layout.
+deleting harnesses, the revision workflow (create, submit, withdraw), reviews and change requests and the symbol editor.
 
 **The test.** `every_edit_of_the_editor_has_a_command` (`openecraft/src/conventions/steps.rs`) reads the source of the
 editor, its crates and the website as syntax trees and follows the name of every undo step to where it is written, also

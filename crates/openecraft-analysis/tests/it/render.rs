@@ -217,5 +217,19 @@ fn a_report_page_is_drawn_while_the_analysis_is_behind_the_project() {
     let next = openecraft_analysis::builtin_analysis(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &next.index, &next, page, &Opts::default());
-    assert!(!d.texts.iter().any(|t| t.1 == "Generating the report") && next.report(&prj, kind).unwrap().rows.len() == table.rows.len());
+    assert!(!d.texts.iter().any(|t| t.1 == "Generating the report"));
+    assert!(next.report(&prj, kind).unwrap().rows.len() == table.rows.len());
+    // A report no plugin provides is not on its way, and another project shows no table of this one.
+    let missing = openecraft_core::ops::add_page(&mut prj, PageKind::Report(ReportId::new("of_no_plugin")), 0);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, missing, &Opts::default());
+    assert!(!d.texts.iter().any(|t| t.1 == "Generating the report"));
+    let mut db = openecraft_core::analysis::QueryDb::default();
+    let mut an = db.analyse(&before);
+    an.set_reports(openecraft_analysis::builtin_reports(&before));
+    an.report(&before, kind).unwrap();
+    an.behind = true;
+    assert!(an.report(&prj, kind).is_some());
+    db.forget_last_tables();
+    assert!(an.report(&prj, kind).is_none());
 }

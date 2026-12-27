@@ -1,6 +1,6 @@
 //! Where and how the placed properties of a symbol are drawn: the lines of each text
 //! with their anchor points, the text box, and the docking of texts to each other.
-//! Drawing ([`crate::render`]) and picking ([`crate::render::prop_bounds`]) share it.
+//! Drawing ([`crate::render`]) and picking ([`crate::render::props_bounds`]) share it.
 
 use super::*;
 use crate::format_lang::Run;
@@ -302,7 +302,7 @@ impl Ctx<'_> {
 /// none). `def` is the symbol's drawing (for base points and the leader line).
 pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolDef>) -> Vec<Option<Placed>> {
     let locals: Vec<Option<Local>> =
-        s.props.iter().map(|pp| (!crate::properties::lists_references(&pp.key)).then(|| local(pp, Look::of(prj, &pp.text.layer).text_size(pp.size), shown(prj, page_i, s, pp), |size| style_of(prj, pp, size)))).collect();
+        s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, Look::of(prj, &pp.text.layer).text_size(pp.size), shown(prj, page_i, s, pp), |size| style_of(prj, pp, size)))).collect();
     let frame = s.props.iter().any(|pp| pp.position.x_from_column || pp.position.y_from_row).then(|| frame::of_page(prj, page_i));
     let column = frame.as_ref().map(|f| f.column_centre(f.column_index(s.pos)));
     let row = frame.as_ref().map(|f| f.row_centre(f.row_index(s.pos)));

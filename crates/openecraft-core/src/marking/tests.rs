@@ -97,7 +97,7 @@ fn schemes_choose_columns_rows_and_markers() {
     let (prj, an) = demo();
     let markers = markers(&prj, &an.index, &an.connections);
     let labels: u32 = markers.iter().filter(|m| m.category == Category::Wire).map(|m| m.count).sum();
-    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire] };
+    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire], ..Default::default() };
     let rows = rows(&markers, &s);
     assert_eq!(rows.len() as u32, labels, "one row per printed label");
     assert_eq!(rows[0][0], "1");
@@ -128,7 +128,7 @@ fn cells_with_the_separator_are_quoted() {
     let s = Scheme { columns: vec![Column::Material, Column::Text], separator: ",".into(), header: false, bom: false, ..Scheme::default() };
     assert_eq!(text(&m, &s), "\"A,B\",x\n");
     let xlsx = xlsx(&m, &s);
-    assert_eq!(crate::xlsx::first_sheet_csv(&xlsx).unwrap().lines().next().unwrap(), "A,B;x");
+    assert_eq!(crate::xlsx::read(&xlsx).unwrap()[0].1[0], ["A,B", "x"]);
 }
 
 #[test]

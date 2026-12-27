@@ -98,7 +98,7 @@ fn bookmarks_title_and_file_names_keep_their_letters() {
     let pdf = document(&prj);
     let utf16 = |s: &str| s.encode_utf16().map(|u| format!("{u:04X}")).collect::<String>();
     assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16("Zakład Łódź"))), "document title");
-    let first = format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[0]), prj.pages[0].description);
+    let first = format!("{} {}", prj.page_full_name(&prj.pages[0]), prj.pages[0].description);
     assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16(&first))), "bookmark of the first page");
     assert!(!pdf.contains("Zak?ad"));
 }
@@ -852,4 +852,43 @@ fn a_title_block_of_a_standard_is_printed() {
     prj.standards.order = vec!["acme".into()];
     let acme = document(&prj);
     assert!(acme.contains("(of ACME) Tj") && !acme.contains("(of General) Tj"));
+}
+
+#[test]
+fn links_open_with_the_zoom_asked_for() {
+    let prj = demo_project();
+    let views = |options: Options| -> Vec<String> {
+        let pdf = export(&prj, options);
+        pdf.lines().filter(|l| l.contains("/Subtype /Link") && l.contains("/Dest")).map(|l| l[l.find("0 R /").unwrap()..].to_string()).collect()
+    };
+    let keep = views(Options::default());
+    let placed = keep.iter().filter(|v| v.contains("/XYZ")).count();
+    assert!(placed > 0 && keep.iter().filter(|v| v.contains("/XYZ")).all(|v| v.contains(" null]")));
+    let twice = views(Options { zoom: LinkZoom::parse("200 %").unwrap(), ..Default::default() });
+    assert_eq!(twice.iter().filter(|v| v.contains(" 2.0000]")).count(), placed);
+    assert!(views(Options { zoom: LinkZoom::Page, ..Default::default() }).iter().all(|v| v.contains("/Fit]")));
+    // On smaller paper the drawing is enlarged by what the paper took from it.
+    let small = views(Options { zoom: LinkZoom::Factor(1.0), ..on(Paper::A4, 0.0) });
+    let factor: f32 = small.iter().find(|v| v.contains("/XYZ")).and_then(|v| v.split(']').next()?.split_whitespace().last()?.parse().ok()).unwrap();
+    assert!((factor - 1.414).abs() < 0.02, "{factor}");
+    for wrong in ["5", "9999", "big", "NaN"] {
+        assert!(LinkZoom::parse(wrong).is_err(), "{wrong}");
+    }
+}
+
+#[test]
+fn bookmarks_are_grouped_by_page_type() {
+    let prj = demo_project();
+    let mut types: Vec<String> = Vec::new();
+    for page in &prj.pages {
+        let title = prj.page_type(page).title();
+        if !types.contains(&title) {
+            types.push(title);
+        }
+    }
+    let pdf = export(&prj, Options { bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(types.len() > 1);
+    assert_eq!(pdf.matches("/Parent 4 0 R").count(), types.len(), "only the groups at the top");
+    assert!(types.iter().all(|t| pdf.contains(&format!("/Title ({t}) /Parent 4 0 R"))), "{types:?}");
+    assert!(pdf.contains(&format!("/Count {} >>", types.len() + prj.pages.len())), "every page has its bookmark");
 }

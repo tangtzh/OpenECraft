@@ -57,7 +57,6 @@ Block ball valves	Robinete cu bilă bloc
 Body	Corp
 Brake motor	Motor cu frână
 Built into the part	Integrat în articol
-Built-in	Încorporat
 Bundled catalogs	Cataloage incluse
 Bunker	Buncăr
 Busbar cover	Capac pentru bare colectoare
@@ -278,7 +277,6 @@ Measurement system	Sistem de măsurare
 Measuring connection points	Puncte de conexiune pentru măsurare
 Measuring couplings	Cuplaje de măsurare
 Measuring instruments, test devices	Aparate de măsură, dispozitive de testare
-Mechanics	Mecanică
 Members	Membri
 Metering hopper	Dozator
 Miscellaneous	Diverse
@@ -358,7 +356,6 @@ PV rail connector	Conector de șină fotovoltaică
 Part (source)	Articol (sursă)
 Part (target)	Articol (țintă)
 Part files (documents, images, models, macros)	Fișiere de articol (documente, imagini, modele, macro-uri)
-Part {} exists already	Articolul {} există deja
 Part {} not found	Articolul {} nu a fost găsit
 Parts import failed: {}	Importul articolelor nu a reușit: {}
 Parts per catalog	Articole pe catalog

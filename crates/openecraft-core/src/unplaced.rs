@@ -21,6 +21,8 @@ pub struct Unplaced {
     pub pins: Vec<String>,
     /// What it is, e.g. `I0.3` or `NO 13-14`.
     pub title: String,
+    /// The hidden id of a function the project keeps unplaced with its data ([`stored`]); 0: made when it is placed.
+    pub id: u64,
 }
 
 /// The first built-in symbol that stands for a function kind.
@@ -104,9 +106,30 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         let s = &prj.pages[pi].symbols[si];
         channels.entry(s.tag.as_str()).or_default().push((s, index));
     }
-    for card in crate::plc::cards(prj) {
+    let mut kept: HashMap<&str, Vec<&crate::model::plc_hw::CardPoint>> = HashMap::new();
+    for (card, p) in crate::plc::unplaced_points(prj) {
+        kept.entry(card).or_default().push(p);
+    }
+    let cards = crate::plc::cards(prj);
+    // The PLC functions of the parts of the cards and those of them still open, which give a free channel its
+    // connection point and channel data (F10.2).
+    let plc = |k: FnKind| matches!(k, FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput);
+    let templates: HashMap<&str, Vec<parts::FunctionTemplate>> = cards.iter()
+        .map(|c| (c.as_str(), parts::available_functions(prj, None, c).into_iter().filter(|t| plc(t.kind)).collect::<Vec<_>>()))
+        .filter(|(_, t)| !t.is_empty()).collect();
+    let mut open: HashMap<&str, Vec<parts::FunctionTemplate>> = HashMap::new();
+    if !templates.is_empty() {
+        for (tag, list) in parts::all_reserve_functions(prj, None) {
+            open.insert(tag, list.into_iter().filter(|t| plc(t.kind)).collect());
+        }
+    }
+    let is_input = |t: &parts::FunctionTemplate| matches!(t.kind, FnKind::PlcInput | FnKind::PlcAnalogInput);
+    for card in &cards {
         let own = symbols.get(card.as_str()).map(Vec::as_slice).unwrap_or_default();
         let first = out.len();
+        for p in kept.get(card.as_str()).into_iter().flatten() {
+            out.push(kept_point(card, p));
+        }
         let mut families = HashSet::new();
         let mut occupied = HashSet::new();
         for s in own {
@@ -120,14 +143,15 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
             let Some(c) = symbol.plc_channel.as_ref().filter(|c| families.contains(&c.family)) else { continue };
             if !occupied.insert((c.family.clone(), c.input, c.index)) { continue; }
             let Some(def) = prj.symbol(&symbol.key) else { continue };
-            let label = c.address_for(prj, &card);
+            let label = c.address_for(prj, card);
             let pin = c.signal_terminal().or_else(|| symbol.pins.first().map(|pin| pin.label.as_str())).unwrap_or("");
             let title = if label == c.designation { format!("{label}  ({pin})") } else { format!("{}  {}  ({pin})", c.designation, label) };
-            out.push(Unplaced { tag: card.clone(), symbol: def.key, label, pins: symbol.pins.iter().map(|p| p.label.clone()).collect(), title });
+            out.push(Unplaced { tag: card.clone(), symbol: def.key, label, pins: symbol.pins.iter().map(|p| p.label.clone()).collect(), title, id: 0 });
         }
-        let Some(desc) = crate::plc_hw::description_of(prj, &card) else { continue };
+        let Some(desc) = crate::plc_hw::description_of(prj, card) else { continue };
         let mut placed: HashSet<crate::plc::AddressKey> =
             own.iter().map(|s| crate::plc::address_key(&s.label)).collect();
+        placed.extend(kept.get(card.as_str()).into_iter().flatten().filter(|p| !p.address.trim().is_empty()).map(|p| crate::plc::address_key(&p.address)));
         let mut hardware=HashSet::new();
         let module=own.iter().filter_map(|s|prj.symbol(&s.sym)).max_by_key(|d|d.plc_channels.len());
         for &(s,index) in channels.get(card.as_str()).into_iter().flatten() {
@@ -143,15 +167,48 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         }
         let analog=matches!(desc.kind,crate::model::devdesc::ModuleKind::AnalogInput|crate::model::devdesc::ModuleKind::AnalogOutput);
         for (input, n, symbol) in [(true, desc.inputs, if analog {"plc_ai"} else {"plc_in"}), (false, desc.outputs, if analog {"plc_ao"} else {"plc_out"})] {
+            // A card whose part has PLC templates offers its open ones in this direction, each on the next free
+            // address, with their connection points and channel data (F10.2); another card, and a direction none of
+            // the templates has, its free addresses.
+            let serves = |t: &parts::FunctionTemplate| is_input(t) == input || crate::model::plc_hw::signal_functions(&t.signal_type).iter().any(|f| f.0 == input);
+            let templated = templates.get(card.as_str()).is_some_and(|list| list.iter().any(serves));
+            let mut offered = open.get(card.as_str()).into_iter().flatten()
+                .filter(|t| is_input(t) == input)
+                .filter(|t| !kept.get(card.as_str()).into_iter().flatten().any(|p| t.pin_list().iter().any(|pin| pin == p.designation.trim())));
             for ch in 0..n {
-                let addr = if analog { crate::plc_hw::card_word_address(prj, &card, input, ch, None) } else { crate::plc_hw::card_address(prj, &card, input, ch) };
-                if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out[first..].iter().any(|p| p.label == addr) {
-                    out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr });
+                let addr = if analog { crate::plc_hw::card_word_address(prj, card, input, ch, None) } else { crate::plc_hw::card_address(prj, card, input, ch) };
+                if hardware.contains(&(input,ch)) || placed.contains(&crate::plc::address_key(&addr)) || out[first..].iter().any(|p| p.label == addr) {
+                    continue;
                 }
+                if !templated {
+                    out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr, id: 0 });
+                    continue;
+                }
+                let Some(t) = offered.next() else { break };
+                let pins = t.pin_list();
+                let designation = Some(pins.join("-")).filter(|d| *d != addr).unwrap_or_default();
+                let title = [addr.as_str(), &designation, &t.channel, &t.signal_type, &t.signal_range, &t.description]
+                    .into_iter().map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ");
+                let symbol = match t.kind { FnKind::PlcOutput => "plc_out", FnKind::PlcAnalogInput => "plc_ai", FnKind::PlcAnalogOutput => "plc_ao", _ => "plc_in" };
+                out.push(Unplaced { tag: card.clone(), symbol, label: addr, pins, title, id: 0 });
             }
         }
     }
     out
+}
+
+/// A point a card keeps without a symbol (F10.2): placed with the symbol of its first signal function (a digital
+/// input without one, E-10-013), its address and designation.
+fn kept_point(card: &str, p: &crate::model::plc_hw::CardPoint) -> Unplaced {
+    let symbol = match crate::model::plc_hw::signal_functions(&p.signal_type).first() {
+        Some((false, false)) => "plc_out",
+        Some((true, true)) => "plc_ai",
+        Some((false, true)) => "plc_ao",
+        _ => "plc_in",
+    };
+    let title = [p.designation.as_str(), &p.channel, &p.signal_type, &p.signal_range, &p.address, &p.comment]
+        .into_iter().map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ");
+    Unplaced { tag: card.to_string(), symbol, label: p.address.trim().to_string(), pins: vec![p.designation.trim().to_string()], title, id: 0 }
 }
 
 /// Functions of the assigned parts that no placed symbol of the device uses (the
@@ -159,10 +216,39 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
 /// once for all devices.
 pub fn device_functions(prj: &Project, db: Option<&PartsDb>) -> Vec<Unplaced> {
     let mut out = Vec::new();
+    let mut kept = kept_pins(prj);
     for (tag, open) in parts::all_reserve_functions(prj, db) {
-        out.extend(open.into_iter().filter(|f| !has_own_numbering(f.kind)).filter_map(|f| of_template(tag, &f)));
+        out.extend(open.into_iter().filter(|f| !has_own_numbering(f.kind) && !is_kept(&mut kept, tag, f)).filter_map(|f| of_template(tag, &f)));
     }
     out
+}
+
+/// The functions the project keeps unplaced with their data ([`Project::unplaced_functions`]).
+pub fn stored(prj: &Project) -> Vec<Unplaced> {
+    let one = |s: &crate::model::SymbolInst| {
+        let def = prj.symbol(&s.sym)?;
+        let title = [openecraft_i18n::tr(def.name), &s.pins.join("-"), prj.function_of(s).function_text.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
+        Some(Unplaced { tag: s.tag.clone(), symbol: def.key, label: s.label.clone(), pins: s.pins.clone(), title, id: s.id })
+    };
+    prj.unplaced_functions().filter_map(one).collect()
+}
+
+/// Kind and connection points of the functions kept unplaced, by device: they stand for a template of its parts.
+fn kept_pins(prj: &Project) -> HashMap<&str, Vec<(FnKind, Vec<String>)>> {
+    let mut out: HashMap<&str, Vec<_>> = HashMap::new();
+    for s in prj.unplaced_functions() {
+        if let Some(kind) = parts::kind_of_symbol(&s.sym) {
+            out.entry(s.tag.as_str()).or_default().push((kind, s.pins.clone()));
+        }
+    }
+    out
+}
+
+/// Whether a function kept unplaced stands for the template `f` of the device `tag`; each stands for one.
+fn is_kept(kept: &mut HashMap<&str, Vec<(FnKind, Vec<String>)>>, tag: &str, f: &parts::FunctionTemplate) -> bool {
+    let Some(list) = kept.get_mut(tag) else { return false };
+    let pins = f.pin_list();
+    list.iter().position(|(kind, own)| *kind == f.kind && *own == pins).map(|i| list.swap_remove(i)).is_some()
 }
 
 /// Terminals, plug pins and PLC points have their own numbering (strips, plugs, PLC channels).
@@ -175,7 +261,7 @@ fn of_template(tag: &str, f: &parts::FunctionTemplate) -> Option<Unplaced> {
     let pins = f.pin_list();
     let symbol = symbol_with_pins(f.kind, pins.len())?;
     let title = [f.kind.title(), &pins.join("-"), f.description.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
-    Some(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title })
+    Some(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title, id: 0 })
 }
 
 /// Potentials defined in the project that no potential connection point carries yet,
@@ -198,7 +284,7 @@ pub fn potentials(prj: &Project) -> Vec<Unplaced> {
                 .map(|d| d.key)
                 .unwrap_or("pot");
             let title = if p.description.is_empty() { p.name.clone() } else { format!("{}  {}", p.name, p.description) };
-            Unplaced { tag: String::new(), symbol, label: p.name.clone(), pins: Vec::new(), title }
+            Unplaced { tag: String::new(), symbol, label: p.name.clone(), pins: Vec::new(), title, id: 0 }
         })
         .collect()
 }
@@ -213,7 +299,9 @@ pub fn devices<'a>(prj: &'a Project, idx: &Index) -> Vec<&'a String> {
     }
     // The index leaves out the symbols of pages that are not analysed.
     let on_pages = prj.pages.iter().flat_map(|p| &p.symbols);
-    let drawn: HashSet<&str> = on_pages.chain(prj.switched_off().flat_map(|i| i.symbols())).map(|s| s.tag.as_str()).collect();
+    let kept: HashSet<u64> = prj.unplaced_functions().map(|s| s.id).collect();
+    let switched_off = prj.switched_off().flat_map(|i| i.symbols()).filter(|s| !kept.contains(&s.id));
+    let drawn: HashSet<&str> = on_pages.chain(switched_off).map(|s| s.tag.as_str()).collect();
     out.retain(|t| !drawn.contains(t.as_str()) && prj.cable(t).is_none() && !prj.harnesses.iter().any(|h| h.tag == **t));
     out.sort_by(|a, b| natural_cmp(a, b).then_with(|| a.cmp(b)));
     out
@@ -238,7 +326,8 @@ pub fn open_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<Unp
 
 /// [`open_functions`] with the numbers of their templates among those of the parts.
 pub fn open_function_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(u32, Unplaced)> {
-    let open = parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind));
+    let mut kept = kept_pins(prj);
+    let open = parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind) && !is_kept(&mut kept, tag, t));
     open.filter_map(|(n, t)| of_template(tag, &t).map(|u| (n, u))).collect()
 }
 

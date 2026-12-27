@@ -82,6 +82,18 @@ verglichen.
   auslösender ist nur in einer gelisteten Starterkombination zulässig und *nicht
   nachgewiesen*.
 
+**Am Gerät gesetzte Bemessungswerte**: *Bemessungsstrom* und *Bemessungsleistung* in den
+Eigenschaften eines Geräts gehen den Daten seines Artikels vor – in der elektrischen
+Dimensionierung, der Lastberechnung, der Kurzschlussberechnung, der Erwärmung, am
+KNX-Bus und in der Simulation. Ist für einen Motor, einen Antrieb, eine Heizung, ein
+Ventil, eine Bremse, ein Meldegerät oder ein Netzgerät nur einer der beiden gesetzt,
+folgt der andere im Verhältnis zu dem des Artikels. Es sind die Werte der führenden
+Funktion des Geräts (des Leistungsschalters, nicht seines Motorantriebs; des Tasters,
+nicht der Leuchte darin). Die Prüfung meldet einen Wert, der keine Zahl über 0 ist; die
+Berechnungen nehmen dann den des Artikels. Haben die Artikel eines Geräts keine
+Funktionsvorlagen, schützt sein Hauptartikel; die Prüfung meldet ein als Schutzorgan
+gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
+
 ## Elektrische Berechnungen und Nachweise
 
 Die Prüfungen des Kurzschlusses, der Dimensionierung von Drähten und Kabeln, des

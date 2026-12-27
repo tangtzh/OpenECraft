@@ -219,3 +219,25 @@ fn devices_are_numbered_by_the_types_of_their_pages() {
     assert_eq!(renumber_devices(&mut prj, &DeviceNumbering::default()), [("-K8".to_string(), "-K3".to_string())]);
     assert_eq!(tags(&prj), ["-K1", "-K2", "-K3"]);
 }
+
+#[test]
+fn a_numbering_names_the_pages_that_would_share_a_name() {
+    let mut prj = Project::default();
+    for (i, name) in ["1", "2", "5"].into_iter().enumerate() {
+        if i > 0 {
+            let id = prj.new_id();
+            prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+        }
+        prj.pages[i].name = name.into();
+    }
+    // The third page alone would become page 2, which stays.
+    let one = PageNumbering { start: 2, pages: vec![2], ..Default::default() };
+    assert_eq!(page_clashes(&prj, &one), [(2, 1)]);
+    assert!(page_clashes(&prj, &PageNumbering::default()).is_empty());
+    // A released page keeps its name in the way of another.
+    prj.pages[2].locked = true;
+    assert_eq!(page_clashes(&prj, &PageNumbering { start: 4, ..Default::default() }), [(1, 2)]);
+    // Pages of another structure may share a number.
+    prj.pages[2].function = "A2".into();
+    assert!(page_clashes(&prj, &PageNumbering { start: 4, ..Default::default() }).is_empty());
+}

@@ -67,6 +67,15 @@ fn a_page_with_an_id_takes_the_name_of_its_block() {
 }
 
 #[test]
+fn a_block_that_lost_its_id_gets_it_back_from_its_pages() {
+    let mut prj = Project { report_blocks: vec![block(0, "B", ReportKind::TerminalDiagram), block(6, "C", ReportKind::TerminalDiagram)], ..Default::default() };
+    prj.pages = vec![page(1, ReportKind::TerminalDiagram, ReportPart { block_id: 5, ..named("B") }), page(2, ReportKind::TerminalDiagram, ReportPart { block_id: 6, ..named("C") })].into();
+    prj.settle_report_blocks();
+    assert_eq!(prj.report_blocks.iter().map(|b| b.id).collect::<Vec<_>>(), [5, 6]);
+    assert_eq!([part(&prj, 0), part(&prj, 1)], [(5, "B"), (6, "C")]);
+}
+
+#[test]
 fn the_ids_of_blocks_are_not_given_again() {
     let mut prj = Project { report_blocks: vec![block(40, "B", ReportKind::TerminalDiagram)], ..Default::default() };
     prj.fix_next_id();

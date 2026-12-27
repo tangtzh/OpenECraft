@@ -51,6 +51,11 @@ página)** coloca una macro de ventana con el ratón, **➕ Insertar como págin
 inserta una macro de página después de la página abierta, y **Eliminar macro** quita la
 macro de la biblioteca.
 
+Una macro de ventana permanece en el cursor tras un clic, para colocarla varias veces: cada colocación es una caja de macro
+con identificadores propios y un paso de deshacer propio. Tab (*Ajustes › Atajos de teclado*) cambia la vista previa a la variante
+siguiente, cuyo nombre aparece en la indicación; las variantes que no aceptan los valores dados se saltan. Esc o un clic
+derecho termina y selecciona la macro colocada en último lugar.
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos
@@ -96,6 +101,46 @@ la página como macro con el mismo nombre para reemplazarlo en la variante que i
 En la línea de comandos `insert_library_macro` toma un `segment` en lugar de una `page`, y
 `list_macros` indica los tipos de representación de cada macro (`representations`).
 
+**Parámetros**: una macro puede representar toda una familia de componentes. Tiene entonces
+parámetros, que se eligen al insertarla, y las combinaciones de sus valores que existen,
+cada una con su artículo. Una toma de corriente con una salida, o con tres y USB:
+
+```json
+{
+  "parameters": [
+    {"name": "outlets", "kind": "number", "default": "1", "values": ["1", "3"]},
+    {"name": "usb", "kind": "bool", "default": "false"}
+  ],
+  "combinations": [
+    {"values": {"outlets": "1", "usb": "false"}, "part": "SO-1"},
+    {"values": {"outlets": "3", "usb": "true"}, "part": "SO-3U"}
+  ],
+  "bindings": [
+    {"child": "x1", "property": "function.function_text", "value": "if(usb, \"With USB\", \"\")"}
+  ]
+}
+```
+
+Los valores llegan a la macro de tres maneras. Una entrada de símbolo con el nombre de un
+parámetro toma su valor: `outlets` dibuja así las salidas del símbolo. Un enlace escribe una
+propiedad de un símbolo o texto (`child`, su clave) con una expresión sobre los parámetros:
+`input.<name>`, `part`, `text` o una clave de la lista de propiedades; sin `child`,
+`variant` elige el dibujo. El artículo de la combinación va al dispositivo de la macro.
+
+Los valores sin combinación se rechazan con los que hay, y un valor que una sola combinación
+deja abierto se deduce: tres salidas traen USB. Un conjunto de valores de la macro es un
+preajuste. Los campos bajo *Insertar con* muestran los parámetros antes de los marcadores de
+posición, y el configurador pasa sus valores del mismo modo; la planificación previa toma los predeterminados. El
+comando `define_macro` (`macro`, con `parameters`, `combinations`, `bindings`, `presets` y
+`children`) lo comprueba todo y devuelve la macro en JSON, para abrirla como biblioteca de
+macros; una selección guardada sobre una macro así conserva sus parámetros. OpenECraft 0.1.7
+y anteriores los pierden al guardar la biblioteca.
+
+Una caja de macro colocada conserva los valores indicados. Cuando la macro cambia, la
+actualización da a sus dispositivos el artículo y las propiedades enlazadas que resultan
+ahora, también en lugar de los cambiados a mano; una caja cuyos valores la macro ya no
+acepta queda como está y se nombra.
+
 ## Configurador
 
 **Configurador** (*Datos de proyecto › Configurador…*): opciones con sus elecciones
@@ -121,7 +166,18 @@ consigo sus datos de regleta, de conector y de tarjeta de PLC.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por
-su contenido); las tablas de informe se exportan como libros de Excel desde la
+su contenido). Una **fila nueva** crea un objeto nuevo: una fila sin clave, o una fila copiada
+con un identificador, nombre o número nuevo, se convierte en un aparato sin símbolo (queda en
+la tabla y se puede colocar más tarde), un cable, una página después de la página de la fila
+anterior o un artículo, con los valores de sus celdas; una fila cuyo objeto se borró entre
+tanto se notifica y no se aplica. Todo es un solo paso de deshacer.
+Un **esquema** (*Esquema* en la tabla) elige las columnas mostradas y escritas en un archivo, su orden, encabezados
+propios, un filtro y el idioma del archivo; las columnas *solo informativas* se escriben, pero un cambio en el archivo no
+se aplica. El archivo se lee con el esquema con el que se escribió. Un texto que el archivo tiene en una traducción no lo
+cambia el archivo: eso se hace en el diccionario. Un esquema es un perfil de exportación de las exportaciones `table`
+(Excel) y `table_csv`: `export --profile List --path list.xlsx`, y después
+`table_import --table devices --path list.xlsx --scheme List`.
+Las tablas de informe se exportan como libros de Excel desde la
 ventana Informes y con `report --format xlsx --path …` (negrita, fila de encabezado
 inmovilizada con filtro, los números como números, los códigos como `007` conservados
 como texto).

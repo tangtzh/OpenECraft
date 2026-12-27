@@ -97,7 +97,7 @@ pub enum Open {
     Relabel { strip: String, page: usize, sym: usize, id: u64, label: String },
     /// The marking settings with what was typed (materials, the name of a scheme).
     Marking(Settings),
-    PlcPoint { point: plc::Point, address: String, symbolic: String, comment: String },
+    PlcPoint { point: Box<plc::Point>, address: String, symbolic: String, comment: String },
 }
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
@@ -193,10 +193,10 @@ fn scheme_args(s: &Scheme) -> Value {
 }
 
 /// Whether `set_marking_scheme` can make `after` of the project scheme `before`: it finds the scheme by its trimmed
-/// name, knows the separators of the pane, has no parameter for the byte order mark and refuses a column listed twice
+/// name, knows the separators of the pane, has no parameter for the byte order mark, is not given the labeling file here and refuses a column listed twice
 /// (an old file may have one).
 fn by_command(before: &Scheme, after: &Scheme) -> bool {
-    after.name == before.name && after.name == after.name.trim() && after.bom == before.bom && [";", ",", "\t"].contains(&after.separator.as_str()) && !after.columns.is_empty()
+    after.name == before.name && after.name == after.name.trim() && after.bom == before.bom && after.file == before.file && [";", ",", "\t"].contains(&after.separator.as_str()) && !after.columns.is_empty()
         && after.columns.iter().enumerate().all(|(i, c)| !after.columns[..i].contains(c))
 }
 
@@ -230,6 +230,9 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             }
             if done.held > 0 {
                 msg = format!("{msg}\n{}", tr_fmt!("{} on pages locked by other users were left as they are", done.held));
+            }
+            for reason in &done.refused {
+                msg = format!("{msg}\n{reason}");
             }
             Ok(Some(msg))
         }

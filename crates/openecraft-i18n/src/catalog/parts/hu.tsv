@@ -57,7 +57,6 @@ Block ball valves	Blokk-golyóscsapok
 Body	Test
 Brake motor	Fékmotor
 Built into the part	A cikkbe építve
-Built-in	Beépített
 Bundled catalogs	Mellékelt katalógusok
 Bunker	Bunker
 Busbar cover	Gyűjtősín-burkolat
@@ -280,7 +279,6 @@ Measurement system	Mérőberendezés
 Measuring connection points	Mérőcsatlakozások
 Measuring couplings	Mérőcsatlakozók
 Measuring instruments, test devices	Mérőműszerek, vizsgálókészülékek
-Mechanics	Mechanika
 Members	Tagok
 Metering hopper	Adagoló
 Miscellaneous	Egyéb
@@ -361,7 +359,6 @@ PV rail connector	PV sínösszekötő
 Part (source)	Alkatrész (forrás)
 Part (target)	Alkatrész (cél)
 Part files (documents, images, models, macros)	Alkatrészfájlok (dokumentumok, képek, modellek, makrók)
-Part {} exists already	A(z) {} alkatrész már létezik
 Part {} not found	A(z) {} cikk nem található
 Parts import failed: {}	Sikertelen alkatrészimportálás: {}
 Parts per catalog	Alkatrészek katalógusonként

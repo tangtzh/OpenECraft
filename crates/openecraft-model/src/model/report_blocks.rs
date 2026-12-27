@@ -43,6 +43,53 @@ pub struct ReportPart {
     pub view: ReportView,
 }
 
+/// A report table placed on a drawing page (`TextItem::table`). It takes a fixed area, whatever the report holds:
+/// title, column names and `rows` rows.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PlacedReport {
+    pub report: ReportId,
+    /// Report scheme; empty: the form of the report.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub scheme: String,
+    /// Only the groups matching these patterns, as [`ReportPart::groups`].
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub groups: String,
+    /// Only the rows that lead to an item of the page the table is on.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub this_page: bool,
+    /// The rows there is room for.
+    pub rows: usize,
+}
+
+impl Default for PlacedReport {
+    fn default() -> Self {
+        PlacedReport { report: ReportKind::DeviceList.into(), scheme: String::new(), groups: String::new(), this_page: false, rows: 10 }
+    }
+}
+
+impl PlacedReport {
+    /// Width of a table without a width of its own (mm).
+    pub const WIDTH: f32 = 180.0;
+    pub const MAX_ROWS: usize = 200;
+    /// Height of the title, of the column names (two lines) and of the note below the rows (mm).
+    pub const TITLE_H: f32 = 7.0;
+    pub const HEAD_H: f32 = 8.0;
+    pub const NOTE_H: f32 = 6.0;
+
+    /// Height of a row with texts of the height `size`.
+    pub fn row_height(size: f32) -> f32 {
+        size * 2.0
+    }
+
+    /// Width and height of the area of the table of the text `t`.
+    pub fn extent(&self, t: &super::TextItem) -> (f32, f32) {
+        let width = if t.width > 0.0 { t.width } else { Self::WIDTH };
+        // One more: the row of the total.
+        (width, Self::TITLE_H + Self::HEAD_H + (self.rows + 1) as f32 * Self::row_height(t.size) + Self::NOTE_H)
+    }
+}
+
 impl ReportPart {
     /// The page belongs to the report block `b`: not a page the user made nor one output from another project.
     pub fn is_of(&self, b: &ReportBlock) -> bool {
@@ -143,6 +190,9 @@ pub struct PageTable {
     /// Total row below the last row (a cell per column); empty: none.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub totals: Vec<String>,
+    /// What each row is when some are not rows of the report; empty: all are.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub marks: Vec<RowMark>,
     /// Every second row shaded.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shade_rows: bool,
@@ -178,6 +228,29 @@ pub struct PageTable {
     pub mains: std::collections::BTreeMap<String, (usize, P)>,
 }
 
+/// What a row of a [`PageTable`] is.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RowMark {
+    pub kind: RowKind,
+    /// The level of a heading and of the sums below its rows; the outermost has 0.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub level: u8,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RowKind {
+    /// The heading of the rows below it, its text in the first cell.
+    Heading,
+    /// Sums of rows above it.
+    Sum,
+    /// A row of the report; also a kind of a newer version.
+    #[default]
+    #[serde(other)]
+    Row,
+}
+
 /// One element of the terminal line-up drawing.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -188,6 +261,34 @@ pub struct LineupBox {
     /// End bracket or end plate.
     pub accessory: bool,
     pub spare: bool,
+}
+
+/// The page numbers of a report block: they count on from the last page before the block.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BlockNumbering {
+    /// Distance of the first page from the page before it; 1: the next number.
+    pub offset: u32,
+    /// The first page takes the next multiple of this number (page 47 and an offset of 10 give 60 for 10); 0 or 1: any.
+    pub round: u32,
+    /// Offset and rounding for the first page of every group, not only for the first page of the block.
+    pub every_group: bool,
+    /// The further pages of a group are subpages of its first one (`60.1`, `60.2`).
+    pub subpages: bool,
+}
+
+impl Default for BlockNumbering {
+    fn default() -> Self {
+        BlockNumbering { offset: 1, round: 0, every_group: false, subpages: false }
+    }
+}
+
+impl BlockNumbering {
+    /// The number of a first page after the page numbered `last`.
+    pub fn next(&self, last: u64) -> u64 {
+        let n = last.saturating_add(u64::from(self.offset.max(1)));
+        n.checked_next_multiple_of(u64::from(self.round.max(1))).unwrap_or(n)
+    }
 }
 
 /// A set of report pages generated together.
@@ -203,16 +304,16 @@ pub struct ReportBlock {
     pub scheme: String,
     /// New pages for every value of the group column (strip, plug, cable, device …).
     pub per_group: bool,
+    /// With pages for every group: one page without rows while no group has any, so that the report keeps its page. A block
+    /// without groups always has a page.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub empty_page: bool,
     /// Groups to generate (`-X*`, several separated by `,`); empty: all.
     pub groups: String,
     /// Several groups on one page (without [`Self::per_group`]): a group starts on a page only where this many of its
     /// rows, or all it has, fit below the rows before it; 0: the rows run on whatever their group.
     #[serde(skip_serializing_if = "is_zero")]
     pub group_rows: usize,
-    /// A page also when the report has no rows for the block; none: a block with pages per group has none then,
-    /// another one has one.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub empty_page: Option<bool>,
     /// Structure of the generated pages: full identifiers, so each has a row (`structure_refs`).
     #[serde(with = "super::structure_refs::function")]
     pub function: String,
@@ -232,6 +333,21 @@ pub struct ReportBlock {
     /// Not generated again: its pages keep the content they had when it was frozen ([`ReportPart::held`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub frozen: bool,
+    /// Description of the generated pages with placeholders (`crate::report_blocks::describe`); empty: the title of the
+    /// report with the group.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// The pages of a group take the structure of its device tag (`=A1+CAB1-X1`: function A1, location CAB1) instead of
+    /// that of the block, which stands for a tag without one.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub own_structure: bool,
+    /// How its pages are numbered with every generation; none: they keep the names they have.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub numbering: Option<BlockNumbering>,
+    /// A format of the project that says whether the block applies (`project.name = "Line 1"`); one that does
+    /// not has no pages. Empty: it applies.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub condition: String,
     /// The report the pages were last generated from, as `language:hash` (the rows are texts of a language); empty: not
     /// known (never generated, by an older version, or a block that follows the project). Derived, so it raises no file format.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -248,24 +364,23 @@ impl Default for ReportBlock {
             per_group: true,
             groups: String::new(),
             group_rows: 0,
-            empty_page: None,
+            empty_page: false,
             function: String::new(),
             location: String::new(),
             section: 0,
             view: Default::default(),
             auto: false,
             frozen: false,
+            description: String::new(),
+            own_structure: false,
+            numbering: None,
+            condition: String::new(),
             result: String::new(),
         }
     }
 }
 
 impl ReportBlock {
-    /// Whether a report without rows for the block has a page ([`Self::empty_page`]).
-    pub fn keeps_empty_page(&self) -> bool {
-        self.empty_page.unwrap_or(!self.per_group)
-    }
-
     /// The groups its page of `group` shows ([`ReportPart::groups`]): a page of one group needs none.
     pub fn page_groups(&self, group: Option<&str>) -> &str {
         if group.is_some() { "" } else { &self.groups }
@@ -326,11 +441,38 @@ fn link(pg: &mut Page, l: &Link, rename: bool) {
 }
 
 impl Project {
+    /// Gives a block that lost its ID, saved by a version that does not know it, the one its pages still have.
+    fn recover_block_ids(&mut self) {
+        for i in 0..self.report_blocks.len() {
+            let block = &self.report_blocks[i];
+            if block.id != 0 || block.name.is_empty() {
+                continue;
+            }
+            let free = |id: u64| id != 0 && !self.report_blocks.iter().any(|b| b.id == id);
+            let of_block = |r: &&ReportPart| r.block == block.name && !r.is_output() && free(r.block_id);
+            let id = self.pages.iter().filter_map(|pg| pg.report.as_ref()).find(of_block).map(|r| r.block_id);
+            if let Some(id) = id {
+                self.report_blocks[i].id = id;
+            }
+        }
+    }
+
+    /// Takes the IDs of the report blocks away, as a file of an older version has them.
+    pub fn unlink_report_blocks(&mut self) {
+        self.report_blocks.iter_mut().for_each(|b| b.id = 0);
+        for pg in self.whole_pages_mut_if(|pg| pg.report.as_ref().is_some_and(|r| r.block_id != 0)) {
+            if let Some(r) = pg.report.as_mut() {
+                r.block_id = 0;
+            }
+        }
+    }
+
     /// Links the pages of the report blocks by ID (roadmap 2.33): blocks of older files get an ID from their name, a
     /// name two blocks have (a merge of two branches) goes to the first of them, and the pages that only name their
     /// block get its ID; a page with an ID takes the name its block has now. An ID without a block stays: the pages
     /// of a subproject come back to it. The pages of the revisions are linked too, so that they still equal these.
     pub fn settle_report_blocks(&mut self) {
+        self.recover_block_ids();
         let links = settle(&mut self.report_blocks);
         let find = |pg: &Page| unlinked(pg, &links).or_else(|| pg.report.as_ref().and_then(|r| links.iter().find(|l| l.id == r.block_id && l.name != r.block)));
         for pg in self.whole_pages_mut_if(|pg| find(pg).is_some()) {

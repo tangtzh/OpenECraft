@@ -443,12 +443,7 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
                 if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) }
             }))
         }
-        Step::Style(name) => super::edit_copy(session, "set_revision_marking", |prj| {
-            let id = if name.is_empty() { String::new() } else { prj.library_id(openecraft_core::model::revision_style::KIND, &name) };
-            prj.choose_revision_style(&id)
-        })
-        .err()
-        .map(Err),
+        Step::Style(name) => super::edit_copy(session, "set_revision_marking", |prj| revision::set_marking(prj, Some(&name), None)).err().map(Err),
         Step::IndexScheme(name) => {
             let result = super::edit_copy(session, "revision_index", |prj| revision::set_index_scheme(prj, &name));
             // The form suggests the index of the scheme now.

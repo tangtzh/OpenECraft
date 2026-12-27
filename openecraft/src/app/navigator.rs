@@ -13,13 +13,17 @@ impl App {
                 self.page_marks.follow(stamp);
                 let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
                 self.pages_toolbar(ui, def.name == "pages_by_structure");
+                self.fault_marks.follow(&self.session);
+                self.page_filter.follow(&self.session, &self.shell.page_filter, ui.ctx());
                 let env = PagesEnv {
                     area: self.session.prj.structures.work_area(&self.work_area).cloned(),
+                    filter: self.page_filter.kept(),
                     scroll: self.scroll_nav,
                     limits: openecraft_panes::app::remote_ui::PageLimits {
                         shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN),
                         sections,
                     },
+                    faults: &self.fault_marks,
                     copy_targets: self.copy_targets(),
                     can_paste: self.page_clip.is_some(),
                     hide_switched_off: self.shell.hide_switched_off,
@@ -31,7 +35,8 @@ impl App {
             LeftTab::Devices => {
                 let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
                 let can_create = self.cmd_enabled(Cmd::NewDevice);
-                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections, can_create);
+                self.fault_marks.follow(&self.session);
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections, &self.fault_marks, can_create);
                 if let Some((tag, a)) = out.menu {
                     self.device_action(&ui.ctx().clone(), &tag, a);
                 }
@@ -69,20 +74,21 @@ impl App {
             LeftTab::Check => {
                 let user = self.user_name();
                 let out = super::check_ui::check_pane(&mut self.session, &self.plugins, &mut self.check_ui, &self.editor.selection, &user, ui);
+                self.shell.message_filter = self.check_ui.kept();
                 self.check_asked(ui.ctx(), out);
             }
             LeftTab::Unplaced => {
                 let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
             }
             LeftTab::Plc => {
                 let out = self.plc_pane.ui(ui, &self.session);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
             }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let out = self.strips_pane.ui(ui, &self.session, can_add);
-                self.places_action(out.places);
+                self.places_action(&ui.ctx().clone(), out.places);
                 if out.new_strip {
                     self.run(&ui.ctx().clone(), Cmd::NewTerminalStrip);
                 }
@@ -107,6 +113,7 @@ impl App {
                 self.icon_cmd(ui, Cmd::MovePageUp);
                 self.icon_cmd(ui, Cmd::MovePageDown);
                 self.icon_cmd(ui, Cmd::RenumberPages);
+                page_filter_ui::filter_choice(ui, &self.session.prj, &self.page_filter, &mut self.shell.page_filter);
             });
         });
     }
@@ -223,14 +230,13 @@ impl App {
 }
 
 impl App {
-    fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+    fn places_action(&mut self, ctx: &egui::Context, out: openecraft_panes::app::plc_pane::PlacesOut) {
         if let Some((page, id)) = out.jump {
             self.goto(page, id);
         }
-        if let Some(p) = out.place {
-            self.editor.set_tool(Tool::Place(p.symbol));
-            self.editor.place_tag = Some(p.tag);
-            self.editor.place_once = Some((p.label, p.pins));
+        self.editor.place_in_sequence(out.place.into_iter().collect());
+        if let Some(id) = out.delete {
+            self.named_step(ctx, "delete_unplaced_function", serde_json::json!({ "id": id }));
         }
         self.editor.place_in_sequence(out.place_all);
     }

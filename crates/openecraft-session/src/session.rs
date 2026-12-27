@@ -77,8 +77,9 @@ fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<
         PageKind::Report(kind) => Some(kind),
         _ => None,
     });
+    let placed = prj.pages.get(page).into_iter().flat_map(|p| &p.texts).filter_map(|t| Some(t.table.as_ref()?.report));
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(shown).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
+    following.chain(shown).chain(placed).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
 }
 
 /// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`
@@ -426,6 +427,9 @@ pub struct Session {
     save_as_due: Option<saving_as::Due>,
     /// What came of the last one ([`Session::take_saved_as`]).
     saved_as: Option<Result<String, String>>,
+    naming: Option<saving_as::Naming>,
+    /// How long a manifest another program holds is tried; none: as long as usual.
+    save_as_patience: Option<std::time::Duration>,
     /// Requests of other programs are being answered ([`Session::serve_clients`]).
     serving: bool,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
@@ -537,6 +541,9 @@ pub struct Session {
     keys_followed: Option<(u64, openecraft_i18n::Lang)>,
     /// What a batch that ended leaves to do.
     batch_end: BatchEnd,
+    /// Why report blocks got no pages the last time, by the step that would have made them: a reason is told once, not
+    /// after every edit or batch.
+    pages_refused: HashMap<&'static str, Vec<String>>,
     /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
     /// state of the project of a file; none inside without a folder or index.
     parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
@@ -738,7 +745,7 @@ struct BatchEnd {
     /// The history state the last batch left; none: nothing waits.
     state: Option<u64>,
     /// The job generating them, by that state: the ops that make the pages and why blocks were left out.
-    jobs: Slots<u64, (Vec<Op>, Vec<String>)>,
+    jobs: Slots<u64, (Vec<Op>, openecraft_core::report_blocks::Regenerated)>,
 }
 
 /// Stops the build of the analysis at its next step (a panic that is not one: it carries no message).
@@ -907,6 +914,8 @@ impl Session {
             saved_beside: None,
             save_as_due: None,
             saved_as: None,
+            naming: None,
+            save_as_patience: None,
             serving: false,
             lease: None,
             lease_folded: 0,
@@ -951,6 +960,7 @@ impl Session {
             issues_of: None,
             keys_followed: None,
             batch_end: BatchEnd::default(),
+            pages_refused: HashMap::new(),
             parts_index: None,
             parts_narrowing: None,
             structure_kept: Vec::new(),
@@ -1019,6 +1029,7 @@ impl Session {
         self.writer.replace(writer);
         // Agreed for the project before.
         self.raise = Raise::default();
+        self.cache.forget_last_tables();
         // A new project: no drawings of a folder before.
         self.attach(None, None, Vec::new());
         self.page = first_schematic(&self.prj);
@@ -1063,6 +1074,7 @@ impl Session {
         self.build_here = false;
         self.reports = Mutex::default();
         self.batch_end = BatchEnd::default();
+        self.pages_refused.clear();
         self.waiting = None;
         self.awaiting = false;
         self.searched = false;
@@ -1241,6 +1253,8 @@ impl Session {
     /// if that is not the one of now; `resend`: the steps it lacks then, for a program that hosts it.
     fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>, written: Option<Project>, resend: Vec<(u64, openecraft_core::engine::Txn)>) {
         self.finish_fold();
+        // Saved to another place meanwhile.
+        self.leave_naming();
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
         self.drawings = self.folder_drawings(folder.as_deref());
@@ -1634,19 +1648,19 @@ impl Session {
     /// Hands the committed transactions (an edit, undo or redo) to the journal and folds them
     /// into the files when it is time ([`FoldTimes`]).
     fn flush_store(&mut self) {
-        if let Some(folding) = &mut self.folding {
-            folding.note_steps(&self.history);
-        }
+        self.note_steps();
         self.flush_branch();
         if self.stored.is_none() {
             // A project without a folder may be saved to its first one.
             self.take_folded();
-            return self.start_save_as();
+            self.start_save_as();
+            return self.take_named();
         }
         self.feed_journal();
         self.take_folded();
         self.start_save();
         self.start_save_as();
+        self.take_named();
         // Files another program changed are read first, where the project may change ([`Session::serve_clients`]).
         if self.folding.is_none() && self.foreign.is_none() && self.unfolded() && self.fold_due((self.clock)()) {
             self.fold_beside();
@@ -1762,8 +1776,7 @@ impl Session {
     /// ([`Session::serve_clients`]).
     pub fn fold_due_in(&self) -> Option<std::time::Duration> {
         let now = (self.clock)();
-        let named = self.folding.as_ref().and_then(|folding| folding.place()).map(saving_as::Place::named_again_at).filter(|at| *at > 0 && !self.stays_for_now());
-        let retry = self.unhosted.as_ref().map(local::Unhosted::retry_at).or(named);
+        let retry = self.unhosted.as_ref().map(local::Unhosted::retry_at);
         if self.folding.is_some() || !self.unfolded() {
             return retry.map(|at| std::time::Duration::from_millis(at.saturating_sub(now)));
         }
@@ -1818,6 +1831,9 @@ impl Session {
     /// or drops it once discarded.
     fn leave_folder(&mut self) {
         self.wait_for_files();
+        if !self.finish_save_as() {
+            self.leave_naming();
+        }
         self.fold_committed();
         self.keep_undecided();
         if self.discarded {
@@ -2407,9 +2423,13 @@ impl Session {
     }
 
     /// A batch that began at the history state `before` is over: the refreshes that follow generate the report blocks that
-    /// are out of date again ([`Session::regenerate_after_batch`]).
+    /// are out of date again ([`Session::regenerate_after_batch`]). One that changed nothing leaves those of a batch before
+    /// it to do.
     fn batch_ended(&mut self, before: u64) {
-        self.batch_end.state = Some(self.history.state()).filter(|s| *s != before);
+        let state = self.history.state();
+        if state != before {
+            self.batch_end.state = Some(state);
+        }
     }
 
     /// How many times the project was written to its project folder since the session began: once per change, once
@@ -2687,6 +2707,10 @@ impl Session {
             self.refresh_analysis(plugins);
             self.tell_plugins(plugins);
         }
+        // After the handlers were told, so that it waits for their answers.
+        if self.regenerate_after_batch(plugins) {
+            self.refresh_analysis(plugins);
+        }
         self.refresh_index(editing);
     }
 
@@ -2849,6 +2873,7 @@ impl Session {
         // What is written but not committed yet is the user's.
         self.commit(true);
         for answer in std::mem::take(&mut self.answers) {
+            let before = self.history.state();
             let ran = plugins.answered(&answer, &self.history, &self.prj).and_then(|batch| {
                 let Some(batch) = batch else { return Ok(()) };
                 self.history.cause = Some(answer.cause.clone());
@@ -2861,6 +2886,10 @@ impl Session {
                 ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
             });
             self.refused.extend(ran.err());
+            // The report blocks of the batch it answers are generated after it, in its step.
+            if self.batch_end.state == Some(before) {
+                self.batch_end.state = Some(self.history.state());
+            }
         }
         true
     }
@@ -2888,28 +2917,33 @@ impl Session {
                 }
             }
         }
-        self.regenerate_after_batch(plugins);
     }
 
     /// The report blocks that are out of date after a batch are generated again where the setting asks for it
     /// ([`Plugins::regenerates_after_batch`]), beside the window where there is a runner, once the analysis of the project
-    /// with its 3D routing is there. The pages join the undo step of the batch. A change or an undo that came first ends
-    /// it: pages made then would be a step the user did not ask for, so the blocks stay marked as out of date.
-    fn regenerate_after_batch(&mut self, plugins: &Plugins) {
-        let Some(state) = self.batch_end.state else { return };
+    /// with its 3D routing is there and the event handlers have answered. The pages join the undo step of the batch, or that
+    /// of the last answer to it. A change or an undo that came first ends it: pages made then would be a step the user did
+    /// not ask for, so the blocks stay marked as out of date. Gives whether the project got pages.
+    fn regenerate_after_batch(&mut self, plugins: &Plugins) -> bool {
+        use openecraft_core::report_blocks::{stays_out_of_date, Regenerated};
+        const COMMAND: &str = "generate_report_blocks";
+        let Some(state) = self.batch_end.state else { return false };
         if state != self.history.state() || !plugins.regenerates_after_batch(&self.prj) {
             self.batch_end = BatchEnd::default();
-            return;
+            return false;
+        }
+        if !self.telling.is_empty() || !self.answers.is_empty() {
+            return false;
         }
         // An edit still open waits: given up, the batch is the last step again.
         if self.analysis.id == 0 || !self.analysis_current() || !self.rebuilding.is_empty() || self.analysis.routes_pending || !self.all_committed() {
-            return;
+            return false;
         }
         let made = match self.batch_end.jobs.finished().into_iter().find(|(of, _)| *of == state) {
             Some((_, Outcome::Done(made))) => made,
             // The blocks stay out of date.
             Some(_) => Default::default(),
-            None if self.batch_end.jobs.get(&state).is_some() => return,
+            None if self.batch_end.jobs.get(&state).is_some() => return false,
             None => {
                 openecraft_core::engine::stats::cloned_project();
                 let (prj, mut queries, list, lang) = (self.prj.clone(), self.cache.clone(), plugins.report_list(), openecraft_i18n::lang());
@@ -2918,29 +2952,58 @@ impl Session {
                     openecraft_i18n::with_lang(lang, || {
                         let mut next = prj.clone();
                         let done = openecraft_core::report_blocks::regenerate_outdated(&mut next, |p| analyse(p, &mut queries, None, list.of(p), |_, _, _| Vec::new(), &|_| {}));
-                        (openecraft_core::engine::diff(&prj, &next).into_iter().map(Op::Typed).collect::<Vec<Op>>(), done.refused)
+                        (openecraft_core::engine::diff(&prj, &next).into_iter().map(Op::Typed).collect::<Vec<Op>>(), done)
                     })
                 };
                 match self.runner.clone() {
                     Some(runner) => {
                         self.batch_end.jobs.start(&runner, state, openecraft_i18n::tr("Report blocks"), move |_: &Ctx| make());
-                        return;
+                        return false;
                     }
                     None => make(),
                 }
             }
         };
         self.batch_end.state = None;
-        let (ops, refused) = made;
-        self.refused.extend(refused);
-        if ops.is_empty() {
-            return;
+        let (ops, Regenerated { blocks, mut refused }) = made;
+        let mut reason = None;
+        if !ops.is_empty() {
+            openecraft_core::engine::stats::cloned_project();
+            let mut next = Project::clone(&self.prj);
+            if next.apply_step(&ops).is_err() {
+                return false;
+            }
+            reason = self.following_refused(&next, COMMAND);
         }
+        refused.extend(reason.iter().flat_map(|why| blocks.iter().map(move |b| stays_out_of_date(b, why))));
+        self.tell_pages_refused(COMMAND, refused);
+        if ops.is_empty() || reason.is_some() {
+            return false;
+        }
+        self.join_following(ops, COMMAND);
+        true
+    }
+
+    /// Why `next`, the committed project with the pages that follow its last step, may not become the project: the rights of
+    /// the user, and what a branch holds, count for them as for an edit ([`Session::commit`]).
+    fn following_refused(&self, next: &Project, command: &str) -> Option<String> {
+        let committed = self.history.committed();
+        openecraft_core::collab::held::refused(committed, next, command).or_else(|| self.rights.refused(committed, next))
+    }
+
+    /// Shows the reasons why the step `command` made no pages, those of the last time not again.
+    fn tell_pages_refused(&mut self, command: &'static str, reasons: Vec<String>) {
+        let told = self.pages_refused.insert(command, reasons.clone()).unwrap_or_default();
+        self.refused.extend(reasons.into_iter().filter(|r| !told.contains(r)));
+    }
+
+    /// Writes the pages that follow the last step, in its undo step.
+    fn join_following(&mut self, ops: Vec<Op>, command: &str) {
         self.prj.changed();
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.track_following(ops, "generate_report_blocks") {
+        match self.track_following(ops, command) {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             // No step holds the pages: they are taken back, the project stays as committed.
@@ -3307,10 +3370,17 @@ impl Session {
     /// the change (or the undo) that moved the rows: a step of their own would come back after every undo.
     /// The pages are typed ops (the ops of what `report_blocks::follow` did to a copy): joined to the last step when no
     /// edit is pending, otherwise kept open for the commit of that edit.
+    /// Without the right to them the blocks stay out of date, and the reason is told.
     fn follow_report_blocks(&mut self) {
+        use openecraft_core::report_blocks::{report_pages, stays_out_of_date};
+        const COMMAND: &str = "follow_report_blocks";
         // Read first: the project is copied only when a block gets pages, not after every edit (roadmap 1.2).
         let open = !self.prj.open.is_empty() || self.prj.writes() != self.committed_writes;
         if !openecraft_core::report_blocks::outdated_beside(&self.prj, &self.analysis, open) {
+            // While an edit is open the groups of a page are not judged: the block may still stay out of date.
+            if !open {
+                self.pages_refused.remove(COMMAND);
+            }
             return;
         }
         openecraft_core::engine::stats::cloned_project();
@@ -3324,20 +3394,19 @@ impl Session {
         if ops.is_empty() {
             return;
         }
+        // Asked before they are written: taken back afterwards they would come again with the next analysis, and with an edit
+        // still open its commit would take the edit back with them.
+        if let Some(why) = self.following_refused(&next, COMMAND) {
+            let pages = |p: &Project, block: &str| report_pages(p, Some(block)).into_iter().map(|i| (p.pages[i].id, p.pages[i].report.as_ref().map(|r| (r.group.clone(), r.first, r.rows, r.groups.clone())))).collect::<Vec<_>>();
+            let reasons = next.report_blocks.iter().filter(|b| b.auto && pages(&self.prj, &b.name) != pages(&next, &b.name)).map(|b| stays_out_of_date(&b.name, &why)).collect();
+            self.tell_pages_refused(COMMAND, reasons);
+            return;
+        }
         if open {
             _ = self.apply_ops(ops);
             return;
         }
-        self.prj.changed();
-        if self.prj.project.apply_step(&ops).is_err() {
-            return;
-        }
-        match self.track_following(ops, "follow_report_blocks") {
-            Ok(true) => self.history.join_last(),
-            Ok(false) => {}
-            // No step holds the pages: they are taken back, the project stays as committed.
-            Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
-        }
+        self.join_following(ops, COMMAND);
     }
 
     /// A step that follows from the one before and joins it: the event handlers answer that one only.

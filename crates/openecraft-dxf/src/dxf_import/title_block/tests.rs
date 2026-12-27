@@ -322,3 +322,49 @@ fn the_spikes_of_a_hatch_over_points_are_left_out() {
     let corners = tb.items.iter().find_map(|i| if let FormItem::Area { pts, .. } = i { Some(pts.len()) } else { None });
     assert_eq!(corners, Some(5), "{:?}", tb.items);
 }
+
+#[test]
+fn rectangles_with_a_common_side_move_together() {
+    let show = Show { filled: "{rev.2.name}".into(), ..Default::default() };
+    let rect = |x: f32, y: f32| FormItem::Rect { a: p(x, y), b: p(x + 20.0, y + 10.0), width: 0.25, fill: false, color: None, dashed: false, show: show.clone() };
+    for (x, y) in [(120.0, 0.0), (100.0, 10.0)] {
+        let held = vec![rect(100.0, 0.0), rect(x, y)];
+        let mut after = held.clone();
+        after.iter_mut().for_each(|item| item.translate(p(10.0, 3.0)));
+        // The reader takes the common side once.
+        let mut found: Vec<FormItem> = Vec::new();
+        for line in after.iter().flat_map(drawn) {
+            if !found.iter().any(|f| same(f, &line, p(0.0, 0.0))) {
+                found.push(line);
+            }
+        }
+        assert_eq!(found.len(), 7);
+        let items = merged(held, found);
+        assert_eq!(items.len(), 2, "{items:?}");
+        assert!(items.iter().all(|i| *i.show() == show), "{items:?}");
+    }
+}
+
+#[test]
+fn codes_on_one_place_all_get_their_box() {
+    let side = |x1: f32, y1: f32, x2: f32, y2: f32| FormItem::line(p(x1, y1), p(x2, y2), 0.1);
+    let mut items = vec![side(10.0, 10.0, 30.0, 10.0), side(10.0, 30.0, 30.0, 30.0), side(10.0, 10.0, 10.0, 30.0), side(30.0, 10.0, 30.0, 30.0)];
+    for name in ["one", "two"] {
+        items.push(FormItem::Text {
+            pos: p(20.0, 20.0),
+            text: format!("{QR_MARK} {name}"),
+            size: 2.0,
+            anchor: Anchor::Left,
+            label: false,
+            max_width: 0.0,
+            width_factor: crate::model::width_factor(1.0),
+            bold: false,
+            italic: false,
+            angle: 0.0,
+            color: None,
+            show: Show::default(),
+        });
+    }
+    let codes = with_boxes(items);
+    assert!(matches!(codes.as_slice(), [FormItem::Qr { .. }, FormItem::Qr { .. }]), "{codes:?}");
+}

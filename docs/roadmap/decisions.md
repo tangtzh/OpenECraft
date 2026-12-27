@@ -3,7 +3,7 @@
 Every decision the roadmap needs, decided or open, in one list. Decided ones record the choice and the date; open ones
 state the question, the options and the recommendation. IDs are stable: `D-AGnn` for the architecture gaps of
 [coverage.md](../architecture/coverage.md), `0.n` for the items of [phase 0](phase-0-decisions.md), `D-Sn` for the decisions on storage and sharing of
-2026-12-03, `D-Hn` for the hardening decisions proposed on 2026-12-26, `D-OQn` for the
+2026-12-03, `D-Hn` for the hardening decisions of 2026-12-26, `D-OQn` for the
 [open questions](../architecture/open-questions.md) of the architecture.
 
 ## Architecture gaps
@@ -136,7 +136,7 @@ Decided by the maintainer for [plan 6.1, PLC link](plans/6-1-plc-link.md) (#847)
 <a id="d-h"></a>
 ## Hardening (2026-12-26)
 
-Proposed by the contributor on 2026-12-26, in force once the maintainer merges it.
+Proposed by the contributor on 2026-12-26, agreed by the maintainer on 2026-12-27.
 
 | ID | Decision |
 | --- | --- |

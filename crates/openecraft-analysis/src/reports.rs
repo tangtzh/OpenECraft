@@ -13,7 +13,7 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Connection, Net, Netlist, PinRef};
 use openecraft_core::params::Text;
 use openecraft_core::symbols::Func;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::{Arc, OnceLock};
 
 pub(crate) use fluid_reports::tubing_cells;
@@ -21,6 +21,7 @@ pub(crate) use fluid_reports::tubing_cells;
 mod diagrams;
 pub(crate) mod electrical_reports;
 mod fluid_reports;
+mod overviews;
 mod structure_overview;
 mod totals;
 
@@ -96,6 +97,14 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
+        ReportKind::DevicePartsList => overviews::parts_list(prj, idx, &an.wiring, conns),
+        ReportKind::PartCompanies => overviews::companies(prj, idx, &an.wiring, conns),
+        ReportKind::PlugOverview => overviews::plug_overview(prj, netlist, open),
+        ReportKind::SymbolOverview => overviews::symbol_overview(prj),
+        ReportKind::FormsOverview => overviews::forms_overview(prj),
+        ReportKind::FrameOverview => overviews::frame_overview(prj),
+        ReportKind::OptionsOverview => overviews::options_overview(prj),
+        ReportKind::ConnectionTracking => connection_tracking(prj, netlist, conns),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -187,6 +196,19 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![Pages, Rest, Layout, Parts, Forms, Index, Connections, Wiring],
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[Pages, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.connections()))),
         )),
+        ReportKind::DevicePartsList | ReportKind::PartCompanies => {
+            let table = if k == ReportKind::DevicePartsList { overviews::parts_list } else { overviews::companies };
+            Some((
+                vec![Pages, Rest, Layout, Parts, Index, Connections, Wiring],
+                Arc::new(move |rd: &Reader| Ok(table(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd.wiring(), rd.connections()))),
+            ))
+        }
+        ReportKind::PlugOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(overviews::plug_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
+        ReportKind::SymbolOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(overviews::symbol_overview(&rd.view(&project)))))),
+        ReportKind::FormsOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(overviews::forms_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::FrameOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(overviews::frame_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::OptionsOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(overviews::options_overview(&rd.view(&project)))))),
+        ReportKind::ConnectionTracking => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(connection_tracking(&rd.view(&project), rd.netlist(), rd.connections()))))),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
         ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
         ReportKind::TemperatureRise => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::climate::rise::table(&rd.view(&project)))))),
@@ -268,6 +290,13 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::SafetyFunctions => &["ISO 13849-1", "DIN EN ISO 13849-1", "Performance level", "SIL"],
         K::Verification => &["IEC 60204-1", "IEC 61439-1", "UL 508A", "NFPA 79", "ISO 13849-1"],
         K::BillOfMaterials => &["BOM", "Parts list"],
+        K::DevicePartsList => &["Parts list", "Device-wise", "Artikelstückliste", "Nomenclature"],
+        K::PartCompanies => &["Vendors", "Addresses", "Herstellerliste", "Lieferantenliste"],
+        K::SymbolOverview => &["Legend", "Symbolübersicht"],
+        K::FormsOverview => &["Title blocks", "Formulardokumentation"],
+        K::FrameOverview => &["Sheet format", "Normblattdokumentation"],
+        K::OptionsOverview => &["Variants", "Projektoptionen"],
+        K::ConnectionTracking => &["Signal path", "Trace", "Wire path", "Verbindungsverfolgung"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
@@ -748,12 +777,25 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
     }
     // The quantity of each line beyond the devices': its assembly is expanded below.
     let mut loose: BTreeMap<String, f32> = BTreeMap::new();
-    let mut add = |part: &str, qty: f32, used: &mut dyn Iterator<Item = String>| {
-        let g = groups.entry(part.to_string()).or_default();
+    for (part, qty, used) in loose_material(prj, idx, wiring, conns) {
+        let g = groups.entry(part.clone()).or_default();
         g.qty += qty;
         g.used.extend(used);
-        *loose.entry(part.to_string()).or_default() += qty;
-    };
+        *loose.entry(part).or_default() += qty;
+    }
+    for (part, qty) in loose {
+        if let Some(g) = groups.get_mut(&part) {
+            add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
+        }
+    }
+    groups
+}
+
+/// The material of the bill of materials that is no part of a device: part, quantity and where it is
+/// used. Metered cable without a length has the quantity 0.
+fn loose_material(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Vec<(String, f32, Vec<String>)> {
+    let mut out = Vec::new();
+    let mut add = |part: &str, qty: f32, used: &mut dyn Iterator<Item = String>| out.push((part.to_string(), qty, used.collect()));
     // Finished harnesses per piece.
     for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
         add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
@@ -776,16 +818,15 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
     for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), wiring) {
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
     }
+    // The single wires whose definition points name a part.
+    for (part, m) in openecraft_core::production::wire_material(prj, conns, wiring) {
+        add(&part, m.quantity, &mut std::iter::once("wiring".to_string()));
+    }
     // Marker material.
     for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
         add(&part, n as f32, &mut std::iter::once("marking".to_string()));
     }
-    for (part, qty) in loose {
-        if let Some(g) = groups.get_mut(&part) {
-            add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
-        }
-    }
-    groups
+    out
 }
 
 /// The part data the forms of the bill of materials name (its standard form and its schemes)
@@ -828,19 +869,23 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let groups = bom_groups(prj, idx, wiring, conns);
-    // Metered cable without a length: its quantity is not known.
+    // Metered cable or wire without a length: its quantity is not known.
+    let wires = openecraft_core::production::wire_material(prj, conns, wiring);
     let unknown_lengths: BTreeSet<&String> = prj
         .cables
         .iter()
         .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
         .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
         .map(|c| &c.part)
+        .chain(wires.iter().filter(|w| w.1.unknown).map(|w| w.0))
         .collect();
     // Wiring and mounting material may come straight from the built-in catalog.
     let cuts = panel::cut_pieces(prj);
     // Totals per currency: prices in different currencies are never added up.
     let mut sums: BTreeMap<String, (f32, bool)> = BTreeMap::new();
-    for (i, (part, BomGroup { qty, used: tags, components })) in groups.iter().enumerate() {
+    for (pos, part) in crate::bill::positions(prj, groups.keys()) {
+        let BomGroup { qty, used: tags, components } = &groups[part];
+        let below = |k: usize| if pos.is_empty() { String::new() } else { format!("{pos}.{k}") };
         let pd = openecraft_core::parts::find_part(prj, None, part).map(std::borrow::Cow::into_owned).unwrap_or_else(|| Part {
             description: "(part not in project – synchronize parts)".into(),
             ..Default::default()
@@ -858,7 +903,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         let cells = part_cells(&pd);
         t.push(
             [vec![
-                (i + 1).to_string(),
+                pos.clone(),
                 uncertain(if qty.fract() == 0.0 { format!("{qty:.0}") } else { format!("{qty:.2}") }, *qty == 0.0),
                 pd.quantity_unit.clone(),
                 part.clone(),
@@ -878,7 +923,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
             let cells = part_cells(&sd);
             t.push(
                 [vec![
-                    format!("{}.{}", i + 1, k + 1),
+                    below(k + 1),
                     uncertain(if n.fract() == 0.0 { format!("{n:.0}") } else { format!("{n:.2}") }, *qty == 0.0),
                     sd.quantity_unit.clone(),
                     sub.clone(),
@@ -894,10 +939,10 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         }
         // Rails, ducts and busbars: the pieces to cut from it, per enclosure (no part
         // number: the material is the row above).
-        for (k, (_, enclosure, length, n)) in cuts.iter().filter(|c| &c.0 == part).enumerate() {
+        for (k, (_, enclosure, length, n)) in cuts.iter().filter(|c| c.0 == *part).enumerate() {
             t.push(
                 [vec![
-                    format!("{}.{}", i + 1, first_cut + k),
+                    below(first_cut + k),
                     n.to_string(),
                     tr("pcs").to_string(),
                     String::new(),
@@ -1055,7 +1100,10 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
         (tr_const!("Conductor kind"), 0.5),
         (tr_const!("External wired"), 2.0),
         (tr_const!("Internal wired"), 2.0),
+        (tr_const!("PLC address"), 0.8),
     ]);
+    let columns = t.headers.len();
+    let addresses = addresses_by_net(prj, nl);
     use openecraft_core::strips::ElementKind;
     let mut phases = None;
     for strip in openecraft_core::strips::strip_tags(prj) {
@@ -1066,7 +1114,7 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
         for e in openecraft_core::strips::strip_layout(prj, &strip) {
             let accessory = |title: &str| {
                 let mut v = vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone()];
-                v.resize(13, String::new());
+                v.resize(columns, String::new());
                 v
             };
             match &e.kind {
@@ -1080,7 +1128,8 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
                         let level = if e.levels.is_empty() { String::new() } else { r.level.to_string() };
                         let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
                         let [kind, conductor, ext_wired, int_wired] = diagrams::terminal_extras(prj, conns, &strip, &r, &strip_jumpers, r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0))).and_then(|n| phases.get(n)).map(String::as_str));
-                        t.push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired], target);
+                        let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
+                        t.push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired, address], target);
                     }
                 }
                 ElementKind::EndBracket => t.push(accessory(tr("End bracket")), None),
@@ -1091,12 +1140,42 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
         for j in strip_jumpers {
             let level = if j.level > 1 { j.level.to_string() } else { String::new() };
             let mut row = vec![strip.clone(), openecraft_core::strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
-            row.resize(13, String::new());
+            row.resize(columns, String::new());
             t.push(row, None);
         }
     }
     t
 }
+
+/// The addresses of the PLC points on each net of `nl` (potentials joined through terminals and
+/// plugs), so what lies behind a terminal or pin there: several joined by a comma. The nets of
+/// supply potentials name none, also where a channel lands there with its common.
+pub(crate) fn addresses_by_net(prj: &Project, nl: &Netlist) -> std::collections::HashMap<usize, String> {
+    use openecraft_core::model::potentials::PotentialKind as K;
+    let mut found: std::collections::HashMap<usize, Vec<String>> = std::collections::HashMap::new();
+    for p in openecraft_core::plc::points(prj, nl).into_iter().filter(|p| !p.address.trim().is_empty()) {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        let Some(def) = prj.symbol(&s.sym) else { continue };
+        let pins = match p.channel_index {
+            Some(i) => openecraft_core::plc::channels::definitions(prj, p.id).get(i).map(|c| c.signal_pin.map_or_else(|| c.pins.clone(), |pin| vec![pin])).unwrap_or_default(),
+            None => vec![def.plc_channel.as_ref().and_then(|c| c.signal_terminal()).and_then(|t| def.pins.iter().position(|q| q.label == t)).unwrap_or(0)],
+        };
+        for net in pins.iter().filter_map(|pin| nl.pin_net.get(&(p.id, *pin))) {
+            let kind = nl.nets[*net].named.then(|| openecraft_core::potentials::net_kind(prj, &nl.nets[*net].name));
+            let list = found.entry(*net).or_default();
+            if !matches!(kind, Some(K::L | K::N | K::Pe | K::DcPlus | K::DcMinus)) && !list.contains(&p.address) {
+                list.push(p.address.clone());
+            }
+        }
+    }
+    found.into_iter().filter(|(_, list)| !list.is_empty()).map(|(net, list)| (net, list.join(", "))).collect()
+}
+
+/// The PLC address behind the terminal or pin symbol `id` ([`addresses_by_net`]).
+fn address_at(addresses: &std::collections::HashMap<usize, String>, nl: &Netlist, id: u64) -> String {
+    nl.pin_net.get(&(id, 0)).and_then(|n| addresses.get(n)).cloned().unwrap_or_default()
+}
+
 fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Plug"), 0.8),
@@ -1106,11 +1185,14 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
         (tr_const!("Potential"), 1.0),
         (tr_const!("Location"), 0.8),
         (tr_const!("Function text"), 1.6),
+        (tr_const!("PLC address"), 0.8),
     ]);
+    let addresses = addresses_by_net(prj, nl);
     for plug in openecraft_core::plugs::plug_tags(prj) {
         for r in openecraft_core::plugs::rows(prj, &plug, nl, open) {
             let target = r.pins.first().map(|p| (p.page, p.id));
-            t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text], target);
+            let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
+            t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text, address], target);
         }
     }
     t
@@ -1139,6 +1221,39 @@ fn connection_list(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connect
         cells[2] = c.net.clone();
         cells[4] = pin_place(prj, c.b);
         t.push(cells.into(), Some((c.b.page, prj.pages[c.b.page].symbols[c.b.sym].id)));
+    }
+    t
+}
+
+/// The connections in the order they are followed from device to device ([`openecraft_core::tracking`]), a way after the
+/// other: named by its first and its last connection point, with a number where ways share both.
+fn connection_tracking(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
+    let mut t = Table::with_widths(&[
+        (tr_const!("Connection path"), 1.8),
+        (tr_const!("Step no."), 0.4),
+        (tr_const!("From"), 1.4),
+        (tr_const!("To"), 1.4),
+        (tr_const!("Potential"), 0.8),
+        (tr_const!("Wire no."), 0.7),
+        (tr_const!("Cable"), 0.8),
+        (tr_const!("Core"), 0.5),
+        (tr_const!("Page"), 0.6),
+    ]);
+    let mut names: HashMap<String, usize> = HashMap::new();
+    for track in openecraft_core::tracking::tracks(prj, nl, conns) {
+        let (Some(first), Some(last)) = (track.first(), track.last()) else { continue };
+        let mut name = format!("{} – {}", pin_designation(prj, first.from), pin_designation(prj, last.to));
+        let n = names.entry(name.clone()).or_default();
+        *n += 1;
+        if *n > 1 {
+            name = format!("{name} ({n})");
+        }
+        for (k, s) in track.iter().enumerate() {
+            let c = &conns[s.connection];
+            let target = (s.to.page, prj.pages[s.to.page].symbols[s.to.sym].id);
+            let cells = [name.clone(), (k + 1).to_string(), pin_designation(prj, s.from), pin_designation(prj, s.to), c.potential.clone(), c.number.clone(), c.cable.clone(), c.core.clone(), pin_place(prj, s.to)];
+            t.push(cells.into(), Some(target));
+        }
     }
     t
 }
@@ -1368,11 +1483,17 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
     nets.sort_by(|a, b| natural_cmp(&a.name, &b.name));
     for net in nets {
         let (pins, pages) = potential_cells(prj, net);
-        let def = prj.potential(&net.name).cloned().unwrap_or_default();
-        let kind = if prj.potential(&net.name).is_some() { def.kind.title().to_string() } else { String::new() };
-        t.push(vec![net.name.clone(), kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
+        let name = potential_name(prj, net);
+        let def = prj.potential(&name).cloned().unwrap_or_default();
+        let kind = if prj.potential(&name).is_some() { def.kind.title().to_string() } else { String::new() };
+        t.push(vec![name, kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
     }
     t
+}
+
+/// The name of a net in the potential list: with a short circuit all the potentials it joins.
+pub(crate) fn potential_name(prj: &Project, net: &Net) -> String {
+    openecraft_core::potentials::short_name(prj, net).unwrap_or_else(|| net.name.clone())
 }
 
 /// Where a net is shown: at the potential or interruption point that names it, else at its first connection point or wire.

@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	{} V 초과: SELV 또는 PELV 아님
 Access token	액세스 토큰
 Accessories	부속품
 Accessory	부속품
+Active	활성
 Actuated	작동됨
 Add	추가
 Add a PDF of all pages	모든 페이지의 PDF 추가
@@ -56,6 +57,7 @@ Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
 Buildings	건물
+Built-in	기본 제공
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Bundles	번들
 Busbar	부스바
@@ -107,6 +109,8 @@ Coding: {}	코딩: {}
 Coil voltage	코일 전압
 Collision class	충돌 클래스
 Colour	색상
+Column numbering	열 번호 매기기
+Columns	열
 Comment	주석
 Commercial data	상업 데이터
 Compacting the database…	데이터베이스를 압축하는 중…
@@ -178,15 +182,18 @@ Depth	깊이
 Descending	내림차순
 Description	설명
 Description (page macros: default the page description)	설명(페이지 매크로: 기본값은 페이지 설명)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	생성된 페이지의 설명. {report}, {group}, {from}, {to}, {page}, {pages} 및 중괄호 안의 열 이름은 값으로 바뀝니다. 비어 있으면 보고서 제목과 그룹
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
 Device box	장치 박스
+Device boxes	장치 박스
 Device connection point	장치 연결 지점
 Device description	장치 설명
 Device tag	장치 태그
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	가대의 접지 도체가 연결되는 장치 (접지 또는 등전위 본딩 부스바); 비어 있음: 없음
 Device {}	장치 {}
+Device {} already exists	장치 {}이(가) 이미 있습니다
 Devices	장치
 Diameter (mm)	직경(mm)
 Dimensions	치수
@@ -220,6 +227,7 @@ Editor	편집자
 Electrical engineering	전기 공학
 Electrical separation	전기적 분리
 Electro-fluid cross reference	전기-유체 상호 참조
+Elements	요소
 Email	이메일
 Emergency stop	비상 정지
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	비어 있음: 기본값. 설비를 검증하는 규격의 판이 다르면 다른 값을 설정하세요.
@@ -263,7 +271,9 @@ Floor plan	평면도
 Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
+Fluid power	유체 동력
 Format	형식
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	블록 적용 여부를 나타내는 프로젝트 형식, 예: project.name = \"Line 1\". 적용되지 않는 블록에는 페이지가 없습니다. 비어 있음: 적용
 Frame	프레임
 Frequency	주파수
 Frequency converter	주파수 변환기
@@ -366,10 +376,11 @@ Legal and privacy	법적 고지 및 개인정보 보호
 Legal notice	법적 고지
 Legal notice of the operator, disclaimer and privacy notice	운영자의 법적 고지, 면책 조항 및 개인정보 처리방침
 Length	길이
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	배선 덕트 사이의 전선과 호스에 적용되는 길이(mm, 0: 그린 대로)
+Length counted for what runs along it, in mm (0: as drawn)	이 경로를 지나는 모든 것에 적용되는 길이(mm, 0: 그린 대로)
 Letter-code class	문자 코드 클래스
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
+Library	라이브러리
 Library items	라이브러리 항목
 Lifecycle	수명 주기
 Light	밝게
@@ -453,6 +464,7 @@ Name of the title block	표제란 이름
 Net	네트
 Never	안 함
 New group	새 그룹
+New identifier	새 식별자
 New installation	신규 설치
 New name	새 이름
 New part number	새 부품 번호
@@ -552,6 +564,8 @@ Off	끄기
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다.
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	이 패턴과 일치하는 그룹만, 예: -X*(쉼표로 구분). 비어 있음: 모두
+Only the rows that lead to an item of this page	이 페이지의 항목으로 연결되는 행만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 Open the dialogs again that were open at exit in the reopened project	다시 연 프로젝트에서 종료 시 열려 있던 대화 상자 다시 열기
 OpenECraft	OpenECraft
@@ -559,6 +573,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	개구부
 Operating pressure	작동 압력
 Operations	작업
+Option	옵션
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
 Orientation	방향
@@ -580,12 +595,12 @@ PLC address {} used on several cards: {}	PLC 주소 {0}이(가) 여러 카드에
 PLC address {} used {} times on card {}	PLC 주소 {0}이(가) 카드 {2}에서 {1}번 사용됨
 PLC card	PLC 카드
 PLC channels	PLC 채널
-PLC modules of the station	스테이션의 PLC 모듈
 PV array	태양광 어레이
 PVC (70 °C)	PVC(70 °C)
 Packaging quantity	포장 수량
 Page	페이지
 Page description	페이지 설명
+Page name	페이지 이름
 Page name as shown by list_pages	list_pages에 표시된 페이지 이름
 Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
@@ -610,6 +625,7 @@ Part number already exists	부품 번호가 이미 있습니다
 Part number of the luminaire	조명기구의 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
+Part {} exists already	부품 {}이(가) 이미 있습니다
 Partition	격벽
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -652,6 +668,7 @@ Power (kW)	전력(kW)
 Power loss	전력 손실
 Power supply unit	전원 장치
 Pre-planning	사전 계획
+Preferred: the routing takes a longer way along it	우선: 더 길어지더라도 이 경로를 따라 배선함
 Press	프레스
 Previous page	이전 페이지
 Price	가격
@@ -755,6 +772,7 @@ Role	역할
 Roof	지붕
 Room	방
 Room (location, e.g. +ROOM1); without: every room	방 (위치, 예: +ROOM1); 없으면: 모든 방
+Room for so many rows; more of them are counted below the table	이만큼의 행을 위한 공간. 나머지는 표 아래에 개수로 표시
 Rooms	방
 Rotation	회전
 Round	원형
@@ -762,6 +780,7 @@ Round punch	원형 펀치
 Route	경로 설정
 Routing	배선 경로
 Routing rules	배선 경로 규칙
+Rows	단
 Rows of modules (east-west: rows of pairs)	모듈 열 (동서 방향: 쌍의 열)
 Rule	규칙
 Rule set	규칙 세트
@@ -808,6 +827,7 @@ Sign in with Cloudflare Access in the web browser…	웹 브라우저에서 Clou
 Sign out	로그아웃
 Sign the report	보고서 서명
 Signal lamp	표시등
+Signal range	신호 범위
 Signal type	신호 유형
 Signature	서명
 Signed	서명됨
@@ -884,6 +904,7 @@ Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
+The export profile {} is no scheme of a table	내보내기 프로필 {}은(는) 표 구성표가 아닙니다
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
@@ -893,6 +914,7 @@ The long side of the modules along the rows	모듈의 긴 변을 열 방향으�
 The macro needs a name	매크로에 이름이 필요합니다
 The month is 1 to 12 and the day one of that month	월은 1~12이고 일은 그 달의 날짜여야 합니다
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
+The pages of a group take the function and location of its device tag instead of those of the block	그룹의 페이지는 블록의 값 대신 해당 기기 태그의 기능과 위치를 사용합니다
 The plugin Project management is switched off	플러그인 프로젝트 관리가 꺼져 있습니다
 The plugin Sheets is switched off	플러그인 시트가 꺼져 있습니다
 The plugin of the lighting calculation is switched off	조명 계산 플러그인이 꺼져 있습니다
@@ -912,6 +934,7 @@ Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
 Time	시간
+Title	제목
 Title block	표제란
 Title blocks	표제란
 To	끝
@@ -952,6 +975,7 @@ Unknown option {}	알 수 없는 옵션 {}
 Unknown parameter: {}	알 수 없는 매개 변수: {}
 Unknown part: {}	알 수 없는 부품: {}
 Unknown property: {}	알 수 없는 속성: {}
+Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown report: {}	알 수 없는 보고서: {}
 Unknown representation type: {}	알 수 없는 표현 유형: {}
@@ -961,6 +985,7 @@ Unknown segment: {}	알 수 없는 구간: {}
 Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
+Unknown table: {}	알 수 없는 표: {}
 Unknown view: {}	알 수 없는 보기: {}
 Unplaced	배치되지 않음
 Update	업데이트
@@ -990,11 +1015,13 @@ Weather file (EPW)	기상 파일 (EPW)
 Weight	무게
 Why the message is accepted	메시지를 승인한 이유
 Width	너비
+Width (mm)	너비(mm)
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
 Window	창문
 Wire	전선
 Wire colour code {} is used {} times (wires, potentials, wire default)	전선 색상 코드 {}이(가) {}번 사용됨 (전선, 전위, 기본값)
 Wire colours	전선 색상
+Wire list	전선 목록
 Wire number	전선 번호
 Wire numbering	전선 번호 지정
 Wired	배선 완료

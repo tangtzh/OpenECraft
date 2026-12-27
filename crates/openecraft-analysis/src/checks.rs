@@ -18,6 +18,8 @@ use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
+mod classes;
+
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
 /// areas among them ([`Reader::view`]) and the reader for the rest.
 fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run: impl Fn(&Project, &Reader) -> Vec<Issue> + Send + Sync + 'static) -> Check {
@@ -30,8 +32,8 @@ pub fn trade_of(check: &str) -> &'static str {
     match check {
         "assembly_cycle" | "variant_cycle" | "part_number_case" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
-        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" => "",
-        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_data" => "mechanical",
+        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "bill_numbers" | "symbol_inputs" | "stacked_symbols" | "beside_the_frame" | "missing_forms" => "",
+        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_patterns" | "drilling_data" => "mechanical",
         "fluid_and_process" => "fluid",
         "buildings" | "installation" | "knx" => "installation",
         _ => "electrical",
@@ -126,9 +128,16 @@ pub fn builtin() -> Vec<Check> {
         )
         .explained(tr_const!("The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.")),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
+        reading("bill_numbers", tr_const!("Position numbers of the bill of materials"), &[Area::Pages, Area::Rest, Area::Layout, Area::Parts, Area::Index, Area::Connections, Area::Wiring], |prj, rd| check_bill_numbers(prj, rd.index(), rd.wiring(), rd.connections())).explained(tr_const!("The project keeps position numbers for the bill of materials, but a part has none or two parts have the same. A part list that names parts by their position number is then ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.")),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
         Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
+        reading("interruption_points", tr_const!("Interruption points"), &[Area::Pages, Area::Rest], |prj, _| classes::interruption_points(prj)).explained(tr_const!("Interruption points join by their name. One without a name joins nothing, and points of one name that are all on one page only replace a wire that could be drawn there. Fix: give the point the name of its counterpart, or draw the wire and delete the points.")),
+        reading("device_boxes", tr_const!("Device boxes"), &[Area::Pages, Area::Rest], |prj, _| classes::device_boxes(prj)).explained(tr_const!("A component belongs to the device box around it. In two boxes that overlap, neither inside the other, it is not clear to which it belongs, and an empty box without connection points shows nothing of its device. Fix: draw one box inside the other or apart from it, and add the connection points of the device or delete the box.")),
+        reading("stacked_symbols", tr_const!("Symbols on each other"), &[Area::Pages, Area::Rest], |prj, _| classes::stacked_symbols(prj)).explained(tr_const!("Two symbols have the same insertion point, so one hides the other and wires reach both. This happens when objects are pasted twice at the same place. Fix: move one of them away or delete it.")),
+        reading("beside_the_frame", tr_const!("Functions beside the plot frame"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template], |prj, _| classes::beside_the_frame(prj)).explained(tr_const!("The columns and rows of the plot frame give a cross reference its place on the page. A function outside of them is referred to by its page alone. Fix: move the function into the drawing area.")),
+        reading("missing_forms", tr_const!("Plot frames, title blocks and report schemes of the pages"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template], |prj, _| classes::missing_forms(prj)).explained(tr_const!("The page names a plot frame, a title block or a report scheme that neither the project nor its standards have, for example after it was renamed or deleted. The page is drawn with the one of the project instead. Fix: choose another in the page properties, or import the missing one.")),
+        Check::declared("drilling_patterns", tr_const!("Drilling patterns of the parts"), classes::pattern_names, |parts| classes::drilling_patterns(parts)).explained(tr_const!("A mounted device chooses a drilling pattern of its part by name. A pattern without a name cannot be chosen, and of two with one name only the first is used. Fix: give every pattern of the part a name of its own in the parts management.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)).explained(tr_const!("The letter code of a device tag does not fit the class of its symbol in the letter code standard of the project, or the class does not exist there. Fix: change the letters of the tag, correct the class of the symbol, or choose the standard the project uses.")),
         Check::declared("translations", tr_const!("Project languages"), openecraft_core::translation::missing_counts, |counts| check_translations(counts)).explained(tr_const!("Texts of the project have no translation in one of its languages; pages and reports show them in the source language. Fix: translate the texts, or remove the language from the project languages.")),
         reading("harnesses", tr_const!("Harnesses"), &[Area::Pages, Area::Rest, Area::Connections, Area::Open, Area::Wiring, Area::Routing], |prj, rd| check_harnesses(prj, rd)).explained(tr_const!("A harness does not fit the schematic or its own topology: a wire no longer exists, a segment or connector is at no node, a wire finds no way through the segments, or a bend is tighter than the bundle allows. Fix: assign the wires of the harness again, complete the segments and nodes, or widen the bend.")),
@@ -221,7 +230,7 @@ fn check_page_numbers(prj: &Project) -> Vec<Issue> {
     let mut seen: BTreeSet<String> = BTreeSet::new();
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        let full = openecraft_core::structure::page_full_name(pg);
+        let full = prj.page_full_name(pg);
         if !seen.insert(full.clone()) {
             v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full).about([pg.id]).discriminated(""));
         }
@@ -239,9 +248,8 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for locs in idx.interruptions.values() {
-        let mut all = locs.clone();
-        all.sort_by_key(|l| l.order(prj));
+    for name in idx.interruptions.keys() {
+        let all = idx.interruption_points(prj, name);
         let (first, last) = (all[0].page, all[all.len() - 1].page);
         if first == last {
             continue;
@@ -261,7 +269,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
             let (there, other_way) = chain_targets(prj, &all, at);
             if let Some(t) = there.first().filter(|_| !other_way) {
                 let page = &prj.pages[t.page].name;
-                let found = if t.page > l.page {
+                let found = if all.iter().position(|x| x.sym_id == t.sym_id) > Some(at) {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)
@@ -741,9 +749,11 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     }
     v.extend(open_points(prj, nl, false));
     for net in &nl.nets {
-        if net.name.contains(" / ") {
-            let target = net.pins.first().map(|p| (p.page, prj.pages[p.page].symbols[p.sym].id));
-            v.push(openecraft_core::issue!(Severity::Error, target, "Short circuit between potentials {}", net.name));
+        let target = || net.pins.first().map(|p| (p.page, prj.pages[p.page].symbols[p.sym].id));
+        if let Some(potentials) = openecraft_core::potentials::short_name(prj, net) {
+            v.push(openecraft_core::issue!(Severity::Error, target(), "Short circuit between potentials {}", potentials));
+        } else if let Some((a, b)) = openecraft_core::potentials::doubtful_between(prj, net) {
+            v.push(openecraft_core::issue!(Severity::Warning, target(), "The potentials {} and {} are joined: check that this is intended", a, b));
         }
     }
     v.sort_by_key(|i| i.severity);
@@ -766,6 +776,13 @@ fn check_function_parts(prj: &Project) -> Vec<Issue> {
 
 /// Accessories (auxiliary and signal contacts, …) only work attached to a part they
 /// fit: one on a device without such a part is a mistake.
+fn check_bill_numbers(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
+    if prj.bill_numbers.is_empty() {
+        return Vec::new();
+    }
+    crate::bill::number_problems(prj, crate::reports::bom_groups(prj, idx, wiring, conns).keys())
+}
+
 fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
     openecraft_core::parts::loose_accessories(prj)
         .into_iter()
@@ -1230,7 +1247,7 @@ fn check_core_count(prj: &Project) -> Vec<Issue> {
 
 /// Potential definitions and the colours / cross-sections of the connections.
 fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
-    use openecraft_core::potentials::{is_protective, normalize_color, props_of, runs, sets_values, Source};
+    use openecraft_core::potentials::{is_protective, joined_net, normalize_color, props_of, runs, sets_values, short_between, Source};
     let mut v = Vec::new();
     let mut names: HashMap<&str, usize> = HashMap::new();
     for d in &prj.potentials {
@@ -1276,11 +1293,24 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
         let Some(&(pi, wid)) = run.wires.first() else { continue };
         let at = Some((pi, wid));
         let p = props_of(prj, nl, run);
-        if p.potential.contains(" / ") {
-            continue;
-        }
+        let protective = match joined_net(nl, &p.potential) {
+            Some(n) if short_between(prj, n).is_some() => continue,
+            // The joined name has no definition: nobody chose this colour.
+            Some(_) if p.color_source == Source::Default => continue,
+            // Behind a pole it is no protective conductor (`passed_potential`).
+            Some(_) if p.passed => false,
+            Some(n) => {
+                let symbols = || n.labels.iter().filter(|l| l.1).map(|l| is_protective(prj, &l.0));
+                // 0V or N on PE: the net does not tell which of its wires are protective conductors.
+                if symbols().any(|p| p) && !symbols().all(|p| p) {
+                    continue;
+                }
+                symbols().all(|p| p)
+            }
+            None => is_protective(prj, &p.potential),
+        };
         let color = normalize_color(&p.color);
-        if is_protective(prj, &p.potential) {
+        if protective {
             if !color.is_empty() && color != "GNYE" {
                 v.push(openecraft_core::issue!(Severity::Error, at, "Protective conductor {} with wire colour {} (must be GNYE)", p.potential, p.color));
             }
@@ -1331,7 +1361,14 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
+    // A finding with the terminals it is about and its place at the first one, so that a check of the
+    // strip alone finds it and a click leads there.
+    let at_terminals = |severity, message: String, ids: Vec<u64>| {
+        let place = ids.first().and_then(|id| prj.pages.iter().enumerate().find(|(_, p)| p.symbols.iter().any(|s| s.id == *id)).map(|(page, _)| (page, *id)));
+        Issue::plain(severity, message, place).about(ids)
+    };
     for strip in prj.strips.keys() {
+        let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
             v.push(match p {
                 LinkProblem::Loose { key: Some(key), ids } => openecraft_core::issue!(Severity::Warning, None, "{}: a jumper of terminal {} ends at a terminal that is not on the strip", strip, key).about(ids).discriminated("loose"),
@@ -1343,9 +1380,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         for j in openecraft_core::strips::strip_jumpers(prj, strip) {
             let Some(message) = j.problem_text(strip) else { continue };
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
-            v.push(Issue::plain(severity, message, None));
+            v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_problems(prj, strip).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
+        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     for (addr, points) in openecraft_core::plc::duplicate_addresses(prj, nl) {
         let mut cards: Vec<&str> = points.iter().map(|p| p.card.as_str()).collect();

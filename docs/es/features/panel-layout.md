@@ -67,6 +67,16 @@ los muestran.
   colocar" con sus dimensiones reales tomadas de los datos de artículos (contactor +
   bloque auxiliar se suman en profundidad, los regleteros son tan largos como sus bornes
   y reservas) y se ajustan a los carriles; girar, eliminar.
+- **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
+  uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
+  un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
+  los taladros de su artículo. `A` toma el siguiente (*Ajustes › Teclas y gestos*). Los puntos
+  de montaje al alcance (azules) se marcan: los extremos y el centro de un carril, los puntos
+  de una cara, de una placa de montaje o del frente de un elemento, los taladros. Soltado
+  sobre uno, el elemento se monta allí; lo que está montado en él se mueve con él. Funciona en
+  la vista frontal y en la vista 3D, donde el elemento seleccionado se arrastra en su cara y
+  un dispositivo por colocar va a la cara en la que se hace clic. Las propiedades muestran y
+  cambian *Punto de agarre* y *Punto de montaje*; elegir un punto mueve el elemento allí.
 - Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
   aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
   primero y cada uno de los demás junto al anterior: en la dirección y a la *Distancia*
@@ -1473,15 +1483,24 @@ Una ruta de tendido o una reserva seleccionadas en su lista muestran tiradores e
 vista frontal de la placa de montaje: las esquinas de una ruta, las esquinas y los puntos
 medios de los bordes de una reserva.
 
-Una ruta de tendido une las canaletas de la placa de montaje en las que se encuentra o a las
-que se acerca a menos de 5 mm (también en altura), y las demás rutas que encuentra.
-Canaletas y rutas forman entonces una sola red: los hilos y las mangueras que discurren por
-canaletas toman una ruta de una canaleta a la siguiente, donde su tipo y sus clases los
-admiten, y las longitudes de los hilos y el llenado de las canaletas siguen cada cambio.
-Siguen saliendo de sus dispositivos hacia una canaleta, no hacia una ruta. Una ruta se puede
-*bloquear*: no se tiende nada por ella, tampoco los cables en 3D. Una *longitud fijada*
-cuenta para los hilos y las mangueras en lugar de la dibujada; los cables tendidos en 3D
-conservan la longitud dibujada. El comando `edit_routing_path` cambia una ruta.
+Una ruta de tendido une las canaletas en las que se encuentra o a las que se acerca a menos
+de 5 mm (también en altura), y las demás rutas que encuentra. Canaletas y rutas forman
+entonces una sola red: los hilos y las mangueras que discurren por canaletas toman una ruta
+de una canaleta a la siguiente, donde su tipo y sus clases los admiten, y las longitudes de
+los hilos y el llenado de las canaletas siguen cada cambio. Siguen saliendo de sus
+dispositivos hacia una canaleta, no hacia una ruta. Las rutas se dibujan sobre la placa de
+montaje, en el interior de la puerta, en las paredes laterales y en los planos de montaje.
+En la puerta, una ruta une las canaletas de la puerta. Una ruta que lleva de una canaleta de
+la placa de montaje a una de una pared lateral o de un plano de montaje conduce los hilos
+también por esa canaleta.
+
+Una canaleta o una ruta se puede *bloquear*: no se tiende nada por ella, tampoco los cables
+en 3D, que evitan una canaleta bloqueada. Un recorrido congelado se queda donde está hasta
+que se libera. Una canaleta o una ruta puede ser *preferida*: al elegir el recorrido cuenta
+la mitad de su longitud, de modo que el tendido acepta un recorrido más largo por ella; el
+hilo recibe su longitud real. Una *longitud fijada* de una ruta cuenta en lugar de la
+dibujada, para los hilos y las mangueras y para los cables tendidos en 3D. Los comandos
+`edit_routing_path` y `set_panel_item` cambian rutas y canaletas.
 
 **Reglas de tendido para un hilo.** Una regla guía un hilo por canaletas y rutas de tendido
 elegidas de la placa de montaje, o hace que las evite. Las reglas son una lista ordenada en

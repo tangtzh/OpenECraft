@@ -219,6 +219,21 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
+
+**Plusieurs identificateurs à la fois.** *Modifier plusieurs identificateurs* dans la gestion de la structure
+remplace un texte dans les identificateurs et leurs descriptions, met les identificateurs en majuscules ou
+définit les lignes copiées d'un tableur (identificateur, description). Il montre d'abord ce qui change ; un
+caractère non autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus qu'un
+seulement si *Réunir les identificateurs qui reçoivent le même texte* est activé. Un renommage demande si les
+niveaux en dessous suivent (`A1.1` avec `A1`). Un renommage qui donnerait à deux pages un même nom complet est
+refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
@@ -261,6 +276,17 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
+
+D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la *Ligne avant la colonne* (`/3.B.4`),
+*Sans la page sur la même page* (`.4`) ou avec *Seulement les aspects différents d'une autre page* : sur une page de
+`=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
+renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
+chaque renvoi du projet d'un coup.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
@@ -278,6 +304,18 @@ ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les 
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Tableau avec renvois* est un tableau quadrillé avec une colonne par type de contact ; ses
+en-têtes sont les contacts eux-mêmes ou vos propres textes, et un contact de l'article qui
+n'est pas encore placé y figure par ses points de connexion. D'autres options mettent les
+renvois à gauche, disposent les contacts verticalement côte à côte, soulignent les renvois
+des contacts qui s'ouvrent, réduisent les textes, masquent la première ou la seconde
+désignation et omettent les contacts non placés. *Image de contacts avec ses propres
+réglages* dans *Placement des propriétés* donne à un appareil sa propre forme et ses propres
+options, qui l'emportent sur celles du projet ; *Pas d'image de contacts* comme emplacement
+liste ses contacts comme renvois près de son repère, et tout autre emplacement en dessine
+une même si le projet n'en dessine pas. Un schéma de placement enregistré à partir du
+symbole porte ces réglages. Commande : `set_contact_image` (avec `id` pour un appareil).
+
 Outre le point d'interruption à flèche ouverte, la bibliothèque en a un compact (*Point d'interruption, compact*, `intr_compact`) : une tige courte avec une petite flèche pleine et son nom à côté de la pointe, pour les schémas de distribution denses. Il se comporte en tout comme l'autre : la direction, les chaînes et les renvois viennent de sa fonction, non de son dessin, et remplacer l'un par l'autre les conserve.
 
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
@@ -287,6 +325,12 @@ sur de nombreuses pages montre la page suivante et la précédente au lieu d'une
 liste. Si le conducteur arrive en plusieurs points de la page suivante, le point sortant
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
+
+*Points de ce nom* dans l'onglet *Affichage* d'un point d'interruption liste les points de son nom dans leur ordre, en montre un d'un
+clic et les déplace vers le haut et le bas : l'ordre décide des paires, de la source de l'étoile et du parcours de la chaîne. Sans ordre
+manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point placé plus tard vient après ceux
+triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
+`list_interruption_points`, `sort_interruption_points`.
 
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
@@ -739,6 +783,9 @@ placées se trouvent par leur nom.
 *Remplacer les choisis* ne remplace que les résultats cochés dans la liste ; *Résultat suivant*
 et *Résultat précédent* (`Ctrl+G`, `Ctrl+Shift+G`) parcourent les résultats sur leurs pages.
 
+*Recherches enregistrées* garde une recherche sous un nom avec tous ses réglages et la relance
+d'un clic, dans chaque projet ; les recherches sont gardées dans les réglages de l'utilisateur.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la
@@ -761,6 +808,14 @@ L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans sym
 description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
 place l'appareil avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
 ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
+*Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
+propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
+points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+qu'elle est placée. Supprimer un symbole supprime toujours sa
+fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
+`delete_unplaced_function`.
 
 *Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
 suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)

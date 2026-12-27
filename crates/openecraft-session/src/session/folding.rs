@@ -100,16 +100,8 @@ impl Folding {
         self.place.as_ref()
     }
 
-    /// The new folder of a Save as with its job.
-    pub(super) fn placing(&mut self) -> Option<(&mut saving_as::Place, &mut Handle<Folded>)> {
-        Some((self.place.as_mut()?, &mut self.job))
-    }
-
-    /// Takes the steps made since a Save as started ([`saving_as::Place::note`]).
-    pub(super) fn note_steps(&mut self, history: &History) {
-        if let Some(place) = &mut self.place {
-            place.note(history);
-        }
+    pub(super) fn place_mut(&mut self) -> Option<&mut saving_as::Place> {
+        self.place.as_mut()
     }
 
     /// It writes changes the journal does not have.
@@ -323,7 +315,7 @@ impl Session {
 
     /// A fold or a save is being written beside the window, or waits for its turn.
     pub fn is_folding(&self) -> bool {
-        self.save_due || self.save_as_due.is_some() || self.folding.is_some()
+        self.save_due || self.save_as_due.is_some() || self.folding.is_some() || self.naming.is_some()
     }
 
     /// Waits until the files of the folder are those of the last fold: before they are read
@@ -336,16 +328,20 @@ impl Session {
 
     /// Waits for the fold being written, if any, and for a save asked for, and takes what came of
     /// them: before the folder is read, written by something else or left. After a Save as the
-    /// folder is the new one, with an edit still open committed before.
+    /// folder is the new one, with an edit still open committed before; one whose manifest another
+    /// program holds goes on, and the folder stays the one of before, which is written as ever.
     pub fn finish_fold(&mut self) {
         loop {
             self.wait_folded();
             if self.saving_to().is_some() && self.has_open_ops() {
                 self.commit(true);
             }
-            self.take_outcome(true);
+            self.take_outcome();
             if !self.save_due && self.save_as_due.is_none() && self.folding.is_none() {
-                return;
+                if !self.finish_naming(saving_as::STAYING) {
+                    return;
+                }
+                continue;
             }
             self.start_save();
             // With an edit committed above.
@@ -368,15 +364,11 @@ impl Session {
     /// the project may move.
     pub(super) fn take_folded(&mut self) {
         if self.folding.as_ref().is_none_or(|folding| folding.place.is_none()) || !self.stays_for_now() {
-            self.take_outcome(false);
+            self.take_outcome();
         }
     }
 
-    /// `leaving`: the caller waits until the fold is over ([`Session::name_place`]).
-    fn take_outcome(&mut self, leaving: bool) {
-        if !self.name_place(leaving) {
-            return;
-        }
+    fn take_outcome(&mut self) {
         let Some(outcome) = self.folding.as_ref().and_then(|f| f.job.take()) else { return };
         let Some(Folding { committed, rev, state, line, since, due, save, place, .. }) = self.folding.take() else { return };
         if let Some(drawings) = &self.drawings {
@@ -452,7 +444,7 @@ impl Session {
 }
 
 #[cfg(test)]
-pub(super) use tests::{gated, lines, manifest, names, open, rarely, rename_page, threads, Gated};
+pub(super) use tests::{gated, lines, manifest, names, open, rarely, rename_page, threads, Gate, Gated};
 
 #[cfg(test)]
 mod tests;

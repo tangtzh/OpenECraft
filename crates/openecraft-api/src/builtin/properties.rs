@@ -1210,7 +1210,7 @@ fn on_symbol_page(c: &mut Ctx, a: &Args, f: fn(&mut Project, &Args) -> Result<Va
 }
 
 /// Why the symbols of page `pi` cannot change: a released page is refused with the pages the next revision unlocks.
-fn not_editable(prj: &Project, pi: usize) -> String {
+pub(super) fn not_editable(prj: &Project, pi: usize) -> String {
     match prj.pages[pi].locked {
         true => openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse(),
         false => tr("The page is released").into(),

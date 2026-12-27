@@ -20,6 +20,7 @@ Above {} V: no SELV or PELV	Over {} V: hverken SELV eller PELV
 Access token	Adgangstoken
 Accessories	Tilbehør
 Accessory	Tilbehør
+Active	Aktiv
 Actuated	Aktiveret
 Add	Tilføj
 Add a PDF of all pages	Tilføj en PDF med alle sider
@@ -57,7 +58,9 @@ Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
 Building	Bygning
+Building installation	Elinstallation i bygninger
 Buildings	Bygninger
+Built-in	Indbygget
 Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Bundles	Bundter
 Busbar	Samleskinne
@@ -112,6 +115,8 @@ Coding: {}	Kodning: {}
 Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
 Colour	Farve
+Column numbering	Kolonnenummerering
+Columns	Kolonner
 Comment	Kommentar
 Commercial data	Kommercielle data
 Compacting the database…	Komprimerer databasen…
@@ -183,16 +188,19 @@ Depth	Dybde
 Descending	Faldende
 Description	Beskrivelse
 Description (page macros: default the page description)	Beskrivelse (sidemakroer: standard er sidebeskrivelsen)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivelse af de genererede sider; {report}, {group}, {from}, {to}, {page}, {pages} og kolonnenavne i krøllede parenteser erstattes; tom: rapportens titel med gruppen
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
 Device box	Enhedsboks
+Device boxes	Enhedsbokse
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
 Device tag of the board (default: the next free one)	Printkortets enhedsmærkning (standard: den næste ledige)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Apparat, som stativets jordleder går til (jord- eller potentialudligningsskinne); tom: ingen
 Device {}	Enhed {}
+Device {} already exists	Enheden {} findes allerede
 Devices	Enheder
 Diameter (mm)	Diameter (mm)
 Dimensions	Dimensioner
@@ -226,6 +234,7 @@ Editor	Redaktør
 Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk adskillelse
 Electro-fluid cross reference	Elektro-fluid-krydsreference
+Elements	Elementer
 Email	E-mail
 Emergency stop	Nødstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tom: standardværdien. Angiv andre værdier, hvor udgaven af standarden, som installationen kontrolleres efter, afviger.
@@ -269,7 +278,9 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
+Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Frame	Ramme
 Frequency	Frekvens
 Frequency converter	Frekvensomformer
@@ -373,10 +384,11 @@ Legal and privacy	Juridisk information og privatliv
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatørens juridiske information, ansvarsfraskrivelse og privatlivsmeddelelse
 Length	Længde
-Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Længde i mm, der regnes for ledninger og slanger mellem kabelkanaler (0: som tegnet)
+Length counted for what runs along it, in mm (0: as drawn)	Længde i mm, der regnes for alt, der føres ad den (0: som tegnet)
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library	Bibliotek
 Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
@@ -460,6 +472,7 @@ Name of the title block	Tegningshovedets navn
 Net	Net
 Never	Aldrig
 New group	Ny gruppe
+New identifier	Ny betegnelse
 New installation	Ny installation
 New name	Nyt navn
 New part number	Nyt artikelnummer
@@ -559,6 +572,8 @@ Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Kun grupper, der passer til disse mønstre, f.eks. -X* (adskilt af kommaer); tom: alle
+Only the rows that lead to an item of this page	Kun de rækker, der fører til et element på denne side
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
@@ -566,6 +581,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Åbning
 Operating pressure	Driftstryk
 Operations	Operationer
+Option	Indstilling
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Orientation	Retning
@@ -587,12 +603,12 @@ PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: 
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
 PLC channels	PLC-kanaler
-PLC modules of the station	Stationens PLC-moduler
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
+Page name	Sidenavn
 Page name as shown by list_pages	Sidenavn som vist af list_pages
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
@@ -617,6 +633,7 @@ Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Part {} exists already	Artiklen {} findes allerede
 Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -659,6 +676,7 @@ Power (kW)	Effekt (kW)
 Power loss	Effekttab
 Power supply unit	Strømforsyning
 Pre-planning	Forprojektering
+Preferred: the routing takes a longer way along it	Foretrukket: føringen tager en længere vej ad den
 Press	Presse
 Previous page	Forrige side
 Price	Pris
@@ -734,6 +752,7 @@ Remove the level	Fjern niveauet
 Remove the lightning protection system	Fjern lynbeskyttelsen
 Remove the reference point	Fjern referencepunktet
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Fjernede {} historikposter og {} filer; databasen fylder {} MB i stedet for {} MB
+Removes the point	Fjerner punktet
 Rename the devices whose letters do not fit the scheme	Omdøb de enheder, hvis bogstaver ikke passer til skemaet
 Repair	Reparation
 Report	Rapport
@@ -763,6 +782,7 @@ Role	Rolle
 Roof	Tag
 Room	Rum
 Room (location, e.g. +ROOM1); without: every room	Rum (placering, f.eks. +ROOM1); uden: alle rum
+Room for so many rows; more of them are counted below the table	Plads til så mange rækker; flere tælles under tabellen
 Rooms	Rum
 Rotation	Rotation
 Round	Rund
@@ -770,6 +790,7 @@ Round punch	Rundt stempel
 Route	Før
 Routing	Føring
 Routing rules	Føringsregler
+Rows	Rækker
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -816,6 +837,7 @@ Sign in with Cloudflare Access in the web browser…	Login med Cloudflare Access
 Sign out	Log af
 Sign the report	Underskriv rapporten
 Signal lamp	Signallampe
+Signal range	Signalområde
 Signal type	Signaltype
 Signature	Underskrift
 Signed	Underskrevet
@@ -893,6 +915,7 @@ The PLC plugin is switched off	PLC-pluginet er slået fra
 The change could not be made an undo step and was not made	Ændringen kunne ikke blive et fortryd-trin og blev ikke foretaget
 The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The export profile {} is no scheme of a table	Eksportprofilen {} er ikke et skema for en tabel
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
@@ -902,6 +925,7 @@ The long side of the modules along the rows	Modulernes lange side langs rækkern
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
+The pages of a group take the function and location of its device tag instead of those of the block	Siderne i en gruppe får funktion og placering fra gruppens betegnelse i stedet for blokkens
 The plugin Project management is switched off	Pluginet Projektstyring er slået fra
 The plugin Sheets is switched off	Pluginet Ark er slået fra
 The plugin of the lighting calculation is switched off	Plugin'et til belysningsberegningen er slået fra
@@ -923,6 +947,7 @@ Thermal	Termik
 Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Time	Tid
+Title	Titel
 Title block	Tegningshoved
 Title blocks	Tegningshoveder
 To	Til
@@ -963,6 +988,7 @@ Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
+Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
@@ -972,6 +998,7 @@ Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
+Unknown table: {}	Ukendt tabel: {}
 Unknown view: {}	Ukendt visning: {}
 Unplaced	Ikke placeret
 Update	Opdater
@@ -1001,11 +1028,13 @@ Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
+Width (mm)	Bredde (mm)
 Width and height must be greater than 0	Bredde og højde skal være større end 0
 Window	Vindue
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
 Wire colours	Ledningsfarver
+Wire list	Ledningsliste
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering
 Wired	Trukket

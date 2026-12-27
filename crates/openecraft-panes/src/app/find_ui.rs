@@ -7,7 +7,21 @@ use crate::dock::{LeftTab, Pane, ToolPane};
 use openecraft_core::search::{self, Hit, Kind, Mode, Query};
 use egui::RichText;
 use openecraft_ui::icons::{self, Icon};
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
+
+/// Where the saved searches are kept among the settings of the user.
+pub const STORAGE_KEY: &str = "saved_searches";
+
+/// A search kept under a name, for every project.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SavedSearch {
+    pub name: String,
+    pub query: Query,
+    /// Only the page shown when it is run.
+    pub this_page: bool,
+}
 
 #[derive(Default)]
 pub struct FindUi {
@@ -26,9 +40,37 @@ pub struct FindUi {
     pub scroll: bool,
     /// Only the page shown when the search starts.
     pub this_page: bool,
+    pub saved: Vec<SavedSearch>,
+    /// The name being typed for the search to save.
+    pub name: String,
 }
 
 impl FindUi {
+    pub fn new(saved: Vec<SavedSearch>) -> FindUi {
+        FindUi { saved, ..Default::default() }
+    }
+
+    /// Keeps the search as it is set now under `name`; one of that name is replaced.
+    pub fn save(&mut self, name: &str) {
+        let name = name.trim();
+        if name.is_empty() {
+            return;
+        }
+        let new = SavedSearch { name: name.into(), query: Query { pages: Vec::new(), ..self.query.clone() }, this_page: self.this_page };
+        match self.saved.iter_mut().find(|s| s.name == name) {
+            Some(s) => *s = new,
+            None => self.saved.push(new),
+        }
+        self.saved.sort_by(|a, b| openecraft_core::model::natural_cmp(&a.name, &b.name));
+    }
+
+    /// Sets the search as it was saved; the results of the one before go.
+    pub fn load(&mut self, at: usize) {
+        if let Some(s) = self.saved.get(at).cloned() {
+            (self.query, self.this_page) = (s.query, s.this_page);
+            self.clear_results();
+        }
+    }
     pub fn clear_results(&mut self) {
         self.hits.clear();
         self.rev = 0;
@@ -127,6 +169,40 @@ pub fn find_step(session: &mut Session, step: Step) -> Result<usize, String> {
     }
 }
 
+/// The menu of the saved searches; whether one was chosen, to be run at once.
+fn saved_menu(st: &mut FindUi, ui: &mut egui::Ui) -> bool {
+    let (mut load, mut delete) = (None, None);
+    for (i, s) in st.saved.iter().enumerate() {
+        ui.horizontal(|ui| {
+            if ui.button(&s.name).on_hover_text(&s.query.text).clicked() {
+                load = Some(i);
+            }
+            if icons::button(ui, Icon::Delete, tr("Delete the saved search")).clicked() {
+                delete = Some(i);
+            }
+        });
+    }
+    if st.saved.is_empty() {
+        ui.weak(tr("No search is saved yet"));
+    }
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut st.name).hint_text(tr("Name")).desired_width(140.0));
+        if ui.add_enabled(!st.name.trim().is_empty(), egui::Button::new(tr("Save this search"))).clicked() {
+            let name = std::mem::take(&mut st.name);
+            st.save(&name);
+        }
+    });
+    if let Some(i) = delete {
+        st.saved.remove(i);
+    }
+    if let Some(i) = load {
+        st.load(i);
+        ui.close();
+    }
+    load.is_some()
+}
+
 /// The hits of the last search with their ticks; gives the item to show and the pane of a hit without a page.
 fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(usize, u64)>, Option<Pane>) {
     let mut jump = None;
@@ -177,7 +253,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
                 ui.weak(kind_title(h.kind));
                 // A page may be gone since the search.
                 let page = h.page.and_then(|p| Some((p, session.prj.pages.get(p)?)));
-                ui.label(RichText::new(page.map(|(_, pg)| openecraft_core::structure::page_full_name(pg)).unwrap_or_default()).monospace());
+                ui.label(RichText::new(page.map(|(_, pg)| session.prj.page_full_name(pg)).unwrap_or_default()).monospace());
                 let shown = st.at == Some(i);
                 let text = if shown { RichText::new(&h.text).strong() } else { RichText::new(&h.text) };
                 let row = match (page, h.page, pane_of(h.kind)) {
@@ -231,6 +307,8 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
                     let (title, tip) = mode_title(m);
                     ui.radio_value(&mut st.query.mode, m, title).on_hover_text(tip);
                 }
+                let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                egui::containers::menu::MenuButton::new(tr("Saved searches")).config(config).ui(ui, |ui| search_now |= saved_menu(st, ui));
             });
             ui.horizontal_wrapped(|ui| {
                 ui.checkbox(&mut st.query.case_sensitive, tr("Match case"));
@@ -303,3 +381,6 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
     }
     FindOut { notice, jump, show }
 }
+
+#[cfg(test)]
+mod tests;

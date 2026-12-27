@@ -343,11 +343,6 @@ impl InsertCenter {
         openecraft_parts::search::Query::parse(&self.query).matches(|t| text_has(t, &all) || (!t.quoted && number.as_deref().is_some_and(|n| number_word(&t.text, n))))
     }
 
-    /// Whether every word of the search matches the item number ([`number_word`]).
-    pub fn matches_number(&self, number: &ItemNumber) -> bool {
-        !self.query.trim().is_empty() && self.matches_entry(&[], Some(number))
-    }
-
     /// The favorites, then the recent entries, as entries (unknown keys skipped).
     pub fn favorites(&self) -> Vec<Entry> {
         self.favorites.iter().filter_map(|k| Entry::from_key(k)).collect()

@@ -357,7 +357,7 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
 fn a_device_box_is_edited_by_id_in_open_edits() {
     let mut session = session();
     let page = 2;
-    let name = openecraft_core::structure::page_full_name(&session.prj.pages[page]);
+    let name = session.prj.page_full_name(&session.prj.pages[page]);
     let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
     let (page, id) = (PageRef::of(&session.prj, page), answer["id"].as_u64().unwrap());
     let r = device_boxes::rect(&session.prj, session.prj.pages[page.index].symbols.iter().find(|s| s.id == id).unwrap()).unwrap();
@@ -369,7 +369,7 @@ fn a_device_box_is_edited_by_id_in_open_edits() {
 fn a_refused_change_of_a_device_box_reaches_the_messages_and_changes_nothing() {
     let mut session = session();
     let index = 2;
-    let name = openecraft_core::structure::page_full_name(&session.prj.pages[index]);
+    let name = session.prj.page_full_name(&session.prj.pages[index]);
     let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
     let (page, id) = (PageRef::of(&session.prj, index), answer["id"].as_u64().unwrap());
     // The box without a tag cannot extend or show a device, and a box that is no pin view shows no pins.

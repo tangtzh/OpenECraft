@@ -5,6 +5,7 @@
 use super::plugins_ui::run_named;
 use crate::session::Session;
 use egui::{DragValue, RichText};
+use openecraft_api::params::Args;
 use openecraft_api::Plugins;
 use openecraft_core::manufacturing::machines::{self, Dialect, Machine, MachineKind, Tool, ToolKind};
 use openecraft_core::manufacturing::{handoff, post, strategy, Method, Strategy};
@@ -12,6 +13,7 @@ use openecraft_core::model::Project;
 use openecraft_core::panel::Face;
 use openecraft_core::production::{self, SheetExt};
 use openecraft_core::zip::ZipWriter;
+use openecraft_harness_formats::wire_record::{self, Removal};
 use openecraft_i18n::{lang, tr, tr_fmt, Lang};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::ui_kit;
@@ -34,6 +36,23 @@ pub struct MachiningUi {
     pub numbers: Option<Strategy>,
     /// The sheets as they were last planned, and what of.
     pub sheets: Option<(MadeOf, Rc<Vec<SheetRow>>)>,
+    /// The wires as they were last counted, and what of: the state of the project and its analysis.
+    pub wires: Option<((u64, u64), WireCounts)>,
+    /// The row of [`WIRE_LISTS`] saved.
+    pub wire_list: usize,
+}
+
+/// The lists for wire machines the pane saves (their exporters).
+pub const WIRE_LISTS: [&str; 4] = ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"];
+
+/// How the wires stand to what the wire machines got.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct WireCounts {
+    pub new: usize,
+    pub changed: usize,
+    pub exported: usize,
+    /// Exported wires to be taken out: deleted or changed.
+    pub removals: usize,
 }
 
 /// A sheet of the enclosure as its machine makes it.
@@ -59,6 +78,8 @@ pub struct SheetRow {
 pub struct MachiningOut {
     /// A file to save: its name, its extension and its content.
     pub save: Option<(String, &'static str, Vec<u8>)>,
+    /// Once the file is saved, its wires are recorded as exported ([`record_wires`]).
+    pub record_wires: bool,
     /// What was done, to tell the user.
     pub note: Option<String>,
     /// What a command refused.
@@ -106,6 +127,69 @@ pub fn programs_zip(prj: &Project, enc: usize) -> Result<(String, Vec<u8>), Stri
         zip.add(&p.name, p.content.as_bytes());
     }
     Ok((format!("{}_programs.zip", openecraft_core::manufacturing::file_stem(name)), zip.finish()))
+}
+
+/// The file of the exporter `name` with the arguments `args`: its name, extension and content.
+fn exported(session: &Session, plugins: &Plugins, name: &str, args: Value) -> Result<(String, &'static str, Vec<u8>), String> {
+    let e = plugins.exporter(name).ok_or_else(|| tr_fmt!("Unknown export: {}", name))?;
+    let file = (e.run)(&session.prj, &session.analysis, &Args(&args.as_object().cloned().unwrap_or_default()))?;
+    let ext = if e.extension == "xml" { "xml" } else { "csv" };
+    Ok((format!("{name}.{ext}"), ext, file.into_bytes()))
+}
+
+/// Records the wires just saved as given to the machine, as one step.
+pub fn record_wires(session: &mut Session, plugins: &Plugins) -> Result<String, String> {
+    let v = run_named(session, plugins, "mark_wires_exported", json!({ "source": "all", "date": openecraft_ui::io::today() }))?;
+    Ok(tr_fmt!("{} wires recorded as exported", v["marked"].as_u64().unwrap_or(0)))
+}
+
+/// The wires for the wire machines: what is new or changed, and what is to be taken out.
+fn wires_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut MachiningUi, out: &mut MachiningOut, commands: &mut Vec<(&'static str, Value)>) {
+    ui_kit::card_header(ui, tr("Wires for wire machines"));
+    // Not before every wire is routed: one without its length yet would be missing in the list, but recorded.
+    let current = session.analysis_current() && !session.analysis.routes_pending;
+    let made_of = (session.prj.generation(), session.analysis.id);
+    if current && st.wires.is_none_or(|(m, _)| m != made_of) {
+        let counts = wire_record::status(&session.prj, &session.analysis)
+            .map(|s| WireCounts { new: s.new, changed: s.changed, exported: s.exported, removals: s.removals.iter().filter(|r| r.1 != Removal::NotRouted).count() })
+            .unwrap_or_default();
+        st.wires = Some((made_of, counts));
+    }
+    let n = st.wires.map(|w| w.1).unwrap_or_default();
+    if !current {
+        ui.weak(tr("Calculating …"));
+    }
+    ui.label(tr_fmt!("{} new, {} changed, {} exported and unchanged", n.new, n.changed, n.exported));
+    ui.add_enabled_ui(current, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            let title = |name: &str| plugins.exporter(name).map_or_else(|| name.to_string(), |e| openecraft_api::params::text(&e.title).to_string());
+            egui::ComboBox::from_id_salt("machining_wire_list").selected_text(title(WIRE_LISTS[st.wire_list])).show_ui(ui, |ui| {
+                for (i, name) in WIRE_LISTS.iter().enumerate() {
+                    ui.selectable_value(&mut st.wire_list, i, title(name));
+                }
+            });
+            if ui.add_enabled(n.new + n.changed > 0, egui::Button::new(tr("Save new wires…"))).on_hover_text(tr("Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported")).clicked() {
+                match exported(session, plugins, WIRE_LISTS[st.wire_list], json!({ "source": "all", "scope": "new" })) {
+                    Ok(file) => (out.save, out.record_wires) = (Some(file), true),
+                    Err(e) => out.error = Some(e),
+                }
+            }
+        });
+        if n.removals > 0 {
+            ui.horizontal_wrapped(|ui| {
+                ui.colored_label(ui.visuals().warn_fg_color, tr_fmt!("{} exported wires were deleted or changed", n.removals));
+                if ui.button(tr("Save removal list…")).clicked() {
+                    match exported(session, plugins, "wire_removals", json!({})) {
+                        Ok(file) => out.save = Some(file),
+                        Err(e) => out.error = Some(e),
+                    }
+                }
+                if ui.button(tr("Taken out")).on_hover_text(tr("The workshop has taken these wires out: they leave the removal list")).clicked() {
+                    commands.push(("forget_exported_wires", json!({})));
+                }
+            });
+        }
+    });
 }
 
 fn kind_title(k: MachineKind) -> &'static str {
@@ -183,7 +267,7 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
     }
     let rows = st.sheets.as_ref().map(|(_, r)| r.clone()).unwrap_or_default();
     let all = machines::all(&session.prj);
-    let on = ["machining_strategy", "set_cnc_machine", "manufacturing_handoff"].iter().all(|c| plugins.command(c).is_some());
+    let on = ["machining_strategy", "set_cnc_machine", "manufacturing_handoff", "mark_wires_exported", "forget_exported_wires"].iter().all(|c| plugins.command(c).is_some());
     let prj = &session.prj;
     let name = prj.layout.enclosures[enc].name.clone();
     ui_kit::toolbar(ui, |ui| {
@@ -217,6 +301,8 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
             ui_kit::card(ui, |ui| sheets_table(ui, &rows, &all, &mut out, &mut commands));
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| left_out(ui, &rows));
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| wires_card(ui, session, plugins, st, &mut out, &mut commands));
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| strategy_row(ui, &prj.layout.manufacturing.strategy, &mut st.numbers, &mut commands));
             ui.add_space(6.0);

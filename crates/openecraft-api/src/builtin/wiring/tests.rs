@@ -125,8 +125,16 @@ fn cross_reference_settings() {
     assert_eq!(x["contact_image_form"].as_str(), Some("mirror"));
     let x = run(&mut s, "set_cross_references", json!({ "contact_image_form": "cross" })).unwrap();
     assert_eq!(x["contact_image_form"].as_str(), Some("cross"));
-    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "table" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "circle" })).is_err());
     assert_eq!(s.project().unwrap().xref.contact_image_form, openecraft_core::model::ContactImageForm::Cross);
+    let x = run(&mut s, "set_cross_references", json!({ "no_references": "single_line>multi_line, overview > multi_line, single_line>multi_line" })).unwrap();
+    assert_eq!(x["no_references"].as_str(), Some("single_line>multi_line,overview>multi_line"));
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line>panel_2d" })).is_err());
+    assert_eq!(run(&mut s, "set_cross_references", json!({ "no_references": "" })).unwrap()["no_references"].as_str(), Some(""));
+    let x = run(&mut s, "set_cross_references", json!({ "parentheses": true, "omit_same_page": true, "prefixes": { "overview": "O/" } })).unwrap();
+    assert_eq!((x["parentheses"].as_bool(), x["omit_same_page"].as_bool(), x["row_first"].as_bool(), x["prefixes"]["overview"].as_str()), (Some(true), Some(true), Some(false), Some("O/")));
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "cellar": "x" } })).is_err());
 }
 
 #[test]
@@ -182,6 +190,14 @@ fn labeling_schemes_are_listed_added_selected_and_removed() {
     assert_eq!(shop["separator"], "tab");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "columns": "Colour" })).is_err());
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "categories": "plug" })).is_err());
+    // The labeling file: only the given settings change.
+    run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "label": "{Text}", "across": 2 } })).unwrap();
+    let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "format": "xml", "encoding": "utf16" } })).unwrap();
+    let shop = out["schemes"].as_array().unwrap().iter().find(|x| x["name"] == "Shop").unwrap().clone();
+    assert_eq!(shop["file"], json!({ "label": "{Text}", "across": 2, "format": "xml", "encoding": "utf16" }));
+    for (file, error) in [(json!({ "colour": 1 }), "colour"), (json!({ "format": "pdf" }), "Invalid labeling file"), (json!({ "report_scheme": "A" }), "needs a report")] {
+        assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": file })).unwrap_err().contains(error));
+    }
     let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).unwrap();
     assert_eq!(out["selected"], "Standard");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).is_err());
@@ -519,4 +535,15 @@ fn a_ferrule_is_shortened_and_made_whole_again() {
     assert!(r["shortened_to_mm"].is_null() && r["ferrule_mm"].is_number(), "{r}");
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
+}
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
 }

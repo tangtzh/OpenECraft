@@ -120,6 +120,10 @@ fn cells_agree(prj: &Project, found: &ReadOnly, refused: &impl Fn(&Project) -> b
             for row in &rows {
                 let value = if matches!((kind, column), (TableKind::Cables, 4) | (TableKind::Parts, 5)) { "7" } else if kind == TableKind::Parts && column == 6 { "24 V" } else if kind == TableKind::Parts { "7 A" } else { "-Z7" };
                 let mut next = prj.clone();
+                if (kind, column) == (TableKind::Devices, 1) && !prj.pages.iter().any(|p| p.symbols.iter().any(|s| s.tag == row.key)) {
+                    assert!(tables::set_cell(&mut next, &open, kind, &row.key, column, value, &units).is_err(), "{} has no symbol for a function text", row.key);
+                    continue;
+                }
                 assert_eq!(tables::set_cell(&mut next, &open, kind, &row.key, column, value, &units), Ok(true), "{kind:?} {} {column}", row.key);
                 next.sync_device_ids();
                 assert_eq!(found.cell(prj, kind, row, column).is_some(), refused(&next), "{kind:?} {} {column}", row.key);
