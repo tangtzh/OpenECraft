@@ -192,6 +192,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Суммирует цены по валютам в итоговой строке под последней строкой отчёта
 Adds user defined properties, function definitions and schemes of a property library file	Добавляет пользовательские свойства, определения функций и схемы из файла библиотеки свойств
 Affected pages ({})	Затронутые листы ({})
+After this row	После этой строки
 Agent	Агент
 Agents set up with the old token lose access	Агенты, настроенные со старым маркером, теряют доступ
 Agents that start a program (Claude Desktop)	Агенты, запускающие программу (Claude Desktop)
@@ -1260,6 +1261,7 @@ Harness {} has blanks around its tag: remove them	Вокруг обозначе�
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
 Header row	Строка заголовка
+Heading {}	Заголовок {}
 Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
@@ -2441,6 +2443,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Removes the point	Удаляет точку
+Removes this drawing and those of the levels below it	Удаляет этот чертёж и чертежи уровней ниже
 Rename	Переименовать
 Rename device	Переименовать устройство
 Rename devices	Переименовать устройства
@@ -2949,6 +2952,7 @@ Subtotals	Промежуточные суммы
 Suggested texts	Предлагаемые тексты
 Sum of the prices	Сумма цен
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
+Sums {}	Суммы {}
 Sun	Солнце
 Sun in the room on this day	Солнце в помещении в этот день
 Sun on the working plane	Солнце на рабочей плоскости
@@ -3034,6 +3038,7 @@ Test connection	Проверить подключение
 Test joints	Контрольные соединения
 Text contrast	Контраст текста
 Text of a line	Текст строки
+Text of the heading or of the sums	Текст заголовка или сумм
 Text offset	Смещение текста
 Text size	Размер текста
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal позволяет только искать и читать изделия: откройте окно портала данных, чтобы добавить его изделия.
@@ -3085,6 +3090,8 @@ The disk image could not be opened	Не удалось открыть образ
 The distance must be a finite number	Расстояние должно быть конечным числом
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Дверь изнутри (зеркально): кабельные каналы и разводка за дверью
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Чертёж заголовков этого уровня; {heading} — их текст. Первый щелчок добавляет его
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Чертёж промежуточных сумм этого уровня; первый — также для итога и перенесённых сумм. Первый щелчок добавляет его
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Чертёж этой страницы не читается и не сохраняется, пока файл не будет исправлен: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показанный шкаф или помещение (его имя) и его вид: сторона, план или 3D

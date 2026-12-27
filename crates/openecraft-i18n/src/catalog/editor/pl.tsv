@@ -192,6 +192,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
 Affected pages ({})	Strony, których dotyczy ({})
+After this row	Po tym wierszu
 Agent	Agent
 Agents set up with the old token lose access	Agenci skonfigurowani ze starym tokenem tracą dostęp
 Agents that start a program (Claude Desktop)	Agenci uruchamiający program (Claude Desktop)
@@ -1261,6 +1262,7 @@ Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół o
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header	Nagłówek
 Header row	Wiersz nagłówka
+Heading {}	Nagłówek {}
 Headings	Nagłówki
 Heat map	Mapa cieplna
 Heated to {} % of what trips it	Nagrzanie: {} % progu wyzwolenia
@@ -2443,6 +2445,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
 Removes the point	Usuwa punkt
+Removes this drawing and those of the levels below it	Usuwa ten rysunek i rysunki niższych poziomów
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń
@@ -2951,6 +2954,7 @@ Subtotals	Sumy częściowe
 Suggested texts	Proponowane teksty
 Sum of the prices	Suma cen
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
+Sums {}	Sumy {}
 Sun	Słońce
 Sun in the room on this day	Słońce w pomieszczeniu tego dnia
 Sun on the working plane	Słońce na płaszczyźnie roboczej
@@ -3036,6 +3040,7 @@ Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
 Text of a line	Tekst wiersza
+Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu
 Text size	Rozmiar tekstu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal umożliwia tylko wyszukiwanie i odczyt artykułów: otwórz okno portalu danych, aby dodać jego artykuły.
@@ -3087,6 +3092,8 @@ The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The distance must be a finite number	Odległość musi być liczbą skończoną
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Rysunek nagłówków tego poziomu; {heading} to ich tekst. Pierwsze kliknięcie go dodaje
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Rysunek sum częściowych tego poziomu; pierwszy jest też rysunkiem sumy i sum przeniesionych. Pierwsze kliknięcie go dodaje
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Nie można odczytać rysunku tej strony i nie będzie on zapisywany, dopóki plik nie zostanie naprawiony: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D

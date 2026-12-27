@@ -193,6 +193,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
+After this row	E sor után
 Agent	Ügynök
 Agents set up with the old token lose access	A régi tokennel beállított ügynökök elveszítik a hozzáférést
 Agents that start a program (Claude Desktop)	Programot indító ügynökök (Claude Desktop)
@@ -1264,6 +1265,7 @@ Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölés
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
 Header row	Fejlécsor
+Heading {}	Fejléc {}
 Headings	Fejlécek
 Heat map	Hőtérkép
 Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett
@@ -2447,6 +2449,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
 Removes the point	Eltávolítja a pontot
+Removes this drawing and those of the levels below it	Eltávolítja ezt a rajzot és az alatta lévő szintekét
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2955,6 +2958,7 @@ Subtotals	Részösszegek
 Suggested texts	Javasolt szövegek
 Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
+Sums {}	Összegek {}
 Sun	Nap
 Sun in the room on this day	Nap a helyiségben ezen a napon
 Sun on the working plane	Nap a munkasíkon
@@ -3040,6 +3044,7 @@ Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
 Text of a line	Egy sor szövege
+Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
@@ -3092,6 +3097,8 @@ The disk image could not be opened	A lemezképet nem sikerült megnyitni
 The distance must be a finite number	A távolságnak véges számnak kell lennie
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
+The drawing of the headings of this level; {heading} is their text. The first click adds it	E szint fejléceinek rajza; {heading} a szövegük. Az első kattintás hozzáadja
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	E szint részösszegeinek rajza; az első a végösszegé és az átvitt összegeké is. Az első kattintás hozzáadja
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Ennek az oldalnak a rajza nem olvasható, és nem lesz mentve, amíg a fájl nincs kijavítva: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	A megjelenített szekrény vagy helyiség (a neve) és a nézete: egy oldal, az alaprajz vagy a 3D

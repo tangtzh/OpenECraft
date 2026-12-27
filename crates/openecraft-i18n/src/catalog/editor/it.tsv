@@ -192,6 +192,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Somma i prezzi per valuta nella riga del totale sotto l'ultima riga del report
 Adds user defined properties, function definitions and schemes of a property library file	Aggiunge proprietà definite dall'utente, definizioni di funzione e schemi di un file di libreria di proprietà
 Affected pages ({})	Pagine interessate ({})
+After this row	Dopo questa riga
 Agent	Agente
 Agents set up with the old token lose access	Gli agenti configurati con il vecchio token perdono l'accesso
 Agents that start a program (Claude Desktop)	Agenti che avviano un programma (Claude Desktop)
@@ -1261,6 +1262,7 @@ Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intor
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header	Intestazione
 Header row	Riga di intestazione
+Heading {}	Intestazione {}
 Headings	Intestazioni
 Heat map	Mappa termica
 Heated to {} % of what trips it	Riscaldato al {} % della soglia di intervento
@@ -2442,6 +2444,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Rimuove il piano di montaggio con tutto ciò che vi è montato
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
 Removes the point	Rimuove il punto
+Removes this drawing and those of the levels below it	Rimuove questo disegno e quelli dei livelli inferiori
 Rename	Rinomina
 Rename device	Rinomina dispositivo
 Rename devices	Rinomina dispositivi
@@ -2950,6 +2953,7 @@ Subtotals	Subtotali
 Suggested texts	Testi suggeriti
 Sum of the prices	Somma dei prezzi
 Sums the column in a row below the last row of the report	Somma la colonna in una riga sotto l'ultima riga del report
+Sums {}	Somme {}
 Sun	Sole
 Sun in the room on this day	Sole nel locale in questo giorno
 Sun on the working plane	Sole sul piano di lavoro
@@ -3035,6 +3039,7 @@ Test connection	Verifica connessione
 Test joints	Giunti di misura
 Text contrast	Contrasto del testo
 Text of a line	Testo di una riga
+Text of the heading or of the sums	Testo dell'intestazione o delle somme
 Text offset	Spostamento del testo
 Text size	Dimensione testo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	L'EPLAN Data Portal offre solo la ricerca e la lettura di articoli: apri la finestra del Data Portal per aggiungerne gli articoli.
@@ -3086,6 +3091,8 @@ The disk image could not be opened	Impossibile aprire l'immagine disco
 The distance must be a finite number	La distanza deve essere un numero finito
 The door seen from the front: door devices and cutouts	La porta vista dal fronte: dispositivi sulla porta e aperture
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	La porta vista dall'interno (specchiata): canaline e cablatura dietro la porta
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Il disegno delle intestazioni di questo livello; {heading} è il loro testo. Il primo clic lo aggiunge
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Il disegno dei subtotali di questo livello; il primo è anche quello del totale e delle somme riportate. Il primo clic lo aggiunge
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Il disegno di questa pagina non può essere letto e non viene salvato finché il file non è riparato: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D

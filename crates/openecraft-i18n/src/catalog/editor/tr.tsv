@@ -192,6 +192,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Fiyatları para birimine göre raporun son satırının altındaki toplam satırında toplar
 Adds user defined properties, function definitions and schemes of a property library file	Bir özellik kütüphanesi dosyasının kullanıcı tanımlı özelliklerini, fonksiyon tanımlarını ve şemalarını ekler
 Affected pages ({})	Etkilenen sayfalar ({})
+After this row	Bu satırdan sonra
 Agent	Ajan
 Agents set up with the old token lose access	Eski belirteçle kurulan ajanlar erişimi kaybeder
 Agents that start a program (Claude Desktop)	Bir program başlatan ajanlar (Claude Desktop)
@@ -1269,6 +1270,7 @@ Harness {} has blanks around its tag: remove them	Kablo demeti {} etiketinin çe
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header	Başlık
 Header row	Başlık satırı
+Heading {}	Başlık {}
 Headings	Başlıklar
 Heat map	Isı haritası
 Heated to {} % of what trips it	Açma eşiğinin %{} düzeyine kadar ısındı
@@ -2452,6 +2454,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Removes the point	Noktayı kaldırır
+Removes this drawing and those of the levels below it	Bu çizimi ve altındaki düzeylerin çizimlerini kaldırır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
 Rename devices	Cihazları yeniden adlandır
@@ -2961,6 +2964,7 @@ Subtotals	Ara toplamlar
 Suggested texts	Önerilen metinler
 Sum of the prices	Fiyatların toplamı
 Sums the column in a row below the last row of the report	Sütunu raporun son satırının altındaki bir satırda toplar
+Sums {}	Toplamlar {}
 Sun	Güneş
 Sun in the room on this day	Bu gün odada güneş
 Sun on the working plane	Çalışma düzleminde güneş
@@ -3046,6 +3050,7 @@ Test connection	Bağlantıyı test et
 Test joints	Ölçü klemensleri
 Text contrast	Metin kontrastı
 Text of a line	Bir satırın metni
+Text of the heading or of the sums	Başlığın veya toplamların metni
 Text offset	Metin kaydırması
 Text size	Metin boyutu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal yalnızca parça arama ve okuma sunar: parçalarını eklemek için veri portalı penceresini açın.
@@ -3097,6 +3102,8 @@ The disk image could not be opened	Disk görüntüsü açılamadı
 The distance must be a finite number	Mesafe sonlu bir sayı olmalıdır
 The door seen from the front: door devices and cutouts	Önden görülen kapı: kapı cihazları ve kesimler
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	İçeriden görülen kapı (aynalanmış): kablo kanalları ve kapının arkasındaki kablolama
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Bu düzeydeki başlıkların çizimi; {heading} metinleridir. İlk tıklama ekler
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Bu düzeydeki ara toplamların çizimi; ilki genel toplamın ve aktarılan toplamların da çizimidir. İlk tıklama ekler
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Bu sayfanın çizimi okunamıyor ve dosya onarılana kadar kaydedilmiyor: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Öğe yalnızca yer tutucularıyla bu metin boş değilse çizilir, ör. bir revizyon tablosunun satırları
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Gösterilen pano veya oda (adı) ve görünümü: bir yüz, kat planı veya 3B
