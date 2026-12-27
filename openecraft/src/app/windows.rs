@@ -763,6 +763,7 @@ impl App {
         self.parts_import_window(ctx);
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);
+        self.view_filter_window(ctx);
         self.maintenance_window(ctx);
         self.arrange_windows(ctx);
         self.copied_folder_window(ctx);

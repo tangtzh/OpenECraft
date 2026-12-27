@@ -249,6 +249,7 @@ Add furniture	Möbel hinzufügen	Ajouter du mobilier	Añadir mobiliario
 Add group	Gruppe hinzufügen	Ajouter un groupe	Añadir grupo
 Add input	Eingabe hinzufügen	Ajouter une entrée	Añadir entrada
 Add letter	Buchstaben hinzufügen	Ajouter une lettre	Añadir letra
+Add line	Zeile hinzufügen	Ajouter une ligne	Añadir línea
 Add missing parts of the example catalog	Fehlende Artikel des Beispielkatalogs hinzufügen	Ajouter les articles manquants du catalogue d'exemple	Añadir los artículos que faltan del catálogo de ejemplo
 Add node	Knoten hinzufügen	Ajouter un nœud	Añadir nodo
 Add observer	Beobachter hinzufügen	Ajouter un observateur	Añadir observador
@@ -338,6 +339,7 @@ All harness wires in processing order for cutting, stripping and crimping machin
 All installed plugins are up to date	Alle installierten Plugins sind aktuell	Tous les plugins installés sont à jour	Todos los plugins instalados están actualizados
 All levels	Alle Ebenen	Tous les niveaux	Todos los niveles
 All levels of {}	Alle Ebenen von {}	Tous les niveaux de {}	Todos los niveles de {}
+All lines hold	Alle Zeilen treffen zu	Toutes les lignes sont vraies	Se cumplen todas las líneas
 All numbers	Alle Nummern	Tous les numéros	Todos los números
 All objects	Alle Objekte	Tous les objets	Todos los objetos
 All of the picture	Das ganze Bild	Toute l'image	Toda la imagen
@@ -432,6 +434,7 @@ Arrow at the end	Pfeil am Ende	Flèche à la fin	Flecha al final
 Arrow at the start	Pfeil am Anfang	Flèche au début	Flecha al inicio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
+As an expression	Als Ausdruck	Comme expression	Como expresión
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
 As files beside the drawing	Als Dateien neben der Zeichnung	En fichiers à côté du dessin	Como archivos junto al dibujo
 As in the project	Wie im Projekt	Comme dans le projet	Como en el proyecto
@@ -1643,6 +1646,7 @@ Filled	Gefüllt	Rempli	Relleno
 Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
 Filter by kind, key or standard	Nach Art, Schlüssel oder Norm filtern	Filtrer par type, clé ou norme	Filtrar por tipo, clave o norma
+Filter of the navigator	Filter des Navigators	Filtre du navigateur	Filtro del navegador
 Filter parts	Artikel filtern	Filtrer les articles	Filtrar artículos
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -2278,6 +2282,7 @@ Line weight of the shapes without their own; 0 = the normal one	Linienstärke de
 Line width	Linienstärke	Épaisseur de ligne	Grosor de línea
 Line-up	Anreihung	Juxtaposition	Alineación
 Line-up and cable passages	Anreihung und Kabeldurchführungen	Juxtaposition et passages de câbles	Alineación y pasos de cables
+Lines cannot say this expression	Zeilen können diesen Ausdruck nicht wiedergeben	Des lignes ne peuvent pas exprimer cette expression	Las líneas no pueden expresar esta expresión
 Linked data	Verknüpfte Daten	Données liées	Datos vinculados
 Linked file	Verknüpfte Datei	Fichier lié	Archivo vinculado
 Linked to this request	Mit diesem Antrag verknüpft	Lié à cette demande	Vinculado a esta solicitud
@@ -2288,6 +2293,7 @@ List for	Liste für	Liste pour	Lista para
 List it	Markieren (in der Vorschau auflisten)	Le marquer (lister dans l'aperçu)	Marcarlo (listar en la vista previa)
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
+Lists only the objects whose properties fit; the filter is stored with a view of the project	Listet nur die Objekte, deren Eigenschaften passen; der Filter wird mit einer Ansicht des Projekts gespeichert	Liste seulement les objets dont les propriétés conviennent ; le filtre est enregistré avec une vue du projet	Lista solo los objetos cuyas propiedades encajan; el filtro se guarda con una vista del proyecto
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listet die Symbole, Schriftfelder, Planrahmen, Ebenen, Schemata und anderen Bibliothekselemente des Projekts auf, auf die nichts darin verweist	Liste les symboles, cartouches, cadres, calques, schémas et autres éléments de bibliothèque du projet auxquels rien n'y fait référence	Lista los símbolos, cajetines, marcos, capas, esquemas y otros elementos de biblioteca del proyecto a los que nada en él hace referencia
 Lists what differs and takes over the fields you choose	Listet die Unterschiede und übernimmt die gewählten Felder	Liste les différences et reprend les champs choisis	Lista las diferencias y adopta los campos elegidos
 Live	Spannungsführend	Sous tension	Con tensión
@@ -2851,6 +2857,7 @@ One format per line: objects equal in all of them share a row	Ein Format je Zeil
 One leaf	Ein Flügel	Un vantail	Una hoja
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
 One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
+One line is enough	Eine Zeile genügt	Une ligne suffit	Basta una línea
 One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Ein Muster in mm: über 0 ein Strich, unter 0 eine Lücke, 0 ein Punkt	Un motif en mm : au-dessus de 0 un trait, en dessous de 0 un espace, 0 un point	Un patrón en mm: por encima de 0 un trazo, por debajo de 0 un hueco, 0 un punto
 One row per label	Eine Zeile je Schild	Une ligne par repère	Una fila por etiqueta
 Only a join has separators	Nur ein join hat Trenntexte	Seul un join a des séparateurs	Solo un join tiene separadores
@@ -4483,6 +4490,8 @@ The file has no column of this name	Die Datei hat keine Spalte mit diesem Namen	
 The file is imported as a whole: the rows show what changes.	Die Datei wird als Ganzes importiert: Die Zeilen zeigen, was sich ändert.	Le fichier est importé en entier : les lignes montrent ce qui change.	El archivo se importa completo: las filas muestran lo que cambia.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Die Datei hat keines der Formate, aus denen Artikel gelesen werden: CSV, JSON, BMEcat, EPLAN-XML, EDZ oder das ZIP-Paket eines Gehäusekonfigurators.	Le fichier n'est dans aucun des formats lus pour les articles : CSV, JSON, BMEcat, XML EPLAN, EDZ ou le paquet ZIP d'un configurateur d'enveloppes.	El archivo no tiene ninguno de los formatos de los que se leen artículos: CSV, JSON, BMEcat, XML de EPLAN, EDZ o el paquete ZIP de un configurador de envolventes.
 The files' values were kept	Die Werte der Dateien wurden beibehalten	Les valeurs des fichiers ont été conservées	Se conservaron los valores de los archivos
+The filter as an expression: true for the objects listed	Der Filter als Ausdruck: wahr für die gelisteten Objekte	Le filtre comme expression : vrai pour les objets listés	El filtro como expresión: verdadero para los objetos listados
+The filtered view is stored in the project; the view of the program stays as it is.	Die gefilterte Ansicht wird im Projekt gespeichert; die Ansicht des Programms bleibt, wie sie ist.	La vue filtrée est enregistrée dans le projet ; la vue du programme reste telle quelle.	La vista filtrada se guarda en el proyecto; la vista del programa queda como está.
 The finding is not among the messages shown: check the project again	Die Meldung ist nicht unter den gezeigten: Prüfen Sie das Projekt erneut	Le message n'est pas parmi ceux affichés : vérifiez le projet de nouveau	El mensaje no está entre los mostrados: compruebe el proyecto de nuevo
 The first hour	Die erste Stunde	La première heure	La primera hora
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Die erste Hauptfunktion und Gerätebox, keine Liste aller; die Hilfskontakte einer Hauptfunktion werden immer aufgeführt	La première fonction principale et boîte d'appareil, pas une liste de toutes ; les contacts auxiliaires d'une fonction principale sont toujours listés	La primera función principal y caja de dispositivo, no una lista de todas; los contactos auxiliares de una función principal se listan siempre
@@ -5351,6 +5360,7 @@ no rooms	keine Räume	aucune pièce	ninguna sala
 no valid levels	keine gültigen Ebenen	pas de niveaux valides	sin niveles válidos
 no wires	keine Verbindungen	aucun fil	sin cables
 none (pinned to {})	keine (angeheftet an {})	aucune (épinglé à {})	ninguna (fijado a {})
+not	nicht	pas	no
 not answered	nicht beantwortet	sans réponse	sin respuesta
 not available, drawn by the processor	nicht verfügbar, Zeichnen durch den Prozessor	non disponible, dessinée par le processeur	no disponible, la dibuja el procesador
 not compared with the documents	nicht mit den Dokumenten abgeglichen	non comparées aux documents	no comparadas con los documentos

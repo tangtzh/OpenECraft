@@ -316,6 +316,13 @@ L'éditeur de formulaires (*Formulaires de rapport › Formulaire dessiné perso
 part du tableau du rapport et montre la page avec ses lignes réelles pendant que des
 lignes, des rectangles et des textes sont ajoutés et glissés.
 
+*Choisir la vue › Filtre…* liste seulement les objets dont les propriétés conviennent : des
+lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alternatives comme
+`K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
+toutes ou une seule doivent être vraies. Une vue intégrée est enregistrée comme copie filtrée
+dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
+Commande : `set_view_filter`.
+
 ![La forme graphique du plan de bornes avec les butées d'arrêt, les flasques d'extrémité et les cibles de chaque borne](../../images/terminal-diagram.png)
 
 ## Contrôle du projet

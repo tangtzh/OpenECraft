@@ -285,6 +285,12 @@ placeholders. The form editor (*Report forms › Own drawn form*) starts from th
 report's table and shows the page with its real rows while lines, rectangles and
 texts are added and dragged.
 
+*Choose view › Filter…* lists only the objects whose properties fit: lines of property,
+operator (*contains*, *is* with `*`, `?` and alternatives such as `K*; Q?`, *less than*,
+*greater than*, *is empty*) and value, each also negated, of which all or one have to hold. A
+built-in view is stored as a filtered copy in the project. A filter the lines cannot say is
+edited as an expression. Command: `set_view_filter`.
+
 ![The graphical form of the terminal diagram with end brackets, end plates and the targets of every terminal](../images/terminal-diagram.png)
 
 ## Project check

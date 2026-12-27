@@ -155,6 +155,12 @@ impl App {
                         ui.close();
                     }
                 }
+                let filters = self.plugins.command("set_view_filter").is_some();
+                let filter = ui.add_enabled(filters, egui::Button::new(tr("Filter…"))).on_hover_text(tr("Lists only the objects whose properties fit; the filter is stored with a view of the project"));
+                if filter.on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
+                    self.view_filter = Some(openecraft_panes::app::view_filter_ui::ViewFilter::new(&self.session.prj, &shown));
+                    ui.close();
+                }
                 let can = self.plugins.command("define_view").is_some() && self.plugins.view_of(&self.session.prj, &shown.name).is_some();
                 let copy = ui.add_enabled(can, egui::Button::new(tr("Copy to project"))).on_hover_text(tr("Copies the view shown into the project, where the command define_view changes it, and shows the copy"));
                 if copy.on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
@@ -172,6 +178,25 @@ impl App {
 }
 
 impl App {
+    /// The window of the filter of a navigator.
+    pub(super) fn view_filter_window(&mut self, ctx: &egui::Context) {
+        let Some(mut st) = self.view_filter.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Filter of the navigator"), "view_filter", None);
+        let mut open = !esc;
+        let mut save = false;
+        window.open(&mut open).resizable(true).default_width(520.0).show(ctx, |ui| save = st.ui(ui, &self.session.prj));
+        if save {
+            match st.save(&mut self.session, &self.plugins) {
+                Ok(name) => {
+                    self.shell.pane_views.choose(&st.def.root, &name);
+                    open = false;
+                }
+                Err(e) => st.error = Some(e),
+            }
+        }
+        self.view_filter = open.then_some(st);
+    }
+
     /// The table *Edit in table* of the pane menu opens for a navigator.
     pub(super) fn navigator_table(tab: LeftTab) -> Option<openecraft_core::tables::TableKind> {
         use openecraft_core::tables::TableKind;

@@ -104,3 +104,21 @@ fn the_context_commands_of_the_area_are_typed() {
         assert!(crate::builtin::TYPED.contains(&c.name), "{}", c.name);
     }
 }
+
+#[test]
+fn a_filter_of_lines_is_stored_with_a_view_and_keeps_what_it_says() {
+    let (p, prj) = setup();
+    let lines = json!([{ "property": "device.tag", "operator": "is", "value": "-K*; -Q1" }, { "property": "device.tag", "operator": "contains", "value": "2", "not": true }]);
+    let after = step(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "relays", "title": "Relays", "criteria": lines }), true, &[]);
+    let def = after.forms.view_defs.iter().find(|d| d.name == "relays").unwrap();
+    assert_eq!((def.title.as_ref(), def.levels.len()), ("Relays", 1), "the levels of the built-in view");
+    let found = openecraft_view::rows(&after, &Index::build(&after), def).unwrap();
+    assert!(!found.rows.is_empty() && found.error.is_none());
+    assert_eq!(openecraft_view::criteria::Criteria::read(&def.filter).unwrap().lines.len(), 2);
+    // The view of the project itself is changed without another name.
+    let again = step(&p, &after, "set_view_filter", json!({ "name": "relays", "filter": "" }), true, &[]);
+    assert!(again.forms.view_defs.iter().any(|d| d.name == "relays" && d.filter.is_empty()));
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "filter": "" })).contains("devices_by_type"), "a built-in view stays");
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "nope", "filter": "" })).contains("nope"));
+    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "x", "criteria": [{ "propertie": "a" }] })).contains("Invalid criteria"));
+}

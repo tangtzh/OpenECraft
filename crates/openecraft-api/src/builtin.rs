@@ -421,7 +421,7 @@ pub const TYPED: &[&str] = &[
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrule_length", "set_ferrules",
     "exchange_connection_ends", "set_connection_point_end",
     // views
-    "define_view", "delete_view",
+    "define_view", "set_view_filter", "delete_view",
     // working sections
     "list_working_sections", "define_working_section", "delete_working_section", "release_working_section",
     // records of plugins

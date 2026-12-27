@@ -3,11 +3,12 @@
 //! [`crate::output`].
 
 use super::{add_ctx_commands, info, CtxSpec};
-use crate::params::{param, Args, Kind};
+use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::forms::ViewDef;
 use openecraft_core::index::Index;
 use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_view::criteria::Criteria;
 use serde_json::{json, Value};
 
 pub struct ProjectViews;
@@ -31,6 +32,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: define_view,
     },
     CtxSpec {
+        name: "set_view_filter",
+        help: tr_const!("Filters a view by lines of property, operator and value, or by an expression, and stores it in the project; a built-in view is stored as a copy under a name of its own"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the view (list_views)")),
+            optional("save_as", Kind::Str, tr_const!("Name the filtered view gets (snake_case); required for a built-in view, default: the view itself")),
+            optional("title", Kind::Str, tr_const!("Title of the filtered view")),
+            optional("criteria", Kind::List, tr_const!("The lines: objects with property (e.g. device.location), operator (contains, is with * and ? and alternatives separated by semicolons, less, greater or empty), value and not")),
+            optional("any", Kind::Bool, tr_const!("One line is enough (default: all of them have to hold)")),
+            optional("filter", Kind::Str, tr_const!("The filter as an expression of the format language instead of criteria; empty: everything is listed")),
+        ],
+        run: set_view_filter,
+    },
+    CtxSpec {
         name: "delete_view",
         help: tr_const!("Deletes a view definition of the project"),
         params: &[param("name", Kind::Str, tr_const!("Name of the view definition"))],
@@ -47,7 +61,36 @@ pub(crate) fn definition(json: &str) -> Result<ViewDef, String> {
 /// is kept. A format that fails at an object is named in the answer: it depends on the data of
 /// the moment.
 fn define_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let def = definition(a.req("definition"))?;
+    store(ctx, definition(a.req("definition"))?)
+}
+
+fn set_view_filter(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let filter = match (a.str("filter"), a.value("criteria").filter(|v| !v.is_null())) {
+        (Some(_), Some(_)) => return Err(tr_fmt!("Give only one of {}", "filter, criteria")),
+        (Some(f), None) => f.trim().to_string(),
+        (None, Some(lines)) => {
+            let lines = serde_json::from_value(lines.clone()).map_err(|e| tr_fmt!("Invalid criteria: {}", e))?;
+            Criteria { lines, any: a.flag("any") }.expression()
+        }
+        (None, None) => return Err(tr_fmt!("Missing parameter: {}", "criteria")),
+    };
+    let name = a.req("name").trim();
+    let prj = ctx.project();
+    let own = prj.forms.view_defs.iter().find(|d| d.name == name).cloned();
+    let mut def = own.or_else(|| openecraft_view::shipped().into_iter().find(|d| d.name == name)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No view definition named {}", name)))?;
+    if let Some(new) = a.str("save_as").map(str::trim).filter(|n| !n.is_empty()) {
+        def.name = new.into();
+    }
+    if let Some(title) = a.str("title").map(str::trim).filter(|t| !t.is_empty()) {
+        def.title = title.to_string().into();
+    }
+    def.filter.clone_from(&filter);
+    let mut stored = store(ctx, def)?;
+    stored["filter"] = filter.into();
+    Ok(stored)
+}
+
+fn store(ctx: &mut Ctx, def: ViewDef) -> Result<Value, String> {
     if !crate::is_snake_case(&def.name) {
         return Err(tr_fmt!("The name of a view definition must be snake_case: {}", def.name));
     }

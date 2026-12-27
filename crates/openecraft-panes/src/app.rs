@@ -126,6 +126,7 @@ pub mod symbol_editor;
 pub mod symbol_inputs_ui;
 pub mod update_ui;
 pub mod vault_ui;
+pub mod view_filter_ui;
 pub mod whats_new;
 
 /// Storage keys of the shell.

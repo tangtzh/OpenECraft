@@ -317,6 +317,12 @@ cajetín. El editor de formularios (*Formularios de informe › Formulario dibuj
 propio*) parte de la tabla del informe y muestra la página con sus filas reales mientras
 se añaden y se arrastran líneas, rectángulos y textos.
 
+*Elegir vista › Filtro…* lista solo los objetos cuyas propiedades encajan: líneas de propiedad,
+operador (*contiene*, *es* con `*`, `?` y alternativas como `K*; Q?`, *menor que*, *mayor que*,
+*está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. Una
+vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
+expresar se edita como expresión. Comando: `set_view_filter`.
+
 ![La forma gráfica del diagrama de bornes con soportes finales, tapas finales y los destinos de cada borne](../../images/terminal-diagram.png)
 
 ## Comprobación del proyecto

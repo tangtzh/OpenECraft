@@ -335,6 +335,13 @@ Tabelle des Berichts und zeigt die Seite mit ihren echten Zeilen, während Linie
 Rechtecke und
 Texte hinzugefügt und gezogen werden.
 
+*Ansicht wählen › Filter…* listet nur die Objekte, deren Eigenschaften passen: Zeilen aus
+Eigenschaft, Operator (*enthält*, *ist* mit `*`, `?` und Alternativen wie `K*; Q?`, *kleiner
+als*, *größer als*, *ist leer*) und Wert, jede auch verneint, von denen alle oder eine
+zutreffen müssen. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
+Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehl:
+`set_view_filter`.
+
 ![Die grafische Form des Klemmenplans mit Endhaltern, Abschlussdeckeln und den Zielen jeder Klemme](../../images/terminal-diagram.png)
 
 ## Projektprüfung
