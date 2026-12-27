@@ -113,7 +113,7 @@ mod requests_ui;
 mod review_ui;
 mod revisions_ui;
 mod report_blocks_ui;
-use openecraft_panes::app::{report_designer_ui, working_sections_ui};
+use openecraft_panes::app::{page_filter_ui, report_designer_ui, working_sections_ui};
 mod symbol_editor;
 mod update_ui;
 mod vault_ui;
@@ -222,6 +222,8 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
+    /// The working section the page list is limited to, evaluated.
+    page_filter: page_filter_ui::PageFilter,
     structure_ui: structure_ui::StructureUi,
     properties_ui: properties_ui::PropertiesUi,
     projects_ui: projects_ui::ProjectsUi,
@@ -748,6 +750,7 @@ impl App {
             parts_import: None,
             master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
+            page_filter: Default::default(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
             projects_ui,

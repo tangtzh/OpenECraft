@@ -99,6 +99,7 @@ pub mod plugins_ui;
 pub mod records_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
+pub mod page_filter_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod sections_ui;
@@ -202,6 +203,8 @@ pub struct ShellState {
     pub xref_page: openecraft_core::model::XrefPage,
     /// The switches of the Messages pane.
     pub message_filter: check_ui::MessageFilter,
+    /// The name of the working section the page list is limited to; empty: all pages.
+    pub page_filter: String,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Lengths and angles are shown and typed at the cursor (Edit › Coordinates › Dynamic input).
@@ -289,6 +292,7 @@ impl Default for ShellState {
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
             message_filter: Default::default(),
+            page_filter: String::new(),
             full_crosshair: false,
             dynamic_input: true,
             hide_switched_off: false,
