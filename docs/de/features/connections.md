@@ -72,6 +72,10 @@ eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale 
 Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
 Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
 
+Leitertyp, Artikel, Länge und Ebene lassen sich für mehrere Verbindungsdefinitionspunkte auf einmal in ihren Eigenschaften setzen, und für die
+gewählten Verbindungen im Bereich Verbindungen; *(mehrere)* steht, wo sie sich unterscheiden. Der Bereich zeigt den Leitertyp und den Artikel, mit
+denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

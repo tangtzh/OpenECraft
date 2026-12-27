@@ -42,6 +42,8 @@ pub struct ConnectionsPane {
     anchor: Option<u64>,
     /// The values as typed, with the connections and the analysis they were made for.
     typed: Option<(BTreeSet<u64>, u64, Typed)>,
+    /// What [`Material::of`] gives for them.
+    material: Option<(BTreeSet<u64>, u64, Material)>,
     /// What the view was last asked for, also when it could not be had: the error holds until
     /// something changes.
     asked: Option<Stamp>,
@@ -67,6 +69,43 @@ struct Typed {
     color: String,
     cross_section: String,
     class: String,
+    wire_type: String,
+    part: String,
+    length: String,
+}
+
+/// The wire type and the part the connections chosen are made with, and the length and the layer their definition
+/// points give: what they share (none: they differ).
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Material {
+    wire_type: Option<String>,
+    part: Option<String>,
+    length: Option<String>,
+    layer: Option<String>,
+}
+
+impl Material {
+    fn of(session: &Session, units: &[&WireUnit]) -> Material {
+        let (prj, an) = (&session.prj, &session.analysis);
+        let values: Vec<[String; 4]> = units.iter().map(|u| {
+            let point = |c: &openecraft_core::model::ConnDef| (super::potentials_ui::length_text(c.length), c.layer.clone());
+            if u.plan != 0 {
+                let Some(c) = prj.pages.iter().flat_map(|p| &p.conn_defs).find(|c| c.id == u.plan) else { return Default::default() };
+                let (length, layer) = point(c);
+                return [c.wire_type.clone(), c.part.clone(), length, layer];
+            }
+            let Some(&(_, wire)) = u.wires.first() else { return Default::default() };
+            let data = openecraft_core::potentials::data_of_wire(prj, &an.netlist, &an.open, wire);
+            let points: Vec<_> = an.open.net_of_wire(wire).map(|net| {
+                let index = openecraft_core::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+                openecraft_core::wirenum::points_in(prj, &index, net).into_iter().map(point).collect()
+            }).unwrap_or_default();
+            let first = |f: fn(&(String, String)) -> &String| points.iter().map(f).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+            [data.wire_type, data.part, first(|p| &p.0), first(|p| &p.1)]
+        }).collect();
+        let common = |i: usize| values.first().map(|v| v[i].clone()).filter(|v| values.iter().all(|o| o[i] == *v));
+        Material { wire_type: common(0), part: common(1), length: common(2), layer: common(3) }
+    }
 }
 
 impl Typed {
@@ -75,7 +114,7 @@ impl Typed {
             let first = units.first().map(|u| f(u).clone()).unwrap_or_default();
             if units.iter().all(|u| *f(u) == first) { first } else { String::new() }
         };
-        Typed { number: common(|u| &u.number), color: common(|u| &u.color), cross_section: common(|u| &u.cross_section), class: common(|u| &u.class) }
+        Typed { number: common(|u| &u.number), color: common(|u| &u.color), cross_section: common(|u| &u.cross_section), class: common(|u| &u.class), ..Default::default() }
     }
 }
 
@@ -248,9 +287,11 @@ impl ConnectionsPane {
         if units.is_empty() {
             return;
         }
-        let was = Typed::of(&units);
         let wires: Vec<u64> = units.iter().map(|u| u.id()).collect();
         let stamp: BTreeSet<u64> = wires.iter().copied().collect();
+        let material = self.material.take().filter(|m| m.0 == stamp && m.1 == session.analysis.id).map_or_else(|| Material::of(session, &units), |m| m.2);
+        let text = |v: &Option<String>| v.clone().unwrap_or_default();
+        let was = Typed { wire_type: text(&material.wire_type), part: text(&material.part), length: text(&material.length), ..Typed::of(&units) };
         let mut typed = self.typed.take().filter(|t| t.0 == stamp && t.1 == session.analysis.id).map_or_else(|| was.clone(), |t| t.2);
         let mut change = Change::default();
         openecraft_ui::ui_kit::card(ui, |ui| {
@@ -276,8 +317,23 @@ impl ConnectionsPane {
                 let shown = class.clone();
                 super::potentials_ui::class_field(ui, &mut class, &session.prj.connection_classes);
                 change.class = (class != shown).then_some(class);
+                let several = |v: &Option<String>| if v.is_none() { tr("(several)") } else { "" };
+                change.wire_type = field(ui, tr("Wire type"), &mut typed.wire_type, &was.wire_type, several(&material.wire_type));
+                change.part = field(ui, tr("Part"), &mut typed.part, &was.part, several(&material.part));
+                // A text that is no length is taken back.
+                if let Some(text) = field(ui, tr("Length (m)"), &mut typed.length, &was.length, several(&material.length)) {
+                    change.length = super::potentials_ui::length_of(&text);
+                    if change.length.is_none() {
+                        typed.length.clone_from(&was.length);
+                    }
+                }
+                let shown = material.layer.clone().unwrap_or_else(|| tr("(several)").to_string());
+                let mut layer = shown.clone();
+                super::potentials_ui::line_layer_row(ui, &mut layer, &session.prj);
+                change.layer = (layer != shown).then_some(layer);
             });
         });
+        self.material = Some((stamp.clone(), session.analysis.id, material));
         if change.is_empty() {
             self.typed = Some((stamp, session.analysis.id, typed));
         } else {

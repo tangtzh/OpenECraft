@@ -140,6 +140,20 @@ pub fn line_layer_row(ui: &mut egui::Ui, layer: &mut String, prj: &openecraft_co
     ui.end_row();
 }
 
+/// A length of a connection as its field shows it; empty: not set.
+pub fn length_text(length: f32) -> String {
+    if length > 0.0 { format!("{length}") } else { String::new() }
+}
+
+/// The length typed in metres, 0 for an empty field; none for a text that is no length a connection can have.
+pub fn length_of(text: &str) -> Option<f32> {
+    let text = text.trim().trim_end_matches('m').trim_end().replace(',', ".");
+    if text.is_empty() {
+        return Some(0.0);
+    }
+    text.parse().ok().filter(|l| (0.0..=conndef::MAX_LENGTH).contains(l))
+}
+
 /// The values of a class as one line: `BU  0.75 mm²  H07V-K`.
 fn class_values(c: &ConnectionClass) -> String {
     [&c.color, &c.cross_section, &c.wire_type, &c.part].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join("  ")

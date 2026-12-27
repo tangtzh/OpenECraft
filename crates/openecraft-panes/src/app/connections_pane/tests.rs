@@ -157,3 +157,32 @@ fn connections_are_chosen_like_files() {
     let (a, b) = (unit("1", "BU"), unit("2", "BU"));
     assert_eq!(Typed::of(&[&a, &b]), Typed { color: "BU".into(), ..Default::default() });
 }
+
+/// F06.6: wire type, part, length and layer of the connections chosen are what they share, those of an unplaced one
+/// are on its point.
+#[test]
+fn the_material_of_the_connections_chosen_is_what_they_share() {
+    use openecraft_core::conndef::{set_values, Change};
+    let mut prj = sample::demo_project();
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    let two: Vec<u64> = open.nets.iter().filter(|n| !n.fluid && !n.wires.is_empty() && openecraft_core::wirenum::wires_of(&prj, n).iter().all(|w| w.cable.is_empty())).map(|n| n.wires[0].1).take(2).collect();
+    for (wire, part) in two.iter().zip(["P-1", "P-2"]) {
+        let change = Change { wire_type: Some("H07V-K".into()), part: Some(part.into()), length: Some(2.5), layer: Some("Power".into()), ..Default::default() };
+        assert!(set_values(&mut prj, &open, *wire, &change));
+    }
+    let s = session(prj);
+    let page = |wire: u64| s.prj.pages.iter().position(|p| p.wires.iter().any(|w| w.id == wire)).unwrap();
+    let units: Vec<WireUnit> = two.iter().map(|&w| WireUnit { wires: vec![(page(w), w)], ..Default::default() }).collect();
+    let all: Vec<&WireUnit> = units.iter().collect();
+    let some = |t: &str| Some(t.to_string());
+    assert_eq!(Material::of(&s, &all), Material { wire_type: some("H07V-K"), part: None, length: some("2.5"), layer: some("Power") });
+    assert_eq!(Material::of(&s, &all[..1]).part, some("P-1"));
+}
+
+#[test]
+fn a_length_is_read_as_typed() {
+    use crate::app::potentials_ui::{length_of, length_text};
+    assert_eq!((length_of("2,5 m"), length_of(" "), length_of("12")), (Some(2.5), Some(0.0), Some(12.0)));
+    assert_eq!((length_of("-1"), length_of("x"), length_of("1e9"), length_of("NaN")), (None, None, None, None));
+    assert_eq!((length_text(0.0), length_text(2.5)), (String::new(), "2.5".to_string()));
+}

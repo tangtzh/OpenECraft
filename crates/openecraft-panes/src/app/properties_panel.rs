@@ -328,6 +328,26 @@ impl PropertiesState<'_> {
                 let shown = if class_differs { tr("(several)").to_string() } else { class_was };
                 let mut class = shown.clone();
                 potentials_ui::class_field(ui, &mut class, &prj.connection_classes);
+                let ((type_was, type_differs), (part_was, part_differs)) = (common(|c| &c.wire_type), common(|c| &c.part));
+                let (mut wire_type, mut part) = (type_was.clone(), part_was.clone());
+                ui.label(tr("Wire type"));
+                ui.add(egui::TextEdit::singleline(&mut wire_type).hint_text(several(type_differs)));
+                ui.end_row();
+                ui.label(tr("Part"));
+                ui.add(egui::TextEdit::singleline(&mut part).hint_text(several(part_differs))).on_hover_text(tr("Part number of the wire"));
+                ui.end_row();
+                // One field of its own while the lengths differ: a drag would start from none of them.
+                let length_differs = points.iter().any(|c| c.length != points[0].length);
+                let mut length = if length_differs { 0.0 } else { points[0].length };
+                ui.label(tr("Length"));
+                let field = egui::DragValue::new(&mut length).speed(0.1).range(0.0..=openecraft_core::conndef::MAX_LENGTH).clamp_existing_to_range(false).max_decimals(3).suffix(" m");
+                let field = if length_differs { field.custom_formatter(|l, _| if l > 0.0 { format!("{l}") } else { tr("(several)").to_string() }) } else { field };
+                let length_changed = ui.add(field).on_hover_text(tr("Length of the connection in metres (0: not set)")).changed();
+                ui.end_row();
+                let (layer_was, layer_differs) = common(|c| &c.layer);
+                let layer_shown = if layer_differs { tr("(several)").to_string() } else { layer_was };
+                let mut layer = layer_shown.clone();
+                potentials_ui::line_layer_row(ui, &mut layer, prj);
                 let (description_was, differs) = common(|c| &c.description);
                 let mut description = description_was.clone();
                 ui.label(tr("Description"));
@@ -338,8 +358,11 @@ impl PropertiesState<'_> {
                     color: changed(color, &color_was),
                     cross_section: changed(cs, &cs_was),
                     class: changed(class, &shown),
+                    wire_type: changed(wire_type, &type_was),
+                    part: changed(part, &part_was),
+                    length: length_changed.then_some(length),
+                    layer: changed(layer, &layer_shown),
                     description: changed(description, &description_was),
-                    ..Default::default()
                 };
             });
             if !change.is_empty() {

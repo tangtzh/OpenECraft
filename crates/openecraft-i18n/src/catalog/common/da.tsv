@@ -389,6 +389,7 @@ Legal and privacy	Juridisk information og privatliv
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatørens juridiske information, ansvarsfraskrivelse og privatlivsmeddelelse
 Length	Længde
+Length (m)	Længde (m)
 Length counted for what runs along it, in mm (0: as drawn)	Længde i mm, der regnes for alt, der føres ad den (0: som tegnet)
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver

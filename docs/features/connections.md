@@ -70,6 +70,10 @@ states its counter potentials and neither names the other; a protective conducto
 reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
 without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
 
+Wire type, part, length and layer are set for several connection definition points at once in their properties, and for the connections chosen in
+the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
+takes from its class, its potential or the project.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are
