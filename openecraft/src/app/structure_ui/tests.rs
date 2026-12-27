@@ -284,3 +284,22 @@ fn replacing_and_pasting_identifiers_is_one_step_each() {
     assert!(step(&mut session, Step::Paste(Aspect::Location, "OK\nNOT OK".into())).is_err());
     assert_eq!(project(&session), before);
 }
+
+#[test]
+fn a_renamed_identifier_shows_what_it_was_called_in_its_window() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "");
+    prj.sync_structure_ids();
+    let mut session = Session::new(prj, None);
+    let mut st = StructureUi::default();
+    st.remember(&session.prj.structures);
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "A1"), None);
+    step(&mut session, Step::Rename(Aspect::Function, "A1".into(), "B1".into(), false)).unwrap();
+    st.remember(&session.prj.structures);
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1").as_deref(), Some("=A1"));
+    st.project = 1;
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1"), None, "another window");
+    st.forget_project(0);
+    st.project = 0;
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1"), None);
+}

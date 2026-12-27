@@ -850,6 +850,7 @@ impl App {
                 self.projects_asked(ui.ctx(), out);
             }
             T::Structure => {
+                self.structure_ui.project = self.current;
                 let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, &mut self.structure_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {

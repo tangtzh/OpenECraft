@@ -229,6 +229,12 @@ identificadores que reciben el mismo texto* está activado. Al cambiar un nombre
 inferiores lo siguen (`A1.1` con `A1`). Un cambio que daría a dos páginas un mismo nombre completo se rechaza y
 las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
 `rename_structure --levels_below`.
+La tabla muestra junto a un identificador renombrado cómo se llamaba cuando la tabla lo
+mostró por primera vez. Una descripción puede tener varias líneas (Intro).
+
+**Descripciones en varios idiomas.** Las descripciones de los identificadores y de los códigos del tipo de
+documento son textos del proyecto: el diccionario (*Datos de proyecto › Idiomas del proyecto…*) las lista y las
+traduce, y una exportación en otro idioma las escribe en él, en cajetines e informes.
 
 ## Referencias cruzadas en vivo
 

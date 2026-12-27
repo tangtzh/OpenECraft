@@ -231,6 +231,12 @@ nicht erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text 
 darunter folgen (`A1.1` mit `A1`). Eine Umbenennung, nach der zwei Seiten einen vollen Namen hätten, wird
 abgelehnt und nennt sie. Befehle: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
 `rename_structure --levels_below`.
+Die Tabelle zeigt neben einem umbenannten Kennzeichen, wie es hieß, als die Tabelle es
+zuerst zeigte. Eine Beschreibung kann mehrere Zeilen haben (Enter).
+
+**Beschreibungen in mehreren Sprachen.** Die Beschreibungen der Kennzeichen und der Codes der Dokumentart sind
+Texte des Projekts: Das Wörterbuch (*Projektdaten › Projektsprachen…*) listet und übersetzt sie, und ein Export in
+einer anderen Sprache schreibt sie in dieser, in Schriftfeldern und Auswertungen.
 
 ## Mitlaufende Querverweise
 

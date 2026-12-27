@@ -203,6 +203,12 @@ refused, and identifiers that get the same text become one only when *Join ident
 is on. A rename asks whether the levels below follow (`A1.1` with `A1`). A rename that would give two pages one
 full name is refused and names them. Commands: `replace_in_structure`, `upper_case_structure`,
 `paste_structure`, `rename_structure --levels_below`.
+The table shows beside a renamed identifier what it was called when the table
+first showed it. A description can have several lines (Enter).
+
+**Descriptions in several languages.** The descriptions of the identifiers and of the codes of the document kind
+are texts of the project: the dictionary (*Project data › Project languages…*) lists and translates them, and an
+export in another language writes them in it, in title blocks and reports.
 
 ## Live cross references
 

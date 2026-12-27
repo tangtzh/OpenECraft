@@ -327,3 +327,21 @@ fn the_system_dictionary_gives_the_numbers_of_a_group_it_has() {
     assert_eq!(prj.languages.lookup("Motor 1", "de").as_deref(), Some("Hauptantrieb"));
     assert_eq!(missing_words(&prj, "de")[0].places.len(), 2);
 }
+
+#[test]
+fn the_descriptions_of_the_structure_are_translated() {
+    use crate::structure::Aspect;
+    let mut prj = project();
+    prj.structures.define(Aspect::Function, "A1", "Conveyor\nHall 2");
+    prj.structures.define_code("document", "EFS", "Circuit diagram", None);
+    let missing = missing_words(&prj, "de");
+    let at = |text: &str| missing.iter().find(|m| m.text == text).map(|m| (m.places[0].kind, m.places[0].object.clone()));
+    assert_eq!(at("Conveyor"), Some(("structure", "=A1".into())));
+    assert_eq!(at("Circuit diagram"), Some(("structure", "&EFS".into())));
+    set(&mut prj, "Conveyor", "de", "Förderband");
+    set(&mut prj, "Circuit diagram", "de", "Schaltplan");
+    let de = translated(&prj, "de");
+    assert_eq!(de.structures.entry(Aspect::Function, "A1").unwrap().description, "Förderband\nHall 2");
+    assert_eq!(de.structures.code_description("document", "EFS"), "Schaltplan");
+    assert_eq!(prj.structures.entry(Aspect::Function, "A1").unwrap().description, "Conveyor\nHall 2", "the project keeps its language");
+}

@@ -233,6 +233,12 @@ seulement si *Réunir les identificateurs qui reçoivent le même texte* est act
 niveaux en dessous suivent (`A1.1` avec `A1`). Un renommage qui donnerait à deux pages un même nom complet est
 refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`, `paste_structure`,
 `rename_structure --levels_below`.
+Le tableau montre à côté d'un identificateur renommé son nom d'origine, celui que le tableau
+a montré en premier. Une description peut avoir plusieurs lignes (Entrée).
+
+**Descriptions en plusieurs langues.** Les descriptions des identificateurs et des codes du type de document sont
+des textes du projet : le dictionnaire (*Données de projet › Langues du projet…*) les liste et les traduit, et un
+export dans une autre langue les écrit dans celle-ci, dans les cartouches et les rapports.
 
 ## Renvois en direct
 

@@ -578,7 +578,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("wirenum", &["frame", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
-    ("translation", &["model"]),
+    ("translation", &["model", "structure"]),
     ("options", &["model"]),
     ("objectid", &[]),
     // The ids an edit of pages syncs: what uses them is counted by the tags (identity) and the levels (structure).
