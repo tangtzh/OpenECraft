@@ -190,6 +190,7 @@ A scan or drawing under a level, its scale and the rooms found in it	Ein Scan od
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Ein Szenario betätigt Betriebsmittel, lässt Zeit vergehen und sagt, was erwartet wird; die Projektprüfung spielt jedes Szenario ab.	Un scénario actionne des appareils, laisse passer du temps et dit ce qui est attendu ; la vérification du projet joue chaque scénario.	Un escenario acciona dispositivos, deja pasar tiempo y dice qué se espera; la comprobación del proyecto reproduce cada escenario.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Eine Schaltplanseite 3.1, 3.2, … nach der aktuellen Seite, die beim Umnummerieren Unterseite bleibt	Une page de schéma 3.1, 3.2, … après la page courante, qui reste sous-page lors de la renumérotation	Una página de esquema 3.1, 3.2, … tras la página actual, que sigue siendo subpágina al renumerar
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Eine Schaltplanseite je geplantem Gerät mit Seitenmakro, das noch nicht im Schaltplan ist (gewähltes Segment, sonst alle)	Une page de schéma par appareil planifié avec une macro de page qui n'est pas encore dans le schéma (segment choisi, sinon tous)	Una página de esquema por equipo planificado con macro de página que aún no está en el esquema (segmento elegido, si no todos)
+A script is a JavaScript program that calls the commands of the project, e.g. to rename devices by a rule. It has no access to files or the network, and what it changes is one undo step.	Ein Skript ist ein JavaScript-Programm, das die Befehle des Projekts aufruft, z. B. um Betriebsmittel nach einer Regel umzubenennen. Es hat keinen Zugriff auf Dateien oder das Netzwerk, und was es ändert, ist ein Schritt zum Rückgängigmachen.	Un script est un programme JavaScript qui appelle les commandes du projet, p. ex. pour renommer des appareils selon une règle. Il n'a accès ni aux fichiers ni au réseau, et ce qu'il change est une seule étape d'annulation.	Un script es un programa JavaScript que llama a los comandos del proyecto, p. ej. para renombrar dispositivos según una regla. No tiene acceso a archivos ni a la red, y lo que cambia es un solo paso de deshacer.
 A server can take its time, and the sign-in of git can wait for you in a window of its own	Ein Server kann sich Zeit lassen, und die Anmeldung von git kann in einem eigenen Fenster auf Sie warten	Un serveur peut prendre son temps, et la connexion de git peut vous attendre dans une fenêtre à part	Un servidor puede tardar, y el inicio de sesión de git puede esperarle en una ventana propia
 A set of each object, such as connection_points or device_parts; empty: a row per object	Eine Menge jedes Objekts, etwa connection_points oder device_parts; leer: eine Zeile je Objekt	Un ensemble de chaque objet, comme connection_points ou device_parts ; vide : une ligne par objet	Un conjunto de cada objeto, como connection_points o device_parts; vacío: una fila por objeto
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Blech, das den Schrank unterteilt: in der 3D-Ansicht auf eine Wand, das Dach oder den Boden klicken (oder auf die gezeigte Fläche), um es parallel dazu zu setzen; danach an seinen Griffen ziehen, um es zu verschieben	Tôle qui divise l'armoire : cliquez sur une paroi, le toit ou le fond dans la vue 3D (ou sur la face affichée) pour la placer parallèlement, puis faites glisser ses poignées pour la déplacer	Chapa que divide el armario: haga clic en una pared, el techo o el fondo en la vista 3D (o en la cara mostrada) para colocarla en paralelo y arrastre después sus tiradores para moverla
@@ -919,6 +920,7 @@ Columns: {}	Spalten: {}	Colonnes : {}	Columnas: {}
 Comma	Komma	Virgule	Coma
 Command	Befehl	Commande	Comando
 Command line	Befehlszeile	Ligne de commande	Línea de comandos
+Commands	Befehle	Commandes	Comandos
 Command…	Befehl…	Commande…	Comando…
 Comment #{} – {} {}	Kommentar #{} – {} {}	Commentaire n° {} – {} {}	Comentario n.º {} – {} {}
 Comment on the current page	Kommentar auf der aktuellen Seite	Commentaire sur la page actuelle	Comentario en la página actual
@@ -1202,11 +1204,13 @@ Delete the layer; its items move to the default layer	Ebene löschen; ihre Objek
 Delete the line type; its shapes and layers keep the look older versions draw	Linientyp löschen; seine Formen und Ebenen behalten das Aussehen, das ältere Versionen zeichnen	Supprimer le type de trait ; ses formes et calques gardent l'aspect que dessinent les versions antérieures	Eliminar el tipo de línea; sus formas y capas conservan el aspecto que dibujan las versiones anteriores
 Delete the property and all its values	Eigenschaft mit allen Werten löschen	Supprimer la propriété et toutes ses valeurs	Eliminar la propiedad y todos sus valores
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Die freigegebene Revision {} löschen? Die Seiten, die sie aufbewahrt hat, gehen verloren; das Projekt geht auf die Revision davor zurück.	Supprimer la révision libérée {} ? Les pages qu'elle conservait sont perdues ; le projet revient à la révision précédente.	¿Eliminar la revisión liberada {}? Las páginas que guardaba se pierden; el proyecto vuelve a la revisión anterior.
+Delete the script	Das Skript löschen	Supprimer le script	Eliminar el script
 Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de travail {} ?	¿Eliminar el espacio de trabajo {}?
 Delete the {} checked parts?	Die {} angehakten Artikel löschen?	Supprimer les {} articles cochés ?	¿Eliminar los {} artículos marcados?
 Delete this workspace	Diesen Arbeitsbereich löschen	Supprimer cet espace de travail	Eliminar este espacio de trabajo
 Delete variant	Variante löschen	Supprimer la variante	Eliminar variante
 Delete zone	Zone löschen	Supprimer la zone	Eliminar zona
+Delete {}?	{} löschen?	Supprimer {} ?	¿Eliminar {}?
 Deleted	Gelöscht	Supprimé	Eliminado
 Deleted completely: {} items of the layout, {} functions on the pages	Vollständig gelöscht: {} Elemente des Aufbaus, {} Funktionen auf den Seiten	Supprimé entièrement : {} éléments de l'implantation, {} fonctions sur les pages	Eliminado por completo: {} elementos del diseño, {} funciones en las páginas
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Vollständig gelöscht: {} Elemente des Aufbaus, {} Funktionen auf den Seiten; {} Funktionen bleiben auf Seiten, die nicht bearbeitet werden können	Supprimé entièrement : {} éléments de l'implantation, {} fonctions sur les pages ; {} fonctions restent sur des pages qui ne peuvent pas être modifiées	Eliminado por completo: {} elementos del diseño, {} funciones en las páginas; {} funciones quedan en páginas que no se pueden editar
@@ -1333,6 +1337,7 @@ Does not install the downloaded update when you close OpenECraft this time; it i
 Does not offer this release of OpenECraft again; a newer one is offered as before	Bietet diese Version von OpenECraft nicht mehr an; eine neuere wird wie bisher angeboten	Ne propose plus cette version d'OpenECraft ; une version plus récente est proposée comme avant	No vuelve a ofrecer esta versión de OpenECraft; una más reciente se ofrece como antes
 Done ones too	Auch erledigte	Aussi les terminés	También los terminados
 Done.	Fertig.	Terminé.	Hecho.
+Done: {} changes	Fertig: {} Änderungen	Terminé : {} modifications	Hecho: {} cambios
 Door (front)	Tür (Vorderseite)	Porte (face avant)	Puerta (frente)
 Door (inside)	Tür (Innenseite)	Porte (face intérieure)	Puerta (interior)
 Door NC data (DWG)	Tür-NC-Daten (DWG)	Données CN de la porte (DWG)	Datos NC de la puerta (DWG)
@@ -2585,6 +2590,7 @@ New scenario	Neues Szenario	Nouveau scénario	Nuevo escenario
 New schematic page	Neue Schaltplanseite	Nouvelle page de schéma	Nueva página de esquema
 New scheme	Neues Schema	Nouveau schéma	Nuevo esquema
 New scheme…	Neues Schema…	Nouveau schéma…	Nuevo esquema…
+New script	Neues Skript	Nouveau script	Nuevo script
 New section	Neuer Abschnitt	Nouvelle section	Nueva sección
 New shaft	Neuer Schacht	Nouvelle gaine	Nuevo patinillo
 New stair	Neue Treppe	Nouvel escalier	Nueva escalera
@@ -3256,6 +3262,7 @@ Preview	Vorschau	Aperçu	Vista previa
 Preview at {}	Vorschau an {}	Aperçu pour {}	Vista previa en {}
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
 Preview: {}	Vorschau: {}	Aperçu : {}	Vista previa: {}
+Preview: {} changes	Vorschau: {} Änderungen	Aperçu : {} modifications	Vista previa: {} cambios
 Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
 Previous hit	Vorheriger Treffer	Résultat précédent	Resultado anterior
 Previous item	Vorheriges Teil	Élément précédent	Elemento anterior
@@ -3719,6 +3726,8 @@ Run the simulation to operate the push buttons and switches on the page and to s
 Run the simulation to record its timing diagram.	Die Simulation starten, um ihr Zeitdiagramm aufzuzeichnen.	Lancez la simulation pour enregistrer son chronogramme.	Inicie la simulación para registrar su cronograma.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Simulation ausführen, um die Ein- und Ausgänge und Variablen der SPS zu beobachten und von Hand zu setzen.	Lancez la simulation pour observer les entrées, sorties et variables de l'automate et les régler à la main.	Ejecute la simulación para observar las entradas, salidas y variables del PLC y fijarlas a mano.
 Rung {}	Sprosse {}	Barreau {}	Peldaño {}
+Runs the script on a copy of the project and lists what it would change	Führt das Skript auf einer Kopie des Projekts aus und listet, was es ändern würde	Exécute le script sur une copie du projet et liste ce qu'il changerait	Ejecuta el script en una copia del proyecto y lista lo que cambiaría
+Runs the script; what it changes is one undo step, and an error changes nothing	Führt das Skript aus; was es ändert, ist ein Schritt zum Rückgängigmachen, und ein Fehler ändert nichts	Exécute le script ; ce qu'il change est une seule étape d'annulation, et une erreur ne change rien	Ejecuta el script; lo que cambia es un solo paso de deshacer, y un error no cambia nada
 Runs through {} points	Läuft durch {} Punkte	Passe par {} points	Pasa por {} puntos
 SVG drawing	SVG-Zeichnung	Dessin SVG	Dibujo SVG
 Safety check	Sicherheitsprüfung	Vérification de sécurité	Comprobación de seguridad
@@ -3802,6 +3811,9 @@ Scheme name	Name des Schemas	Nom du schéma	Nombre del esquema
 Scheme placed again at {} symbols	Schema an {} Symbolen neu platziert	Schéma replacé sur {} symboles	Esquema colocado de nuevo en {} símbolos
 Scheme {}	Schema {}	Schéma {}	Esquema {}
 Screws, nuts, washers and rivet nuts of the fixing points	Schrauben, Muttern, Scheiben und Einnietmuttern der Befestigungspunkte	Vis, écrous, rondelles et écrous à sertir des points de fixation	Tornillos, tuercas, arandelas y tuercas remachables de los puntos de fijación
+Script	Skript	Script	Script
+Script {}	Skript {}	Script {}	Script {}
+Scripts	Skripte	Scripts	Scripts
 Scroll to the selected wire or component	Zum ausgewählten Draht oder Betriebsmittel blättern	Faire défiler jusqu'au fil ou composant sélectionné	Desplazarse hasta el hilo o componente seleccionado
 Scrolling	Scrollen	Défilement	Desplazamiento
 Scrolling pans in every direction; pinch or Ctrl + scroll to zoom.	Scrollen verschiebt in jede Richtung; zum Zoomen die Finger zusammenziehen oder Strg + Scrollen.	Le défilement déplace la vue dans toutes les directions ; pincer ou Ctrl + défilement pour zoomer.	El desplazamiento mueve la vista en cualquier dirección; pellizcar o Ctrl + desplazar para hacer zoom.
@@ -4654,6 +4666,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Das Projekt kann nicht mehr im Dateisystem des Browsers gespeichert werden; ab jetzt wird es in der Datenbank des Browsers gespeichert.	Le projet ne peut plus être conservé dans le système de fichiers du navigateur ; il est désormais conservé dans la base de données du navigateur.	El proyecto ya no se puede guardar en el sistema de archivos del navegador; a partir de ahora se guarda en la base de datos del navegador.
 The project changed meanwhile; check the preview again	Das Projekt hat sich inzwischen geändert; prüfe die Vorschau erneut	Le projet a changé entre-temps ; vérifiez à nouveau l'aperçu	El proyecto ha cambiado entretanto; revise de nuevo la vista previa
 The project changed since the search.	Das Projekt hat sich seit der Suche geändert.	Le projet a changé depuis la recherche.	El proyecto ha cambiado desde la búsqueda.
+The project changed while the script ran: run it again	Das Projekt wurde geändert, während das Skript lief: Führen Sie es erneut aus	Le projet a changé pendant l'exécution du script : relancez-le	El proyecto cambió mientras se ejecutaba el script: ejecútelo de nuevo
 The project check	Die Projektprüfung	Le contrôle du projet	La revisión del proyecto
 The project could not be restored to before this request: {}	Das Projekt konnte nicht auf den Stand vor dieser Anfrage zurückgesetzt werden: {}	Le projet n'a pas pu être restauré à l'état d'avant cette requête : {}	No se pudo restaurar el proyecto al estado anterior a esta solicitud: {}
 The project data is locked by {}: the properties cannot be changed now.	Die Projektdaten sind von {} gesperrt: Die Eigenschaften können jetzt nicht geändert werden.	Les données du projet sont verrouillées par {} : les propriétés ne peuvent pas être modifiées pour l'instant.	Los datos del proyecto están bloqueados por {}: las propiedades no se pueden cambiar ahora.
@@ -4732,6 +4745,8 @@ The saved sign-in belongs to a different account. Sign in again.	Die gespeichert
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Die gespeicherte Anmeldung konnte nicht geprüft werden. Prüfen Sie die Verbindung oder melden Sie sich mit Ihrem Passwort an.	La connexion enregistrée n'a pas pu être vérifiée. Vérifiez la connexion réseau ou connectez-vous avec votre mot de passe.	No se pudo comprobar la sesión guardada. Compruebe la conexión o inicie sesión con su contraseña.
 The saved sign-in has expired or was revoked. Sign in again.	Die gespeicherte Anmeldung ist abgelaufen oder wurde widerrufen. Melden Sie sich erneut an.	La connexion enregistrée a expiré ou a été révoquée. Reconnectez-vous.	La sesión guardada ha caducado o se ha revocado. Vuelva a iniciar sesión.
 The saved sign-in was removed from this device.	Die gespeicherte Anmeldung wurde von diesem Gerät entfernt.	La connexion enregistrée a été supprimée de cet appareil.	La sesión guardada se ha eliminado de este dispositivo.
+The script failed; nothing was changed.	Das Skript ist fehlgeschlagen; nichts wurde geändert.	Le script a échoué ; rien n'a été changé.	El script ha fallado; no se ha cambiado nada.
+The script runs on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends.	Das Skript läuft auf einer Kopie des Projekts; Sie können weiterarbeiten. Was es ändert, kommt am Ende als ein Schritt zu Ihren Änderungen.	Le script s'exécute sur une copie du projet ; vous pouvez continuer à travailler. Ce qu'il change rejoint vos modifications en une seule étape à la fin.	El script se ejecuta en una copia del proyecto; puede seguir trabajando. Lo que cambia se une a sus ediciones como un solo paso al terminar.
 The second channel is identical to the first: its devices are installed twice	Der zweite Kanal ist gleich dem ersten: seine Betriebsmittel sind doppelt eingebaut	Le deuxième canal est identique au premier : ses appareils sont installés en double	El segundo canal es idéntico al primero: sus dispositivos están instalados dos veces
 The second fault is checked at the line-to-earth voltage	Der Doppelfehler wird mit der Spannung Leiter–Erde geprüft	Le double défaut est vérifié à la tension phase-terre	La doble falta se comprueba con la tensión fase-tierra
 The selected device in the 3D view of its cabinet or room, seen from close by	Das gewählte Betriebsmittel in der 3D-Ansicht seines Schaltschranks oder Raums, aus der Nähe	L'appareil sélectionné dans la vue 3D de son armoire ou de sa salle, vu de près	El equipo seleccionado en la vista 3D de su armario o sala, visto de cerca
@@ -5197,6 +5212,7 @@ Workspaces imported: {}	Arbeitsbereiche importiert: {}	Espaces de travail import
 Would come from {} instead of {} in the whole project	Käme im ganzen Projekt aus {} statt aus {}	Viendrait de {} au lieu de {} dans tout le projet	Vendría de {} en lugar de {} en todo el proyecto
 Would come from {} instead of {} on {}	Käme aus {} statt aus {} auf {}	Viendrait de {} au lieu de {} sur {}	Vendría de {} en lugar de {} en {}
 Wrap width (mm)	Umbruchbreite (mm)	Largeur de retour à la ligne (mm)	Ancho de ajuste (mm)
+Write JavaScript programs that call the commands of the project, preview what they change and run them as one undo step	JavaScript-Programme schreiben, die die Befehle des Projekts aufrufen, ihre Änderungen vorab ansehen und sie als einen Schritt ausführen	Écrire des programmes JavaScript qui appellent les commandes du projet, prévisualiser leurs changements et les exécuter en une seule étape	Escribir programas JavaScript que llaman a los comandos del proyecto, ver antes lo que cambian y ejecutarlos en un solo paso
 Write a GitHub workflow that checks the project on every pull request	Einen GitHub-Workflow schreiben, der das Projekt bei jedem Pull Request prüft	Écrire un workflow GitHub qui vérifie le projet à chaque pull request	Escribir un workflow de GitHub que comprueba el proyecto en cada pull request
 Write cable lengths	Kabellängen schreiben	Écrire les longueurs de câble	Escribir longitudes de cable
 Write the file for the other system; later imports detect conflicts against this export	Datei für das andere System schreiben; spätere Importe erkennen Konflikte gegenüber diesem Export	Écrire le fichier pour l'autre système ; les importations ultérieures détectent les conflits par rapport à cet export	Escribir el archivo para el otro sistema; las importaciones posteriores detectan conflictos respecto a esta exportación
@@ -5607,6 +5623,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} mm, shortened to {} mm	{} mm, gekürzt auf {} mm	{} mm, raccourci à {} mm	{} mm, acortada a {} mm
 {} modules	{} Module	{} modules	{} módulos
 {} modules, {} kWp	{} Module, {} kWp	{} modules, {} kWc	{} módulos, {} kWp
+{} more: narrow the filter	{} weitere: Filter eingrenzen	{} de plus : affinez le filtre	{} más: acote el filtro
 {} mounted in the rack	{} im Rack montiert	{} monté dans la baie	{} montado en el rack
 {} moved	{} verschoben	{} déplacé	{} movido
 {} names were taken there and were given new ones.	{} Namen waren dort schon vergeben und haben neue erhalten.	{} noms y étaient déjà pris et en ont reçu de nouveaux.	{} nombres ya estaban en uso allí y recibieron otros nuevos.

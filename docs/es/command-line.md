@@ -56,6 +56,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `OPENECRAFT_MCP_ROOT`). El valor de su última expresión es la respuesta, con lo que escribió con
   `console.log`. `--dry_run` revierte los cambios y responde con ellos, como en `batch`.
   `describe_tool` muestra la firma TypeScript de cada comando (`tsSignature`).
+  En el editor, *Plugins › Scripts* guarda estos programas, los previsualiza y los ejecuta.
 - **Ejecuciones sin supervisión:** `run_script` ejecuta los mismos pasos en varios proyectos
   uno tras otro: `--files "a.oec;b.oecproj"` o `--folder <carpeta>` (con sus subcarpetas) los
   elige, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`

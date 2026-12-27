@@ -107,6 +107,7 @@ pub mod structure_ui;
 pub mod preplanning_ui;
 pub mod window_frame_ui;
 pub mod process_ui;
+pub mod programs_ui;
 pub mod typed_text;
 pub mod simulation_ui;
 pub mod singleline_ui;

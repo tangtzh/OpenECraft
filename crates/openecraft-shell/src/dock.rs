@@ -133,6 +133,8 @@ pub enum ToolPane {
     ProjectServer,
     Vault,
     Plugins,
+    /// The JavaScript programs of the user.
+    Scripts,
     PluginCommands,
     /// The tables of the panes of the plugins (`openecraft_api::PluginPane`).
     PluginPanes,
@@ -204,6 +206,7 @@ impl ToolPane {
         ToolPane::ProjectServer,
         ToolPane::Vault,
         ToolPane::Plugins,
+        ToolPane::Scripts,
         ToolPane::PluginCommands,
         ToolPane::PluginPanes,
         ToolPane::Assistant,
@@ -649,7 +652,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Revisions"), tools(&[T::Revisions, T::Compare, T::ChangeRequests, T::Branches, T::Git])),
         (tr_const!("Tools"), tools(&[T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::BulkReplace, T::Forms, T::LibraryItems, T::Standards, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
-        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
+        (tr_const!("Plugins"), tools(&[T::Scripts, T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Start, T::Help])),
     ]
 }

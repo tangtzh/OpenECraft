@@ -58,6 +58,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Antwort, mit dem, was es mit `console.log` geschrieben hat. `--dry_run` nimmt die Änderungen zurück
   und antwortet mit ihnen, wie bei `batch`. `describe_tool` zeigt die TypeScript-Signatur jedes
   Befehls (`tsSignature`).
+  Im Editor bewahrt *Plugins › Skripte* solche Programme auf, zeigt ihre Vorschau und führt sie aus.
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`

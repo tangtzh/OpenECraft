@@ -333,6 +333,7 @@ pub struct App {
     languages_ui: languages_ui::LanguagesUi,
     tables_ui: tables_ui::TablesUi,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
+    programs_ui: openecraft_panes::app::programs_ui::ProgramsUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -550,6 +551,7 @@ impl App {
         let mut ribbon = ribbon_ui::RibbonUi::default();
         let mut insert_center = crate::insert_center::InsertCenter::default();
         let mut plugin_cmds = crate::plugin_commands::PluginCommands::default();
+        let mut programs = Vec::new();
         let mut assistant = crate::assistant::Settings::default();
         let mut plc = simulation_ui::StoredPlc::default();
         let mut stored = false;
@@ -603,6 +605,7 @@ impl App {
             }
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
+            programs = stored::get(storage, openecraft_panes::app::programs_ui::STORAGE_KEY).unwrap_or_default();
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
             plc = stored::get(storage, simulation_ui::PLC_KEY).unwrap_or_default();
             let default_projects = openecraft_client::ProjectEndpoint::default().url;
@@ -807,6 +810,7 @@ impl App {
             languages_ui: Default::default(),
             tables_ui: Default::default(),
             bill_ui: Default::default(),
+            programs_ui: openecraft_panes::app::programs_ui::ProgramsUi::new(programs),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -2488,6 +2492,7 @@ impl eframe::App for App {
         storage.set_string(crate::ribbon::STORAGE_KEY, self.ribbon.custom.to_json());
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
+        stored::set(storage, openecraft_panes::app::programs_ui::STORAGE_KEY, &self.programs_ui.list);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
         stored::set(storage, simulation_ui::PLC_KEY, &simulation_ui::StoredPlc { choice: self.simulation.sim.plc.clone(), allowed: self.simulation.allowed.clone() });
         stored::set(storage, crate::recent::KEY, &self.recent);

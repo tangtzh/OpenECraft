@@ -308,6 +308,7 @@ pub enum Cmd {
     KnownComputers,
     Vault,
     ManagePlugins,
+    Scripts,
     PluginCommands,
     PluginPanes,
     AddPluginSymbols,
@@ -1108,6 +1109,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::Vault)
         .tip(tr_const!("Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault")),
     d(C::ManagePlugins, "manage_plugins", tr_const!("Manage plugins"), I::Plugin).tool(ToolPane::Plugins),
+    d(C::Scripts, "scripts", tr_const!("Scripts"), I::Plugin)
+        .tool(ToolPane::Scripts)
+        .tip(tr_const!("Write JavaScript programs that call the commands of the project, preview what they change and run them as one undo step")),
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),

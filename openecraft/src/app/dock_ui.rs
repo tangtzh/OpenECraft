@@ -919,6 +919,12 @@ impl App {
                 }
                 self.tell_trust_error(ui.ctx());
             }
+            T::Scripts => {
+                let running = self.assistant.programs.of_user();
+                if let Some(ask) = openecraft_panes::app::programs_ui::programs_pane(&self.plugins, &mut self.programs_ui, running, ui) {
+                    self.script_asked(ui.ctx(), ask);
+                }
+            }
             T::PluginCommands => {
                 if let Some(c) = super::plugins_ui::plugin_commands_pane(&self.session.prj, &self.plugins, &mut self.plugin_cmds, self.closed, ui) {
                     self.start_plugin_command(c);
