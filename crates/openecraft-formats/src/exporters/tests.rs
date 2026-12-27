@@ -53,8 +53,12 @@ fn exports_say_what_they_lack_and_name_their_language() {
     let an = Analysis::build(&prj);
     let all = builtin();
     let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt"] {
+    for name in ["kbl", "kbl_zip", "harness_json", "harness_gltf", "harness_jt"] {
         assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
+    }
+    // The wire machines also take the wires of the panel layout: neither is there.
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(run(name).err().is_some_and(|e| e.starts_with("No single wire is routed in the panel layout")), "{name}");
     }
     let html = run("html").unwrap().text().unwrap();
     assert!(html.starts_with("<!DOCTYPE html><html lang=\"en\">"), "{}", &html[..60]);

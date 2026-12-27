@@ -10,6 +10,7 @@ use openecraft_core::frame::Paper;
 use openecraft_core::ext::{Export, Exported, Exporter, Registry};
 use openecraft_core::params::{optional, optional_values, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
+use openecraft_harness_formats::harness_export::Source;
 use openecraft_harness_formats::wire_machines;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 
@@ -18,6 +19,8 @@ const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archivi
 const SHEETS: Param = optional("sheets", Kind::Bool, tr_const!("A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space"));
 const EXPLODE: Param = optional("explode", Kind::Bool, tr_const!("Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes"));
 const FOLDERS: Param = optional("folders", Kind::Bool, tr_const!("A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it"));
+const WIRES: Param = optional_values("source", tr_const!("Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)"), &["harness", "panel", "all"]);
+const WIRES_IN: Param = optional("enclosure", Kind::Str, tr_const!("Enclosure whose single wires are listed, e.g. +CAB1 (default: all)"));
 const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
@@ -32,17 +35,49 @@ const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer 
 
 
 /// What writes a wire machine list with the names and markings in the characters given.
-type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Option<&str>, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
+type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Source, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
 /// (an export profile), else as the project has them; and those that changed.
 fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
     move |prj, an, a| {
-        with_harnesses(prj)?;
+        let source = wires_of(prj, an, a)?;
         let charset = a.value(openecraft_core::interchange::CHARSET).map(|_| openecraft_core::interchange::charset_of(a, accepts()));
-        let (text, changed) = f(prj, an, a.str("harness"), charset.as_ref())?;
+        let (text, changed) = f(prj, an, source, charset.as_ref())?;
         Ok(Exported { content: Export::Text(text), changed })
     }
+}
+
+/// The wires a list for wire machines holds: as `source` says; without it those of the harness or
+/// the enclosure named, else of the harnesses, and of the panel layout in a project without any.
+fn wires_of<'a>(prj: &openecraft_core::model::Project, an: &openecraft_core::analysis::Analysis, a: &'a Args) -> Result<Source<'a>, String> {
+    let given = |name: &str| a.str(name).map(str::trim).filter(|t| !t.is_empty());
+    let (harness, enclosure) = (given("harness"), given("enclosure"));
+    let source = match given("source") {
+        Some(s) => s,
+        None if harness.is_some() => "harness",
+        None if enclosure.is_some() || prj.harnesses.is_empty() => "panel",
+        None => "harness",
+    };
+    if (harness.is_some() && source != "harness") || (enclosure.is_some() && source != "panel") {
+        return Err(tr("A harness goes with the source harness, an enclosure with the source panel").into());
+    }
+    let source = match source {
+        "harness" => {
+            with_harnesses(prj)?;
+            return Ok(Source::Harness(harness));
+        }
+        "panel" => match enclosure {
+            Some(name) => Source::Panel(Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| tr_fmt!("No enclosure named {}", name))?)),
+            None => Source::Panel(None),
+        },
+        "all" => Source::All,
+        other => return Err(tr_fmt!("Unknown source {}, use panel, harness or all", other)),
+    };
+    if openecraft_harness_formats::harness_export::rows_of(prj, an, source)?.is_empty() {
+        return Err(tr("No single wire is routed in the panel layout: place the devices and check the open wires").into());
+    }
+    Ok(source)
 }
 
 /// What draws a sheet of the lighting report.
@@ -150,15 +185,14 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         openecraft_harness_formats::harness_export::document(prj, an, a.str("harness")).map(|v| serde_json::to_string_pretty(&v).unwrap_or_default())
     }))
-    .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::harness_export::processing_list(prj, an, a.str("harness"))
+    .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN], text(|prj, an, a| {
+        openecraft_harness_formats::harness_export::processing_list_of(prj, an, wires_of(prj, an, a)?)
     }))
-    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
     .accepts(wire_machines::komax_charset())
-    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![WIRES, HARNESSES, WIRES_IN], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
     .accepts(wire_machines::schleuniger_charset())
-    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
     .accepts(wire_machines::rittal_charset())
     .exporter_with("png", tr_const!("PNG picture (one page)"), "png", true, vec![PAGE, WIDTH, DEPTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Png))
     .exporter_with("jpg", tr_const!("JPG picture (one page)"), "jpg", true, vec![PAGE, WIDTH, DEPTH, QUALITY, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Jpg))

@@ -45,6 +45,14 @@ juntas), también en los formatos de Komax (`wire_komax`, CSV), Schleuniger
 (`wire_schleuniger`, XML) y Rittal Wire Terminal (`wire_rittal`, CSV); el plugin *Mazos* edita la topología, las protecciones, las fijaciones, el
 tratamiento de los extremos y otros artículos desde la línea de comandos y MCP.
 
+Los hilos sueltos de un armario también llegan a estas cuatro listas: `source` elige
+`harness`, `panel` (los hilos enrutados en el diseño del armario que no pertenecen a ningún
+mazo ni son conductores de cable) o `all`, `enclosure` un armario. Sin ellos las listas
+contienen los mazos, y los hilos del armario en un proyecto sin mazos. Las longitudes son las
+del enrutado, las longitudes de pelado y las punteras las de los extremos; de una puntera
+doble la lista nombra el artículo en el primero de sus dos hilos. Las conexiones que el
+diseño no pudo enrutar no tienen longitud y no figuran: revise antes los hilos abiertos.
+
 ## Planos de clavos
 
 Tableros de montaje a escala: el haz como ramas desde un nodo común hasta los conectores,

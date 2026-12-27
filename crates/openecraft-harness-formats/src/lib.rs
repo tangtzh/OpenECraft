@@ -2,6 +2,8 @@
 
 use openecraft_core::{analysis, export3d, harness, model, netlist, parts, plugs, production, routing3d, xml, zip};
 #[cfg(test)]
+use openecraft_core::panel;
+#[cfg(test)]
 use openecraft_core::{options, sample, testkit};
 
 pub mod kbl;
