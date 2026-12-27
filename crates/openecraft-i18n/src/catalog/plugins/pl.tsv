@@ -959,7 +959,7 @@ Only the pages of this work area (list_structure)	Tylko strony tego obszaru robo
 Only the settings that come from this level: default, company, workstation, user or project	Tylko ustawienia pochodzące z tego poziomu: default, company, workstation, user lub project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Tylko symbole tego urządzenia lub definicje kabla tego kabla (jego oznaczenie)
 Only these identifying letters (separated by commas, e.g. K,Q)	Tylko te litery kodu (rozdzielone przecinkami, np. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Tylko te rodzaje, rozdzielone przecinkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Tylko te rodzaje, rozdzielone przecinkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Tylko te rodzaje, rozdzielone przecinkami: page, function_text, text, description
 Only these objects (ids of page items)	Tylko te obiekty (identyfikatory elementów stron)
 Only these pages (names separated by commas)	Tylko te strony (nazwy rozdzielone przecinkami)

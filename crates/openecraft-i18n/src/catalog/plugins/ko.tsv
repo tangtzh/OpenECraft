@@ -945,7 +945,7 @@ Only the pages of this work area (list_structure)	이 작업 영역의 페이지
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
