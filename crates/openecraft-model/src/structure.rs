@@ -492,7 +492,8 @@ pub fn page_aspects_of(page: &Page) -> String {
     PAGE_ASPECTS.iter().filter(|k| !k.of(page).is_empty()).map(|k| k.format(k.of(page))).collect()
 }
 
-/// Designation of a page without its number, e.g. `=A1+CAB1&EFS`.
+/// Designation of a page without its number, e.g. `=A1+CAB1&EFS`, with every aspect: what names the page in
+/// its project is [`Project::page_designation`].
 pub fn page_designation(page: &Page) -> String {
     format!("{}{}", page_structure(page), page_aspects_of(page))
 }
@@ -507,7 +508,7 @@ pub fn set_page_aspect(prj: &mut Project, page: usize, kind: &PageAspectKind, co
     } else {
         pg.designation.insert(kind.key.to_string(), code.to_string());
     }
-    if prj.structures.page_numbers == PageNumbers::PerDesignation && name_taken(prj, Some(page), &prj.pages[page].name, &page_designation(&prj.pages[page])) {
+    if prj.structures.page_numbers == PageNumbers::PerDesignation && name_taken(prj, Some(page), &prj.pages[page].name, &prj.page_designation(&prj.pages[page])) {
         prj.give_page_number(page, crate::sections::next_name_like(prj, page));
     }
 }
@@ -522,7 +523,7 @@ pub fn name_taken(prj: &Project, except: Option<usize>, name: &str, designation:
 /// The page that takes `name` (see [`name_taken`]).
 pub fn taken_by(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> Option<usize> {
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    prj.pages.iter().enumerate().position(|(i, p)| Some(i) != except && p.name == name && (!per || page_designation(p) == designation))
+    prj.pages.iter().enumerate().position(|(i, p)| Some(i) != except && p.name == name && (!per || prj.page_designation(p) == designation))
 }
 
 /// Splits a page designation (`=A1+CAB1&EFS`, `&EFS`) into its structure and page
@@ -561,13 +562,55 @@ pub fn letters_of(name: &str) -> Option<String> {
     (!l.is_empty()).then_some(l)
 }
 
-/// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without).
+/// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without), with every aspect: for a page
+/// without its project at hand; its name there is [`Project::page_full_name`].
 pub fn page_full_name(page: &Page) -> String {
     let s = page_designation(page);
     if s.is_empty() {
         page.name.clone()
     } else {
         format!("{s}/{}", page.name)
+    }
+}
+
+impl Structures {
+    /// Does the aspect or page aspect of the key only describe pages ([`Structures::describing`])?
+    pub fn describes(&self, key: &str) -> bool {
+        self.describing.iter().any(|k| k == key)
+    }
+}
+
+impl Project {
+    /// The designation that names a page: its aspects and page aspects without those that only describe it.
+    pub fn page_designation(&self, page: &Page) -> String {
+        if self.structures.describing.is_empty() {
+            return page_designation(page);
+        }
+        let mut dt = Dt::of_page(page);
+        Aspect::ALL.into_iter().filter(|a| self.structures.describes(a.key())).for_each(|a| dt.get_mut(a).clear());
+        let codes: String = PAGE_ASPECTS.iter().filter(|k| !k.of(page).is_empty() && !self.structures.describes(k.key)).map(|k| k.format(k.of(page))).collect();
+        format!("{}{codes}", dt.structure())
+    }
+
+    /// The full name of a page: its name with [`Project::page_designation`] in front.
+    pub fn page_full_name(&self, page: &Page) -> String {
+        let s = self.page_designation(page);
+        if s.is_empty() { page.name.clone() } else { format!("{s}/{}", page.name) }
+    }
+
+    /// Pages whose full name an earlier page has, with that page: pairs of page numbers.
+    pub fn pages_named_alike(&self) -> Vec<(usize, usize)> {
+        let mut seen: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+        let mut v = Vec::new();
+        for (i, page) in self.pages.iter().enumerate() {
+            match seen.entry(self.page_full_name(page)) {
+                std::collections::hash_map::Entry::Occupied(first) => v.push((*first.get(), i)),
+                std::collections::hash_map::Entry::Vacant(free) => {
+                    free.insert(i);
+                }
+            }
+        }
+        v
     }
 }
 
@@ -582,14 +625,14 @@ pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, PageNameErr
     if let [i] = named[..] {
         return Ok(Some(i));
     }
-    let full: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| page_full_name(pg) == name).map(|(i, _)| i).collect();
+    let full: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| prj.page_full_name(pg) == name).map(|(i, _)| i).collect();
     let several = match full[..] {
         [i] => return Ok(Some(i)),
         [] if named.is_empty() => return Ok(None),
         [] => named,
         _ => full,
     };
-    Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| page_full_name(&prj.pages[i])).collect() })
+    Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect() })
 }
 
 /// Complete tag of a tag entered on a page: missing aspects come from the page.
@@ -1016,6 +1059,7 @@ impl Structures {
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
             self.aspects = other.aspects.clone();
+            self.describing = other.describing.clone();
         }
         if !other.page_tree.is_empty() {
             self.page_tree = other.page_tree.clone();

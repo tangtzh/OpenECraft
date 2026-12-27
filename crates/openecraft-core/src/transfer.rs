@@ -585,7 +585,7 @@ pub fn copy_pages_adapted(from: &Project, chosen: &[usize], to: &mut Project, at
         }
         let given = match plan.name_of(n) {
             Some(name) => {
-                page.name = crate::structure::page_name::check(to, None, &name, &crate::structure::page_designation(&page))?;
+                page.name = crate::structure::page_name::check(to, None, &name, &to.page_designation(&page))?;
                 false
             }
             None => {

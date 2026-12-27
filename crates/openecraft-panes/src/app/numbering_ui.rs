@@ -75,7 +75,7 @@ pub fn open_device_tags(session: &mut Session, after: DeviceTags) -> Result<(), 
 /// it), untrimmed, or shared with another page. Then the page has to be renamed first.
 pub fn page_name(prj: &Project, i: usize) -> Result<String, String> {
     let page = prj.pages.get(i).ok_or_else(|| tr_fmt!("No page {}", i + 1))?;
-    let name = structure::page_full_name(page);
+    let name = prj.page_full_name(page);
     if name.trim().is_empty() || name.contains(',') || structure::find_page(prj, &name) != Ok(Some(i)) {
         return Err(tr_fmt!("Page {} cannot be told apart by its name, rename it first", i + 1));
     }
@@ -123,9 +123,9 @@ pub fn page_plan(ui: &mut egui::Ui, prj: &Project, plan: &[(usize, String)], cla
     egui::ScrollArea::vertical().id_salt("page_plan").max_height(260.0).show_rows(ui, row, plan.len(), |ui, rows| {
         for (i, name) in &plan[rows] {
             let page = &prj.pages[*i];
-            let text = egui::RichText::new(format!("{} › {name}   {}", openecraft_core::structure::page_full_name(page), page.description)).monospace();
+            let text = egui::RichText::new(format!("{} › {name}   {}", prj.page_full_name(page), page.description)).monospace();
             match clashes.iter().find(|(c, _)| c == i) {
-                Some((_, other)) => ui.colored_label(red, text).on_hover_text(tr_fmt!("Page {} has this name then too", openecraft_core::structure::page_full_name(&prj.pages[*other]))),
+                Some((_, other)) => ui.colored_label(red, text).on_hover_text(tr_fmt!("Page {} has this name then too", prj.page_full_name(&prj.pages[*other]))),
                 None => ui.label(text),
             };
         }

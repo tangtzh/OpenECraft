@@ -97,10 +97,10 @@ fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     assert_eq!(prj.pages[i].own_grid(), None);
     let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 8.0 }), true, &[page]);
     assert_eq!(after.pages[i].own_grid(), Some(8.0));
-    assert_eq!(page_json(&after.pages[i])["grid"], json!(8.0));
+    assert_eq!(page_json(&after, &after.pages[i])["grid"], json!(8.0));
     let cleared = step(&p, &after, "set_page", json!({ "page": name, "grid": 0 }), true, &[page]);
     assert_eq!(cleared.pages[i].own_grid(), None);
-    assert!(page_json(&cleared.pages[i]).get("grid").is_none());
+    assert!(page_json(&cleared, &cleared.pages[i]).get("grid").is_none());
     for bad in [0.1, 0.25, 3.7, 100.0, 200.0, -4.0] {
         let mut work = prj.clone();
         let mut h = History::new(&work);
@@ -364,7 +364,7 @@ fn changes_ok(p: &crate::Plugins, prj: &Project, name: &str) -> Value {
 fn duplicate_pages_copies_pages_with_new_names_and_tags_in_one_step() {
     let (p, prj) = setup();
     let i = prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic && pg.symbols.iter().any(|s| !s.tag.is_empty())).unwrap();
-    let name = structure::page_full_name(&prj.pages[i]);
+    let name = prj.page_full_name(&prj.pages[i]);
     let after = step(&p, &prj, "duplicate_pages", json!({ "pages": name, "after": name }), true, &[]);
     assert_eq!(after.pages.len(), prj.pages.len() + 1);
     let copy = &after.pages[i + 1];
@@ -490,7 +490,7 @@ fn set_page_refuses_a_page_name_with_the_kind_of_its_failure() {
 fn duplicate_pages_takes_the_structure_and_names_of_the_copies() {
     let (p, prj) = setup();
     let i = prj.pages.iter().position(|pg| pg.symbols.len() > 2 && openecraft_core::transfer::copies(pg.kind)).unwrap();
-    let name = structure::page_full_name(&prj.pages[i]);
+    let name = prj.page_full_name(&prj.pages[i]);
     let run = |args: Value| {
         let mut work = prj.clone();
         p.run(p.command("duplicate_pages").unwrap(), &mut work, args.as_object().unwrap()).map(|_| work)
@@ -523,7 +523,7 @@ fn renumber_pages_refuses_a_name_another_page_has() {
     let mut prj = prj;
     let like = (prj.pages[a].function.clone(), prj.pages[a].location.clone(), prj.pages[a].designation.clone());
     (prj.pages[b].function, prj.pages[b].location, prj.pages[b].designation) = like;
-    let name = |i: usize| structure::page_full_name(&prj.pages[i]);
+    let name = |i: usize| prj.page_full_name(&prj.pages[i]);
     let start: i64 = prj.pages[a].name.parse().expect("the demo numbers its pages");
     let mut work = prj.clone();
     let e = p.run(p.command("renumber_pages").unwrap(), &mut work, json!({ "pages": name(b), "start": start }).as_object().unwrap()).unwrap_err();

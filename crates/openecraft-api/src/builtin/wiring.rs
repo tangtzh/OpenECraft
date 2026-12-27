@@ -238,7 +238,7 @@ fn number_changes(prj: &Project, changes: &[wirenum::Change]) -> Value {
         .iter()
         .filter_map(|c| {
             let &(page, wire) = c.wires.iter().min()?;
-            Some(json!({ "page": openecraft_core::structure::page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
+            Some(json!({ "page": prj.page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
         })
         .collect()
 }

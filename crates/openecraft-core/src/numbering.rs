@@ -17,7 +17,7 @@ use crate::index::{Index, Loc};
 use crate::model::Project;
 use crate::ops;
 use crate::sections;
-use crate::structure::{self, Dt};
+use crate::structure::Dt;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -207,7 +207,7 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         if !opts.pages.is_empty() && !opts.pages.contains(&i) {
             continue;
         }
-        let s = structure::page_designation(pg);
+        let s = prj.page_designation(pg);
         let section = sections::of_page(prj, i);
         if (opts.per_structure && structure_before.as_ref().is_some_and(|b| *b != s)) || section_before.is_some_and(|b| b != section) {
             n = None;
@@ -254,7 +254,7 @@ pub fn page_clashes(prj: &Project, opts: &PageNumbering) -> Vec<(usize, usize)> 
     }
     let mut at: HashMap<(String, &str), Vec<usize>> = HashMap::new();
     for (i, (pg, name)) in prj.pages.iter().zip(&names).enumerate() {
-        at.entry((structure::page_designation(pg), name.as_str())).or_default().push(i);
+        at.entry((prj.page_designation(pg), name.as_str())).or_default().push(i);
     }
     let mut clashes: Vec<(usize, usize)> = at.values().filter(|same| same.len() > 1)
         .flat_map(|same| same.iter().filter(|&&i| names[i] != prj.pages[i].name).map(|&i| (i, *same.iter().find(|&&j| j != i).expect("more than one"))))

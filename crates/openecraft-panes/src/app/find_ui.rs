@@ -177,7 +177,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
                 ui.weak(kind_title(h.kind));
                 // A page may be gone since the search.
                 let page = h.page.and_then(|p| Some((p, session.prj.pages.get(p)?)));
-                ui.label(RichText::new(page.map(|(_, pg)| openecraft_core::structure::page_full_name(pg)).unwrap_or_default()).monospace());
+                ui.label(RichText::new(page.map(|(_, pg)| session.prj.page_full_name(pg)).unwrap_or_default()).monospace());
                 let shown = st.at == Some(i);
                 let text = if shown { RichText::new(&h.text).strong() } else { RichText::new(&h.text) };
                 let row = match (page, h.page, pane_of(h.kind)) {

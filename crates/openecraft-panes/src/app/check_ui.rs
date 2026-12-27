@@ -101,7 +101,7 @@ pub fn further_places(prj: &openecraft_core::model::Project, issue: &Issue) -> V
     let mut places = Vec::new();
     for id in issue.objects.iter().filter(|id| issue.target.is_none_or(|t| t.1 != **id)) {
         for (pi, page) in prj.pages.iter().enumerate() {
-            let name = openecraft_core::structure::page_full_name(page);
+            let name = prj.page_full_name(page);
             if page.id == *id {
                 places.push((pi, 0, tr_fmt!("Page {}", name)));
             } else if let Some(s) = page.symbols.iter().find(|s| s.id == *id) {

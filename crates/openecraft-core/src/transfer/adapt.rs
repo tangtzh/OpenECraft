@@ -105,7 +105,7 @@ pub fn preview(from: &Project, chosen: &[usize], to: &Project, at: usize, folder
     let copied = copy_pages_adapted(from, chosen, &mut trial, at, folders, adapt)?;
     let page = |(id, &i): (&u64, &usize)| {
         let page = trial.pages.iter().find(|p| p.id == *id)?;
-        Some(PreviewPage { from: crate::structure::page_full_name(&from.pages[i]), to: crate::structure::page_full_name(page), name: page.name.clone(), replaces: before.contains(id) })
+        Some(PreviewPage { from: from.page_full_name(&from.pages[i]), to: trial.page_full_name(page), name: page.name.clone(), replaces: before.contains(id) })
     };
     let pages = copied.pages.iter().zip(chosen).filter_map(page).collect();
     let mut tags: Vec<(String, String)> = copied.tags.into_iter().collect();
@@ -143,10 +143,10 @@ impl Plan {
             plan.change(n, &mut page);
             let given = plan.name_of(n);
             let name = given.unwrap_or_else(|| format!("{section}{}", crate::sections::local_name(from, i)));
-            let Some(old) = crate::structure::taken_by(to, None, &name, &crate::structure::page_designation(&page)) else { continue };
+            let Some(old) = crate::structure::taken_by(to, None, &name, &to.page_designation(&page)) else { continue };
             let id = to.pages[old].id;
             if to.pages[old].locked {
-                return Err(tr_fmt!("Page {} is released and cannot be replaced", crate::structure::page_full_name(&to.pages[old])));
+                return Err(tr_fmt!("Page {} is released and cannot be replaced", to.page_full_name(&to.pages[old])));
             }
             if !plan.replaces.contains(&Some(id)) {
                 plan.replaces[n] = Some(id);

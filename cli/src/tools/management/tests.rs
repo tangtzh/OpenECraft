@@ -886,7 +886,7 @@ fn archiving_copying_and_converting_a_project_folder_name_the_links_left_out() {
 fn copy_pages_from_project_fits_the_structure_and_replaces_pages() {
     let mut from = openecraft_core::sample::demo_project();
     let i = from.pages.iter().position(|p| !p.symbols.is_empty() && transfer::copies(p.kind)).unwrap();
-    let name = openecraft_core::structure::page_full_name(&from.pages[i]);
+    let name = from.page_full_name(&from.pages[i]);
     from.pages[i].description = "First".into();
     let dir = temp_dir("mgmt-adapt-pages");
     std::fs::create_dir_all(&dir).unwrap();

@@ -3,7 +3,7 @@
 
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
-use openecraft_core::{projects, structure, zip};
+use openecraft_core::{projects, zip};
 use std::collections::{HashMap, HashSet};
 
 /// The files `content` makes of `pages` (indices) in a ZIP archive; `folders`: in a folder per
@@ -28,7 +28,7 @@ fn names(prj: &Project, pages: &[usize], ext: &str, folders: bool) -> Vec<String
     pages
         .iter()
         .map(|&page| {
-            let (folder, stem) = placed.get(&page).cloned().unwrap_or_else(|| (String::new(), structure::page_full_name(&prj.pages[page])));
+            let (folder, stem) = placed.get(&page).cloned().unwrap_or_else(|| (String::new(), prj.page_full_name(&prj.pages[page])));
             let mut name = format!("{folder}{}", projects::file_name(&stem, ext));
             let mut n = 2;
             while !used.insert(name.to_lowercase()) {
@@ -50,7 +50,7 @@ fn place(prj: &Project, levels: &[Level], groups: &[Group], above: &str, placed:
             let page_of = &prj.pages[page];
             // Whatever the order of the levels; without levels a group is a whole designation.
             let whole = levels.is_empty() || Level::all().into_iter().all(|l| levels.contains(&l) || l.of(page_of).is_empty());
-            let stem = if whole { page_of.name.clone() } else { structure::page_full_name(page_of) };
+            let stem = if whole { page_of.name.clone() } else { prj.page_full_name(page_of) };
             placed.insert(page, (folder.clone(), stem));
         }
         place(prj, levels, &group.children, &folder, placed);

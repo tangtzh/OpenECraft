@@ -271,7 +271,7 @@ fn a_drawing_is_shown_first_and_imported_as_one_step() {
         assert_eq!(session.history.rev, rev + 1, "one undo step");
         assert_eq!(session.history.log().entries().last().unwrap().txn.command, command);
         assert_eq!(done.page, Some(2));
-        assert_eq!(openecraft_core::structure::page_full_name(&session.prj.pages[2]), page, "the page as proposed");
+        assert_eq!(session.prj.page_full_name(&session.prj.pages[2]), page, "the page as proposed");
         assert!(done.message.contains("old drawing.dxf") && done.message.contains("2 symbols"), "{}", done.message);
         assert!(!st.open && st.source.is_none(), "applied once: the preview is closed");
         assert!(st.apply(&mut session).is_err());

@@ -98,7 +98,7 @@ fn bookmarks_title_and_file_names_keep_their_letters() {
     let pdf = document(&prj);
     let utf16 = |s: &str| s.encode_utf16().map(|u| format!("{u:04X}")).collect::<String>();
     assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16("Zakład Łódź"))), "document title");
-    let first = format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[0]), prj.pages[0].description);
+    let first = format!("{} {}", prj.page_full_name(&prj.pages[0]), prj.pages[0].description);
     assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16(&first))), "bookmark of the first page");
     assert!(!pdf.contains("Zak?ad"));
 }

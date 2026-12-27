@@ -2667,8 +2667,8 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
-                "page.designation" => crate::structure::page_designation(pg),
+                "page.full_name" => format!("{}/{}", prj.page_designation(pg), pg.name),
+                "page.designation" => prj.page_designation(pg),
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
@@ -2909,13 +2909,13 @@ pub fn position_from(prj: &Project, page: usize, pos: crate::geom::P, from: usiz
     let full = match prj.xref.structure {
         XrefStructure::Always => true,
         XrefStructure::Never => false,
-        XrefStructure::Different => crate::structure::page_designation(there) != crate::structure::page_designation(here),
+        XrefStructure::Different => prj.page_designation(there) != prj.page_designation(here),
     };
     let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, from))
         .then(|| crate::sections::local_name(prj, page))
         .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
     let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos);
-    if full { format!("{}{reference}", crate::structure::page_designation(there)) } else { reference }
+    if full { format!("{}{reference}", prj.page_designation(there)) } else { reference }
 }
 
 /// The position of a function as a cross reference on the page it is shown on; in full where there is none, as in a report.
@@ -2927,7 +2927,7 @@ fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", prj.page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {

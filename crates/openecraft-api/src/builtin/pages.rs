@@ -346,7 +346,7 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
         None => None,
     };
     let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
-        let mut v = page_json(pg);
+        let mut v = page_json(prj, pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
         v["wires"] = pg.wires.len().into();
@@ -361,7 +361,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
-    let mut v = page_json(pg);
+    let mut v = page_json(prj, pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
         .symbols
@@ -588,7 +588,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id = ctx.project().pages[i].id;
     if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        let name = structure::page_name::check(prj, Some(i), name, &prj.page_designation(&prj.pages[i]))?;
         ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
@@ -691,7 +691,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (None, None) => {}
     }
     let prj = ctx.project();
-    let mut v = page_json(&prj.pages[i]);
+    let mut v = page_json(prj, &prj.pages[i]);
     v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
     Ok(v)
 }
@@ -814,7 +814,7 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if !clashes.is_empty() {
         const SHOWN: usize = 10;
         let prj = ctx.project();
-        let mut pages: Vec<String> = clashes.iter().take(SHOWN).map(|&(i, other)| tr_fmt!("{} as page {}", structure::page_full_name(&prj.pages[i]), structure::page_full_name(&prj.pages[other]))).collect();
+        let mut pages: Vec<String> = clashes.iter().take(SHOWN).map(|&(i, other)| tr_fmt!("{} as page {}", prj.page_full_name(&prj.pages[i]), prj.page_full_name(&prj.pages[other]))).collect();
         if clashes.len() > SHOWN {
             pages.push("…".into());
         }

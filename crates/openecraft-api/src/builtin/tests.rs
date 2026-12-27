@@ -841,7 +841,7 @@ fn bring_to_front_and_send_to_back_order_the_placements_and_keep_their_order() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|pg| pg.symbols.len() >= 3).unwrap();
-    let name = openecraft_core::structure::page_full_name(&prj.pages[page]);
+    let name = prj.page_full_name(&prj.pages[page]);
     let ids = |prj: &openecraft_core::model::Project| prj.pages[page].symbols.iter().map(|s| s.id).collect::<Vec<u64>>();
     let report = |prj: &mut openecraft_core::model::Project| {
         let tool = crate::output::find("report").unwrap();
