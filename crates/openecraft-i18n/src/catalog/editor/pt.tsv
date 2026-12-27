@@ -1295,6 +1295,7 @@ Holders on the roof	Suportes no telhado
 Holders on the walls	Suportes nas paredes
 Holds the time of the simulation; devices can still be operated	Pausa o tempo da simulação; os dispositivos ainda podem ser acionados
 Hole to sheet edge	Furo até a borda da chapa
+Holes and cutouts by machine	Furos e recortes por máquina
 Home	Início
 Hook distance	Distância dos ganchos
 Horizontal	Horizontal
@@ -1603,6 +1604,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Lumin
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Luminárias: {} ({} × {}), {} lx em média, uniformidade {}
 Luminance of the background	Luminância do fundo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fluxo luminoso que esta luminária fornece em operação de emergência com uma unidade de emergência própria, seja qual for o que sua peça indica; 0: como sua peça indica
+Machining	Usinagem
 Macro boxes	Caixas de macro
 Macro boxes ({})	Caixas de macro ({})
 Macro saved to the library	Macro salva na biblioteca

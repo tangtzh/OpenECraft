@@ -1296,6 +1296,7 @@ Holders on the roof	Uchwyty na dachu
 Holders on the walls	Uchwyty na ścianach
 Holds the time of the simulation; devices can still be operated	Zatrzymuje czas symulacji; urządzenia można nadal przełączać
 Hole to sheet edge	Otwór od krawędzi blachy
+Holes and cutouts by machine	Otwory i wycięcia maszynowo
 Home	Narzędzia główne
 Hook distance	Odstęp haków
 Horizontal	Poziomy
@@ -1604,6 +1605,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Opraw
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Oprawy: {} ({} × {}), {} lx średnio, równomierność {}
 Luminance of the background	Luminancja tła
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Strumień świetlny, który ta oprawa daje podczas pracy awaryjnej z własnym modułem awaryjnym, niezależnie od tego, co podaje jej artykuł; 0: jak podaje jej artykuł
+Machining	Obróbka
 Macro boxes	Ramki makr
 Macro boxes ({})	Ramki makr ({})
 Macro saved to the library	Zapisano makro w bibliotece

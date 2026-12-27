@@ -567,6 +567,7 @@ Drawing number	图号
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
+Drilling data	钻孔数据
 Drive type	传动方式
 Driven by	驱动设备
 Driven machine	被驱动机器
@@ -2864,6 +2865,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}：无钻孔数据，{} 上的孔或开孔为假定值：{}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件

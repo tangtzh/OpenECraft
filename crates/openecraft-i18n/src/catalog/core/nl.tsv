@@ -599,6 +599,7 @@ Drawing number	Tekeningnummer
 Drill	Boor
 Drilling	Boren
 Drilling and milling centre	Boor- en freescentrum
+Drilling data	Boorgegevens
 Drive type	Aandrijftype
 Driven by	Aangedreven door
 Driven machine	Aangedreven machine
@@ -3013,6 +3014,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen op {} zijn aangenomen: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen

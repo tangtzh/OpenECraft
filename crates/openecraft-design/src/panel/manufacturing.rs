@@ -8,8 +8,8 @@ use super::checks::{data_number, item_name, CheckKind};
 use super::{part_by_number, Enclosure, Face, ItemKind};
 use crate::geom::R;
 use crate::model::Project;
-use crate::production::{holes_on, openings, Hole, Opening};
-use crate::issue::Severity;
+use crate::production::{holes_on, openings, Hole, Opening, SheetExt};
+use crate::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 
@@ -87,6 +87,24 @@ pub(super) fn missing_patterns(prj: &Project, e: &Enclosure, push: &mut impl FnM
             );
         }
     }
+}
+
+/// The check of the drilling data: the items of the cabinets whose holes or door cutouts are
+/// assumed, one issue a sheet.
+pub fn drilling_problems(prj: &Project) -> Vec<Issue> {
+    let mut v = Vec::new();
+    for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
+        for sheet in crate::production::sheets(e) {
+            let ids = crate::production::unsure(e, &prj.parts, sheet).assumed;
+            if ids.is_empty() {
+                continue;
+            }
+            let names: Vec<String> = ids.iter().map(|id| item_name(e, *id)).collect();
+            let issue = crate::issue!(Severity::Warning, None, "{}: no drilling data, holes or cutouts on the {} are assumed: {}", e.name, sheet.title(e), names.join(", "));
+            v.push(issue.about(std::iter::once(e.id).chain(ids)).discriminated(sheet.key(e)));
+        }
+    }
+    v
 }
 
 pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {

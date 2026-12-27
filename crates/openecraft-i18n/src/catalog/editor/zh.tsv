@@ -1261,6 +1261,7 @@ Holders on the roof	屋顶上的支架
 Holders on the walls	墙上的支架
 Holds the time of the simulation; devices can still be operated	挂起仿真时间；仍可操作设备
 Hole to sheet edge	孔到板边距离
+Holes and cutouts by machine	由机器加工孔和开孔
 Home	开始
 Hook distance	挂钩间距
 Horizontal	水平
@@ -1556,6 +1557,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	灯�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	灯具：{} ({} × {})，平均 {} lx，均匀度 {}
 Luminance of the background	背景亮度
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	此灯具在应急运行时使用自带应急装置给出的光通量，不论其部件如何规定；0：按其部件的规定
+Machining	加工
 Macro boxes	宏边框
 Macro boxes ({})	宏边框 ({})
 Macro saved to the library	宏已保存到库

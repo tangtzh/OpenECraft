@@ -606,6 +606,7 @@ Drawing number	Numer rysunku
 Drill	Wiertło
 Drilling	Wiercenie
 Drilling and milling centre	Centrum wiertarsko-frezarskie
+Drilling data	Dane wiercenia
 Drive type	Rodzaj napędu
 Driven by	Napędzany przez
 Driven machine	Maszyna napędzana
@@ -3032,6 +3033,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: brak danych wiercenia, otwory lub wycięcia na {} są założone: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu

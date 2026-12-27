@@ -599,6 +599,7 @@ Drawing number	Ritningsnummer
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
+Drilling data	Borrdata
 Drive type	Drivtyp
 Driven by	Drivs av
 Driven machine	Driven maskin
@@ -3009,6 +3010,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: inga borrdata, hål eller urtag på {} är antagna: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad

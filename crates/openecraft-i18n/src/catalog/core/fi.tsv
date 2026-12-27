@@ -767,6 +767,7 @@ Drawing number	Piirustusnumero
 Drill	Pora
 Drilling	Poraus
 Drilling and milling centre	Pora- ja jyrsinkeskus
+Drilling data	Poraustiedot
 Drive type	Käytön tyyppi
 Driven by	Käyttävä laite
 Driven machine	Käytettävä kone
@@ -3846,6 +3847,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ei poraustietoja, reiät tai aukot pinnalla {} ovat oletettuja: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
 {}: no part assigned	{}: osaa ei ole määritetty

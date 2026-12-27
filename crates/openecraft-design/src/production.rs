@@ -246,10 +246,62 @@ pub const STANDOFF_THREAD: &str = "M6";
 
 /// Drilling pattern (and weld studs) of a face; of side 0 of a mounting plane the holes
 /// of both of its sides (its sheet is drilled once), those of its other side mirrored.
+/// Items that are not machined are left out.
 pub fn holes_on(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
-    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face).flat_map(|it| item_holes(it, parts)).collect();
+    points_on(e, parts, face, |it| !it.not_machined)
+}
+
+/// The fixing points of all items of a face, also of those whose holes the machine does
+/// not make: they are screwed on all the same.
+pub fn fixing_points(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
+    points_on(e, parts, face, |_| true)
+}
+
+/// Why items of a sheet are not drilled as their maker says.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Unsure {
+    /// Without drilling data: their holes are assumed in two corners, their cutout in the
+    /// door by their outline.
+    pub assumed: Vec<u64>,
+    /// Not machined, by their own switch.
+    pub left_out: Vec<u64>,
+}
+
+/// The items of a sheet that are drilled by assumption or not at all.
+pub fn unsure(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Unsure {
+    let s = s.into();
+    let mut out = Unsure::default();
+    let back = back_of(e, s.face).map(|b| b.0);
+    let on_sheet = |it: &&PanelItem| (it.face == s.face && s.holds(e, it.center().x)) || Some(it.face) == back;
+    for it in e.items.iter().filter(on_sheet) {
+        let part = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
+        if it.not_machined {
+            if it.kind == ItemKind::Cutout || !item_holes(it, parts).is_empty() || !item_cutouts(part, it).is_empty() {
+                out.left_out.push(it.id);
+            }
+        } else if assumed(it, part) {
+            out.assumed.push(it.id);
+        }
+    }
+    out
+}
+
+/// Whether the holes or the door cutout of an item are assumed: its part says nothing.
+fn assumed(it: &PanelItem, part: Option<&Part>) -> bool {
+    if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) || part.is_some_and(|p| p.drilling_pattern(&it.pattern).is_some()) {
+        return false;
+    }
+    if it.kind == ItemKind::Device && it.face == Face::Door {
+        return part.is_none_or(|p| p.cutouts(true).is_empty());
+    }
+    let big = it.w > 2.0 * DEVICE_HOLE_INSET && it.h > 2.0 * DEVICE_HOLE_INSET;
+    big && Fastening::resolve(it, part).has_points() && part.and_then(part_holes).is_none()
+}
+
+fn points_on(e: &Enclosure, parts: &[Part], face: Face, of: impl Fn(&PanelItem) -> bool) -> Vec<Hole> {
+    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face && of(it)).flat_map(|it| item_holes(it, parts)).collect();
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(e.items.iter().filter(|it| it.face == back).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
+        v.extend(e.items.iter().filter(|it| it.face == back && of(it)).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
     }
     v.extend(standoff_holes(e, face));
     v.sort_by(|a, b| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
@@ -405,14 +457,14 @@ fn front_cutouts(part: &Part) -> Vec<PlacedCutout> {
 /// Openings of a face: cutout items, one per door device on the door, the cutouts of
 /// accessories and devices whose parts have one (`Cutout: 177 x 177`, fans, cable
 /// glands), and in the door those of the devices on the mounting plate behind it whose
-/// parts have a front cutout.
+/// parts have a front cutout. Items that are not machined are left out.
 pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
     if let Some((back, w)) = back_of(e, face) {
         v.extend(openings(e, parts, back).into_iter().map(|o| Opening { center: p(w - o.center.x, o.center.y), angle: (360.0 - o.angle).rem_euclid(360.0), ..o }));
     }
-    for it in e.items.iter().filter(|i| i.face == face) {
+    for it in e.items.iter().filter(|i| i.face == face && !i.not_machined) {
         if it.kind == ItemKind::Cutout {
             v.push(Opening { item: it.id, center: it.center(), w: it.w, h: it.h, round: it.round, angle: 0.0, radius: 0.0 });
             continue;
@@ -426,7 +478,7 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     // An assembly has no door.
     if face == Face::Door && e.faces().contains(&Face::Door) {
         let (plate, door) = (e.face_offset(Face::Plate), e.face_offset(Face::Door));
-        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device) {
+        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device && !i.not_machined) {
             let Some(part) = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part) else { continue };
             // Where the device is, seen in the door.
             let front = PanelItem { x: it.x + plate.x - door.x, y: it.y + plate.y - door.y, ..it.clone() };

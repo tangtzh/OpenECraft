@@ -1294,6 +1294,7 @@ Holders on the roof	Тримачі на даху
 Holders on the walls	Тримачі на стінах
 Holds the time of the simulation; devices can still be operated	Зупиняє час симуляції; пристрої й далі можна приводити в дію
 Hole to sheet edge	Від отвору до краю листа
+Holes and cutouts by machine	Отвори та вирізи верстатом
 Home	Основне
 Hook distance	Крок гаків
 Horizontal	Горизонтальний
@@ -1602,6 +1603,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Св�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Світильники: {} ({} × {}), {} lx у середньому, рівномірність {}
 Luminance of the background	Яскравість фону
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Світловий потік, який цей світильник дає в аварійному режимі з власним аварійним модулем, незалежно від того, що вказує його виріб; 0: як вказує його виріб
+Machining	Обробка
 Macro boxes	Рамки макросів
 Macro boxes ({})	Рамки макросів ({})
 Macro saved to the library	Макрос збережено в бібліотеці

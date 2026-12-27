@@ -1295,6 +1295,7 @@ Holders on the roof	Houders op het dak
 Holders on the walls	Houders aan de muren
 Holds the time of the simulation; devices can still be operated	Zet de tijd van de simulatie stil; apparaten kunnen nog steeds worden bediend
 Hole to sheet edge	Boring tot plaatrand
+Holes and cutouts by machine	Gaten en uitsparingen door de machine
 Home	Start
 Hook distance	Haakafstand
 Horizontal	Horizontaal
@@ -1603,6 +1604,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Armat
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Armaturen: {} ({} × {}), {} lx gemiddeld, gelijkmatigheid {}
 Luminance of the background	Luminantie van de achtergrond
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstroom die dit armatuur in noodbedrijf geeft met een eigen noodunit, wat zijn artikel ook zegt; 0: zoals zijn artikel zegt
+Machining	Bewerking
 Macro boxes	Macrokaders
 Macro boxes ({})	Macrokaders ({})
 Macro saved to the library	Macro opgeslagen in de bibliotheek

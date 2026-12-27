@@ -1262,6 +1262,7 @@ Holders on the roof	지붕 위 지지대
 Holders on the walls	벽의 지지대
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
+Holes and cutouts by machine	구멍과 절개를 기계로
 Home	홈
 Hook distance	후크 간격
 Horizontal	수평
@@ -1557,6 +1558,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	조�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	조명기구: {} ({} × {}), 평균 {} lx, 균제도 {}
 Luminance of the background	배경 휘도
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	이 조명기구가 자체 비상 유닛으로 비상 운전 시 내는 광속. 부품의 값과 무관; 0: 부품의 값을 따름
+Machining	가공
 Macro boxes	매크로 박스
 Macro boxes ({})	매크로 박스({})
 Macro saved to the library	매크로를 라이브러리에 저장했습니다

@@ -1298,6 +1298,7 @@ Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes and cutouts by machine	Furatok és kivágások géppel
 Home	Kezdőlap
 Hook distance	Kampótávolság
 Horizontal	Vízszintes
@@ -1606,6 +1607,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Lámp
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Lámpatestek: {} ({} × {}), átlagosan {} lx, egyenletesség {}
 Luminance of the background	A háttér luminanciája
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fényáram, amelyet ez a lámpatest biztonsági üzemben saját biztonsági egységgel ad, bármit is mond az alkatrésze; 0: ahogy az alkatrésze mondja
+Machining	Megmunkálás
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved to the library	Makró mentve a könyvtárba

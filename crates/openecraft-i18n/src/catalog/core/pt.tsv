@@ -599,6 +599,7 @@ Drawing number	Número do desenho
 Drill	Broca
 Drilling	Furação
 Drilling and milling centre	Centro de furação e fresamento
+Drilling data	Dados de furação
 Drive type	Tipo de acionamento
 Driven by	Acionado por
 Driven machine	Máquina acionada
@@ -3012,6 +3013,7 @@ yellow	amarelo
 {}: mounting planes {} and {} run into each other	{}: os planos de montagem {} e {} atravessam-se
 {}: mounting problem {}: {}	{}: problema de montagem {}: {}
 {}: no consumption data for {}	{}: nenhum dado de consumo para {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: sem dados de furação, furos ou recortes em {} são supostos: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nenhuma peça de ponte para a ponte {} (dados técnicos Jumper da peça de borne)
 {}: no light	{}: sem luz
 {}: no part assigned	{}: nenhuma peça atribuída

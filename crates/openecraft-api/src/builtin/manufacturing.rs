@@ -472,6 +472,8 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "time_s": plan.time.round(),
         "time": strategy::duration(plan.time),
         "problems": plan.problems,
+        "assumed": plan.assumed,
+        "left_out": plan.left_out,
     });
     if with_program {
         v["file"] = post::file_name(&plan, &m).into();

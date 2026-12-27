@@ -317,6 +317,13 @@ default holes; **NC export** per enclosure and face as DXF or DWG (outline, one 
 per hole diameter, cutouts, turned or rounded ones as their outline) or CSV (with the
 turn and corner radius of each cutout).
 
+A part without mounting holes, or without a cutout for the door, is drilled by assumption:
+two holes in opposite corners, a cutout of its outline. The check *Drilling data* names
+these items, and `machining_plan` and `cnc_program` list them (`assumed`). *Machining* in
+the properties of an item, switched off (`set_panel_item machining=false`), leaves its holes
+and cutouts out of the drilling pattern and the programs, for what is made by hand or is
+there already; its screws stay in the bill of materials (`left_out` lists the item).
+
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
 `set_panel_item fastening=rivet`): its fixing points lie in the slots of a perforated

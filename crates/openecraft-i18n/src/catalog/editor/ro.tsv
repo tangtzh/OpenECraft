@@ -1295,6 +1295,7 @@ Holders on the roof	Suporturi pe acoperiș
 Holders on the walls	Suporturi pe pereți
 Holds the time of the simulation; devices can still be operated	Oprește timpul simulării; dispozitivele pot fi acționate în continuare
 Hole to sheet edge	Gaură față de marginea tablei
+Holes and cutouts by machine	Găuri și decupaje cu mașina
 Home	Pornire
 Hook distance	Distanța cârligelor
 Horizontal	Orizontal
@@ -1603,6 +1604,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Corpu
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Corpuri de iluminat: {} ({} × {}), {} lx în medie, uniformitate {}
 Luminance of the background	Luminanța fundalului
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fluxul luminos pe care îl dă acest corp de iluminat în funcționare de siguranță cu un modul de siguranță propriu, indiferent ce spune articolul său; 0: ca în articolul său
+Machining	Prelucrare
 Macro boxes	Casete macro
 Macro boxes ({})	Casete macro ({})
 Macro saved to the library	Macro salvat în bibliotecă

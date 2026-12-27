@@ -368,6 +368,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
             optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
+            optional("machining", Kind::Bool, tr_const!("The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -725,6 +726,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "mounted_on":it.mounted_on,"mounting_explicit":it.mounting_explicit,"rail_mount_override":it.rail_mount_override,"rail_mount":it.rail_mount,"rail_vertical":it.rail_vertical,
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
+        "machining":!it.not_machined,
         "legend_number":it.legend_number,
     })
 }
@@ -1383,6 +1385,7 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     if let Some(tag)=a.str("owner_device") {it.set_owner_device(tag);}
     if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
     if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
+    if let Some(machining)=bool_arg(a,"machining") {it.not_machined = !machining;}
     if let Some(n)=int_in(a,"legend_number",0,NUMBER_MAX)? {it.legend_number=n as u32;}
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}

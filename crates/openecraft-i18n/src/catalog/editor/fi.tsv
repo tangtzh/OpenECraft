@@ -1712,6 +1712,7 @@ Holders on the roof	Pidikkeet katolla
 Holders on the walls	Pidikkeet seinillä
 Holds the time of the simulation; devices can still be operated	Pysäyttää simulaation ajan; laitteita voi edelleen käyttää
 Hole to sheet edge	Reiän etäisyys levyn reunasta
+Holes and cutouts by machine	Reiät ja aukot koneella
 Home	Aloitus
 Hook distance	Koukkujen väli
 Horizontal	Vaakasuora
@@ -2086,6 +2087,7 @@ Luminance of the background	Taustan luminanssi
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Valovirta, jonka tämä valaisin antaa hätäkäytössä omalla turvayksikköllään riippumatta sen osan arvosta; 0: kuten sen osa
 Machine translation	Konekäännös
 Machine translation: editing it marks it reviewed	Konekäännös: muokkaaminen merkitsee sen tarkistetuksi
+Machining	Koneistus
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})

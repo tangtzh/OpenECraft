@@ -569,6 +569,7 @@ Drawing number	도면 번호
 Drill	드릴
 Drilling	드릴링
 Drilling and milling centre	드릴링 및 밀링 센터
+Drilling data	드릴링 데이터
 Drive type	구동 방식
 Driven by	구동 장치
 Driven machine	피구동 기계
@@ -2874,6 +2875,7 @@ yellow	노랑
 {}: mounting planes {} and {} run into each other	{}: 장착면 {}와(과) {}이(가) 서로 교차함
 {}: mounting problem {}: {}	{}: 장착 문제 {}: {}
 {}: no consumption data for {}	{0}: {1}의 소비 데이터 없음
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: 드릴링 데이터 없음, {}의 구멍 또는 절개는 가정값: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)
 {}: no light	{}: 빛 없음
 {}: no part assigned	{}: 지정된 부품 없음

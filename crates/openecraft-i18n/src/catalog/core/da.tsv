@@ -599,6 +599,7 @@ Drawing number	Tegningsnummer
 Drill	Bor
 Drilling	Boring
 Drilling and milling centre	Bore- og fræsecenter
+Drilling data	Boredata
 Drive type	Drivtype
 Driven by	Drevet af
 Driven machine	Drevet maskine
@@ -3008,6 +3009,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt

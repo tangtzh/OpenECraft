@@ -35,6 +35,10 @@ pub struct Plan {
     /// Estimated machine time, s.
     pub time: f32,
     pub problems: Vec<String>,
+    /// The items without drilling data: what is made for them is assumed.
+    pub assumed: Vec<String>,
+    /// The items that are not machined, by their own switch.
+    pub left_out: Vec<String>,
 }
 
 impl Plan {
@@ -188,6 +192,8 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     if t > m.max_thickness + 1e-4 {
         b.problems.push(tr_fmt!("{}: the {} is {} mm thick, {} takes at most {} mm", e.name, title, super::num(t), m.name, super::num(m.max_thickness)));
     }
+    let unsure = crate::production::unsure(e, &prj.parts, sheet);
+    let named = |ids: &[u64]| ids.iter().map(|id| crate::panel::item_name(e, *id)).collect::<Vec<_>>();
     let holes = sheet_holes(e, &prj.parts, sheet);
     let mut taps = Vec::new();
     for h in &holes {
@@ -231,7 +237,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
         }
     }
     let Builder { ops, problems, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems };
+    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out) };
     estimate(&mut out, m);
     out
 }
