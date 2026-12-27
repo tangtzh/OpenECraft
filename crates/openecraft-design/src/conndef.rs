@@ -134,6 +134,7 @@ pub struct Change {
     pub part: Option<String>,
     /// In metres; 0 takes it off.
     pub length: Option<f32>,
+    pub layer: Option<String>,
     pub description: Option<String>,
 }
 
@@ -151,6 +152,7 @@ impl Change {
             (&mut cd.class, &self.class),
             (&mut cd.wire_type, &self.wire_type),
             (&mut cd.part, &self.part),
+            (&mut cd.layer, &self.layer),
             (&mut cd.description, &self.description),
         ] {
             if let Some(v) = value {
@@ -221,7 +223,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
             pages.dedup();
             pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect()
         };
-        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
+        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.layer, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
         if points.is_empty() && gives {
             let first = unit.wires.iter().map(|w| w.0).min().unwrap_or_default();
             let at = crate::wirenum::label_wire(&prj.pages[first], first, &unit).map(|w| (w.id, w.at_share(0.5)));
@@ -312,7 +314,7 @@ pub fn label(cd: &ConnDef) -> String {
 }
 
 /// Connections whose points placed by hand give different numbers, colours,
-/// cross-sections, connection classes, wire types, parts or, on one wire, lengths and cable cores (check
+/// cross-sections, connection classes, wire types, parts, layers or, on one wire, lengths and cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
@@ -342,6 +344,7 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 || differs(&c.class, &win.class.text)
                 || differs(&c.wire_type, &win.wire_type.text)
                 || differs(&c.part, &win.part.text)
+                || differs(&c.layer, &win.layer.text)
                 || c.length > 0.0 && points.iter().any(|o| o.line == c.line && o.length > 0.0 && o.length != c.length)
                 || differs(&c.cable, &line.cable.text)
                 || differs(&c.core, &line.core.text)
@@ -509,6 +512,7 @@ pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {
         class: own(&given.class, |w| &w.class),
         wire_type: own(&given.wire_type, |w| &w.wire_type),
         part: given.part.text.clone(),
+        layer: given.layer.text.clone(),
         length: c.length,
         description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
         ..Default::default()

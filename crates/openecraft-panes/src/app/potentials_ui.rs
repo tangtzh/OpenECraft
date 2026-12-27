@@ -117,6 +117,26 @@ pub fn wire_data_fields(ui: &mut egui::Ui, cd: &mut ConnDef, auto: &potentials::
     ui.end_row();
 }
 
+/// The menu of the layers a potential or a definition point draws its connections as.
+fn line_layer_menu(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, layer: &mut String, prj: &openecraft_core::model::Project) {
+    let shown = if layer.is_empty() { tr("(none)").to_string() } else { layer.clone() };
+    egui::ComboBox::from_id_salt(id).selected_text(shown).width(80.0).show_ui(ui, |ui| {
+        ui.selectable_value(layer, String::new(), tr("(none)"));
+        for n in openecraft_core::graphics::layer_names(prj).iter().filter(|n| !n.is_empty()) {
+            ui.selectable_value(layer, n.clone(), n);
+        }
+    })
+    .response
+    .on_hover_text(tr("The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them"));
+}
+
+/// [`line_layer_menu`] as a row of the properties.
+pub fn line_layer_row(ui: &mut egui::Ui, layer: &mut String, prj: &openecraft_core::model::Project) {
+    ui.label(tr("Layer"));
+    line_layer_menu(ui, "line_layer", layer, prj);
+    ui.end_row();
+}
+
 /// The values of a class as one line: `BU  0.75 mm²  H07V-K`.
 fn class_values(c: &ConnectionClass) -> String {
     [&c.color, &c.cross_section, &c.wire_type, &c.part].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join("  ")
@@ -205,8 +225,8 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> Asked {
         egui::ScrollArea::vertical().id_salt("potentials_pane").auto_shrink([false, false]).show(ui, |ui| {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("potentials_scroll").auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("potentials").striped(true).num_columns(11).spacing([10.0, 4.0]).show(ui, |ui| {
-                        for h in [tr("Potential"), tr("Signal of"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Wire type"), tr("Part"), tr("Description"), tr("Wires"), ""] {
+                    egui::Grid::new("potentials").striped(true).num_columns(12).spacing([10.0, 4.0]).show(ui, |ui| {
+                        for h in [tr("Potential"), tr("Signal of"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Wire type"), tr("Part"), tr("Layer"), tr("Description"), tr("Wires"), ""] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
@@ -239,6 +259,7 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> Asked {
                             ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
                             ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
                             ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+                            line_layer_menu(ui, ("potlayer", i), &mut d.layer, &session.prj);
                             ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, 180.0));
                             ui.label(wires.get(d.name.as_str()).copied().unwrap_or(0).to_string());
                             if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {

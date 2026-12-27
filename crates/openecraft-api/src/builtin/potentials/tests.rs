@@ -384,3 +384,20 @@ fn the_defaults_pass_on_through_the_potentials_by_command() {
     assert!(run(&mut s, "set_wire_defaults", json!({ "color": "BU" })).unwrap().get("connections_changed").is_none());
     assert!(through(&mut s), "left as it is when not named");
 }
+
+/// F06.6: a potential and a definition point take a layer of the project, and no other name.
+#[test]
+fn a_layer_is_given_to_the_connections_by_command() {
+    let mut s = demo_session();
+    s.project_mut().unwrap().layers.push(openecraft_core::graphics::Layer::new("Power"));
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "Power" })).unwrap()["line_layer"], "Power");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "nope" })).unwrap_err(), "No layer nope");
+    let wire = s.project().unwrap().pages.iter().flat_map(|p| &p.wires).next().unwrap().id;
+    run(&mut s, "update_connections", json!({ "wires": [wire], "line_layer": "Power" })).unwrap();
+    let given = |s: &Session| s.project().unwrap().pages.iter().flat_map(|p| &p.conn_defs).filter(|c| c.layer == "Power").count();
+    assert_eq!(given(&s), 1);
+    assert!(run(&mut s, "update_connections", json!({ "wires": [wire], "line_layer": "nope" })).is_err());
+    run(&mut s, "update_connections", json!({ "wires": [wire], "line_layer": "" })).unwrap();
+    assert_eq!(given(&s), 0);
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "" })).unwrap()["line_layer"], "");
+}

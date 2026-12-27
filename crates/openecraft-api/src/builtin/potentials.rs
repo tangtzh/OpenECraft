@@ -2,7 +2,7 @@
 //! potential), the default of nets without a defined potential, presets and connection
 //! classes (wire colour, cross-section and wire type that wires refer to by name).
 
-use crate::builtin::common::{cross_section, hex_color, wire_color};
+use crate::builtin::common::{cross_section, hex_color, line_layer_arg, wire_color, LINE_LAYER};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -51,6 +51,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
             optional("part", Kind::Str, tr_const!("Part number of the wire")),
+            LINE_LAYER,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_potential,
@@ -154,6 +155,7 @@ fn def_json(d: &PotentialDef) -> Value {
         "cross_section": d.cross_section,
         "wire_type": d.wire_type,
         "part": d.part,
+        "line_layer": d.layer,
         "description": d.description,
     })
 }
@@ -247,6 +249,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
+        let layer = line_layer_arg(prj, a)?;
         let i = match prj.potentials.iter().position(|p| p.name == name) {
             Some(i) => i,
             None => {
@@ -268,6 +271,9 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(c) = cross {
             d.cross_section = c;
+        }
+        if let Some(l) = layer {
+            d.layer = l;
         }
         if let Some(of) = signal_of {
             d.signal_of = of.into();

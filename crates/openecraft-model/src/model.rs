@@ -199,7 +199,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
 /// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
 /// through the potentials, and the potential a name is a signal of ([`potentials::PotentialDef::signal_of`],
-/// roadmap F06.12).
+/// roadmap F06.12). A potential and a definition point also name the layer their connections are drawn as
+/// (roadmap F06.6).
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -3915,6 +3916,9 @@ pub struct ConnDef {
     /// Length of the connection set by hand in metres (0: not set).
     #[serde(skip_serializing_if = "is_zero")]
     pub length: f32,
+    /// Layer whose colour, line type and line weight the connection is drawn with.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub layer: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,

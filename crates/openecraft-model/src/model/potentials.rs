@@ -63,6 +63,10 @@ pub struct PotentialDef {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// Layer whose colour, line type and line weight its connections are drawn with
+    /// (`openecraft_model::graphics::Look`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub layer: String,
     pub description: String,
 }
 
@@ -190,7 +194,7 @@ impl Project {
         if d.kind == PotentialKind::Other {
             d.kind = of.kind;
         }
-        for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part)] {
+        for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part), (&mut d.layer, &of.layer)] {
             if own.is_empty() {
                 own.clone_from(given);
             }
@@ -272,8 +276,8 @@ impl Project {
     pub fn apply_preset(&mut self, preset: Preset) {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                // It names no signal, no wire type and no part: those stay.
-                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), ..d },
+                // It names no signal, no wire type, no part and no layer: those stay.
+                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
                 None => self.potentials.push(d),
             }
         }

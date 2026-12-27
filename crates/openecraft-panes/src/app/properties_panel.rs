@@ -343,7 +343,7 @@ impl PropertiesState<'_> {
                 };
             });
             if !change.is_empty() {
-                out.opens.push(Open::Points { page: PageRef::of(prj, pi), points: points.iter().map(|c| c.id).collect(), change });
+                out.opens.push(Open::Points { page: PageRef::of(prj, pi), points: points.iter().map(|c| c.id).collect(), change: Box::new(change) });
             }
         });
     }

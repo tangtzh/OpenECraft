@@ -977,3 +977,38 @@ fn a_signal_belongs_to_its_potential() {
     prj.rename_signal_potential("L1", "L10");
     assert_eq!(prj.potentials.last().unwrap().signal_of, "L10");
 }
+
+/// F06.6: the layer of a definition point comes before that of the potential, a signal takes that of its potential,
+/// and renaming or removing the layer reaches both.
+#[test]
+fn a_connection_takes_the_layer_of_its_point_or_potential() {
+    use openecraft_core::{graphics, potentials::wire_layers};
+    let mut prj = Project::new_default();
+    let (supply, fused) = branch(&mut prj, "fuse");
+    let on = |prj: &Project, wire: u64| wire_layers(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), 0).get(&wire).cloned().unwrap_or_default();
+    assert_eq!(on(&prj, supply), "");
+    prj.layers.extend(["Power", "Special"].map(graphics::Layer::new));
+    prj.potentials.iter_mut().find(|d| d.name == "L1").unwrap().layer = "Power".into();
+    assert_eq!((on(&prj, supply), on(&prj, fused)), ("Power".into(), "Power".into()), "passed on through the fuse");
+    prj.potentials.push(PotentialDef { name: "1L1".into(), signal_of: "L1".into(), ..Default::default() });
+    assert_eq!(prj.potential("1L1").unwrap().layer, "Power");
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(100.0, 132.0), line: fused, t: 0.5, layer: "Special".into(), ..Default::default() });
+    assert_eq!((on(&prj, supply), on(&prj, fused)), ("Power".into(), "Special".into()));
+    assert_eq!((graphics::layer_count(&prj, "Power"), graphics::layer_count(&prj, "Special")), (1, 1));
+    graphics::rename_layer(&mut prj, "Power", "Mains");
+    graphics::rename_layer(&mut prj, "Special", "Extra");
+    assert_eq!((on(&prj, supply), on(&prj, fused)), ("Mains".into(), "Extra".into()));
+    let read = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!((on(&read, supply), on(&read, fused)), ("Mains".into(), "Extra".into()));
+    graphics::remove_layer(&mut prj, "Extra");
+    assert_eq!(on(&prj, fused), "Mains");
+    // Of two points on one connection the one nearer the source gives the layer, whatever their order.
+    sym(&mut prj, "lamp", 100.0, 144.0, "-P1", "");
+    prj.pages[0].conn_defs.clear();
+    for (y, layer) in [(138.0, "Mains"), (126.0, "Near")] {
+        let id = prj.new_id();
+        prj.pages[0].conn_defs.push(ConnDef { id, pos: p(100.0, y), line: fused, t: (y - 124.0) / 16.0, layer: layer.into(), ..Default::default() });
+    }
+    assert_eq!(on(&prj, fused), "Near");
+}

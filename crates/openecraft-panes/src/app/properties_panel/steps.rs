@@ -204,7 +204,7 @@ pub enum Open {
     /// Colour, cross-section, type and class of several wires: only the fields given, the others stay as each wire has them.
     Wires { page: PageRef, wires: Vec<u64>, color: Option<String>, cross_section: Option<String>, wire_type: Option<String>, class: Option<String> },
     /// Values of several connection definition points; the wires of their connections take them.
-    Points { page: PageRef, points: Vec<u64>, change: conndef::Change },
+    Points { page: PageRef, points: Vec<u64>, change: Box<conndef::Change> },
     Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
     /// The number of a connection: its wires as (page, wire id).
     WireNumber { wires: Vec<(PageRef, u64)>, number: String },
