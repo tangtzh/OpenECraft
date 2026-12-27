@@ -1238,6 +1238,7 @@ Delete the layer; its items move to the default layer	Ebene löschen; ihre Objek
 Delete the line type; its shapes and layers keep the look older versions draw	Linientyp löschen; seine Formen und Ebenen behalten das Aussehen, das ältere Versionen zeichnen	Supprimer le type de trait ; ses formes et calques gardent l'aspect que dessinent les versions antérieures	Eliminar el tipo de línea; sus formas y capas conservan el aspecto que dibujan las versiones anteriores
 Delete the property and all its values	Eigenschaft mit allen Werten löschen	Supprimer la propriété et toutes ses valeurs	Eliminar la propiedad y todos sus valores
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Die freigegebene Revision {} löschen? Die Seiten, die sie aufbewahrt hat, gehen verloren; das Projekt geht auf die Revision davor zurück.	Supprimer la révision libérée {} ? Les pages qu'elle conservait sont perdues ; le projet revient à la révision précédente.	¿Eliminar la revisión liberada {}? Las páginas que guardaba se pierden; el proyecto vuelve a la revisión anterior.
+Delete the saved search	Gespeicherte Suche löschen	Supprimer la recherche enregistrée	Eliminar la búsqueda guardada
 Delete the script	Das Skript löschen	Supprimer le script	Eliminar el script
 Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de travail {} ?	¿Eliminar el espacio de trabajo {}?
 Delete the {} checked parts?	Die {} angehakten Artikel löschen?	Supprimer les {} articles cochés ?	¿Eliminar los {} artículos marcados?
@@ -2810,6 +2811,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Keine verlegten Drähte: Platzieren Sie die Geräte im Schaltschrankaufbau.	Aucun fil acheminé : placez les appareils dans l'implantation d'armoire.	No hay cables enrutados: coloque los equipos en la disposición del armario.
 No saved sign-in is available. Sign in with your password.	Keine gespeicherte Anmeldung vorhanden. Melden Sie sich mit Ihrem Passwort an.	Aucune connexion enregistrée n'est disponible. Connectez-vous avec votre mot de passe.	No hay ninguna sesión guardada disponible. Inicie sesión con su contraseña.
 No saved workspaces yet.	Noch keine gespeicherten Arbeitsbereiche.	Aucun espace de travail enregistré.	Aún no hay espacios de trabajo guardados.
+No search is saved yet	Noch keine Suche gespeichert	Aucune recherche enregistrée pour l'instant	Aún no hay ninguna búsqueda guardada
 No segments yet: add one, or import a CSV / Excel file.	Noch keine Segmente: eines hinzufügen oder eine CSV- / Excel-Datei importieren.	Pas encore de segments : ajoutez-en un ou importez un fichier CSV / Excel.	Aún no hay segmentos: añada uno o importe un archivo CSV / Excel.
 No segments yet: draw them in the plant layout.	Noch keine Abschnitte: im Anlagenlayout zeichnen.	Aucun tronçon : dessinez-les dans le plan d'installation.	Aún no hay tramos: dibújelos en el plano de la instalación.
 No shaft yet: cables, tubes and pipes run through shafts from level to level.	Noch kein Schacht: Kabel, Schläuche und Rohre laufen durch Schächte von Ebene zu Ebene.	Aucune gaine : câbles, flexibles et tuyaux passent d'un niveau à l'autre par les gaines.	Aún no hay patinillos: cables, mangueras y tuberías pasan de nivel a nivel por los patinillos.
@@ -3895,6 +3897,7 @@ Save scheme	Schema speichern	Enregistrer le schéma	Guardar esquema
 Save selection as macro…	Auswahl als Makro speichern…	Enregistrer la sélection comme macro…	Guardar selección como macro…
 Save shared projects to the project server automatically	Gemeinsame Projekte automatisch auf dem Projektserver speichern	Enregistrer automatiquement les projets partagés sur le serveur de projets	Guardar automáticamente los proyectos compartidos en el servidor de proyectos
 Save the box content as the macro in the library	Inhalt des Kastens als Makro in der Bibliothek speichern	Enregistrer le contenu de la boîte comme macro dans la bibliothèque	Guardar el contenido de la caja como macro en la biblioteca
+Save this search	Diese Suche speichern	Enregistrer cette recherche	Guardar esta búsqueda
 Save to project server	Auf dem Projektserver speichern	Enregistrer sur le serveur de projets	Guardar en el servidor de proyectos
 Save to project server: {}	Auf dem Projektserver speichern: {}	Enregistrer sur le serveur de projets : {}	Guardar en el servidor de proyectos: {}
 Save to project server: {} – not available, keep working on a local copy	Auf dem Projektserver speichern: {} – nicht verfügbar, arbeiten Sie mit einer lokalen Kopie weiter	Enregistrer sur le serveur de projets : {} – non disponible, continuez sur une copie locale	Guardar en el servidor de proyectos: {} – no disponible, siga trabajando en una copia local
@@ -3906,6 +3909,7 @@ Save workspace…	Arbeitsbereich speichern…	Enregistrer l'espace de travail…
 Save {} before closing its window.	{} speichern, bevor sein Fenster geschlossen wird.	Enregistrez {} avant de fermer sa fenêtre.	Guarda {} antes de cerrar su ventana.
 Saved in the browser	Im Browser gespeichert	Enregistré dans le navigateur	Guardada en el navegador
 Saved in {}, where the command line finds it too	Gespeichert in {}, wo auch die Kommandozeile sie findet	Enregistré dans {}, où la ligne de commande le trouve aussi	Guardada en {}, donde también la encuentra la línea de comandos
+Saved searches	Gespeicherte Suchen	Recherches enregistrées	Búsquedas guardadas
 Saved the properties of {} (revision {})	Eigenschaften von {} gespeichert (Revision {})	Propriétés de {} enregistrées (révision {})	Propiedades de {} guardadas (revisión {})
 Saved to	Gespeichert in	Enregistré dans	Guardado en
 Saved to the project server (revision {})	Auf dem Projektserver gespeichert (Revision {})	Enregistré sur le serveur de projets (révision {})	Guardado en el servidor de proyectos (revisión {})

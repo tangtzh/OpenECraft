@@ -771,6 +771,9 @@ búsqueda y el reemplazo. Los potenciales y las macros colocadas se encuentran p
 siguiente* y *Resultado anterior* (`Ctrl+G`, `Ctrl+Shift+G`) recorren los resultados en sus
 páginas.
 
+*Búsquedas guardadas* guarda una búsqueda con todos sus ajustes bajo un nombre y la repite con
+un clic, en cada proyecto; las búsquedas se guardan en los ajustes del usuario.
+
 ## Navegadores
 
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la

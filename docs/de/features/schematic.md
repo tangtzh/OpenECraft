@@ -782,6 +782,10 @@ Namen gefunden.
 In der Liste angehakte Treffer ersetzt *Ausgewählte ersetzen* allein; *Nächster Treffer* und
 *Vorheriger Treffer* (`Strg+G`, `Strg+Umschalt+G`) gehen durch die Ergebnisse auf ihren Seiten.
 
+*Gespeicherte Suchen* behält eine Suche mit allen Einstellungen unter einem Namen und führt sie
+mit einem Klick wieder aus, in jedem Projekt; die Suchen liegen in den Einstellungen des
+Benutzers.
+
 ## Navigatoren
 
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der

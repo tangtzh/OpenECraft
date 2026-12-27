@@ -777,6 +777,9 @@ placées se trouvent par leur nom.
 *Remplacer les choisis* ne remplace que les résultats cochés dans la liste ; *Résultat suivant*
 et *Résultat précédent* (`Ctrl+G`, `Ctrl+Shift+G`) parcourent les résultats sur leurs pages.
 
+*Recherches enregistrées* garde une recherche sous un nom avec tous ses réglages et la relance
+d'un clic, dans chaque projet ; les recherches sont gardées dans les réglages de l'utilisateur.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la

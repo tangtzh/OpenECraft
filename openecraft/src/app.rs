@@ -568,6 +568,7 @@ impl App {
         let mut insert_center = crate::insert_center::InsertCenter::default();
         let mut plugin_cmds = crate::plugin_commands::PluginCommands::default();
         let mut programs = Vec::new();
+        let mut saved_searches = Vec::new();
         let mut assistant = crate::assistant::Settings::default();
         let mut plc = simulation_ui::StoredPlc::default();
         let mut stored = false;
@@ -622,6 +623,7 @@ impl App {
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
             programs = stored::get(storage, openecraft_panes::app::programs_ui::STORAGE_KEY).unwrap_or_default();
+            saved_searches = stored::get(storage, find_ui::STORAGE_KEY).unwrap_or_default();
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
             plc = stored::get(storage, simulation_ui::PLC_KEY).unwrap_or_default();
             let default_projects = openecraft_client::ProjectEndpoint::default().url;
@@ -808,7 +810,7 @@ impl App {
             check_ui: check_ui::CheckUi::with_filter(&shell.message_filter),
             arrange_ui: Default::default(),
             show_xref: false,
-            find_ui: Default::default(),
+            find_ui: find_ui::FindUi::new(saved_searches),
             page_drag: Default::default(),
             eng: Default::default(),
             macro_lib: macro_lib.unwrap_or_default(),
@@ -2522,6 +2524,7 @@ impl eframe::App for App {
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, openecraft_panes::app::programs_ui::STORAGE_KEY, &self.programs_ui.list);
+        stored::set(storage, find_ui::STORAGE_KEY, &self.find_ui.saved);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
         stored::set(storage, simulation_ui::PLC_KEY, &simulation_ui::StoredPlc { choice: self.simulation.sim.plc.clone(), allowed: self.simulation.allowed.clone() });
         stored::set(storage, crate::recent::KEY, &self.recent);
