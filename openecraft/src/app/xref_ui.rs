@@ -109,6 +109,7 @@ impl App {
                 let pattern = if x.module_text.trim().is_empty() { DEFAULT_MODULE_TEXT } else { x.module_text.as_str() };
                 ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
             });
+            openecraft_ui::ui_kit::card(ui, |ui| reference_table(ui, x));
             openecraft_ui::ui_kit::card(ui, |ui| {
                 let mut image = !x.hide_contact_image;
                 if ui.checkbox(&mut image, tr("Contact image of coils and overload relays")).changed() {

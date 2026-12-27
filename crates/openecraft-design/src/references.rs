@@ -396,6 +396,20 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
 /// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts
 /// and the other functions its contact image shows ([`in_contact_image`]), keeping the rest, PLC points and boxes.
 fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
+    let mut refs = all_references(prj, idx, page_i, def, symbol, contacts);
+    // Only functions are chosen by their representation types: an interruption point refers to its counterparts.
+    if !prj.xref.unreferred.is_empty() && !symbol.func(def).is_interruption() {
+        let own = representation::placed_type(prj, page_i, symbol);
+        refs.retain(|r| {
+            let target = r.page.and_then(|page| Some((page, prj.pages.get(page)?.symbols.iter().find(|s| s.id == r.sym_id)?)));
+            target.is_none_or(|(page, s)| representation::refers(prj, own, representation::placed_type(prj, page, s)))
+        });
+    }
+    refs
+}
+
+/// [`references`] between all representation types.
+fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
     let mut refs = Vec::new();
     let mut add = |loc: &Loc| {
         if loc.sym_id != symbol.id { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }); }
