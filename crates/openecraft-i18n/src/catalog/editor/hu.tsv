@@ -3762,6 +3762,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	{} kábel, {} %
 {} catalog parts added	{} katalógusalkatrész hozzáadva
 {} cells changed	{} cella módosítva
+{} cells changed, new: {}	{} cella módosítva, új: {}
+{} cells changed, new: {}, {} problems: {}	{} cella módosítva, új: {}, {} probléma: {}
 {} cells changed, {} problems: {}	{} cella módosítva, {} probléma: {}
 {} change requests added, {} updated	{} módosítási kérelem hozzáadva, {} frissítve
 {} changed since mounted · {} problems	{} módosult a szerelés óta · {} probléma

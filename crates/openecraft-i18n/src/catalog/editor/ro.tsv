@@ -3755,6 +3755,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	{} cabluri, {} %
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
+{} cells changed, new: {}	{} celule modificate, noi: {}
+{} cells changed, new: {}, {} problems: {}	{} celule modificate, noi: {}, {} probleme: {}
 {} cells changed, {} problems: {}	{} celule modificate, {} probleme: {}
 {} change requests added, {} updated	{} cereri de modificare adăugate, {} actualizate
 {} changed since mounted · {} problems	{} modificate de la montare · {} probleme

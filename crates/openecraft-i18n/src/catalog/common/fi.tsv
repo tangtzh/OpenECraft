@@ -685,6 +685,7 @@ Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
 Part picture	Osan kuva
 Part {}	Osa {}
+Part {} exists already	Osa {} on jo olemassa
 Partition	Väliseinä
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

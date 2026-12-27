@@ -3639,6 +3639,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	케이블 {}개, {} %
 {} catalog parts added	카탈로그 부품 {}개 추가됨
 {} cells changed	셀 {}개 변경됨
+{} cells changed, new: {}	셀 {}개 변경, 신규: {}
+{} cells changed, new: {}, {} problems: {}	셀 {}개 변경, 신규: {}, 문제 {}개: {}
 {} cells changed, {} problems: {}	셀 {}개 변경됨, 문제 {}개: {}
 {} change requests added, {} updated	변경 요청 {}개 추가됨, {}개 업데이트됨
 {} changed since mounted · {} problems	장착 후 {}개 변경됨 · 문제 {}개

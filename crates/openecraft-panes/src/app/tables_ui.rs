@@ -283,12 +283,13 @@ pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewU
 }
 
 /// Applies the CSV or Excel file `file` to the table `kind` it was exported from (`tables::apply_file`) as one undo step named
-/// `import_table`, from the analysis as it is now. Gives the number of changed cells and the problems of single rows.
+/// `import_table`, from the analysis as it is now. Gives the number of changed cells, the new objects and the problems of
+/// single rows.
 /// A file that is refused as a whole (empty, no key column) changes nothing and makes no step.
-pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, file: impl AsRef<[u8]>) -> Result<(usize, Vec<String>), String> {
+pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, file: impl AsRef<[u8]>) -> Result<tables::Applied, String> {
     session.analysis_now(plugins);
     let (netlist, open) = (session.analysis.netlist.clone(), session.analysis.open.clone());
-    let mut done = (0, Vec::new());
+    let mut done = tables::Applied::default();
     edit_copy(session, "import_table", |prj| {
         done = tables::apply_file(prj, &netlist, &open, kind, file.as_ref())?;
         Ok(())

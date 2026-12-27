@@ -616,6 +616,7 @@ Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Part {} exists already	Artiklen {} findes allerede
 Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

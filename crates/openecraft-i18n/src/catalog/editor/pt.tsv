@@ -3756,6 +3756,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	{} cabos, {} %
 {} catalog parts added	{} peças de catálogo adicionadas
 {} cells changed	{} células alteradas
+{} cells changed, new: {}	{} células alteradas, novos: {}
+{} cells changed, new: {}, {} problems: {}	{} células alteradas, novos: {}, {} problemas: {}
 {} cells changed, {} problems: {}	{} células alteradas, {} problemas: {}
 {} change requests added, {} updated	{} solicitações de alteração adicionadas, {} atualizadas
 {} changed since mounted · {} problems	{} alterados desde a montagem · {} problemas

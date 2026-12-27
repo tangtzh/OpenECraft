@@ -5570,6 +5570,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} cannot be read: {}	{} kann nicht gelesen werden: {}	{} ne peut pas être lu : {}	No se puede leer {}: {}
 {} catalog parts added	{} Katalogartikel hinzugefügt	{} articles du catalogue ajoutés	{} artículos del catálogo añadidos
 {} cells changed	{} Zellen geändert	{} cellules modifiées	{} celdas cambiadas
+{} cells changed, new: {}	{} Zellen geändert, neu: {}	{} cellules modifiées, nouveaux : {}	{} celdas cambiadas, nuevos: {}
+{} cells changed, new: {}, {} problems: {}	{} Zellen geändert, neu: {}, {} Probleme: {}	{} cellules modifiées, nouveaux : {}, {} problèmes : {}	{} celdas cambiadas, nuevos: {}, {} problemas: {}
 {} cells changed, {} problems: {}	{} Zellen geändert, {} Probleme: {}	{} cellules modifiées, {} problèmes : {}	{} celdas cambiadas, {} problemas: {}
 {} change requests added, {} updated	{} Änderungsanträge hinzugefügt, {} aktualisiert	{} demandes de modification ajoutées, {} mises à jour	{} solicitudes de cambio añadidas, {} actualizadas
 {} changed since mounted · {} problems	{} seit Montage geändert · {} Probleme	{} modifiés depuis le montage · {} problèmes	{} modificados desde el montaje · {} problemas

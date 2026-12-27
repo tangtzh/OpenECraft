@@ -121,7 +121,12 @@ consigo sus datos de regleta, de conector y de tarjeta de PLC.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por
-su contenido); las tablas de informe se exportan como libros de Excel desde la
+su contenido). Una **fila nueva** crea un objeto nuevo: una fila sin clave, o una fila copiada
+con un identificador, nombre o número nuevo, se convierte en un aparato sin símbolo (queda en
+la tabla y se puede colocar más tarde), un cable, una página después de la página de la fila
+anterior o un artículo, con los valores de sus celdas; una fila cuyo objeto se borró entre
+tanto se notifica y no se aplica. Todo es un solo paso de deshacer.
+Las tablas de informe se exportan como libros de Excel desde la
 ventana Informes y con `report --format xlsx --path …` (negrita, fila de encabezado
 inmovilizada con filtro, los números como números, los códigos como `007` conservados
 como texto).

@@ -616,6 +616,7 @@ Part number already exists	Artikelnummer bestaat al
 Part number of the luminaire	Artikelnummer van het armatuur
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

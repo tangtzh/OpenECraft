@@ -3756,6 +3756,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	{} kabler, {} %
 {} catalog parts added	{} katalogartikler tilføjet
 {} cells changed	{} celler ændret
+{} cells changed, new: {}	{} celler ændret, nye: {}
+{} cells changed, new: {}, {} problems: {}	{} celler ændret, nye: {}, {} problemer: {}
 {} cells changed, {} problems: {}	{} celler ændret, {} problemer: {}
 {} change requests added, {} updated	{} ændringsanmodninger tilføjet, {} opdateret
 {} changed since mounted · {} problems	{} ændret siden montering · {} problemer

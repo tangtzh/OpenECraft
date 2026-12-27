@@ -616,6 +616,7 @@ Part number already exists	Parça numarası zaten var
 Part number of the luminaire	Armatürün parça numarası
 Part picture	Parça resmi
 Part {}	Parça {}
+Part {} exists already	{} parçası zaten var
 Partition	Ayırma plakası
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

@@ -616,6 +616,7 @@ Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Part {} exists already	Виріб {} вже існує
 Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

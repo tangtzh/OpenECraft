@@ -616,6 +616,7 @@ Part number already exists	O número da peça já existe
 Part number of the luminaire	Número de peça da luminária
 Part picture	Imagem da peça
 Part {}	Peça {}
+Part {} exists already	A peça {} já existe
 Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

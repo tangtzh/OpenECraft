@@ -4820,6 +4820,8 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} cannot be read: {}	Kohdetta {} ei voida lukea: {}
 {} catalog parts added	{} luettelo-osaa lisätty
 {} cells changed	{} solua muutettu
+{} cells changed, new: {}	{} solua muutettu, uudet: {}
+{} cells changed, new: {}, {} problems: {}	{} solua muutettu, uudet: {}, {} ongelmaa: {}
 {} cells changed, {} problems: {}	{} solua muutettu, {} ongelmaa: {}
 {} change requests added, {} updated	{} muutospyyntöä lisätty, {} päivitetty
 {} changed since mounted · {} problems	{} muuttunut asennuksen jälkeen · {} ongelmaa

@@ -620,6 +620,7 @@ Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Part {} exists already	Artykuł {} już istnieje
 Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

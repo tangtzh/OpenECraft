@@ -3755,6 +3755,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	Кабелей: {}, {} %
 {} catalog parts added	Добавлено изделий каталога: {}
 {} cells changed	Изменено ячеек: {}
+{} cells changed, new: {}	Изменено ячеек: {}, новые: {}
+{} cells changed, new: {}, {} problems: {}	Изменено ячеек: {}, новые: {}, проблемы ({}): {}
 {} cells changed, {} problems: {}	Изменено ячеек: {}, проблем: {}: {}
 {} change requests added, {} updated	Запросов на изменение добавлено: {}, обновлено: {}
 {} changed since mounted · {} problems	Изменено после монтажа: {} · проблем: {}

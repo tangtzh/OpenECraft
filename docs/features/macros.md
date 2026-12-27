@@ -104,6 +104,10 @@ stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);
+A **new row** makes a new object: a row without a key, or a copied row with a new tag, name
+or number, becomes a device without a symbol (it stays in the table and can be placed
+later), a cable, a page after the page of the row before it, or a part, with the values of
+its cells; a row whose object was deleted meanwhile is reported and not applied. All of it is one undo step.
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

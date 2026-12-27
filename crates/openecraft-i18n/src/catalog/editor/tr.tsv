@@ -3767,6 +3767,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables, {} %	{} kablo, %{}
 {} catalog parts added	{} katalog parçası eklendi
 {} cells changed	{} hücre değiştirildi
+{} cells changed, new: {}	{} hücre değiştirildi, yeni: {}
+{} cells changed, new: {}, {} problems: {}	{} hücre değiştirildi, yeni: {}, {} sorun: {}
 {} cells changed, {} problems: {}	{} hücre değiştirildi, {} sorun: {}
 {} change requests added, {} updated	{} değişiklik talebi eklendi, {} güncellendi
 {} changed since mounted · {} problems	{} montajdan sonra değişti · {} sorun

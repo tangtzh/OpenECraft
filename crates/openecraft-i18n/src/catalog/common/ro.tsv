@@ -616,6 +616,7 @@ Part number already exists	Numărul de articol există deja
 Part number of the luminaire	Numărul articolului corpului de iluminat
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Part {} exists already	Articolul {} există deja
 Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)

@@ -127,6 +127,11 @@ Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportie
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am
 Inhalt erkannt);
+Eine **neue Zeile** legt ein neues Objekt an: Eine Zeile ohne Schlüssel oder eine kopierte
+Zeile mit neuem Kennzeichen, Namen oder neuer Nummer wird ein Betriebsmittel ohne Symbol (es bleibt in der
+Tabelle und kann später platziert werden), ein Kabel, eine Seite nach der Seite der Zeile
+davor oder ein Artikel, mit den Werten ihrer Zellen; eine Zeile, deren Objekt inzwischen
+gelöscht wurde, wird gemeldet und nicht übernommen. Alles zusammen ist ein Schritt für Rückgängig.
 Berichtstabellen werden aus dem Fenster Berichte und mit `report
 --format xlsx --path …` als Excel-Arbeitsmappen exportiert (fette, fixierte Kopfzeile mit
 Filter, Zahlen als Zahlen,
