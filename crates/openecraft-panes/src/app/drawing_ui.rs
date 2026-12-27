@@ -1350,6 +1350,10 @@ impl PropertiesState<'_> {
     pub fn junction_tool_properties(&mut self, ui: &mut egui::Ui) {
         let mut j = self.editor.symbol_proto.clone();
         ui.label(RichText::new(junctions::kind_name(j.kind)).strong());
+        if j.is_break() {
+            ui.weak(junctions::describe(&j));
+            return;
+        }
         if j.kind == JunctionKind::Tee {
             ui.horizontal(|ui| {
                 ui.label(tr("Direction"));
@@ -1385,6 +1389,13 @@ impl PropertiesState<'_> {
         let Some(before) = pg.junctions.iter().find(|j| j.id == id).cloned() else { return };
         ui.label(RichText::new(junctions::kind_name(before.kind)).strong());
         let fits = junctions::fits(&self.session.prj, pg, &before);
+        if before.is_break() {
+            ui.weak(junctions::describe(&before));
+            if !fits {
+                ui.colored_label(crate::style::warning(), tr("It lies on a wire: the connection is not interrupted."));
+            }
+            return;
+        }
         let mut j = before.clone();
         let mut clicked = false;
         // The orientations of a corner, crossing or bridge as previews to pick from.
