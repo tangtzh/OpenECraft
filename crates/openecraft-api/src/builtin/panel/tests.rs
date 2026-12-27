@@ -474,6 +474,10 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": 300, "y": 60 }));
     c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands", "update": true }));
     c.step("update_panel_macro", json!({ "macro": "Cable entry 5 x M25" }));
+    c.step("group_panel_items", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Pair" }));
+    let group = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().groups.last().unwrap().id;
+    c.step("set_group_handle", json!({ "enclosure": "+CAB1", "group": group, "handle": "middle" }));
+    c.step("move_panel_group", json!({ "enclosure": "+CAB1", "group": group, "x": 300, "y": 300 }));
     c.step("group_panel_items", json!({ "enclosure": "+CAB1", "ids": ids }));
     // Cable glands.
     c.step("set_auto_glands", json!({ "on": false }));
@@ -931,5 +935,25 @@ fn an_enclosure_takes_another_part_and_what_does_not_fit_is_given() {
     assert!(s.project().unwrap().parts.iter().any(|p| p.number == part));
     for bad in [part.as_str(), "NO.SUCH", "GEN.GLAND-M25"] {
         assert!(run(&mut s, "exchange_enclosure_part", json!({ "enclosure": "+C1", "part": bad })).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn an_assembly_is_moved_by_its_handle() {
+    let mut prj = Project::default();
+    let item = |id: u64, x: f32| PanelItem { id, kind: panel::ItemKind::Accessory, x, y: 100.0, w: 60.0, h: 40.0, d: 20.0, ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 600.0, height: 800.0, depth: 300.0, items: vec![item(901, 100.0), item(902, 200.0)], ..Default::default() });
+    let mut s = with_project(prj);
+    let group = run(&mut s, "group_panel_items", json!({ "enclosure": "+C1", "ids": [901, 902], "name": "Pair" })).unwrap()["group"].clone();
+    let set = run(&mut s, "set_group_handle", json!({ "enclosure": "+C1", "group": group, "item": 902, "handle": "bottom_right" })).unwrap();
+    assert_eq!((&set["handle"]["item"], &set["handle"]["at"]), (&json!(902), &json!([260.0, 140.0, 0.0])));
+    let moved = run(&mut s, "move_panel_group", json!({ "enclosure": "+C1", "group": group, "x": 300, "y": 240 })).unwrap();
+    assert_eq!(moved["handle"]["at"], json!([300.0, 240.0, 0.0]));
+    let at = |s: &openecraft_core::panel::Enclosure| s.items.iter().map(|i| (i.x, i.y)).collect::<Vec<_>>();
+    assert_eq!(at(&s.project().unwrap().layout.enclosures[0]), [(140.0, 200.0), (240.0, 200.0)]);
+    assert_eq!(run(&mut s, "list_enclosures", json!({})).unwrap()[0]["assemblies"][0]["handle"]["point"], "bottom_right");
+    run(&mut s, "move_panel_group", json!({ "enclosure": "+C1", "group": group, "receiver": "bottom_right" })).unwrap();
+    for bad in [json!({ "enclosure": "+C1", "group": group }), json!({ "enclosure": "+C1", "group": group, "x": 1, "y": 1, "receiver": "top" }), json!({ "enclosure": "+C1", "group": 7, "x": 1, "y": 1 })] {
+        assert!(run(&mut s, "move_panel_group", bad.clone()).is_err(), "{bad}");
     }
 }

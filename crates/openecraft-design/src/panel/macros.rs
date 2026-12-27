@@ -162,7 +162,7 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
         return Vec::new();
     }
     let group = prj.new_id();
-    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.title().to_string(), source: m.name.clone() });
+    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.title().to_string(), source: m.name.clone(), ..Default::default() });
     fill(prj, enc, m, face, at, group, &[])
 }
 

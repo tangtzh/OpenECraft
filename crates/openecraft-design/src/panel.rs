@@ -25,6 +25,7 @@ pub mod copper;
 pub mod busbars;
 pub mod doors;
 pub mod enclosure_part;
+pub mod group_handle;
 pub mod clipboard;
 pub mod checks;
 pub mod drives;

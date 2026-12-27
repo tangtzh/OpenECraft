@@ -77,6 +77,14 @@ los muestran.
   la vista frontal y en la vista 3D, donde el elemento seleccionado se arrastra en su cara y
   un dispositivo por colocar va a la cara en la que se hace clic. Las propiedades muestran y
   cambian *Punto de agarre* y *Punto de montaje*; elegir un punto mueve el elemento allí.
+- **Punto de agarre de un conjunto.** Los elementos unidos con *Agrupar como conjunto* se mueven por
+  un punto, marcado en rojo cuando está seleccionado el conjunto entero: la esquina superior
+  izquierda del marco que lo rodea, o el punto elegido en *Punto de agarre* en las propiedades, otro
+  del marco o de uno de sus elementos. Arrastrado cerca de un punto de montaje, el conjunto se coloca
+  sobre él en ambas vistas; los elementos cuyo centro queda sobre otro elemento se montan en él. *X* e
+  *Y* junto al punto de agarre mueven el conjunto con números. El punto se mantiene cuando entran o
+  salen elementos, y las copias también lo tienen; cuando sale el elemento del punto, la esquina del
+  marco ocupa su lugar. Comandos: `set_group_handle`, `move_panel_group`.
 - **Restricciones.** *Dibujar › Restricción* establece cómo quedan dos elementos de un armario
   entre sí: haga clic en un punto del primero y en uno del segundo, en la vista frontal o en la
   vista 3D; los puntos cercanos al puntero se marcan. El tipo se elige en *Restricciones*, en las

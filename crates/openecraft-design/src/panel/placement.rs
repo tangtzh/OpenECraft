@@ -68,8 +68,10 @@ pub fn pattern_copy(prj: &mut Project, enc: usize, ids: &[u64], nx: usize, ny: u
                     0 => 0,
                     g => *new_groups.entry(g).or_insert_with(|| {
                         let id = prj.new_id();
-                        let name = groups.iter().find(|x| x.id == g).map(|x| x.name.clone()).unwrap_or_default();
-                        prj.layout.enclosures[enc].groups.push(super::ItemGroup { id, name: format!("{name} ({})", row * nx.max(1) + col + 1), source: String::new() });
+                        let from = groups.iter().find(|x| x.id == g);
+                        let name = from.map(|x| x.name.clone()).unwrap_or_default();
+                        let handle = from.and_then(|x| x.handle_among(&|item| mapping.get(&item).copied()));
+                        prj.layout.enclosures[enc].groups.push(super::ItemGroup { id, name: format!("{name} ({})", row * nx.max(1) + col + 1), source: String::new(), handle });
                         id
                     }),
                 };

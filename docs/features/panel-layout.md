@@ -75,6 +75,14 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   front view and in the 3D view, where the selected item is dragged on its face and a device to place
   goes on the face clicked. The properties show *Handle* and *Mounting point* and change them;
   choosing a point moves the item there.
+- **Handle of an assembly.** Items joined with *Group as assembly* move by one point, marked red
+  when the whole assembly is selected: the left top corner of the box around it, or the point
+  chosen under *Handle* in the properties, another point of the box or one of its items. Dragged
+  near a mounting point the assembly goes onto that in both views; items that come to lie on
+  another item with their middle are mounted on it. *X* and *Y* beside the handle move the
+  assembly by numbers. Its handle stays when items join or leave it, and copies have it too; when
+  the item of the handle leaves, the corner of the box takes its place. Commands:
+  `set_group_handle`, `move_panel_group`.
 - **Constraints.** *Draw › Constraint* states how two items of an enclosure lie to each other:
   click a point of the first and one of the second, in the front view or the 3D view; the points
   next to the pointer are marked. The kind is chosen under *Constraints* in the properties:

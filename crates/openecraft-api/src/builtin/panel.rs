@@ -18,6 +18,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 mod constraints;
+mod groups;
 mod surfaces;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
@@ -536,6 +537,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: group_panel_items,
     },
     CtxSpec {
+        name: "set_group_handle",
+        help: tr_const!("Chooses the handle of an assembly, the point it is moved by; nothing moves"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("group", Kind::Int, tr_const!("Id of the assembly (list_enclosures)")),
+            param("handle", Kind::Str, tr_const!("top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of the box around the assembly; with item a handle of that item (list_mounting_points)")),
+            optional("item", Kind::Int, tr_const!("Item of the assembly the handle is on")),
+        ],
+        run: groups::set_handle,
+    },
+    CtxSpec {
+        name: "move_panel_group",
+        help: tr_const!("Moves an assembly with everything mounted on it so that its handle comes to lie at x and y, or on a mounting point of the face or of another item"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("group", Kind::Int, tr_const!("Id of the assembly (list_enclosures)")),
+            optional("x", Kind::Num, tr_const!("Place of the handle from the left edge of the face in mm")),
+            optional("y", Kind::Num, tr_const!("Place of the handle from the top edge of the face in mm")),
+            optional("support", Kind::Int, tr_const!("Id of the item with the mounting point, 0 for the face (default)")),
+            optional("receiver", Kind::Str, tr_const!("Mounting point the handle goes on, instead of x and y (list_mounting_points)")),
+        ],
+        run: groups::move_group,
+    },
+    CtxSpec {
         name: "save_panel_macro",
         help: tr_const!("Saves items of an enclosure as a 3D macro of the project"),
         params: &[
@@ -814,7 +839,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         "planes": e.planes.iter().map(|pl| plane_json(e, pl)).collect::<Vec<_>>(),
         "separation": e.separation.map(|f| f.code()),
         "faces": faces,
-        "assemblies": e.groups.iter().map(|g| json!({ "id": g.id, "name": g.name, "items": panel::group_members(e, g.id) })).collect::<Vec<_>>(),
+        "assemblies": e.groups.iter().map(|g| groups::group_json(prj, e, g.id)).collect::<Vec<_>>(),
         "problems": panel::problem_items(prj, e).into_iter().collect::<Vec<_>>(),
     })
 }
@@ -1658,7 +1683,7 @@ fn group_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let group = match a.str("name").filter(|n| !n.trim().is_empty()) {
             Some(name) => {
                 let id = prj.new_id();
-                prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), source: String::new() });
+                prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), ..Default::default() });
                 id
             }
             None => 0,

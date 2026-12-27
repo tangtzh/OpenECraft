@@ -78,6 +78,14 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   et dans la vue 3D, où l'élément sélectionné est glissé sur sa face et où un appareil à
   placer va sur la face cliquée. Les propriétés affichent et modifient *Point d'accroche* et
   *Point de montage* ; choisir un point y déplace l'élément.
+- **Point d'accroche d'un ensemble.** Les éléments réunis par *Grouper en ensemble* se déplacent
+  par un point, marqué en rouge quand l'ensemble entier est sélectionné : le coin supérieur gauche
+  du cadre qui l'entoure, ou le point choisi sous *Point d'accroche* dans les propriétés, un autre
+  du cadre ou d'un de ses éléments. Tiré près d'un point de montage, l'ensemble s'y place dans les
+  deux vues ; les éléments dont le milieu se trouve sur un autre élément y sont montés. *X* et *Y*
+  à côté du point d'accroche déplacent l'ensemble par des nombres. Le point reste quand des
+  éléments arrivent ou partent, et les copies l'ont aussi ; quand l'élément du point part, le coin
+  du cadre prend sa place. Commandes : `set_group_handle`, `move_panel_group`.
 - **Contraintes.** *Dessiner › Contrainte* fixe la position de deux éléments d'une armoire l'un
   par rapport à l'autre : cliquez un point du premier et un du deuxième, en vue de face ou en vue
   3D ; les points proches du pointeur sont marqués. Le type se choisit sous *Contraintes* dans

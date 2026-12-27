@@ -79,6 +79,15 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   ausgewählte Element auf seiner Fläche gezogen wird und ein zu platzierendes Betriebsmittel
   auf die angeklickte Fläche kommt. Die Eigenschaften zeigen und ändern *Anfasspunkt* und
   *Montagepunkt*; die Wahl eines Punktes verschiebt das Element dorthin.
+- **Anfasspunkt einer Baugruppe.** Elemente, die mit *Als Baugruppe gruppieren* verbunden sind,
+  bewegen sich an einem Punkt, der rot markiert ist, wenn die ganze Baugruppe gewählt ist: die
+  linke obere Ecke des Rahmens um sie oder der unter *Anfasspunkt* in den Eigenschaften gewählte
+  Punkt, ein anderer des Rahmens oder einer ihrer Elemente. In die Nähe eines Montagepunkts
+  gezogen, geht die Baugruppe in beiden Ansichten auf diesen; Elemente, die mit ihrer Mitte auf
+  einem anderen Element liegen, werden darauf montiert. *X* und *Y* neben dem Anfasspunkt bewegen
+  die Baugruppe mit Zahlen. Der Anfasspunkt bleibt, wenn Elemente hinzukommen oder gehen, und
+  Kopien haben ihn auch; geht das Element des Anfasspunkts, tritt die Ecke des Rahmens an seine
+  Stelle. Befehle: `set_group_handle`, `move_panel_group`.
 - **Bedingungen.** *Zeichnen › Bedingung* legt fest, wie zwei Elemente eines Schranks zueinander
   liegen: einen Punkt des ersten und einen des zweiten anklicken, in der Vorderansicht oder der
   3D-Ansicht; die Punkte neben dem Mauszeiger sind markiert. Die Art wird unter *Bedingungen* in

@@ -50,6 +50,7 @@ mod planes_ui;
 mod routing_ui;
 mod rules_ui;
 mod surfaces_ui;
+mod group_ui;
 mod scene3d;
 pub mod site_plan;
 mod site_tools;
@@ -164,6 +165,8 @@ struct MoveDrag {
     held: Option<(u64, String)>,
     /// That item as it was taken.
     taken: Option<PanelItem>,
+    /// The group moved by its handle: its ID, what stands for it as it was taken, and the handle.
+    group: Option<(u64, PanelItem, String)>,
     aim: Option<pairs_ui::Aim>,
 }
 
@@ -3259,7 +3262,7 @@ impl PanelUi {
                     let n = e.groups.len() + 1;
                     let id = e.items.iter().map(|i| i.id).chain(e.groups.iter().map(|g| g.id)).max().unwrap_or(0) + 1;
                     ungroup(e, sel);
-                    e.groups.push(panel::ItemGroup { id, name: tr_fmt!("Assembly {}", n), source: String::new() });
+                    e.groups.push(panel::ItemGroup { id, name: tr_fmt!("Assembly {}", n), ..Default::default() });
                     for it in e.items.iter_mut().filter(|i| sel.contains(&i.id)) {
                         it.group = id;
                     }
@@ -3268,6 +3271,7 @@ impl PanelUi {
                     ungroup(e, sel);
                 }
             });
+            group_ui::rows(ui, e, &prj.parts, sel);
             ui.horizontal_wrapped(|ui| {
                 for (to, icon) in panel::AlignTo::ALL.into_iter().zip(["⏮", "↔", "⏭", "⏫", "↕", "⏬"]) {
                     if ui.small_button(icon).on_hover_text(to.title()).clicked() {
@@ -5439,7 +5443,8 @@ impl PanelUi {
                 // Devices mounted on a moved rail move with it.
                 let ids = pairs_ui::with_rail_devices(e, self.selection.clone());
                 let held = if self.selection.len() == 1 { self.held(e, &prj.parts, id) } else { None };
-                self.drag = Some(MoveDrag { before: manual::Before::of(prj, ei), ..MoveDrag::of_items(e, q, &ids, held) });
+                let group = group_ui::taken(e, &prj.parts, &self.selection);
+                self.drag = Some(MoveDrag { before: manual::Before::of(prj, ei), group, ..MoveDrag::of_items(e, q, &ids, held) });
             }
         }
         // The items are put where the pointer is: a frame it did not move in writes nothing,
