@@ -2437,6 +2437,7 @@ Local file	Lokale Datei	Fichier local	Archivo local
 Local file: {}	Lokale Datei: {}	Fichier local : {}	Archivo local: {}
 Local recovery copy of server project: {}	Lokale Wiederherstellungskopie des Serverprojekts: {}	Copie de récupération locale du projet du serveur : {}	Copia de recuperación local del proyecto del servidor: {}
 Local recovery copy with these changes written: {}	Lokale Wiederherstellungskopie mit diesen Änderungen geschrieben: {}	Copie de récupération locale avec ces modifications écrite : {}	Copia de recuperación local con estos cambios escrita: {}
+Lock	Sperren	Verrouiller	Bloquear
 Lock all	Alle sperren	Tout verrouiller	Bloquear todo
 Lock all pages	Alle Seiten sperren	Verrouiller toutes les pages	Bloquear todas las páginas
 Lock current page	Aktuelle Seite sperren	Verrouiller la page actuelle	Bloquear la página actual
@@ -2445,6 +2446,7 @@ Lock project data	Projektdaten sperren	Verrouiller les données du projet	Bloque
 Locked by other users	Von anderen Benutzern gesperrt	Verrouillé par d'autres utilisateurs	Bloqueado por otros usuarios
 Locked by {} on the project server – read only	Auf dem Projektserver von {} gesperrt – schreibgeschützt	Verrouillé par {} sur le serveur de projets – lecture seule	Bloqueado por {} en el servidor de proyectos – solo lectura
 Locked by {} – read only	Gesperrt von {} – schreibgeschützt	Verrouillé par {} – lecture seule	Bloqueado por {} – solo lectura
+Locked: shows the wire, where it can be opened again	Gesperrt: zeigt den Draht, dort lässt er sich wieder öffnen	Verrouillé : affiche le fil, où il peut être rouvert	Bloqueado: muestra el hilo, donde se puede volver a abrir
 Locking…	Sperren…	Verrouillage…	Bloqueando…
 Logic	Logik	Logique	Lógica
 Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo en la portada
@@ -2831,6 +2833,7 @@ No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No library file was changed by another program	Keine Bibliotheksdatei wurde von einem anderen Programm geändert	Aucun fichier de bibliothèque n'a été modifié par un autre programme	Ningún archivo de biblioteca fue cambiado por otro programa
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
+No longer in the project: take it out if it was wired	Nicht mehr im Projekt: ausbauen, falls verdrahtet	N'est plus dans le projet : le retirer s'il était câblé	Ya no está en el proyecto: retírelo si estaba cableado
 No longer reported	Wird nicht mehr gemeldet	N'est plus signalé	Ya no se notifica
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Es ist keine Deckenleuchte mit Lichtverteilung oder Lichtstrom bekannt	Aucun luminaire de plafond avec une distribution lumineuse ou un flux lumineux n'est connu	No se conoce ninguna luminaria de techo con distribución luminosa o flujo luminoso
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
@@ -2942,6 +2945,7 @@ Not set	Nicht gesetzt	Non défini	Sin definir
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nicht übernommen: die linke Taste allein wählt aus, zeichnet und verschiebt; eine Zusatztaste halten oder eine andere Taste nehmen.	Non retenu : le bouton gauche seul sélectionne, dessine et déplace ; maintenez une touche de modification ou utilisez un autre bouton.	No aceptado: el botón izquierdo solo selecciona, dibuja y mueve; mantenga una tecla modificadora o use otro botón.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nicht das gemeinsame Projekt: Änderungen werden lokal gespeichert, bis es wieder auf dem Projektserver geöffnet wird	Ce n'est pas le projet partagé : les modifications sont enregistrées en local jusqu'à sa réouverture sur le serveur de projets	No es el proyecto compartido: los cambios se guardan localmente hasta que se vuelva a abrir en el servidor de proyectos
 Not this time	Diesmal nicht	Pas cette fois	Esta vez no
+Not to be wired for now; say why in the note	Vorerst nicht verdrahten; den Grund in der Notiz nennen	À ne pas câbler pour l'instant ; en indiquer la raison dans la note	No cablear por ahora; indique el motivo en la nota
 Not working	Nicht in Betrieb	Hors service	Sin funcionar
 Nothing exchanged yet.	Noch nichts ausgetauscht.	Rien n'a encore été échangé.	Todavía no se ha intercambiado nada.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Noch hat sich nichts geändert. Ein Betriebsmittel betätigen oder mit Alt+Klick auf einen Draht oder ein Symbol der Seite dessen Spannung oder Strom verfolgen.	Rien n'a encore changé. Actionnez un appareil, ou faites Alt+clic sur un fil ou un symbole de la page pour suivre sa tension ou son courant.	Todavía no ha cambiado nada. Accione un dispositivo, o haga Alt+clic en un cable o un símbolo de la página para seguir su tensión o su corriente.
@@ -3054,6 +3058,7 @@ Only the wires that are new or changed since the last list, of all harnesses and
 Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Only while the messages are of an earlier state and the project as it is now is analysed	Nur solange die Meldungen von einem früheren Stand sind und das Projekt, wie es jetzt ist, analysiert ist	Seulement tant que les messages sont d'un état antérieur et que le projet tel qu'il est maintenant est analysé	Solo mientras los mensajes son de un estado anterior y el proyecto tal como está ahora está analizado
 Only with {} connection points	Nur mit {} Anschlüssen	Seulement avec {} points de connexion	Solo con {} puntos de conexión
+Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir d'abord une page de vue du modèle	Abra primero una página de vista del modelo
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
@@ -5134,6 +5139,7 @@ This branch: {}	Dieser Zweig: {}	Cette branche : {}	Esta rama: {}
 This cannot be undone.	Das kann nicht rückgängig gemacht werden.	Ceci ne peut pas être annulé.	Esto no se puede deshacer.
 This change would edit the released pages {}.	Diese Änderung würde die freigegebenen Seiten {} ändern.	Cette modification changerait les pages libérées {}.	Este cambio modificaría las páginas liberadas {}.
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Diese Zeichnung ist kein exportiertes Schriftfeld. Exportieren Sie zuerst eines als DXF oder DWG, setzen Sie Ihr eigenes in einem CAD-Programm hinein und importieren Sie diese Datei.	Ce dessin n'est pas un cartouche exporté. Exportez d'abord un cartouche en DXF ou DWG, placez-y le vôtre dans un logiciel de CAO et importez ce fichier.	Este dibujo no es un cajetín exportado. Exporte primero uno como DXF o DWG, coloque el suyo en él con un programa CAD e importe ese archivo.
+This end is connected; with the other end the wire is wired	Dieses Ende ist angeschlossen; mit dem anderen Ende ist der Draht verdrahtet	Cette extrémité est raccordée ; avec l'autre, le fil est câblé	Este extremo está conectado; con el otro, el hilo queda cableado
 This format defines a list of values: edit it on the Text tab.	Dieses Format definiert eine Liste von Werten: Bearbeiten Sie es auf der Registerkarte Text.	Ce format définit une liste de valeurs : modifiez-le dans l'onglet Texte.	Este formato define una lista de valores: edítelo en la pestaña Texto.
 This format is saved when the property is saved in the property database.	Dieses Format wird gespeichert, wenn die Eigenschaft in der Eigenschaftsdatenbank gespeichert wird.	Ce format est enregistré lorsque la propriété est enregistrée dans la base de propriétés.	Este formato se guarda cuando se guarda la propiedad en la base de propiedades.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dieser Grafiktreiber zeichnet ein Fenster ohne die Titelleiste des Systems gegen den Mauszeiger verschoben: OpenECraft behält sie	Ce pilote graphique dessine une fenêtre sans la barre de titre du système décalée par rapport au pointeur de la souris : OpenECraft la garde	Este controlador gráfico dibuja una ventana sin la barra de título del sistema desplazada respecto al puntero del ratón: OpenECraft la mantiene
@@ -5822,6 +5828,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} comments were imported before	{} Kommentare wurden schon früher importiert	{} commentaires ont déjà été importés	{} comentarios ya se importaron antes
 {} comments, {} replies and {} markups imported	{} Kommentare, {} Antworten und {} Markierungen importiert	{} commentaires, {} réponses et {} annotations importés	{} comentarios, {} respuestas y {} marcas importados
 {} commits ahead of {}, {} behind (as of the last fetch)	{} Commits vor {}, {} dahinter (Stand des letzten Fetch)	{} commits d'avance sur {}, {} de retard (au dernier fetch)	{} commits por delante de {}, {} por detrás (según el último fetch)
+{} connected at one end · {} locked	{} an einem Ende angeschlossen · {} gesperrt	{} raccordés à une extrémité · {} verrouillés	{} conectados en un extremo · {} bloqueados
 {} connection definition points	{} Verbindungsdefinitionspunkte	{} points de définition de liaison	{} puntos de definición de conexión
 {} connections	{} Verbindungen	{} liaisons	{} conexiones
 {} connections assigned to {}	{} Verbindungen {} zugewiesen	{} liaisons affectées à {}	{} conexiones asignadas a {}

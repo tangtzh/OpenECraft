@@ -53,3 +53,71 @@ fn csv_lists_every_wire_with_its_state() {
     assert!(text.lines().any(|l| l.ends_with(";problem;a b")));
     assert!(text.starts_with("Enclosure;Wire no.;From;To"));
 }
+
+#[test]
+fn a_wire_at_one_end_counts_half_and_the_second_end_finishes_it() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let w = &an.wiring[0];
+    set_state(&mut prj, w, State::End(Side::To), "").unwrap();
+    assert_eq!(status(&prj, w), Status::OneEnd(Side::To));
+    let list = csv(&prj, &an.ends, &an.wiring, Order::Device);
+    assert!(list.lines().any(|l| l.ends_with(&format!(";one_end ({});", w.to))), "{list}");
+    // Routed the other way round it is the same end.
+    let mut turned = w.clone();
+    std::mem::swap(&mut turned.from, &mut turned.to);
+    assert_eq!(status(&prj, &turned), Status::OneEnd(Side::From));
+    let p = progress(&prj, &an.wiring, None);
+    assert_eq!((p.done, p.one_end), (0, 1));
+    assert!((p.fraction() - 0.5 / p.total as f32).abs() < 1e-6);
+    // The same end again changes nothing, the other one finishes the wire.
+    set_state(&mut prj, w, State::End(Side::To), "").unwrap();
+    assert_eq!(status(&prj, w), Status::OneEnd(Side::To));
+    set_state(&mut prj, w, State::End(Side::From), "").unwrap();
+    assert_eq!(status(&prj, w), Status::Done);
+    // Changed in the schematic while only one end is connected.
+    set_state(&mut prj, w, State::Open, "").unwrap();
+    set_state(&mut prj, w, State::End(Side::From), "").unwrap();
+    prj.wiring_marks[0].color = "other".into();
+    assert_eq!(status(&prj, w), Status::Changed);
+}
+
+#[test]
+fn a_locked_wire_refuses_every_state_until_it_is_open_again() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let w = &an.wiring[0];
+    set_state(&mut prj, w, State::Locked, "waits").unwrap();
+    for state in [State::Wired, State::Problem, State::End(Side::From)] {
+        assert!(set_state(&mut prj, w, state, "").unwrap_err().contains("locked"));
+    }
+    assert_eq!((status(&prj, w), mark_of(&prj, w).unwrap().note.as_str()), (Status::Locked, "waits"));
+    // It is passed over, but the cabinet is not finished.
+    let steps = steps(&prj, &an.ends, &an.wiring, None, Order::Device);
+    let at = steps.iter().position(|s| s.wire == 0).unwrap();
+    assert_ne!(next_open(&steps, Some(at + steps.len() - 1)), Some(at));
+    for other in &an.wiring[1..] {
+        set_state(&mut prj, other, State::Wired, "").unwrap();
+    }
+    assert!(progress(&prj, &an.wiring, None).fraction() < 1.0);
+    set_state(&mut prj, w, State::Open, "").unwrap();
+    set_state(&mut prj, w, State::Wired, "").unwrap();
+    assert_eq!(progress(&prj, &an.wiring, None).fraction(), 1.0);
+}
+
+/// A version that knows only the mark must not take a wire at one end or a locked one for wired.
+#[test]
+fn unfinished_wires_are_stored_as_a_problem_with_their_step() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    for (i, state) in [State::End(Side::From), State::End(Side::To), State::Locked].into_iter().enumerate() {
+        set_state(&mut prj, &an.wiring[i], state, "").unwrap();
+    }
+    assert!(prj.wiring_marks.iter().all(|m| m.mark == Mark::Problem && !m.step.is_whole()));
+    set_state(&mut prj, &an.wiring[3], State::Wired, "").unwrap();
+    let json = serde_json::to_value(prj.wiring_marks.last().unwrap()).unwrap();
+    assert!(json.get("step").is_none(), "as before for a wired wire: {json}");
+    // A step of a later version is a problem, not wired.
+    let later: WiringMark = serde_json::from_str(r#"{ "from": "-K1:A1", "to": "-X1:1", "mark": "Problem", "step": "Tested" }"#).unwrap();
+    assert_eq!(later.step, WireStep::Unknown);
+}

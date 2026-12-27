@@ -4,16 +4,56 @@
 //! project together with the wire's properties at that time, so wires changed in the
 //! schematic after they were wired show up.
 
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use crate::model::{natural_cmp, Project};
 use crate::panel::RoutedWire;
 use crate::production::{cross_section_mm2, EndTreatment, Ends, Twin};
 use std::fmt::Write;
-pub use crate::model::wiring::{Mark, WiringMark};
+pub use crate::model::wiring::{Mark, WireStep, WiringMark};
+
+/// An end of a routed wire.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Side {
+    From,
+    To,
+}
+
+impl Side {
+    /// The connection point of the wire at this end.
+    pub fn of(self, w: &RoutedWire) -> &str {
+        match self {
+            Side::From => &w.from,
+            Side::To => &w.to,
+        }
+    }
+
+    fn other(self) -> Side {
+        match self {
+            Side::From => Side::To,
+            Side::To => Side::From,
+        }
+    }
+}
+
+/// What the workshop says of a wire ([`set_state`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum State {
+    Open,
+    Wired,
+    Problem,
+    /// Connected at this end; with the other one connected before, the wire is wired.
+    End(Side),
+    /// Not to be wired for now: every other state is refused until it is open again.
+    Locked,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Status {
     Open,
+    /// Connected at one end only.
+    OneEnd(Side),
+    /// Not to be wired for now.
+    Locked,
     Done,
     /// Wired, but its colour, cross-section or number changed since.
     Changed,
@@ -24,9 +64,23 @@ impl Status {
     pub fn title(self) -> &'static str {
         match self {
             Status::Open => tr("Open"),
+            Status::OneEnd(_) => tr("One end connected"),
+            Status::Locked => tr("Locked"),
             Status::Done => tr("Wired"),
             Status::Changed => tr("Changed since wired"),
             Status::Problem => tr("Problem"),
+        }
+    }
+
+    /// The state in commands and lists.
+    pub const fn code(self) -> &'static str {
+        match self {
+            Status::Open => "open",
+            Status::OneEnd(_) => "one_end",
+            Status::Locked => "locked",
+            Status::Done => "wired",
+            Status::Changed => "changed",
+            Status::Problem => "problem",
         }
     }
 }
@@ -96,8 +150,12 @@ pub fn mark_of<'a>(prj: &'a Project, w: &RoutedWire) -> Option<&'a WiringMark> {
 pub fn status(prj: &Project, w: &RoutedWire) -> Status {
     match mark_of(prj, w) {
         None => Status::Open,
-        Some(m) if m.mark == Mark::Problem => Status::Problem,
+        Some(m) if m.step == WireStep::Locked => Status::Locked,
+        Some(m) if m.mark == Mark::Problem && !matches!(m.step, WireStep::From | WireStep::To) => Status::Problem,
         Some(m) if m.color != w.color || m.cross_section != w.cross_section || m.number != w.number => Status::Changed,
+        // The mark may name the ends the other way round.
+        Some(m) if m.step == WireStep::From => Status::OneEnd(if m.from == w.from { Side::From } else { Side::To }),
+        Some(m) if m.step == WireStep::To => Status::OneEnd(if m.to == w.to { Side::To } else { Side::From }),
         Some(_) => Status::Done,
     }
 }
@@ -178,15 +236,18 @@ pub struct Progress {
     pub done: usize,
     pub changed: usize,
     pub problems: usize,
+    /// Connected at one end only.
+    pub one_end: usize,
+    pub locked: usize,
     /// Wire length in mm.
     pub length_total: f32,
     pub length_done: f32,
 }
 
 impl Progress {
-    /// Share of the wires that are wired and unchanged, 0 … 1.
+    /// Share of the wires that are wired and unchanged, 0 … 1; a wire connected at one end counts half.
     pub fn fraction(&self) -> f32 {
-        if self.total == 0 { 0.0 } else { (self.done - self.changed) as f32 / self.total as f32 }
+        if self.total == 0 { 0.0 } else { ((self.done - self.changed) as f32 + self.one_end as f32 / 2.0) / self.total as f32 }
     }
 }
 
@@ -197,6 +258,8 @@ pub fn progress(prj: &Project, wiring: &[RoutedWire], enclosure: Option<usize>) 
         p.length_total += w.length;
         match status(prj, w) {
             Status::Open => {}
+            Status::OneEnd(_) => p.one_end += 1,
+            Status::Locked => p.locked += 1,
             Status::Problem => p.problems += 1,
             s => {
                 p.done += 1;
@@ -222,8 +285,31 @@ pub fn set_mark(prj: &mut Project, w: &RoutedWire, mark: Option<Mark>, note: &st
             color: w.color.clone(),
             cross_section: w.cross_section.clone(),
             number: w.number.clone(),
+            step: WireStep::Whole,
         });
     }
+}
+
+/// Brings a wire into `state`; a locked wire can only be opened again.
+pub fn set_state(prj: &mut Project, w: &RoutedWire, state: State, note: &str) -> Result<(), String> {
+    let now = status(prj, w);
+    if now == Status::Locked && !matches!(state, State::Open | State::Locked) {
+        return Err(tr_fmt!("The wire {} – {} is locked: open it first", w.from, w.to));
+    }
+    let (mark, step) = match state {
+        State::Open => (None, WireStep::Whole),
+        State::Wired => (Some(Mark::Done), WireStep::Whole),
+        State::Problem => (Some(Mark::Problem), WireStep::Whole),
+        State::End(side) if now == Status::Done || now == Status::OneEnd(side.other()) => (Some(Mark::Done), WireStep::Whole),
+        State::End(Side::From) => (Some(Mark::Problem), WireStep::From),
+        State::End(Side::To) => (Some(Mark::Problem), WireStep::To),
+        State::Locked => (Some(Mark::Problem), WireStep::Locked),
+    };
+    set_mark(prj, w, mark, note);
+    if let Some(m) = prj.wiring_marks.iter_mut().find(|m| m.matches(w)) {
+        m.step = step;
+    }
+    Ok(())
 }
 
 /// Marks of wires that are no longer in the wiring (schematic or layout changed).
@@ -238,11 +324,11 @@ pub fn remove_stale(prj: &mut Project, wiring: &[RoutedWire]) -> usize {
     before - prj.wiring_marks.len()
 }
 
-/// The next step after `current` that still needs work (open, changed or problem),
+/// The next step after `current` that still needs work (neither wired nor locked),
 /// wrapping around; None when everything is wired.
 pub fn next_open(steps: &[Step], current: Option<usize>) -> Option<usize> {
     let start = current.map(|c| c + 1).unwrap_or(0);
-    (0..steps.len()).map(|k| (start + k) % steps.len().max(1)).find(|&i| steps[i].status != Status::Done)
+    (0..steps.len()).map(|k| (start + k) % steps.len().max(1)).find(|&i| !matches!(steps[i].status, Status::Done | Status::Locked))
 }
 
 /// Checklist with the wiring state as CSV (machine readable, English headers).
@@ -259,12 +345,8 @@ pub fn csv(prj: &Project, ends: &Ends, wiring: &[RoutedWire], order: Order) -> S
                 None => part,
             }
         });
-        let status = match s.status {
-            Status::Open => "open",
-            Status::Done => "wired",
-            Status::Changed => "changed",
-            Status::Problem => "problem",
-        };
+        // With the end that is connected: `one_end (-K1:13)`.
+        let status = if let Status::OneEnd(side) = s.status { format!("{} ({})", s.status.code(), side.of(w)) } else { s.status.code().to_string() };
         let _ = writeln!(
             out,
             "{};{};{};{};{};{};{:.0};{strip};{from_end};{to_end};{status};{}",

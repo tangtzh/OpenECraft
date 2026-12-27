@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::wiring::Mark;
 use crate::builtin::testing::*;
 
 fn demo() -> Session {
@@ -332,7 +333,7 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     }
     // Removing the marks of wires that are gone.
     let mut stale = prj.clone();
-    stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), number: String::new() });
+    stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), ..Default::default() });
     let after = step(&p, &stale, "remove_old_wiring_marks", json!({}), true, &[]);
     assert!(after.wiring_marks.is_empty());
 }
@@ -535,6 +536,24 @@ fn a_ferrule_is_shortened_and_made_whole_again() {
     assert!(r["shortened_to_mm"].is_null() && r["ferrule_mm"].is_number(), "{r}");
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
+}
+
+#[test]
+fn a_wire_is_connected_end_by_end_and_locked() {
+    let mut s = demo();
+    let wire = run(&mut s, "wiring_list", json!({})).unwrap()["wires"][0].clone();
+    // The ends as given, here the other way round than the wire is routed.
+    let (from, to) = (wire["to"].clone(), wire["from"].clone());
+    let r = run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "from" })).unwrap();
+    assert_eq!(r["status"], "one_end");
+    let list = run(&mut s, "wiring_list", json!({ "status": "one_end" })).unwrap();
+    assert_eq!((list["wires"].as_array().unwrap().len(), &list["wires"][0]["connected"], &list["progress"]["one_end"]), (1, &from, &json!(1)));
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "to" })).unwrap()["status"], "wired");
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "locked", "note": "waits for the fan" })).unwrap()["status"], "locked");
+    assert!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "wired" })).unwrap_err().contains("locked"));
+    assert_eq!(run(&mut s, "wiring_list", json!({ "status": "locked" })).unwrap()["wires"][0]["note"], "waits for the fan");
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "open" })).unwrap()["status"], "open");
+    assert!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "both" })).is_err());
 }
 
 #[test]

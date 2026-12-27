@@ -17,6 +17,13 @@ schematic after they were wired are flagged by the check. The web build opens th
 assistant directly with `…/#wiring` (desktop: `--wiring`), which makes a tablet in
 the workshop a cheap wiring station; checklist with state as CSV.
 
+A wire can also be connected **one end after the other**: the buttons with the two
+connection points mark one end, the second one makes the wire wired; until then it counts
+half in the progress. *Lock* keeps a wire from being wired for now, with the reason in the
+note; a locked wire is passed over and only *Reset* opens it again. The filter *Changed*
+shows the wires changed since they were wired and those no longer in the project. The
+command is `mark_wire` with the state `from`, `to` or `locked`.
+
 ## Mounting assistant
 
 **Mounting assistant** (in the spirit of EPLAN Smart Mounting): the *Mounting* switch

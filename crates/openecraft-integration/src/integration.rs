@@ -9,7 +9,7 @@
 use crate::model::{natural_cmp, PartRef, Project};
 use crate::analysis::Analysis;
 use crate::issue::{Issue, Severity};
-use crate::wiring::{self, Mark};
+use crate::wiring::{self, Mark, WiringMarkExt};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -452,7 +452,8 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
         Target::Wire => {
             let w = find_wire(an, key)?;
             match field {
-                Field::Status => match wiring::mark_of(prj, w).map(|m| m.mark) {
+                // A wire at one end or locked is not wired yet.
+                Field::Status => match wiring::mark_of(prj, w).filter(|m| m.step.is_whole()).map(|m| m.mark) {
                     None => "open",
                     Some(Mark::Done) => "wired",
                     Some(Mark::Problem) => "problem",
@@ -810,6 +811,7 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change) -> bool {
             let note = wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
             let mark = wiring::mark_of(prj, w).map(|m| m.mark);
             match ch.field {
+                Field::Status if wiring::status(prj, w) == wiring::Status::Locked => return false,
                 Field::Status => {
                     let mark = match ch.new.as_str() {
                         "wired" => Some(Mark::Done),
@@ -819,6 +821,11 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change) -> bool {
                     wiring::set_mark(prj, w, mark, &note);
                 }
                 Field::Note => match mark {
+                    // The step of the wire stays.
+                    Some(_) if wiring::mark_of(prj, w).is_some_and(|m| !m.step.is_whole()) => {
+                        let Some(i) = prj.wiring_marks.iter().position(|m| m.matches(w)) else { return false };
+                        prj.wiring_marks[i].note = ch.new.trim().to_string();
+                    }
                     Some(m) => wiring::set_mark(prj, w, Some(m), &ch.new),
                     None => return false,
                 },

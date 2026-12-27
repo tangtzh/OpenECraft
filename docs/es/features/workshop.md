@@ -19,6 +19,13 @@ versión web abre el asistente directamente con `…/#wiring` (escritorio: `--wi
 que convierte una tableta en el taller en un puesto de cableado económico; lista de
 comprobación con estado como CSV.
 
+Un hilo también se puede conectar **un extremo tras otro**: los botones con los dos puntos de
+conexión marcan un extremo, el segundo deja el hilo cableado; hasta entonces cuenta la mitad
+en el progreso. *Bloquear* retiene un hilo por ahora, con el motivo en la nota; un hilo
+bloqueado se pasa por alto y solo *Restablecer* lo vuelve a abrir. El filtro *Modificado*
+muestra los hilos modificados desde que se cablearon y los que ya no están en el proyecto. La
+orden es `mark_wire` con el estado `from`, `to` o `locked`.
+
 ## Asistente de montaje
 
 **Asistente de montaje** (en la línea de EPLAN Smart Mounting): el conmutador *Montaje*
