@@ -2754,7 +2754,7 @@ coding key	kodlama anahtarı
 contains	içerir
 cooling unit {} W	soğutma ünitesi {} W
 cut from {} to {} poles	{} kutuptan {} kutba kısaltıldı
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (varsayılan), connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (varsayılan), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data veya objects
 direct (no ducts)	doğrudan (kanal yok)
 disturbing	rahatsız edici
 does not contain	içermez

@@ -2752,7 +2752,7 @@ coding key	chave de codificação
 contains	contém
 cooling unit {} W	unidade de refrigeração {} W
 cut from {} to {} poles	cortado de {} para {} polos
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (predefinição), connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (predefinição), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data ou objects
 direct (no ducts)	direto (sem canaletas)
 disturbing	perturbador
 does not contain	não contém

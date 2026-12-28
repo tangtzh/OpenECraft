@@ -2603,7 +2603,7 @@ coding key	编码键
 contains	包含
 cooling unit {} W	冷却装置 {} W
 cut from {} to {} poles	从 {} 极截短为 {} 极
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data 或 objects
 direct (no ducts)	直接（无线槽）
 disturbing	干扰
 does not contain	不包含

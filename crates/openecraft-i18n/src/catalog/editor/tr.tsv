@@ -91,7 +91,6 @@ A format that gives true for the objects listed; empty: all of them	Listelenen n
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
 A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
-A heading cannot contain {}: {}	Başlık {} içeremez: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
@@ -3345,7 +3344,6 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak; tavandaki armatürler burada taşınır
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
-The scheme needs a column	Şemanın bir sütuna ihtiyacı var
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana

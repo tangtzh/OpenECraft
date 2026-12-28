@@ -2743,7 +2743,7 @@ coding key	kódoló kulcs
 contains	tartalmazza
 cooling unit {} W	hűtőegység {} W
 cut from {} to {} poles	rövidítve {} pólusról {} pólusra
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (alapértelmezés), connections, terminals, cables, plugs, plc, pages, parts, inspection vagy inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (alapértelmezés), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data vagy objects
 direct (no ducts)	közvetlen (csatornák nélkül)
 disturbing	zavaró
 does not contain	nem tartalmazza

@@ -524,8 +524,13 @@ as one undo step. Commands: `list_property_table`, `set_properties` with `object
 device above, digits, letters, counter and subcounter each in a column of its own. A cell renames
 the device or the cable; at a function it moves that function alone to the device of its new tag, as
 *Parts of the tag…* does. The arrow gives all rows the part, or none when one of them cannot have
-it: a device never joins another one this way. A double click on a heading names the column; names
-and columns are not saved. Command: `set_tag_part`; `list_property_table` takes `tag.letters` and the like.
+it: a device never joins another one this way. A double click on a heading names the column. Command: `set_tag_part`; `list_property_table` takes `tag.letters` and the like.
+
+*Save scheme* keeps the columns of the table and their names in the project under the name typed; *Scheme*
+brings them back, *Delete scheme* removes them. The rows are not part of it. A scheme is an export profile
+like those of *Edit in table*, with `objects` as its table, and gets into other projects as one: with the
+company library or a project template. Its export writes all devices, cables and placed functions that have one
+of the columns; the file is not read back. Commands: `set_export_profile`, `remove_export_profile`.
 
 *Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
 (`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a

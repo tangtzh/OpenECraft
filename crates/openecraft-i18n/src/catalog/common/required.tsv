@@ -17,6 +17,7 @@ A cutout needs a width and a height	Ein Ausschnitt braucht eine Breite und eine 
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Ein Format, das für die Objekte des Arbeitsabschnitts wahr ergibt, z. B. page.location = \"+CAB1\"; leer: alle	Un format qui donne vrai pour les objets de la section de travail, p. ex. page.location = \"+CAB1\" ; vide : tous	Un formato que da verdadero para los objetos de la sección de trabajo, p. ej. page.location = \"+CAB1\"; vacío: todos
 A further stretch beside another route needs the place where it goes over to it (from)	Ein weiterer Abschnitt neben einer anderen Verlegung braucht die Stelle, an der er zu ihr übergeht (from)	Un tronçon supplémentaire le long d'un autre parcours a besoin de l'endroit où il le rejoint (from)	Un tramo más junto a otro recorrido necesita el lugar donde pasa a él (from)
+A heading cannot contain {}: {}	Eine Überschrift darf {} nicht enthalten: {}	Un titre ne peut pas contenir {} : {}	Un encabezado no puede contener {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Eine Leuchte wird nur aus ihrem Lichtstrom berechnet: Geben Sie ihrem Artikel eine Lichtverteilung	Un luminaire est calculé à partir de son seul flux lumineux : donnez une distribution lumineuse à son article	Una luminaria se calcula solo a partir de su flujo luminoso: dé una distribución luminosa a su artículo
 A motion named {} already exists	Eine Bewegung mit dem Namen {} existiert bereits	Un mouvement nommé {} existe déjà	Ya existe un movimiento llamado {}
 A program has {} open: close it there first	Ein Programm hat {} geöffnet: Schließen Sie es dort zuerst	Un programme a ouvert {} : fermez-le d'abord	Un programa tiene abierto {}: ciérrelo allí primero
@@ -1072,6 +1073,7 @@ Symbols	Symbole	Symboles	Símbolos
 System	System	Système	Sistema
 T-junction	T-Stück	Pièce en T	Pieza en T
 Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
+Table of objects	Tabelle der Objekte	Tableau d'objets	Tabla de objetos
 Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
 Tangent	Tangente	Tangente	Tangente
@@ -1147,6 +1149,7 @@ The repository has several remotes: choose one	Das Repository hat mehrere Remote
 The required values are not reached	Die geforderten Werte werden nicht erreicht	Les valeurs requises ne sont pas atteintes	No se alcanzan los valores requeridos
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
+The scheme needs a column	Das Schema braucht eine Spalte	Le schéma a besoin d'une colonne	El esquema necesita una columna
 The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The side of an item takes no cutout: it is no sheet of the enclosure	Die Seite eines Elements nimmt keinen Ausschnitt auf: Sie ist kein Blech des Gehäuses	Le côté d'un élément ne reçoit pas de découpe : ce n'est pas une tôle de l'enveloppe	El lado de un elemento no admite recortes: no es una chapa de la envolvente
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión

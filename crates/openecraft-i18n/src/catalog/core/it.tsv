@@ -2752,7 +2752,7 @@ coding key	chiave di codifica
 contains	contiene
 cooling unit {} W	condizionatore {} W
 cut from {} to {} poles	accorciato da {} a {} poli
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (predefinito), connections, terminals, cables, plugs, plc, pages, parts, inspection o inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (predefinito), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data o objects
 direct (no ducts)	diretto (senza canaline)
 disturbing	fastidioso
 does not contain	non contiene

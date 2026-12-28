@@ -10,6 +10,7 @@
 3D routing	3D-dragning
 3D view	3D-vy
 A connection class needs a name	En förbindelseklass behöver ett namn
+A heading cannot contain {}: {}	En rubrik får inte innehålla {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beräknas enbart utifrån sitt ljusflöde: ge dess artikel en ljusfördelning
 A motion named {} already exists	En rörelse med namnet {} finns redan
 A routing path needs {} points at least	En dragningsväg kräver minst {} punkter
@@ -969,6 +970,7 @@ The reference drawing {} has no linked file	Referensritningen {} har ingen länk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Tomtens referenspunkt saknar latitud och longitud: solen kan inte placeras
 The required values are not reached	De krävda värdena uppnås inte
 The required values are reached	De krävda värdena uppnås
+The scheme needs a column	Schemat behöver en kolumn
 The sign-in was cancelled	Inloggningen avbröts
 The symbol is placed in the project	Symbolen är placerad i projektet
 The template has no parameter {}	Mallen har ingen parameter {}

@@ -2632,7 +2632,7 @@ coding key	コーディングキー
 contains	を含む
 cooling unit {} W	クーラー {} W
 cut from {} to {} poles	{} 極から {} 極にカット
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (既定), connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (既定), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data または objects
 direct (no ducts)	直接 (ダクトなし)
 disturbing	気になる
 does not contain	を含まない

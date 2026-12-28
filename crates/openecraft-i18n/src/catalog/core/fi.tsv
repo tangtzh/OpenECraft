@@ -3421,7 +3421,7 @@ coding key	koodausavain
 contains	sisältää
 cooling unit {} W	jäähdytyslaite {} W
 cut from {} to {} poles	lyhennetty {} navasta {} napaan
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (oletus), connections, terminals, cables, plugs, plc, pages, parts, inspection tai inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (oletus), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data tai objects
 direct (no ducts)	suora (ei kouruja)
 disturbing	häiritsevä
 does not contain	ei sisällä

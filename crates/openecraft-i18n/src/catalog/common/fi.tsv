@@ -13,6 +13,7 @@
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
+A heading cannot contain {}: {}	Otsikossa ei saa olla merkkiä {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Valaisin lasketaan pelkästä valovirrastaan: anna sen osalle valonjako
 A motion named {} already exists	Liike nimeltä {} on jo olemassa
 A routing path needs {} points at least	Reitityspolku tarvitsee vähintään {} pistettä
@@ -1059,6 +1060,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
 The ridge (or the slope of a shed roof) runs along z instead of x	Harja (tai pulpettikaton kallistus) kulkee z-akselin suuntaisesti x-akselin sijaan
+The scheme needs a column	Kaavio tarvitsee sarakkeen
 The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The sign-in was cancelled	Kirjautuminen peruttiin
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin

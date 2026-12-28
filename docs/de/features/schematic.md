@@ -590,8 +590,15 @@ stehen je in einer eigenen Spalte. Eine Zelle benennt das Betriebsmittel oder da
 Funktion wechselt nur diese zum Betriebsmittel ihres neuen Kennzeichens, wie bei *Teile des
 Kennzeichens…*. Der Pfeil gibt allen Zeilen den Teil oder keiner, wenn eine ihn nicht haben kann: Ein
 Betriebsmittel geht so nie in einem anderen auf. Ein Doppelklick auf eine Überschrift benennt die
-Spalte; Namen und Spalten werden nicht gespeichert. Befehl: `set_tag_part`; `list_property_table` nimmt
+Spalte. Befehl: `set_tag_part`; `list_property_table` nimmt
 `tag.letters` und dergleichen.
+
+*Schema speichern* hält die Spalten der Tabelle und ihre Namen unter dem eingegebenen Namen im Projekt fest;
+*Schema* holt sie zurück, *Schema löschen* entfernt sie. Die Zeilen gehören nicht dazu. Ein Schema ist ein
+Exportprofil wie die von *In Tabelle bearbeiten*, mit `objects` als Tabelle, und kommt als solches in andere
+Projekte: mit der Firmenbibliothek oder einer Projektvorlage. Sein Export schreibt alle Betriebsmittel, Kabel und
+platzierten Funktionen, die eine der Spalten haben; die Datei wird nicht zurückgelesen. Befehle:
+`set_export_profile`, `remove_export_profile`.
 
 *Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
 *Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die

@@ -2613,7 +2613,7 @@ coding key	코딩 키
 contains	포함
 cooling unit {} W	냉각 장치 {} W
 cut from {} to {} poles	{}극에서 {}극으로 절단
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (기본값), connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (기본값), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data 또는 objects
 direct (no ducts)	직접(덕트 없음)
 disturbing	방해됨
 does not contain	포함하지 않음

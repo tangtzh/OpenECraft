@@ -2766,7 +2766,7 @@ coding key	klucz kodujący
 contains	zawiera
 cooling unit {} W	klimatyzator {} W
 cut from {} to {} poles	skrócony z {} do {} biegunów
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (domyślnie), connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (domyślnie), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data lub objects
 direct (no ducts)	bezpośrednio (bez kanałów)
 disturbing	przeszkadzające
 does not contain	nie zawiera

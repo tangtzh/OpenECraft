@@ -588,8 +588,15 @@ identifiants, l'appareil supérieur, les chiffres, les lettres, le compteur et l
 chacun leur colonne. Une cellule renomme l'appareil ou le câble ; pour une fonction, elle seule passe à
 l'appareil de son nouveau repère, comme avec *Parties du repère…*. La flèche donne la partie à toutes
 les lignes, ou à aucune si l'une ne peut pas l'avoir : un appareil ne se fond jamais ainsi dans un
-autre. Un double clic sur un en-tête nomme la colonne ; noms et colonnes ne sont pas enregistrés. Commande :
+autre. Un double clic sur un en-tête nomme la colonne. Commande :
 `set_tag_part` ; `list_property_table` accepte `tag.letters` et les autres.
+
+*Enregistrer le schéma* garde dans le projet les colonnes du tableau et leurs noms sous le nom saisi ;
+*Schéma* les rappelle, *Supprimer le schéma* les retire. Les lignes n'en font pas partie. Un schéma est un
+profil d'exportation comme ceux de *Modifier dans un tableau*, avec `objects` comme tableau, et passe comme tel
+dans d'autres projets : avec la bibliothèque de l'entreprise ou un modèle de projet. Son exportation écrit tous
+les appareils, câbles et fonctions placées qui ont une des colonnes ; le fichier n'est pas relu. Commandes :
+`set_export_profile`, `remove_export_profile`.
 
 *Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
 *Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions

@@ -2744,7 +2744,7 @@ coding key	кодирующий ключ
 contains	содержит
 cooling unit {} W	холодильный агрегат {} W
 cut from {} to {} poles	укорочено с {} до {} полюсов
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (по умолчанию), connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (по умолчанию), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data или objects
 direct (no ducts)	напрямую (без каналов)
 disturbing	мешающая
 does not contain	не содержит

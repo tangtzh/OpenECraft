@@ -583,8 +583,14 @@ los demás identificadores, el dispositivo superior, las cifras, las letras, el 
 subcontador, cada uno en su columna. Una celda cambia el nombre del dispositivo o del cable; en una
 función, solo esta pasa al dispositivo de su nuevo identificador, como con *Partes del
 identificador…*. La flecha da la parte a todas las filas, o a ninguna si una no puede tenerla: un
-dispositivo nunca se une así a otro. Un doble clic en un encabezado da nombre a la columna; los nombres
-y las columnas no se guardan. Comando: `set_tag_part`; `list_property_table` admite `tag.letters` y las demás.
+dispositivo nunca se une así a otro. Un doble clic en un encabezado da nombre a la columna. Comando: `set_tag_part`; `list_property_table` admite `tag.letters` y las demás.
+
+*Guardar esquema* conserva en el proyecto las columnas de la tabla y sus nombres con el nombre escrito;
+*Esquema* las recupera, *Eliminar esquema* las quita. Las filas no forman parte. Un esquema es un perfil de
+exportación como los de *Editar en tabla*, con `objects` como tabla, y pasa como tal a otros proyectos: con la
+biblioteca de la empresa o una plantilla de proyecto. Su exportación escribe todos los dispositivos, cables y
+funciones colocadas que tienen una de las columnas; el archivo no se vuelve a leer. Comandos:
+`set_export_profile`, `remove_export_profile`.
 
 *Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
 libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones

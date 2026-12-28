@@ -2747,7 +2747,7 @@ coding key	kodenøgle
 contains	indeholder
 cooling unit {} W	køleaggregat {} W
 cut from {} to {} poles	afkortet fra {} til {} poler
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data eller objects
 direct (no ducts)	direkte (ingen kanaler)
 disturbing	generende
 does not contain	indeholder ikke

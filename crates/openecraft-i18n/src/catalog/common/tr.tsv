@@ -10,6 +10,7 @@
 3D routing	3D yönlendirme
 3D view	3B görünüm
 A connection class needs a name	Bir bağlantı sınıfının adı olmalıdır
+A heading cannot contain {}: {}	Başlık {} içeremez: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Bir armatür yalnızca ışık akısından hesaplanır: parçasına bir ışık dağılımı verin
 A motion named {} already exists	{} adlı bir hareket zaten var
 A routing path needs {} points at least	Bir yönlendirme yolu en az {} nokta gerektirir
@@ -969,6 +970,7 @@ The reference drawing {} has no linked file	{} referans çiziminin ilişkilendir
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Arsanın referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The required values are not reached	Gerekli değerlere ulaşılmadı
 The required values are reached	Gerekli değerlere ulaşıldı
+The scheme needs a column	Şemanın bir sütuna ihtiyacı var
 The sign-in was cancelled	Oturum açma iptal edildi
 The symbol is placed in the project	Sembol projede kullanılıyor
 The template has no parameter {}	Şablonda {} parametresi yok

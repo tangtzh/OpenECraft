@@ -10,6 +10,7 @@
 3D routing	3D-routering
 3D view	3D-weergave
 A connection class needs a name	Een verbindingsklasse heeft een naam nodig
+A heading cannot contain {}: {}	Een kop mag geen {} bevatten: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Een armatuur wordt alleen uit zijn lichtstroom berekend: geef zijn artikel een lichtverdeling
 A motion named {} already exists	Er bestaat al een beweging met de naam {}
 A routing path needs {} points at least	Een routeringspad heeft minstens {} punten nodig
@@ -969,6 +970,7 @@ The reference drawing {} has no linked file	De referentietekening {} heeft geen 
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Het referentiepunt van het perceel heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The required values are not reached	De vereiste waarden worden niet gehaald
 The required values are reached	De vereiste waarden worden gehaald
+The scheme needs a column	Het schema heeft een kolom nodig
 The sign-in was cancelled	De aanmelding is geannuleerd
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The template has no parameter {}	De sjabloon heeft geen parameter {}

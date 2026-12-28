@@ -2743,7 +2743,7 @@ coding key	кодувальний ключ
 contains	містить
 cooling unit {} W	холодильний агрегат {} W
 cut from {} to {} poles	вкорочено з {} до {} полюсів
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (типово), connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (типово), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data або objects
 direct (no ducts)	напряму (без каналів)
 disturbing	заважаюче
 does not contain	не містить

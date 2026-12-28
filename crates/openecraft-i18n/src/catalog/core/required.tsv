@@ -3266,6 +3266,7 @@ Tag {} is on different objects of the two sides, given automatically on ours and
 Tag {} is on different objects of the two sides, typed on both	Das Kennzeichen {} steht auf den beiden Seiten auf verschiedenen Objekten, auf beiden eingegeben	Le repère {} est sur des objets différents des deux côtés, saisi des deux côtés	La designación {} está en objetos distintos de los dos lados, escrita en ambos
 Tag {} is on different objects of the two sides, typed on ours and given automatically on the other	Das Kennzeichen {} steht auf den beiden Seiten auf verschiedenen Objekten, auf unserer eingegeben und auf der anderen automatisch vergeben	Le repère {} est sur des objets différents des deux côtés, saisi du nôtre et donné automatiquement de l'autre	La designación {} está en objetos distintos de los dos lados, escrita en el nuestro y dada automáticamente en el otro
 Tag {} of the other branch becomes {}: {}	Das Kennzeichen {} des anderen Zweigs wird {}: {}	Le repère {} de l'autre branche devient {} : {}	La designación {} de la otra rama pasa a ser {}: {}
+Tag: {}	Kennzeichen: {}	Repère : {}	Identificador: {}
 Tags still to be numbered	Noch zu nummerierende Kennzeichen	Repères encore à numéroter	Identificadores aún por numerar
 Take the protection off {}	Den Schutz von {} aufheben	Retirer la protection de {}	Quitar la protección de {}
 Taking the keys of the standard {} would change the drawing of {}	Die Schlüssel der Norm {} zu übernehmen würde die Zeichnung von {} ändern	Reprendre les clés de la norme {} changerait le dessin de {}	Adoptar las claves de la norma {} cambiaría el dibujo de {}
@@ -3483,6 +3484,7 @@ The emergency stop ends the run, and its release does not start the motor again	
 The enclosure has this part already	Das Gehäuse hat diesen Artikel bereits	L'enveloppe a déjà cet article	La envolvente ya tiene este artículo
 The export holds no schematic pages	Der Export enthält keine Stromlaufplanseiten	L'export ne contient aucune page de schéma	La exportación no contiene páginas de esquema
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das Exportprofil {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	Le profil d'exportation {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El perfil de exportación {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
+The export profile {} is no scheme of this table	Das Exportprofil {} ist kein Schema dieser Tabelle	Le profil d'exportation {} n'est pas un schéma de ce tableau	El perfil de exportación {} no es un esquema de esta tabla
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Die Augen eines Beobachters liegen mindestens 300 mm über dem Boden und unter der Decke bei {} mm	Les yeux d'un observateur sont à au moins 300 mm au-dessus du sol et sous le plafond à {} mm	Los ojos de un observador están al menos a 300 mm sobre el suelo y por debajo del techo a {} mm
 The file has more than one column {}	Die Datei hat mehr als eine Spalte {}	Le fichier a plus d'une colonne {}	El archivo tiene más de una columna {}
 The file has no column {}	Die Datei hat keine Spalte {}	Le fichier n'a pas de colonne {}	El archivo no tiene la columna {}
@@ -4282,7 +4284,7 @@ cooling unit {} W	Kühlgerät {} W	climatiseur {} W	refrigerador {} W
 current of the part	Strom des Artikels	courant de l'article	corriente del artículo
 current of {}: {}	Strom von {}: {}	courant de {} : {}	corriente de {}: {}
 cut from {} to {} poles	von {} auf {} Pole gekürzt	coupé de {} à {} pôles	cortado de {} a {} polos
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (Standard), connections, terminals, cables, plugs, plc, pages, parts, inspection oder inspection_data	devices (par défaut), connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data	devices (predeterminado), connections, terminals, cables, plugs, plc, pages, parts, inspection o inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (Standard), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data oder objects	devices (par défaut), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data ou objects	devices (predeterminado), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data o objects
 direct (no ducts)	direkt (keine Kanäle)	direct (sans goulottes)	directo (sin canaletas)
 disturbing	störend	gênant	molesto
 does not contain	enthält nicht	ne contient pas	no contiene

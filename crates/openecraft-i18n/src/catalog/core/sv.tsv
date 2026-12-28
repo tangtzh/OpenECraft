@@ -2748,7 +2748,7 @@ coding key	kodningsnyckel
 contains	innehåller
 cooling unit {} W	kylaggregat {} W
 cut from {} to {} poles	kapad från {} till {} poler
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data eller objects
 direct (no ducts)	direkt (inga kanaler)
 disturbing	störande
 does not contain	innehåller inte

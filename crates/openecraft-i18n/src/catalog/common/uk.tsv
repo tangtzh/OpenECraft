@@ -10,6 +10,7 @@
 3D routing	3D-прокладання
 3D view	3D-вигляд
 A connection class needs a name	Класу з’єднання потрібна назва
+A heading cannot contain {}: {}	Заголовок не може містити {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Світильник розраховується лише за його світловим потоком: задайте його виробу світлорозподіл
 A motion named {} already exists	Рух із назвою {} вже існує
 A routing path needs {} points at least	Траса прокладання потребує щонайменше {} точок
@@ -969,6 +970,7 @@ The reference drawing {} has no linked file	В опорного кресленн
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Опорна точка ділянки не має широти та довготи: сонце неможливо розмістити
 The required values are not reached	Потрібні значення не досягаються
 The required values are reached	Потрібні значення досягаються
+The scheme needs a column	Схемі потрібен стовпець
 The sign-in was cancelled	Вхід скасовано
 The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}

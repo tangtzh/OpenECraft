@@ -2745,7 +2745,7 @@ coding key	cheie de codificare
 contains	conține
 cooling unit {} W	unitate de răcire {} W
 cut from {} to {} poles	scurtat de la {} la {} poli
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (implicit), connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (implicit), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data sau objects
 direct (no ducts)	direct (fără canale)
 disturbing	deranjantă
 does not contain	nu conține

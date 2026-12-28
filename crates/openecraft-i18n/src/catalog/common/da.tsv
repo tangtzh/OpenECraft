@@ -10,6 +10,7 @@
 3D routing	3D-føring
 3D view	3D-visning
 A connection class needs a name	En forbindelsesklasse skal have et navn
+A heading cannot contain {}: {}	En overskrift må ikke indeholde {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beregnes kun ud fra sin lysstrøm: giv dens artikel en lysfordeling
 A motion named {} already exists	En bevægelse med navnet {} findes allerede
 A routing path needs {} points at least	En føringsvej kræver mindst {} punkter
@@ -969,6 +970,7 @@ The reference drawing {} has no linked file	Referencetegningen {} har ingen tilk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Grundens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The required values are not reached	De krævede værdier nås ikke
 The required values are reached	De krævede værdier nås
+The scheme needs a column	Skemaet skal have en kolonne
 The sign-in was cancelled	Login blev annulleret
 The symbol is placed in the project	Symbolet bruges i projektet
 The template has no parameter {}	Skabelonen har ingen parameter {}
