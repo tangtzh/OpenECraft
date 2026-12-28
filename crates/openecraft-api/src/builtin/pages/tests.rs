@@ -574,6 +574,27 @@ fn the_continuation_of_a_report_goes_with_its_first_page() {
     assert_eq!((names(&fixed), fixed.report_blocks.len()), (vec!["R1.1".to_string(), "R1.2".to_string()], 1));
 }
 
+/// Roadmap F02.3: a trial of a numbering lists the names and what clashes, and changes nothing.
+#[test]
+fn a_numbering_can_be_tried() {
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    prj.pages[0].name = "1".into();
+    for (at, name) in [(1, "2"), (2, "3")] {
+        openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, at);
+        prj.pages[at].name = name.into();
+    }
+    let run = |prj: &mut Project, args: Value| p.run(p.command("renumber_pages").unwrap(), prj, args.as_object().unwrap());
+    let args = json!({ "start": 2, "keep_interval": true, "pages": "1,2", "dry_run": true });
+    let mut work = prj.clone();
+    let tried = run(&mut work, args.clone()).unwrap();
+    assert_eq!(tried, json!({ "plan": [{ "page": "1", "name": "2" }, { "page": "2", "name": "3", "clash": "3" }], "clashes": 1 }));
+    assert!(work == prj);
+    let mut real = args;
+    real["dry_run"] = false.into();
+    assert!(run(&mut work, real).is_err() && work == prj);
+}
+
 #[test]
 fn list_cross_references_names_the_other_lines_of_a_cable() {
     let (p, mut prj) = setup();

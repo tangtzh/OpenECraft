@@ -501,6 +501,8 @@ contado por cada valor del resto), dígitos y paso del contador, y tipos de pote
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
 
+La numeración de páginas puede tomar solo las páginas elegidas en el navegador. *Conservar las distancias entre los números* las desplaza tal como están: las páginas 1, 2, 3 y 8 desde 2 pasan a ser 2, 3, 4 y 9, y el paso no cuenta. *Conservar el texto alrededor de los números* convierte `E12b` en `E5b` y deja su nombre a una página sin número; si no, el texto desaparece. Las subpáginas se quedan con la página anterior, se cuentan desde 1 en cada página o se convierten en páginas. `renumber_pages` admite `keep_interval`, `keep_text`, `count_subpages` y `subpages`; con `dry_run` solo lista los nombres nuevos y los conflictos.
+
 La numeración de páginas lista los nombres antiguos y nuevos; un nombre que entonces también tiene otra página de la misma designación, como una liberada o una no elegida, aparece en rojo, y la numeración se rechaza mientras quede alguno.
 
 **Identificadores de los equipos nuevos**: *Dispositivos › Identificadores de los

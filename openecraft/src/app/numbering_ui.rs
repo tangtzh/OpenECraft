@@ -104,7 +104,9 @@ impl App {
         let mut apply = false;
         let mut cancel = false;
         let can = self.plugins.command("renumber_pages").is_some();
+        let chosen: Vec<usize> = self.page_marks.chosen(self.session.page, self.session.prj.pages.len(), self.page_stamp()).into_iter().collect();
         let st = &mut self.numbering_ui;
+        st.pages.pages = if st.chosen_pages { chosen.clone() } else { Vec::new() };
         let plan = numbering::plan_pages(&self.session.prj, &st.pages);
         let clashes = numbering::page_clashes(&self.session.prj, &st.pages);
         let prj = &self.session.prj;
@@ -115,11 +117,16 @@ impl App {
                 ui.add(egui::DragValue::new(&mut st.pages.start).range(0..=100_000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Step"));
-                ui.add(egui::DragValue::new(&mut st.pages.step).range(1..=1000).clamp_existing_to_range(false));
+                ui.add_enabled(!st.pages.keep_interval, egui::DragValue::new(&mut st.pages.step).range(1..=1000).clamp_existing_to_range(false));
+                ui.end_row();
+                ui.label(tr("Sub-pages"));
+                subpage_choice(ui, &mut st.pages);
                 ui.end_row();
             });
+            ui.checkbox(&mut st.pages.keep_interval, tr("Keep the distances between the numbers")).on_hover_text(tr("Pages 1, 2, 3 and 8 from 2 become 2, 3, 4 and 9"));
+            ui.checkbox(&mut st.pages.keep_text, tr("Keep the text around the numbers")).on_hover_text(tr("E12b becomes E5b; a page without a number keeps its name"));
+            ui.checkbox(&mut st.chosen_pages, tr_fmt!("Only the pages chosen in the navigator ({})", chosen.len()));
             ui.checkbox(&mut st.pages.per_structure, tr("Start again when the page structure changes"));
-            ui.checkbox(&mut st.pages.subpages, tr("Keep sub-pages (3.a, 3.1) with the page before"));
             if sectioned {
                 ui.checkbox(&mut st.pages.sections, tr("Number the sections 1, 2, 3 … on every level first"));
                 ui.label(RichText::new(tr("In every section counting starts again after the section number (2.3.1).")).weak());

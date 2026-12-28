@@ -572,7 +572,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("draw", &["geom", "model", "symbols", "text", "text_height"]),
     ("dxf_header", &[]),
     ("text", &["frame", "geom", "model", "symbols", "text_height"]),
-    ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
+    ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure", "subpages"]),
     ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     // the patterns of a query are those of the format language, its scope a node of the structure
     ("search", &["format_lang", "model", "properties", "schema", "structure", "symbols"]),

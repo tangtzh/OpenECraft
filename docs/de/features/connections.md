@@ -532,6 +532,8 @@ Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+Die Seitennummerierung kann nur die im Navigator gewählten Seiten nehmen. *Abstände zwischen den Nummern beibehalten* verschiebt sie, wie sie sind: Aus den Seiten 1, 2, 3 und 8 werden ab 2 die Seiten 2, 3, 4 und 9, und die Schrittweite zählt nicht. *Text um die Nummern beibehalten* macht aus `E12b` `E5b` und lässt einer Seite ohne Nummer ihren Namen; sonst fällt der Text weg. Unterseiten bleiben bei der vorherigen Seite, werden für jede Seite ab 1 gezählt oder werden Seiten. `renumber_pages` nimmt `keep_interval`, `keep_text`, `count_subpages` und `subpages`; mit `dry_run` listet es nur die neuen Namen und die Konflikte auf.
+
 Die Seitennummerierung führt die alten und neuen Namen auf; ein Name, den dann auch eine andere Seite derselben Kennzeichnung hat, etwa eine freigegebene oder eine nicht gewählte Seite, ist rot, und die Nummerierung wird abgelehnt, bis keiner übrig ist.
 
 **Kennzeichen neuer Betriebsmittel**: *Betriebsmittel › Betriebsmittelkennzeichen…*

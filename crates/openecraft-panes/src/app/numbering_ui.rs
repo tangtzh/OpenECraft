@@ -17,6 +17,8 @@ pub struct NumberingUi {
     pub show_pages: bool,
     pub devices: DeviceNumbering,
     pub pages: PageNumbering,
+    /// Only the pages chosen in the page navigator.
+    pub chosen_pages: bool,
     /// Only the current page instead of the whole project.
     pub current_page: bool,
     /// Letters filter as typed (`K, Q`).
@@ -132,11 +134,27 @@ pub fn page_plan(ui: &mut egui::Ui, prj: &Project, plan: &[(usize, String)], cla
     });
 }
 
+/// What happens to the sub-pages, as one choice.
+pub fn subpage_choice(ui: &mut egui::Ui, opts: &mut PageNumbering) {
+    let title = |(keep, count): (bool, bool)| match (keep, count) {
+        (true, false) => tr("Keep them with the page before (3.a, 3.1)"),
+        (true, true) => tr("Count them from 1 for every page"),
+        (false, _) => tr("Turn them into pages"),
+    };
+    let mut now = (opts.subpages, opts.subpages && opts.count_subpages);
+    egui::ComboBox::from_id_salt("subpage_numbering").width(260.0).selected_text(title(now)).show_ui(ui, |ui| {
+        for choice in [(true, false), (true, true), (false, false)] {
+            ui.selectable_value(&mut now, choice, title(choice));
+        }
+    });
+    (opts.subpages, opts.count_subpages) = now;
+}
+
 /// Numbers the pages as `opts` says by the command `renumber_pages` of the pages plugin, as one undo step after an
 /// edit still open. Gives how many pages got a new name.
 pub fn number_pages(session: &mut Session, plugins: &Plugins, opts: &PageNumbering) -> Result<usize, String> {
     let pages = page_names(session, &opts.pages)?;
-    let mut args = json!({ "start": opts.start, "step": opts.step, "per_structure": opts.per_structure, "subpages": opts.subpages, "sections": opts.sections });
+    let mut args = json!({ "start": opts.start, "step": opts.step, "per_structure": opts.per_structure, "subpages": opts.subpages, "count_subpages": opts.count_subpages, "keep_interval": opts.keep_interval, "keep_text": opts.keep_text, "sections": opts.sections });
     if !pages.is_empty() {
         args["pages"] = pages.join(",").into();
     }

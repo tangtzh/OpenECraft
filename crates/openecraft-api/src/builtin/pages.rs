@@ -225,6 +225,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
             optional("per_structure", Kind::Bool, tr_const!("Start again on every page whose designation (structure and document kind) differs from the page before")),
             optional("subpages", Kind::Bool, tr_const!("Pages with a suffix (3.a) stay sub-pages of the page before (default true)")),
+            optional("count_subpages", Kind::Bool, tr_const!("Count the sub-pages of every page from 1 again, as the project names them")),
+            optional("keep_interval", Kind::Bool, tr_const!("Keep the distances between the page numbers: the lowest gets the start number, the step does not count (1, 2, 3, 8 from 2: 2, 3, 4, 9)")),
+            optional("keep_text", Kind::Bool, tr_const!("Keep the text around the numbers (E12b becomes E5b); pages without a number keep their name")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the new names and the pages that would have the name of another one, change nothing")),
             optional("sections", Kind::Bool, tr_const!("Number the sections 1, 2, 3 … on every level first")),
             optional("pages", Kind::Str, tr_const!("Only these pages (names separated by commas)")),
         ],
@@ -904,10 +908,28 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         step: step as u32,
         per_structure: a.flag("per_structure"),
         subpages: a.value("subpages").and_then(Value::as_bool).unwrap_or(defaults.subpages),
+        count_subpages: a.flag("count_subpages"),
+        keep_interval: a.flag("keep_interval"),
+        keep_text: a.flag("keep_text"),
         sections: a.flag("sections"),
         pages: crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?,
     };
     let clashes = numbering::page_clashes(ctx.project(), &opts);
+    if a.flag("dry_run") {
+        let prj = ctx.project();
+        let full = |i: usize| prj.page_full_name(&prj.pages[i]);
+        let plan: Vec<Value> = numbering::plan_pages(prj, &opts)
+            .into_iter()
+            .map(|(i, name)| {
+                let mut row = json!({ "page": full(i), "name": name });
+                if let Some((_, other)) = clashes.iter().find(|(c, _)| *c == i) {
+                    row["clash"] = full(*other).into();
+                }
+                row
+            })
+            .collect();
+        return Ok(json!({ "plan": plan, "clashes": clashes.len() }));
+    }
     if !clashes.is_empty() {
         const SHOWN: usize = 10;
         let prj = ctx.project();

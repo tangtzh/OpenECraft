@@ -111,6 +111,38 @@ fn pages_are_renumbered_with_subpages_and_structures() {
     assert_eq!(plan, [(1, "2".to_string())], "released pages keep their name");
 }
 
+/// The names a numbering gives pages of these names.
+fn numbered(names: &[&str], opts: PageNumbering) -> Vec<String> {
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for name in names {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+    }
+    renumber_pages(&mut prj, &opts);
+    prj.pages.iter().map(|p| p.name.clone()).collect()
+}
+
+/// Roadmap F02.3 (E-02-025).
+#[test]
+fn a_numbering_keeps_the_distances_and_the_text() {
+    let interval = PageNumbering { start: 2, step: 5, keep_interval: true, ..Default::default() };
+    assert_eq!(numbered(&["1", "2", "3", "8"], interval.clone()), ["2", "3", "4", "9"]);
+    assert_eq!(numbered(&["5", "3", "3.a"], interval.clone()), ["4", "2", "2.a"], "the lowest gets the start number");
+    assert_eq!(numbered(&["5.b", "6"], interval.clone()), ["2.b", "3"], "a run can start with a sub-page");
+    // Sub-pages that become pages push the others on.
+    assert_eq!(numbered(&["1", "1.a", "2", "5"], PageNumbering { subpages: false, ..interval }), ["2", "3", "4", "7"]);
+    let text = PageNumbering { start: 5, keep_text: true, ..Default::default() };
+    assert_eq!(numbered(&["Cover", "E12b", "E13", "7.a"], text), ["Cover", "E5b", "E6", "E6.a"]);
+    assert_eq!(numbered(&["Cover", "E12b"], PageNumbering::default()), ["1", "2"], "the text goes");
+}
+
+#[test]
+fn sub_pages_are_counted_again_for_every_page() {
+    let opts = PageNumbering { count_subpages: true, ..Default::default() };
+    assert_eq!(numbered(&["3", "3.c", "3.f", "7", "7.b"], opts), ["1", "1.1", "1.2", "2", "2.1"]);
+}
+
 #[test]
 fn pages_are_numbered_per_section_after_the_section_number() {
     let mut prj = Project::default();

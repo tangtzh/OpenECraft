@@ -502,6 +502,8 @@ valeur du reste), le nombre de chiffres du compteur et le pas, et les types de p
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
 
+La numérotation des pages peut ne prendre que les pages choisies dans le navigateur. *Garder les écarts entre les numéros* les déplace telles quelles : les pages 1, 2, 3 et 8 à partir de 2 deviennent 2, 3, 4 et 9, et le pas ne compte pas. *Garder le texte autour des numéros* change `E12b` en `E5b` et laisse son nom à une page sans numéro ; sinon le texte disparaît. Les sous-pages restent avec la page précédente, sont comptées à partir de 1 pour chaque page ou deviennent des pages. `renumber_pages` prend `keep_interval`, `keep_text`, `count_subpages` et `subpages` ; avec `dry_run`, elle liste seulement les nouveaux noms et les conflits.
+
 La numérotation des pages liste les anciens et les nouveaux noms ; un nom qu'une autre page de la même désignation a alors aussi, par exemple une page validée ou non choisie, est en rouge, et la numérotation est refusée tant qu'il en reste.
 
 **Repères des nouveaux appareils** : *Appareils › Repères des appareils…* définit

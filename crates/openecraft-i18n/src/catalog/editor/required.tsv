@@ -1145,6 +1145,7 @@ Could not acquire all locks. The cable was not renamed.	Nicht alle Sperren konnt
 Could not prepare the recovery data.	Die Wiederherstellungsdaten konnten nicht vorbereitet werden.	Impossible de préparer les données de récupération.	No se pudieron preparar los datos de recuperación.
 Could not save the sign-in preference on this device.	Anmeldeeinstellung konnte auf diesem Gerät nicht gespeichert werden.	Impossible d'enregistrer la préférence de connexion sur cet appareil.	No se pudo guardar la preferencia de inicio de sesión en este dispositivo.
 Count from	Zählen ab	Compter à partir de	Contar desde
+Count them from 1 for every page	Für jede Seite ab 1 zählen	Les compter à partir de 1 pour chaque page	Contarlas desde 1 en cada página
 Counted as 0 kg, no part: {}	Mit 0 kg gezählt, ohne Artikel: {}	Comptés pour 0 kg, sans article : {}	Contados como 0 kg, sin artículo: {}
 Counted as 0 kg, no weight: {}	Mit 0 kg gezählt, ohne Gewicht: {}	Comptées pour 0 kg, sans poids : {}	Contadas como 0 kg, sin peso: {}
 Counted from the terminal strip	Aus der Klemmenleiste gezählt	Compté d'après le bornier	Contado a partir de la regleta
@@ -1571,6 +1572,7 @@ Duplicate page	Seite duplizieren	Dupliquer la page	Duplicar página
 Dwelling units	Wohneinheiten	Logements	Viviendas
 Dynamic input	Dynamische Eingabe	Saisie dynamique	Entrada dinámica
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Z. B. eines für den Motor und eines für seine Bremse; sonst ein Kabel je Gerätepaar	P. ex. un pour le moteur et un pour son frein ; sinon un câble par paire d'appareils	P. ej. uno para el motor y otro para su freno; si no, un cable por par de dispositivos
+E12b becomes E5b; a page without a number keeps its name	Aus E12b wird E5b; eine Seite ohne Nummer behält ihren Namen	E12b devient E5b ; une page sans numéro garde son nom	E12b pasa a ser E5b; una página sin número conserva su nombre
 EPLAN master data: {}	EPLAN-Stammdaten: {}	Données de base EPLAN : {}	Datos maestros de EPLAN: {}
 EPLAN symbol libraries	EPLAN-Symbolbibliotheken	Bibliothèques de symboles EPLAN	Bibliotecas de símbolos de EPLAN
 Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Jedes Kabel nimmt den ersten Artikel der Liste mit genug Adern für seine Verbindungen und Reserven, nie einen dünneren oder einen für eine niedrigere Spannung.	Chaque câble prend le premier article de la liste qui a assez de conducteurs pour ses liaisons et réserves, jamais un plus fin ni un pour une tension plus basse.	Cada cable toma el primer artículo de la lista con conductores suficientes para sus conexiones y reservas, nunca uno más fino ni uno para una tensión menor.
@@ -2346,8 +2348,8 @@ Keep for {} pages without a reason	Für {} Seiten ohne Grund behalten	Garder pou
 Keep me signed in	Angemeldet bleiben	Rester connecté	Mantener la sesión iniciada
 Keep on this page	Auf dieser Seite behalten	Conserver sur cette page	Mantener en esta página
 Keep out of	Fernhalten von	Tenir à l'écart de	Mantener fuera de
-Keep sub-pages (3.a, 3.1) with the page before	Unterseiten (3.a, 3.1) bei der vorherigen Seite lassen	Garder les sous-pages (3.a, 3.1) avec la page précédente	Mantener las subpáginas (3.a, 3.1) con la página anterior
 Keep the degree of protection	Schutzart erhalten	Conserver l'indice de protection	Mantener el grado de protección
+Keep the distances between the numbers	Abstände zwischen den Nummern beibehalten	Garder les écarts entre les numéros	Conservar las distancias entre los números
 Keep the identifying letters of each cable	Kennbuchstaben jedes Kabels behalten	Conserver les lettres repères de chaque câble	Conservar las letras identificativas de cada cable
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Schlüssel in der Anmeldeinformationsverwaltung des Systems behalten; sonst gilt er, bis der Editor schließt	Conserver la clé dans le gestionnaire d'identifiants du système ; sinon elle est valable jusqu'à la fermeture de l'éditeur	Conservar la clave en el almacén de credenciales del sistema; si no, dura hasta que se cierre el editor
 Keep the luminaires on the ceiling	Leuchten an der Decke behalten	Conserver les luminaires au plafond	Conservar las luminarias del techo
@@ -2356,7 +2358,9 @@ Keep the project's	Die des Projekts behalten	Garder ceux du projet	Conservar los
 Keep the sheets white in the dark theme	Blätter im dunklen Design weiß lassen	Garder les feuilles blanches dans le thème sombre	Mantener las hojas blancas en el tema oscuro
 Keep the tags	Kennzeichen behalten	Garder les repères	Conservar los identificadores
 Keep the tags: the functions of the macro join the devices of the same tag, on pages of the schematic	Kennzeichen behalten: Die Funktionen des Makros kommen zu den Betriebsmitteln mit demselben Kennzeichen, auf Schaltplanseiten	Garder les repères : les fonctions de la macro rejoignent les appareils du même repère, sur les folios de schéma	Conservar los identificadores: las funciones de la macro se unen a los equipos del mismo identificador, en páginas de esquema
+Keep the text around the numbers	Text um die Nummern beibehalten	Garder le texte autour des numéros	Conservar el texto alrededor de los números
 Keep the values	Die Werte behalten	Garder les valeurs	Mantener los valores
+Keep them with the page before (3.a, 3.1)	Bei der vorherigen Seite lassen (3.a, 3.1)	Les garder avec la page précédente (3.a, 3.1)	Mantenerlas con la página anterior (3.a, 3.1)
 Keep this route when recalculating, as long as it is still possible	Diese Verlegung beim Neuberechnen beibehalten, solange sie möglich ist	Conserver ce tracé lors du recalcul tant qu'il reste possible	Mantener este recorrido al recalcular mientras siga siendo posible
 Keep working on a local copy	Mit einer lokalen Kopie weiterarbeiten	Continuer sur une copie locale	Seguir trabajando en una copia local
 Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are.	Legt eine Kopie des Ordners daneben ab, schreibt jede Datei neu im aktuellen Aufbau, entfernt Dateien von Seiten und Datensätzen, die das Projekt nicht mehr hat, und prüft die Daten. Das Projekt selbst und die Schritte zum Rückgängigmachen bleiben, wie sie sind.	Garde une copie du dossier à côté, réécrit chaque fichier dans l'organisation actuelle, supprime les fichiers des pages et des enregistrements que le projet n'a plus et contrôle les données. Le projet lui-même et les étapes d'annulation restent tels quels.	Guarda una copia de la carpeta a su lado, reescribe cada archivo con la estructura actual, elimina los archivos de páginas y registros que el proyecto ya no tiene y comprueba los datos. El proyecto y los pasos para deshacer quedan como están.
@@ -3200,6 +3204,7 @@ Only the current page	Nur die aktuelle Seite	Seulement la page actuelle	Solo la 
 Only the devices wired directly (with cable and core)	Nur direkt verdrahtete Betriebsmittel (mit Kabel und Ader)	Seulement les appareils câblés directement (avec câble et conducteur)	Solo los dispositivos cableados directamente (con cable y conductor)
 Only the differing aspects of another page	Nur die abweichenden Aspekte einer anderen Seite	Seulement les aspects différents d'une autre page	Solo los aspectos distintos de otra página
 Only the largest body	Nur der größte Körper	Seulement le plus grand corps	Solo el cuerpo más grande
+Only the pages chosen in the navigator ({})	Nur die im Navigator gewählten Seiten ({})	Seulement les pages choisies dans le navigateur ({})	Solo las páginas elegidas en el navegador ({})
 Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Nur die Leitungen, die seit der letzten Liste neu oder geändert sind, aus allen Kabelbäumen und Gehäusen; nach dem Speichern gelten sie als exportiert	Seulement les fils nouveaux ou modifiés depuis la dernière liste, de tous les faisceaux et enveloppes ; une fois enregistrés, ils sont notés comme exportés	Solo los hilos nuevos o modificados desde la última lista, de todos los mazos y envolventes; una vez guardados quedan registrados como exportados
 Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Only while the messages are of an earlier state and the project as it is now is analysed	Nur solange die Meldungen von einem früheren Stand sind und das Projekt, wie es jetzt ist, analysiert ist	Seulement tant que les messages sont d'un état antérieur et que le projet tel qu'il est maintenant est analysé	Solo mientras los mensajes son de un estado anterior y el proyecto tal como está ahora está analizado
@@ -3392,6 +3397,7 @@ Page {} is now page {}	Seite {} ist jetzt Seite {}	La page {} est maintenant la 
 Page {} locked	Seite {} gesperrt	Page {} verrouillée	Página {} bloqueada
 Page {}, position {}	Seite {}, Position {}	Page {}, position {}	Página {}, posición {}
 Page, Insert center and properties	Seite, Einfügezentrum und Eigenschaften	Page, centre d'insertion et propriétés	Página, centro de inserción y propiedades
+Pages 1, 2, 3 and 8 from 2 become 2, 3, 4 and 9	Aus den Seiten 1, 2, 3 und 8 werden ab 2 die Seiten 2, 3, 4 und 9	Les pages 1, 2, 3 et 8 à partir de 2 deviennent 2, 3, 4 et 9	Las páginas 1, 2, 3 y 8 desde 2 pasan a ser 2, 3, 4 y 9
 Pages and structure	Seiten und Struktur	Pages et structure	Páginas y estructura
 Pages and templates using the frame follow	Seiten und Vorlagen mit diesem Rahmen ziehen mit	Les pages et modèles utilisant ce cadre suivent	Las páginas y plantillas que usan el marco lo siguen
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Für Zeilen, die nicht passen, werden nach dieser Seite Seiten angefügt und wieder entfernt, wenn es weniger Zeilen werden	Des pages sont ajoutées après celle-ci pour les lignes qui ne tiennent pas, et retirées quand les lignes diminuent	Se añaden páginas tras esta para las filas que no caben y se quitan de nuevo cuando hay menos filas
@@ -5482,6 +5488,7 @@ Turn along a vertical conductor	An senkrechtem Leiter entlang drehen	Tourner le 
 Turn blocks into symbols and their attributes into device tag and properties	Blöcke in Symbole und ihre Attribute in Betriebsmittelkennzeichen und Eigenschaften umwandeln	Transformer les blocs en symboles et leurs attributs en repère et propriétés de l'appareil	Convertir los bloques en símbolos y sus atributos en designación y propiedades del dispositivo
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Einschalten, wenn das Fenster einen schwarzen Rand hat und Klicks neben dem Mauszeiger landen: manche Grafiktreiber zeichnen ein Fenster ohne die Titelleiste des Systems verschoben	À activer si la fenêtre a un bord noir et que les clics tombent à côté du pointeur de la souris : certains pilotes graphiques dessinent décalée une fenêtre sans la barre de titre du système	Actívalo cuando la ventana tenga un borde negro y los clics caigan junto al puntero del ratón: algunos controladores gráficos dibujan desplazada una ventana sin la barra de título del sistema
 Turn the 3D view to the point	3D-Ansicht auf den Punkt ausrichten	Tourner la vue 3D vers le point	Girar la vista 3D hacia el punto
+Turn them into pages	In Seiten umwandeln	Les transformer en pages	Convertirlas en páginas
 Turned by 180°	Um 180° gedreht	Tournée de 180°	Girada 180°
 Turned by 270°	Um 270° gedreht	Tournée de 270°	Girada 270°
 Turned by 90°	Um 90° gedreht	Tournée de 90°	Girada 90°
