@@ -483,6 +483,8 @@ ouverts ; le pointeur dessus en montre le nombre. Les remarques et les messages 
 précédent* parcourent les messages affichés l'un après l'autre et montrent l'objet de chacun. Si un message
 porte sur plusieurs objets, par exemple deux pages du même nom, *Aller aux autres objets* dans son menu
 contextuel y mène. Les niveaux, la page et le corps de métier choisis sont conservés après un redémarrage.
+*Affichage › Textes des messages* écrit les erreurs et les avertissements à côté de leurs objets sur la page ; un texte
+disparaît avec son message et n'est jamais imprimé.
 *Colonnes* choisit ce que le tableau montre et dans quel ordre : aussi le code du message, sa catégorie et son corps de
 métier, la position de l'objet sur sa page, les deux bornes qu'un fil relie et qui a généré le message (OpenECraft ou un
 plugin). Un clic sur un en-tête trie selon lui, un autre clic inverse l'ordre. Les colonnes et l'ordre sont conservés aussi.

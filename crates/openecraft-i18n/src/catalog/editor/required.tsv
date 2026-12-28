@@ -1663,6 +1663,7 @@ Equal centre distances horizontally	Gleiche Mittenabstände waagerecht	Entraxes 
 Equal centre distances vertically	Gleiche Mittenabstände senkrecht	Entraxes égaux verticalement	Distancias iguales entre centros en vertical
 Equal gaps horizontally	Gleiche Lücken waagerecht	Espaces égaux horizontalement	Espacios iguales en horizontal
 Equal gaps vertically	Gleiche Lücken senkrecht	Espaces égaux verticalement	Espacios iguales en vertical
+Errors and warnings of the check beside the objects on the page (not printed)	Fehler und Warnungen der Prüfung neben den Objekten auf der Seite (nicht gedruckt)	Erreurs et avertissements du contrôle à côté des objets sur la page (non imprimés)	Errores y advertencias de la comprobación junto a los objetos en la página (no se imprimen)
 Esc	Esc	Échap	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Geschätzte Lufttemperatur vor der Montageplatte (Verlustleistung der Geräte, Klima)	Température de l'air estimée devant la plaque de montage (puissance dissipée des appareils, climat)	Temperatura del aire estimada delante de la placa de montaje (pérdidas de los aparatos, clima)
 Estimated along the installation zones: not all connections are routed in 3D yet	Entlang der Installationszonen geschätzt: noch nicht alle Verbindungen sind in 3D verlegt	Estimée le long des zones d'installation : toutes les connexions ne sont pas encore tracées en 3D	Estimada a lo largo de las zonas de instalación: todavía no todas las conexiones están trazadas en 3D
@@ -2654,6 +2655,7 @@ Merge with these sign-offs	Mit diesen Abnahmen zusammenführen	Fusionner avec ce
 Merged with the parts already known: {}	Mit bereits bekannten Artikeln zusammengeführt: {}	Fusionnés avec les articles déjà connus : {}	Combinados con los artículos ya conocidos: {}
 Merging	Merge läuft	Fusion en cours	Fusionando
 Message code	Meldungscode	Code du message	Código del mensaje
+Message texts	Meldungstexte	Textes des messages	Textos de los mensajes
 Messages ({})	Meldungen ({})	Messages ({})	Mensajes ({})
 Messages of this session	Meldungen dieser Sitzung	Messages de cette session	Mensajes de esta sesión
 Meter cabinet wizard	Zählerschrank-Assistent	Assistant d'armoire de comptage	Asistente de armario de contadores

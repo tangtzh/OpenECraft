@@ -436,6 +436,8 @@ accepted messages give no mark. *Next message* (`Shift+F4`) and *Previous messag
 messages shown, one after another, and show the object of each. Where a message is about several objects,
 such as two pages of one name, *Go to the other objects* in its context menu leads to them. The levels, the
 page and the trade chosen are kept after a restart.
+*View › Message texts* writes the errors and warnings beside their objects on the page; a text goes with its message and is
+never printed.
 *Columns* chooses what the table shows and in which order: also the code of the message, its category and trade, the
 position of the object on its page, the two connection points a wire joins, and who generated the message (OpenECraft or
 a plugin). A click on a header sorts by it, another click turns the order round. The columns and the order are kept too.

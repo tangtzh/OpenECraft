@@ -480,6 +480,8 @@ puntero encima muestra cuántos son. Las notas y los mensajes aceptados no dan m
 recorren los mensajes mostrados uno tras otro y muestran el objeto de cada uno. Si un mensaje trata de varios
 objetos, como dos páginas con el mismo nombre, *Ir a los otros objetos* en su menú contextual lleva a ellos.
 Los niveles, la página y el oficio elegidos se conservan tras reiniciar.
+*Ver › Textos de los mensajes* escribe los errores y las advertencias junto a sus objetos en la página; un texto desaparece
+con su mensaje y nunca se imprime.
 *Columnas* elige qué muestra la tabla y en qué orden: también el código del mensaje, su categoría y su disciplina, la
 posición del objeto en su página, los dos puntos de conexión que une un hilo y quién generó el mensaje (OpenECraft o un
 complemento). Un clic en un encabezado ordena por él, otro clic invierte el orden. Las columnas y el orden también se

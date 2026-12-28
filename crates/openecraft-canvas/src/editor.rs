@@ -42,6 +42,7 @@ pub use macro_insert::MacroInsert;
 mod views;
 mod dynamic_input;
 mod macro_insert;
+mod message_texts;
 mod mounting;
 mod text_frame;
 mod text_mode;
@@ -798,6 +799,11 @@ pub struct Editor {
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
+    /// The errors and warnings of the check are written beside their objects.
+    pub show_message_texts: bool,
+    /// The messages of the analysis are those of the project as it is now.
+    pub messages_current: bool,
+    message_texts: message_texts::MessageTexts,
     /// What inactive options keep on the page is drawn faint; else it is hidden.
     pub show_switched_off: bool,
     /// That content of the page, for the analysis, the page and the number of its items.
@@ -1043,6 +1049,9 @@ impl Default for Editor {
             center_on: None,
             insert: None,
             show_revision_marks: true,
+            show_message_texts: false,
+            messages_current: false,
+            message_texts: Default::default(),
             show_switched_off: true,
             switched_off: None,
             active_layer: String::new(),
@@ -1700,6 +1709,7 @@ impl Editor {
         self.autoroute = from.autoroute;
         self.show_macro_boxes = from.show_macro_boxes;
         self.show_revision_marks = from.show_revision_marks;
+        self.show_message_texts = from.show_message_texts;
         self.show_switched_off = from.show_switched_off;
         self.review_layer = from.review_layer;
         self.active_layer = from.active_layer.clone();
@@ -2371,6 +2381,10 @@ impl Editor {
         self.page_links_of = Some(prj.pages[page_i].id);
         self.paint_plan_marks(&painter, rect, &pal);
         self.paint_mounting_marks(&painter, rect, &pal);
+        if self.show_message_texts {
+            self.message_texts.follow(prj, page_i, &an.issues, self.messages_current);
+            self.paint_message_texts(&painter, rect, pal.paper, prj, page_i);
+        }
 
         // Previews
         if let (Tool::Markup(kind, _), Some(&a), Some(b)) = (&self.tool, self.pts.first(), world) {

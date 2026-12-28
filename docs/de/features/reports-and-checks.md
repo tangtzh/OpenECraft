@@ -508,6 +508,8 @@ der Mauszeiger darüber zeigt, wie viele es sind. Hinweise und akzeptierte Meldu
 gehen die gezeigten Meldungen nacheinander durch und zeigen das Objekt jeder. Betrifft eine Meldung mehrere
 Objekte, etwa zwei Seiten eines Namens, führt *Zu den anderen Objekten gehen* in ihrem Kontextmenü zu ihnen.
 Die gewählten Stufen, die Seite und das Gewerk bleiben nach einem Neustart erhalten.
+*Ansicht › Meldungstexte* schreibt die Fehler und Warnungen auf der Seite neben ihre Objekte; ein Text verschwindet mit
+seiner Meldung und wird nie gedruckt.
 *Spalten* wählt, was die Tabelle zeigt und in welcher Reihenfolge: auch den Code der Meldung, ihre Kategorie und ihr
 Gewerk, die Lage des Objekts auf seiner Seite, die beiden Anschlüsse, die ein Draht verbindet, und wer die Meldung erzeugt
 hat (OpenECraft oder ein Plugin). Ein Klick auf eine Überschrift sortiert danach, ein weiterer dreht die Reihenfolge um.

@@ -197,6 +197,7 @@ pub enum Cmd {
     ConnectionPoints,
     RevisionMarks,
     MacroBoxes,
+    MessageTexts,
     SwitchedOffOptions,
     WireColours,
     HighlightDevice,
@@ -937,6 +938,7 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionPoints, "connection_points", tr_const!("Connection points"), I::Pins).toggle(),
     d(C::RevisionMarks, "revision_marks", tr_const!("Revision marks"), I::RevisionMarks).toggle(),
     d(C::MacroBoxes, "macro_boxes", tr_const!("Macro boxes"), I::MacroBoxes).toggle().tip(tr_const!("Window macros placed on the pages (not printed)")),
+    d(C::MessageTexts, "message_texts", tr_const!("Message texts"), I::Warning).toggle().tip(tr_const!("Errors and warnings of the check beside the objects on the page (not printed)")),
     d(C::SwitchedOffOptions, "switched_off_options", tr_const!("Switched-off options"), I::SwitchedOffOptions)
         .toggle()
         .tip(tr_const!("Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed")),
