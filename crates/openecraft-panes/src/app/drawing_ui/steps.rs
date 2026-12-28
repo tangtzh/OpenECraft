@@ -65,6 +65,9 @@ pub enum Step {
     InterruptionName(Vec<u64>, Result<String, u64>),
     /// The termination, the ferrule or the stripping length of a wire end, by its command.
     WireEnd(crate::panel_ui::terminations::EndChange),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// The interruption point with the id made the source of the star of its name, or no longer.
     InterruptionStar(u64, bool),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
@@ -354,6 +357,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 Err(like) => json!({ "ids": ids, "like": like }),
             };
             run_named(session, plugins, "name_interruption_points", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
             Ok(Done::Nothing)
         }
         Step::WireEnd(change) => {
