@@ -475,6 +475,9 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
             if refs.is_empty() { refs.push(Reference::missing()); }
         }
         Func::Plug(kind) => refs.extend(mating_pins(prj, idx, page_i, symbol, kind, true)),
+        Func::Busbar => {
+            if let Some(device) = device { for loc in per_type(prj, bar_points(prj, device, page_i, symbol.id).into_iter()) { add(loc); } }
+        }
         _ => {}
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
@@ -485,6 +488,21 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
         refs.extend(placed.into_iter().map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
     }
     refs
+}
+
+/// The points of the busbar `device` that its point `id` on page `page_i` refers to: the first of the bar in schematic
+/// order to the first point on each other page, every other point to that first one if it is on another page. Like a main
+/// function and its auxiliary ones, so that a bar with many points does not list all of them at each.
+fn bar_points<'a>(prj: &Project, device: &'a DeviceEntry, page_i: usize, id: u64) -> Vec<&'a Loc> {
+    let is_point = |l: &&Loc| point_symbol(prj, l).is_some_and(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar));
+    let mut all: Vec<&Loc> = device.others.iter().collect();
+    all.sort_by_cached_key(|l| l.order(prj));
+    let Some(first) = all.iter().copied().find(is_point) else { return Vec::new() };
+    if first.sym_id != id {
+        return if first.page == page_i { Vec::new() } else { vec![first] };
+    }
+    let mut pages = std::collections::BTreeSet::from([page_i]);
+    all.into_iter().filter(|l| is_point(l) && pages.insert(l.page)).collect()
 }
 
 /// The other definition lines of the cable of the line `def` on page `page_i`, on the other pages, in

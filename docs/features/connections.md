@@ -462,6 +462,7 @@ the splice lacks.
 **Busbars in the schematic** (symbols *Busbar connection point*, with one or two connections) are drawn as single connection points wherever a wire meets the
 bar, on any page. All points with the tag of the bar are one conductor: the potential and the signal at one of them are at the others too, while every wire at
 the bar is a connection of its own with its number and length. The points need no designations; a point placed after another takes the tag of the bar.
+The first point of a bar shows cross references to the other pages the bar is on, and the points there refer to the first.
 
 ## Cutting a section
 

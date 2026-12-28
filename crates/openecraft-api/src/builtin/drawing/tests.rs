@@ -4395,6 +4395,26 @@ fn the_points_of_a_busbar_placed_one_after_another_need_no_designations() {
     assert_eq!(twice(s.project().unwrap()), ["1", "2", "3"].map(|n| format!("-X9: designation '{n}' used more than once")));
 }
 
+/// The first point of a bar names the other pages of the bar once each, and their points name the first.
+#[test]
+fn the_points_of_a_busbar_refer_to_its_first_and_back() {
+    let mut s = new_session();
+    for name in ["ZZ2", "ZZ3"] {
+        let id = s.project_mut().unwrap().new_id();
+        s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, name, "", openecraft_core::model::PageKind::Schematic));
+    }
+    let mut place = |page: &str, x: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": page, "symbol": "busbar_point", "x": x, "y": 60, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (first, beside) = (place("1", 60, "-W9"), place("1", 100, "-W9"));
+    let (second, more, third) = (place("ZZ2", 60, "-W9"), place("ZZ2", 100, "-W9"), place("ZZ3", 60, "-W9"));
+    let alone = place("ZZ3", 100, "-W8");
+    let mut refs = |id: u64| {
+        let rows = run(&mut s, "list_cross_references", json!({ "id": id })).unwrap();
+        rows[0]["references"].as_array().unwrap().iter().map(|r| r["id"].as_u64().unwrap()).collect::<Vec<_>>()
+    };
+    assert_eq!(refs(first), [second, third], "one for each page, not the point beside it");
+    assert_eq!([beside, second, more, third, alone].map(&mut refs), [vec![], vec![first], vec![first], vec![first], vec![]]);
+}
+
 /// Bars with one short tag on pages of different locations are two bars; the full tag names the other one from anywhere.
 #[test]
 fn busbars_of_two_locations_with_one_short_tag_are_two_potentials() {
