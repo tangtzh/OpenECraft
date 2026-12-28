@@ -144,6 +144,7 @@ pub(super) fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, 
     // their upright place: the angle of the entry is no setting of the image.
     let upright = at.map(|a| ArrangedText { angle: 0.0, size: if a.size > 0.0 { a.size * image.style.options.text_factor() } else { 0.0 }, ..a.clone() });
     let at = upright.as_ref();
+    image.lines.draw(d, prj, export, at, image, ink);
     match image.style.form {
         ContactImageForm::Mirror => draw_rows(d, prj, export, at, image, ink),
         ContactImageForm::Cross => contact_cross::draw(d, prj, export, at, image, ink),

@@ -313,7 +313,9 @@ headings are the contacts themselves or texts of your own, and a contact of the 
 is not placed yet stands there by its connection points. Further options put the cross
 references on the left, arrange the contacts vertically side by side, underline the cross
 references of the contacts that open, make the texts smaller, hide the first or second
-designation and leave out the contacts that are not placed. *Contact image with settings of
+designation and leave out the contacts that are not placed. *Own cross reference* writes the
+place of the symbol itself above the image; the numbers and types of the first two parts of the
+device can stand above or below it, and the image makes room for them. *Contact image with settings of
 its own* in *Property placement* gives one device its own form and options, which win over
 those of the project; *No contact image* as its place lists its contacts as cross references
 beside its tag instead, and any other place draws one although the project draws none. A

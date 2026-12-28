@@ -2,7 +2,7 @@
 
 use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
-use openecraft_core::model::{ContactImageForm, ContactImageOptions, ContactImagePlace, CrossRefs, InterruptionMode, XrefPage, XrefStructure};
+use openecraft_core::model::{ContactImageForm, ContactImageLine, ContactImageOptions, ContactImagePlace, CrossRefs, InterruptionMode, XrefPage, XrefStructure};
 use openecraft_core::references;
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -175,6 +175,14 @@ pub fn contact_image_form_title(f: ContactImageForm) -> &'static str {
     }
 }
 
+fn contact_image_line_title(l: ContactImageLine) -> &'static str {
+    match l {
+        ContactImageLine::Hidden => tr("Not shown"),
+        ContactImageLine::Above => tr("Above the image"),
+        ContactImageLine::Below => tr("Below the image"),
+    }
+}
+
 fn contact_image_flag_title(name: &str) -> (&'static str, &'static str) {
     match name {
         "references_left" => (tr("Cross references on the left"), tr("In rows left of the contacts, upright above them")),
@@ -183,6 +191,7 @@ fn contact_image_flag_title(name: &str) -> (&'static str, &'static str) {
         "small_texts" => (tr("Small texts"), tr("Smaller cross references and connection point designations")),
         "hide_first_pin" => (tr("Hide the first designation"), tr("Leaves out the first connection point designation of each contact")),
         "hide_second_pin" => (tr("Hide the second designation"), tr("Leaves out the second connection point designation of each contact")),
+        "own_reference" => (tr("Own cross reference"), tr("Writes the place of the symbol itself above the image")),
         _ => (tr("Only placed contacts"), tr("Leaves out the contacts of the parts that are not placed")),
     }
 }
@@ -207,6 +216,18 @@ pub fn contact_image_style_ui(ui: &mut egui::Ui, id: &str, form: &mut ContactIma
         let (title, hint) = contact_image_flag_title(name);
         ui.add_enabled(flag_applies(name, *form), egui::Checkbox::new(field(options), title)).on_hover_text(hint);
     }
+    egui::Grid::new((id, "contact_lines")).num_columns(2).spacing([14.0, 6.0]).show(ui, |ui| {
+        for ((name, field), title) in ContactImageOptions::LINES.into_iter().zip([tr("Number of the first part"), tr("Number of the second part"), tr("Type of the first part"), tr("Type of the second part")]) {
+            ui.label(title);
+            let place = field(options);
+            egui::ComboBox::from_id_salt((id, name)).selected_text(contact_image_line_title(*place)).show_ui(ui, |ui| {
+                for l in ContactImageLine::ALL {
+                    ui.selectable_value(place, l, contact_image_line_title(l));
+                }
+            });
+            ui.end_row();
+        }
+    });
     if *form != ContactImageForm::Table {
         return;
     }

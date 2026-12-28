@@ -1247,6 +1247,7 @@ Work that is dangerous in the dark is done there: the area keeps a tenth of its 
 Working plane	Nutzebene	Plan utile	Plano de trabajo
 Working section the branch is limited to: it changes nothing else, and the project leaves the section as it is until the branch is merged or the section released	Arbeitsabschnitt, auf den der Zweig beschränkt ist: Er ändert nichts anderes, und das Projekt lässt den Abschnitt, wie er ist, bis der Zweig zusammengeführt oder der Abschnitt freigegeben wird	Section de travail à laquelle la branche est limitée : elle ne modifie rien d'autre, et le projet laisse la section telle quelle jusqu'à la fusion de la branche ou la libération de la section	Sección de trabajo a la que se limita la rama: no cambia nada más, y el proyecto deja la sección como está hasta que se fusione la rama o se libere la sección
 Working sections	Arbeitsabschnitte	Sections de travail	Secciones de trabajo
+Writes the place of the symbol itself above the image	Schreibt den Platz des Symbols selbst über den Kontaktspiegel	Écrit la place du symbole lui-même au-dessus de l'image	Escribe el lugar del propio símbolo encima de la imagen
 X (mm)	X (mm)	X (mm)	X (mm)
 X position in mm (window macros)	X-Position in mm (Fenstermakros)	Position X en mm (macros de fenêtre)	Posición X en mm (macros de ventana)
 Y (mm)	Y (mm)	Y (mm)	Y (mm)

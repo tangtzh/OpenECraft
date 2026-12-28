@@ -352,7 +352,9 @@ sus encabezados son los propios contactos o textos suyos, y un contacto del art�
 no está colocado figura allí con sus puntos de conexión. Otras opciones ponen las referencias
 cruzadas a la izquierda, disponen los contactos en vertical uno junto a otro, subrayan las
 referencias de los contactos que abren, reducen los textos, ocultan la primera o la segunda
-designación y omiten los contactos no colocados. *Imagen de contactos con ajustes propios* en
+designación y omiten los contactos no colocados. *Referencia cruzada propia* escribe el lugar
+del propio símbolo encima de la imagen; los números y los tipos de los dos primeros artículos del
+dispositivo pueden estar encima o debajo, y la imagen les hace sitio. *Imagen de contactos con ajustes propios* en
 *Colocación de propiedades* da a un dispositivo su propia forma y opciones, que prevalecen
 sobre las del proyecto; *Sin imagen de contactos* como posición lista sus contactos como
 referencias cruzadas junto a su identificador, y cualquier otra posición dibuja una aunque el

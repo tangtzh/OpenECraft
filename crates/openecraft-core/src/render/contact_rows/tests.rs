@@ -196,3 +196,63 @@ fn style_and_options_survive_the_file_and_old_files_have_none() {
     let symbol: SymbolInst = serde_json::from_value(serde_json::to_value(&prj.pages[0].symbols[0]).unwrap()).unwrap();
     assert_eq!(symbol.contact_image_style, prj.pages[0].symbols[0].contact_image_style);
 }
+
+/// A contactor whose part has a type and a second part beside it.
+fn contactor_with_parts(set: impl Fn(&mut ContactImageOptions)) -> Project {
+    let mut prj = contactor(set);
+    prj.parts[0].type_number = "TYPE-K".into();
+    prj.parts.push(Part { number: "AUX".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "AUX".into(), count: 1, ..Default::default() });
+    prj
+}
+
+/// Roadmap F07.6: the lines about the device stand around the image, whatever its form.
+#[test]
+fn lines_of_the_symbol_and_its_parts_stand_above_and_below_every_form() {
+    use ContactImageLine::{Above, Below};
+    for form in ContactImageForm::ALL {
+        let with = |set: fn(&mut ContactImageOptions)| {
+            let mut prj = contactor_with_parts(set);
+            prj.xref.contact_image_form = form;
+            prj
+        };
+        let plain = image(&with(|_| {})).bounds();
+        let prj = with(|o| (o.own_reference, o.first_part, o.first_type, o.second_part, o.second_type) = (true, Above, Below, Below, Below));
+        let (d, area) = (drawn(&prj), image(&prj).bounds());
+        let own = crate::frame::reference(&prj, 0, prj.pages[0].symbols[0].pos);
+        assert!(d.at(&own).y < d.at("K").y && d.at("K").y < d.at("TYPE-K").y && d.at("TYPE-K").y < d.at("AUX").y, "{form:?}: {:?}", d.words());
+        // The contacts lie between them.
+        let contact = d.texts.iter().find(|t| t.1.starts_with('/') && t.1 != own).unwrap().0;
+        assert!(d.at("K").y < contact.y && contact.y < d.at("TYPE-K").y, "{form:?}");
+        assert!(d.texts.iter().all(|t| area.contains(t.0)), "{form:?}");
+        // The image made room: the lines begin where it began, clear of the symbol.
+        assert!((area.min.y - plain.min.y).abs() < 0.01 && area.max.y > plain.max.y, "{form:?}: {area:?} {plain:?}");
+        // The second part has no type: it gives no line. The own reference links to the symbol like those of the contacts.
+        assert_eq!(d.links.len(), drawn(&with(|_| {})).links.len() + 1, "{form:?}");
+        assert!(d.texts.iter().all(|t| !t.1.is_empty()));
+    }
+}
+
+#[test]
+fn a_long_part_number_stays_clear_of_the_wires_of_the_symbol() {
+    for form in ContactImageForm::ALL {
+        let mut prj = contactor_with_parts(|o| o.first_part = ContactImageLine::Above);
+        prj.xref.contact_image_form = form;
+        let short = image(&prj).bounds();
+        let long = "A-PART-NUMBER-THAT-IS-MUCH-LONGER-THAN-THE-CONTACT-IMAGE-IS-WIDE";
+        prj.parts[0].number = long.into();
+        prj.devices.entry("-K1".into()).or_default().parts[0].number = long.into();
+        let area = image(&prj).bounds();
+        assert!(area.min.x >= short.min.x - 0.01 && area.width() > short.width(), "{form:?}: {area:?} {short:?}");
+    }
+}
+
+#[test]
+fn at_the_bottom_of_the_page_the_lines_stay_on_it_and_by_hand_the_contacts_stay_where_they_are() {
+    let mut prj = contactor_with_parts(|o| o.first_part = ContactImageLine::Below);
+    prj.xref.contact_image_place = ContactImagePlace::PageBottom;
+    let bottom = crate::frame::of_page(&prj, 0).area().max.y;
+    assert!(image(&prj).bounds().max.y <= bottom, "{:?}", image(&prj).bounds());
+    prj.pages[0].symbols[0].contact_image_offset = Some(p(20.0, 10.0));
+    assert_eq!(image(&prj).origin, p(220.0, 110.0));
+}

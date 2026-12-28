@@ -3850,3 +3850,17 @@ fn own_symbols_are_renamed_and_deleted_while_not_placed() {
     assert!(s.project().unwrap().symbols.is_empty());
     assert!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "coil" })).is_err(), "a built-in symbol stays");
 }
+
+/// Roadmap F07.6: the lines of the contact image are options of the project and of one device.
+#[test]
+fn the_lines_of_a_contact_image_are_set_for_the_project_or_a_device() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1" })).unwrap();
+    let set = run(&mut s, "set_contact_image", json!({ "own_reference": true, "first_part": "above" })).unwrap();
+    assert_eq!((set["own_reference"].as_bool(), set["first_part"].as_str(), set["first_type"].as_str()), (Some(true), Some("above"), Some("hidden")));
+    let own = run(&mut s, "set_contact_image", json!({ "id": coil["id"], "first_part": "below" })).unwrap();
+    assert_eq!((own["first_part"].as_str(), own["own_reference"].as_bool()), (Some("below"), Some(true)));
+    let project = run(&mut s, "set_contact_image", json!({})).unwrap();
+    assert_eq!(project["first_part"], "above");
+    assert!(run(&mut s, "set_contact_image", json!({ "second_type": "beside" })).is_err());
+}

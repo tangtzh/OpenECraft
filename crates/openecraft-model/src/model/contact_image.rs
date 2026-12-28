@@ -28,6 +28,18 @@ pub struct ContactImageOptions {
     /// The contacts of the parts that are not placed are left out.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub placed_only: bool,
+    /// The place of the device's own symbol stands above the image.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub own_reference: bool,
+    /// Where the numbers and types of the first two parts of the device stand.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub first_part: ContactImageLine,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub second_part: ContactImageLine,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub first_type: ContactImageLine,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub second_type: ContactImageLine,
     /// Headings of the columns of a table; an empty one shows the contact itself.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub main_heading: String,
@@ -37,6 +49,32 @@ pub struct ContactImageOptions {
     pub nc_heading: String,
 }
 
+/// Where a line about a part stands at a contact image.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ContactImageLine {
+    #[default]
+    Hidden,
+    Above,
+    Below,
+}
+
+impl ContactImageLine {
+    pub const ALL: [ContactImageLine; 3] = [ContactImageLine::Hidden, ContactImageLine::Above, ContactImageLine::Below];
+    /// The names in the commands, in the order of [`Self::ALL`].
+    pub const KEYS: [&'static str; 3] = ["hidden", "above", "below"];
+
+    pub fn code(self) -> &'static str {
+        Self::KEYS[self as usize]
+    }
+
+    pub fn from_code(code: &str) -> Option<ContactImageLine> {
+        Self::ALL.into_iter().find(|l| l.code() == code.trim())
+    }
+}
+
+/// A line about a part: its name in the commands and its field.
+pub type ContactImageLineField = (&'static str, fn(&mut ContactImageOptions) -> &mut ContactImageLine);
 /// An option that is on or off: its name in the commands and its field.
 pub type ContactImageFlag = (&'static str, fn(&mut ContactImageOptions) -> &mut bool);
 /// A heading of the table: its name in the commands and its field.
@@ -46,7 +84,7 @@ impl ContactImageOptions {
     /// Height of small texts in proportion to the usual ones.
     pub const SMALL: f32 = 0.75;
 
-    pub const FLAGS: [ContactImageFlag; 7] = [
+    pub const FLAGS: [ContactImageFlag; 8] = [
         ("references_left", |o| &mut o.references_left),
         ("upright", |o| &mut o.upright),
         ("underline_nc", |o| &mut o.underline_nc),
@@ -54,6 +92,14 @@ impl ContactImageOptions {
         ("hide_first_pin", |o| &mut o.hide_first_pin),
         ("hide_second_pin", |o| &mut o.hide_second_pin),
         ("placed_only", |o| &mut o.placed_only),
+        ("own_reference", |o| &mut o.own_reference),
+    ];
+
+    pub const LINES: [ContactImageLineField; 4] = [
+        ("first_part", |o| &mut o.first_part),
+        ("second_part", |o| &mut o.second_part),
+        ("first_type", |o| &mut o.first_type),
+        ("second_type", |o| &mut o.second_type),
     ];
 
     pub const HEADINGS: [ContactImageHeading; 3] =

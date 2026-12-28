@@ -235,6 +235,7 @@ About OpenECraft	Über OpenECraft	À propos d'OpenECraft	Acerca de OpenECraft
 About the vertical, clockwise on the plan	Um die Senkrechte, im Plan im Uhrzeigersinn	Autour de la verticale, dans le sens horaire sur le plan	Alrededor de la vertical, en sentido horario en el plano
 Above / left of the definition line	Oberhalb / links der Definitionslinie	Au-dessus / à gauche de la ligne de définition	Encima / a la izquierda de la línea de definición
 Above the floor	Über dem Boden	Au-dessus du sol	Sobre el suelo
+Above the image	Über dem Kontaktspiegel	Au-dessus de l'image	Encima de la imagen
 Above the project name	Über dem Projektnamen	Au-dessus du nom du projet	Encima del nombre del proyecto
 Accept as checked	Als geprüft akzeptieren	Accepter comme vérifié	Aceptar como revisado
 Accept with a reason	Mit Begründung akzeptieren	Accepter avec une raison	Aceptar con un motivo
@@ -569,6 +570,7 @@ Begin again	Neu beginnen	Recommencer	Reiniciar
 Belongs to device	Gehört zum Betriebsmittel	Appartient à l'appareil	Pertenece al dispositivo
 Below / right of the definition line	Unterhalb / rechts der Definitionslinie	Au-dessous / à droite de la ligne de définition	Debajo / a la derecha de la línea de definición
 Below the ceiling	Unter der Decke	Sous le plafond	Bajo el techo
+Below the image	Unter dem Kontaktspiegel	Au-dessous de l'image	Debajo de la imagen
 Below the symbol	Unter dem Symbol	Sous le symbole	Debajo del símbolo
 Bend radius	Biegeradius	Rayon de courbure	Radio de curvatura
 Bend radius cables	Biegeradius Kabel	Rayon de courbure câbles	Radio de curvatura mangueras
@@ -3083,6 +3085,7 @@ Not saved: sign in to the project server again. Your changes are kept.	Nicht ges
 Not saved: the project server no longer opens this project. Keep working on a local copy to save your changes.	Nicht gespeichert: Der Projektserver öffnet dieses Projekt nicht mehr. Arbeiten Sie mit einer lokalen Kopie weiter, um Ihre Änderungen zu speichern.	Non enregistré : le serveur de projets n'ouvre plus ce projet. Continuez sur une copie locale pour enregistrer vos modifications.	No guardado: el servidor de proyectos ya no abre este proyecto. Siga trabajando en una copia local para guardar sus cambios.
 Not saved: the project session has ended. The project is being opened again with your changes; save again afterwards.	Nicht gespeichert: Die Projektsitzung ist beendet. Das Projekt wird mit Ihren Änderungen erneut geöffnet; speichern Sie danach erneut.	Non enregistré : la session du projet a pris fin. Le projet est rouvert avec vos modifications ; enregistrez à nouveau ensuite.	No guardado: la sesión del proyecto ha terminado. El proyecto se vuelve a abrir con sus cambios; guarde de nuevo después.
 Not set	Nicht gesetzt	Non défini	Sin definir
+Not shown	Nicht angezeigt	Non affiché	No se muestra
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nicht übernommen: die linke Taste allein wählt aus, zeichnet und verschiebt; eine Zusatztaste halten oder eine andere Taste nehmen.	Non retenu : le bouton gauche seul sélectionne, dessine et déplace ; maintenez une touche de modification ou utilisez un autre bouton.	No aceptado: el botón izquierdo solo selecciona, dibuja y mueve; mantenga una tecla modificadora o use otro botón.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nicht das gemeinsame Projekt: Änderungen werden lokal gespeichert, bis es wieder auf dem Projektserver geöffnet wird	Ce n'est pas le projet partagé : les modifications sont enregistrées en local jusqu'à sa réouverture sur le serveur de projets	No es el proyecto compartido: los cambios se guardan localmente hasta que se vuelva a abrir en el servidor de proyectos
 Not this time	Diesmal nicht	Pas cette fois	Esta vez no
@@ -3117,6 +3120,8 @@ Number of entries	Anzahl der Einträge	Nombre d'entrées	Número de entradas
 Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
 Number of terminals	Anzahl der Klemmen	Nombre de bornes	Número de bornes
+Number of the first part	Nummer des ersten Artikels	Numéro du premier article	Número del primer artículo
+Number of the second part	Nummer des zweiten Artikels	Numéro du deuxième article	Número del segundo artículo
 Number pins	Pins nummerieren	Numéroter les broches	Numerar pines
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number terminals	Klemmen nummerieren	Numéroter les bornes	Numerar bornes
@@ -3350,6 +3355,7 @@ Overwrite from the template: the panes of the built-in workspace at their defaul
 Overwrite the workspace {} with the panes of the built-in workspace {}?	Den Arbeitsbereich {} mit den Fenstern des eingebauten Arbeitsbereichs {} überschreiben?	Écraser l'espace de travail {} avec les volets de l'espace de travail intégré {} ?	¿Sobrescribir el espacio de trabajo {} con los paneles del espacio de trabajo integrado {}?
 Own arrangement	Eigene Anordnung	Disposition propre	Disposición propia
 Own colour	Eigene Farbe	Couleur propre	Color propio
+Own cross reference	Eigener Querverweis	Renvoi propre	Referencia cruzada propia
 Own drawn form	Eigenes gezeichnetes Formular	Formulaire dessiné personnalisé	Formulario dibujado propio
 Own groups	Eigene Gruppen	Groupes personnels	Grupos propios
 Own picture	Eigenes Bild	Image propre	Imagen propia
@@ -5511,6 +5517,8 @@ Two working copies create objects under one client number. Give this one another
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Befehl des Editors oder eines Plugins mit seinem Namen oder einem Kürzel (l Linie, rec Rechteck, sa Speichern) in der Statusleiste eingeben und Enter drücken	Saisir dans la barre d'état une commande de l'éditeur ou d'un plugin par son nom ou un alias court (l ligne, rec rectangle, sa enregistrer) puis Entrée	Escriba en la barra de estado un comando del editor o de un plugin por su nombre o un alias corto (l línea, rec rectángulo, sa guardar) y pulse Intro
 Type a point	Punkt eingeben	Saisir un point	Introducir un punto
 Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Punkt eingeben und Enter drücken: x y in mm vom Basispunkt, @dx dy relativ zum letzten Punkt, @Länge<Winkel (Grad) oder !x y auf der Seite; wirkt wie ein Klick des aktuellen Werkzeugs	Saisir un point puis Entrée : x y en mm depuis le point de base, @dx dy relatif au dernier point, @longueur<angle (degrés) ou !x y sur la page ; agit comme un clic de l'outil courant	Escriba un punto y pulse Intro: x y en mm desde el punto base, @dx dy relativo al último punto, @longitud<ángulo (grados) o !x y en la página; actúa como un clic de la herramienta actual
+Type of the first part	Typ des ersten Artikels	Type du premier article	Tipo del primer artículo
+Type of the second part	Typ des zweiten Artikels	Type du deuxième article	Tipo del segundo artículo
 Typed	Eingegeben	Saisi	Introducido
 Typical days	Typische Tage	Jours typiques	Días típicos
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWc	U {} / {} / {} V, I {} A, {} kWp

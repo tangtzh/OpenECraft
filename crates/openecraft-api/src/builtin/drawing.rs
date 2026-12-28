@@ -489,6 +489,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("hide_first_pin", Kind::Bool, tr_const!("Leaves out the first connection point designation of each contact")),
             optional("hide_second_pin", Kind::Bool, tr_const!("Leaves out the second connection point designation of each contact")),
             optional("placed_only", Kind::Bool, tr_const!("Leaves out the contacts of the parts that are not placed")),
+            optional("own_reference", Kind::Bool, tr_const!("Writes the place of the symbol itself above the image")),
+            optional_values("first_part", tr_const!("Where the number of the first part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("second_part", tr_const!("Where the number of the second part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("first_type", tr_const!("Where the type of the first part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("second_type", tr_const!("Where the type of the second part of the device stands at the image"), &ContactImageLine::KEYS),
             optional("main_heading", Kind::Str, tr_const!("Heading of the main contacts in a table (empty: the contact itself)")),
             optional("no_heading", Kind::Str, tr_const!("Heading of the normally open contacts in a table (empty: the contact itself)")),
             optional("nc_heading", Kind::Str, tr_const!("Heading of the normally closed contacts in a table (empty: the contact itself)")),
@@ -2539,6 +2544,11 @@ fn set_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
             *field(&mut style.options) = on;
         }
     }
+    for (name, field) in ContactImageOptions::LINES {
+        if let Some(v) = a.str(name) {
+            *field(&mut style.options) = ContactImageLine::from_code(v).ok_or_else(|| unknown(v))?;
+        }
+    }
     for (name, field) in ContactImageOptions::HEADINGS {
         if let Some(text) = a.str(name) {
             *field(&mut style.options) = text.trim().to_string();
@@ -2566,6 +2576,9 @@ fn set_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut shown = json!({ "id": id, "as_project": project, "place": place.code(), "form": style.form.code() });
     for (name, field) in ContactImageOptions::FLAGS {
         shown[name] = (*field(&mut style.options)).into();
+    }
+    for (name, field) in ContactImageOptions::LINES {
+        shown[name] = field(&mut style.options).code().into();
     }
     for (name, field) in ContactImageOptions::HEADINGS {
         shown[name] = field(&mut style.options).as_str().into();

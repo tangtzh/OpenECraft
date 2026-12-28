@@ -354,7 +354,9 @@ en-têtes sont les contacts eux-mêmes ou vos propres textes, et un contact de l
 n'est pas encore placé y figure par ses points de connexion. D'autres options mettent les
 renvois à gauche, disposent les contacts verticalement côte à côte, soulignent les renvois
 des contacts qui s'ouvrent, réduisent les textes, masquent la première ou la seconde
-désignation et omettent les contacts non placés. *Image de contacts avec ses propres
+désignation et omettent les contacts non placés. *Renvoi propre* écrit la place du symbole
+lui-même au-dessus de l'image ; les numéros et les types des deux premiers articles de l'appareil
+peuvent figurer au-dessus ou au-dessous, et l'image leur fait de la place. *Image de contacts avec ses propres
 réglages* dans *Placement des propriétés* donne à un appareil sa propre forme et ses propres
 options, qui l'emportent sur celles du projet ; *Pas d'image de contacts* comme emplacement
 liste ses contacts comme renvois près de son repère, et tout autre emplacement en dessine

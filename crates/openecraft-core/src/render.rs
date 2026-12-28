@@ -84,6 +84,7 @@ mod label_schemes;
 pub use item_labels::{item_labels, ItemLabelKind, PlacedItemLabel};
 
 mod contact_cross;
+mod contact_lines;
 mod contact_rows;
 mod contact_table;
 pub use contact_rows::contact_image_origin;
@@ -2205,6 +2206,8 @@ pub struct ContactImage {
     /// Height of its texts, by its arrangement entry, the layer of that and its options, and their shift.
     pub size: f32,
     pub shift: P,
+    /// The lines above and below it.
+    lines: contact_lines::Lines,
 }
 
 impl ContactImage {
@@ -2213,8 +2216,13 @@ impl ContactImage {
         self.origin + self.shift + contact_rows::step(self) * i as f32
     }
 
-    /// Area of the contact image (to pick and drag it).
+    /// Area of the contact image with its lines (to pick and drag it).
     pub fn bounds(&self) -> R {
+        self.lines.around(self.area(), self.size)
+    }
+
+    /// Area of the contacts alone.
+    fn area(&self) -> R {
         let origin = self.origin + self.shift;
         match self.style.form {
             ContactImageForm::Mirror => contact_rows::bounds(self),
@@ -2244,6 +2252,7 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     if rows.is_empty() {
         return None;
     }
+    let lines = contact_lines::Lines::of(prj, page_i, s, &style.options);
     let origin = match (s.contact_image_offset, style.form) {
         (Some(o), _) => s.pos + o,
         (None, ContactImageForm::Mirror) => contact_image_origin(prj, page_i, def, s, &rows, &style.options),
@@ -2253,7 +2262,19 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     let at = s.contact_text.as_ref();
     let factor = style.options.text_factor();
     let size = at.map_or(SMALL_SIZE * factor, |a| graphics::Look::of(prj, &a.text.layer).text_size(a.height(SMALL_SIZE) * factor));
-    Some(ContactImage { origin, rows, style, size, shift: at.map_or_else(P::default, |a| a.offset) })
+    let by_hand = s.contact_image_offset.is_some();
+    let mut image = ContactImage { origin, rows, style, size, shift: at.map_or_else(P::default, |a| a.offset), lines };
+    if !by_hand {
+        // Its automatic place leaves room for the lines: above it below the symbol, below it at the bottom of the page.
+        let (above, below) = image.lines.heights(size);
+        let at_bottom = s.contact_image_place.unwrap_or(prj.xref.contact_image_place) == ContactImagePlace::PageBottom;
+        image.origin.y += if at_bottom { -below } else { above };
+        // Right of the wires of an upright symbol, also with a line wider than the contacts.
+        if !at_bottom && s.rot.is_multiple_of(2) {
+            image.origin.x += image.area().min.x - image.bounds().min.x;
+        }
+    }
+    Some(image)
 }
 
 /// The rightmost connection point of a symbol, at least the middle of its bounds.
