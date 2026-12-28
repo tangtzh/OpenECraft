@@ -61,6 +61,8 @@ pub enum Step {
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
     /// The interruption points of a name in the order given, or with `true` in schematic order again.
     InterruptionOrder(Vec<u64>, bool),
+    /// The termination, the ferrule or the stripping length of a wire end, by its command.
+    WireEnd(crate::panel_ui::terminations::EndChange),
     /// The interruption point with the id made the source of the star of its name, or no longer.
     InterruptionStar(u64, bool),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
@@ -342,6 +344,11 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         }
         Step::InterruptionDirection(page, rows, direction) => {
             set_interruption_direction(session, page, &rows, &direction)?;
+            Ok(Done::Nothing)
+        }
+        Step::WireEnd(change) => {
+            let (name, args) = change.as_command();
+            run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
         }
         Step::InterruptionOrder(ids, schematic) => {

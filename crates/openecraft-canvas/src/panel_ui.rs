@@ -54,7 +54,7 @@ mod group_ui;
 mod scene3d;
 pub mod site_plan;
 mod site_tools;
-mod terminations;
+pub mod terminations;
 pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;
 pub use site_tools::SiteTool;

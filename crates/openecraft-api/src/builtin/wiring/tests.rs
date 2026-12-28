@@ -612,3 +612,25 @@ fn an_agent_checks_a_wire_unless_a_person_does() {
     assert_eq!(run(&mut h, &mut prj, Origin::Editor, "check_wire", args).unwrap()["check"], "wrong");
     assert_eq!(run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({ "check": "wrong" })).unwrap()["wires"][0]["checked_by"], "Anna");
 }
+
+/// F06.6: a stripping length set by hand is in the wire list data, stays with another ferrule length, and goes again; one out of
+/// bounds or at a wire that is not there is refused.
+#[test]
+fn a_stripping_length_is_set_by_hand() {
+    let mut s = demo();
+    let mut run = |name: &str, args: serde_json::Value| crate::builtin::testing::run(&mut s, name, args);
+    run("set_ferrules", json!({ "ferrules": true, "twin_ferrules": false })).unwrap();
+    let wire = run("wiring_list", json!({})).unwrap()["wires"][0].clone();
+    let (at, to) = (wire["from"].as_str().unwrap().to_string(), wire["to"].as_str().unwrap().to_string());
+    let strip = |v: &serde_json::Value| v["strip_mm"].as_f64().unwrap();
+    let auto = strip(&run("set_stripping_length", json!({ "at": at, "to": to })).unwrap());
+    assert!(auto > 0.0);
+    assert_eq!(strip(&run("set_stripping_length", json!({ "at": at, "to": to, "length": 17 })).unwrap()), 17.0);
+    assert_eq!(strip(&run("set_ferrule_length", json!({ "at": at, "to": to, "length": 0 })).unwrap()), 17.0, "the ferrule keeps it");
+    let chosen = run("terminations", json!({})).unwrap();
+    assert!(chosen["chosen"].as_array().unwrap().iter().any(|t| t["strip_mm"] == 17.0), "{chosen}");
+    for (at, to, length) in [(&at, &to, 500.0), (&at, &to, 0.5), (&at, &"-X99:9".to_string(), 9.0)] {
+        assert!(run("set_stripping_length", json!({ "at": at, "to": to, "length": length })).is_err(), "{at} {to} {length}");
+    }
+    assert_eq!(strip(&run("set_stripping_length", json!({ "at": at, "to": to, "length": 0 })).unwrap()), auto);
+}

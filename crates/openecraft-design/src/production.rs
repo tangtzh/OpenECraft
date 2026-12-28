@@ -1166,6 +1166,11 @@ impl EndTreatment {
     /// With the ferrule for an opening `depth` mm deep (0: not known), or the length `chosen`
     /// for this end, shortened where that says so. The wire is stripped as long.
     fn for_opening(self, depth: f32, chosen: Option<&WireTermination>) -> EndTreatment {
+        let fitted = self.sleeve_for(depth, chosen);
+        chosen.filter(|t| t.strip > 0.0).map_or(fitted, |t| EndTreatment { strip: t.strip, ..fitted })
+    }
+
+    fn sleeve_for(self, depth: f32, chosen: Option<&WireTermination>) -> EndTreatment {
         let Some(f) = self.ferrule else { return self };
         let twin = self.kind == Termination::TwinFerrule;
         let (sleeve, cut) = chosen.map_or((0.0, 0.0), |t| (t.sleeve, t.cut));
@@ -1367,7 +1372,7 @@ pub fn set_termination(prj: &mut Project, at: &str, to: &str, kind: Option<Termi
     let (at, to) = (at.trim(), to.trim());
     prj.layout.terminations.retain(|t| !(t.at == at && t.to == to));
     if let Some(kind) = kind {
-        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve: 0.0, cut: 0.0 });
+        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve: 0.0, cut: 0.0, strip: 0.0 });
     }
 }
 
@@ -1394,13 +1399,43 @@ pub fn set_sleeve(prj: &mut Project, ends: &Ends, at: &str, to: &str, cross_sect
     let sleeve = if cut > 0.0 { whole } else { sleeve };
     let other = ends.twin(prj, at, to).filter(|_| twin);
     for to in [Some(to.to_string()), other.map(|t| t.with)].into_iter().flatten() {
+        let strip = chosen_for(prj, at, &to).map_or(0.0, |t| t.strip);
         set_termination(prj, at, &to, None);
-        if sleeve > 0.0 || ends.kind(prj, at, &to) != kind {
-            prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve, cut });
+        if sleeve > 0.0 || strip > 0.0 || ends.kind(prj, at, &to) != kind {
+            prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve, cut, strip });
         }
     }
     Ok(())
 }
+
+/// Sets the stripping length of the end `at` of the wire to `to`, for both wires of a twin ferrule: `strip` mm (0: that of
+/// the termination again), in whole millimetres as the wire lists have it. The termination the end has now becomes its own
+/// choice.
+pub fn set_strip(prj: &mut Project, ends: &Ends, at: &str, to: &str, strip: f32) -> Result<(), String> {
+    let strip = strip.round();
+    if !strip.is_finite() || (strip != 0.0 && !(SHORTEST_STRIP..=LONGEST_STRIP).contains(&strip)) {
+        return Err(tr_fmt!("A wire end is stripped {} to {} mm", SHORTEST_STRIP, LONGEST_STRIP));
+    }
+    if !ends.wires_at(at).iter().any(|(o, _)| o == to) {
+        return Err(tr_fmt!("No wire from {} to {}", at, to));
+    }
+    let kind = ends.kind(prj, at, to);
+    let other = ends.twin(prj, at, to).filter(|_| kind == Termination::TwinFerrule);
+    for to in [Some(to.to_string()), other.map(|t| t.with)].into_iter().flatten() {
+        let (sleeve, cut) = chosen_for(prj, at, &to).filter(|t| t.kind == kind).map_or((0.0, 0.0), |t| (t.sleeve, t.cut));
+        let wider = chosen_for(prj, at, &to).is_some_and(|t| t.strip > 0.0);
+        match prj.layout.terminations.iter_mut().find(|t| t.at == at && t.to == to.as_str()) {
+            Some(t) => t.strip = strip,
+            None if strip > 0.0 || wider => prj.layout.terminations.push(WireTermination { at: at.into(), to: to.as_str().into(), kind, sleeve, cut, strip }),
+            None => {}
+        }
+    }
+    Ok(())
+}
+
+/// The bounds of a stripping length set by hand, mm.
+pub const SHORTEST_STRIP: f32 = 2.0;
+pub const LONGEST_STRIP: f32 = 100.0;
 
 /// The least of its metal sleeve a shortened ferrule keeps, mm.
 pub const SHORTEST_SLEEVE: f32 = 3.0;

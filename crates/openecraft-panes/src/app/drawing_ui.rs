@@ -6,6 +6,7 @@ use super::plugins_ui::{move_args, run_named};
 use super::properties_panel::PropertiesState;
 use super::{edit_step, Message};
 use crate::editor::{Editor, Tool};
+use crate::panel_ui::terminations::EndChange;
 use crate::session::Session;
 use crate::style::Level;
 use openecraft_api::Plugins;
@@ -1059,6 +1060,18 @@ pub fn drawing_steps(session: &mut Session, plugins: &Plugins, steps: Vec<Step>,
     made
 }
 
+/// The two ends of each connection of the wire `wire`: termination, ferrule and stripping length, to choose.
+pub fn wire_ends(ui: &mut egui::Ui, session: &Session, wire: u64) -> Vec<EndChange> {
+    let (prj, an) = (&session.prj, &session.analysis);
+    let own: Vec<_> = an.connections.iter().filter(|c| c.joint.is_empty() && !c.planned && c.wires.iter().any(|w| w.1 == wire)).collect();
+    if own.is_empty() {
+        return Vec::new();
+    }
+    egui::CollapsingHeader::new(tr("Wire ends")).id_salt("schematic_wire_ends").show(ui, |ui| {
+        own.iter().flat_map(|c| crate::panel_ui::terminations::wire_ends(ui, prj, &an.ends, &pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.cross_section)).collect()
+    }).body_returned.unwrap_or_default()
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1600,6 +1613,7 @@ impl PropertiesState<'_> {
             ui.text_edit_singleline(&mut cd.description);
             ui.end_row();
         });
+        let ends = on_wire.map_or_else(Vec::new, |w| wire_ends(ui, self.session, w));
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
         if !same(&cd, &before) {
@@ -1608,6 +1622,7 @@ impl PropertiesState<'_> {
         if reapply {
             steps.push(Step::ReapplyConnDef(pi, id));
         }
+        steps.extend(ends.into_iter().map(Step::WireEnd));
         self.drawing_steps(steps);
     }
 
