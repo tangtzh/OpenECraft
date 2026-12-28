@@ -404,7 +404,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         s.size = Some(def.bounds.max - def.bounds.min);
     }
     match def.func {
-        Func::Main { .. } => s.set_tag(new_tag(prj)),
+        Func::Main { .. } | Func::Splice => s.set_tag(new_tag(prj)),
         Func::Overview | Func::Auxiliary => s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj))),
         Func::Aux(kind) => {
             s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj)));

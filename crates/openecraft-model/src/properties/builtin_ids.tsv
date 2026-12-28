@@ -563,3 +563,4 @@
 563	project.plc_reuse_addresses
 564	project.plc_manual_addresses
 565	function.conductor_passes
+566	function.continuous_points

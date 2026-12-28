@@ -255,6 +255,8 @@ const ROWS: &[Row] = {
         ("fn.terminal_n", tr_const!("N terminal"), C::Terminals, K::Terminal, "X", &["term_n"], "1.110.10.10.2.10"),
         ("fn.terminal_disconnect", tr_const!("Disconnect terminal"), C::Terminals, K::Terminal, "X", &["term_disc"], "1.110.10.10.2.20"),
         ("fn.terminal_fuse", tr_const!("Fuse terminal"), C::Terminals, K::Terminal, "X", &["term_fuse"], "1.110.10.10.2.30"),
+        ("fn.splice", tr_const!("Splice"), C::Terminals, K::Generic, "X", &["splice", "splice_4"], "1.110.10.20.n.0"),
+        ("fn.line_connector", tr_const!("Line connector"), C::Terminals, K::Generic, "X", &["line_connector"], "1.110.10.30.2.0"),
         ("fn.plug_pair", tr_const!("Plug pin and socket"), C::Plugs, K::PlugPin, "X", &["plug_pair"], "1.120.10.10.n.0"),
         ("fn.plug_male", tr_const!("Plug male pin"), C::Plugs, K::PlugPin, "X", &["plug_m"], "1.120.10.10.n.10"),
         ("fn.plug_female", tr_const!("Plug female socket"), C::Plugs, K::PlugPin, "X", &["plug_f"], "1.120.10.10.n.20"),
@@ -483,6 +485,9 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// Property of a function: the conductor runs through the device in one piece ([`SymbolInst::conductor_passes`]).
 pub const CONDUCTOR_PASSES: &str = "function.conductor_passes";
 
+/// Property of a splice: the pairs of its connection points a conductor runs through uncut, e.g. `1:2` or `1:2 3:4`.
+pub const CONTINUOUS_POINTS: &str = "function.continuous_points";
+
 /// The other connection point of a pair the current passes through as the function
 /// definition of the symbol declares them ([`FunctionDef::through`]:
 /// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair of its own names connection points by the
@@ -575,6 +580,7 @@ pub fn default_for_symbol(prj: &Project, sym: &str) -> &'static FunctionDef {
             Func::Interruption => "fn.interruption",
             Func::Terminal => "fn.terminal",
             Func::Plug(_) => "fn.plug_pair",
+            Func::Splice => "fn.splice",
             Func::Plc => match (def.analog_input(), def.digital_input()) {
                 (Some(true), _) => "fn.plc_ai",
                 (Some(false), _) => "fn.plc_ao",

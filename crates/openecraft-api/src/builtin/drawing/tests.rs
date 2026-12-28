@@ -4364,3 +4364,47 @@ fn a_conductor_runs_through_a_current_transformer_in_one_piece() {
     run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "" } })).unwrap();
     assert_eq!((listed(&mut s).len(), per_wire(&mut s)), (2, 2));
 }
+
+/// F06.10: wires end at a splice and are connections of their own of one potential; a pair of its points a conductor runs
+/// through uncut is one connection, and the branch still ends at it.
+#[test]
+fn a_splice_ends_wires_or_lets_a_conductor_through() {
+    let mut s = new_session();
+    let mut place = |symbol: &str, x: i32, y: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (a, splice, b, c) = (place("cb1", 100, 60, "-Q1"), place("splice", 100, 100, "-X7"), place("coil", 100, 140, "-K1"), place("coil", 140, 140, "-K2"));
+    let at = |s: &Session, (id, pin): (u64, usize)| {
+        let prj = s.project().unwrap();
+        let i = prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap();
+        let q = prj.symbol(&i.sym).unwrap().pin_world(pin, i.pos, i.rot, i.mirror);
+        [q.x, q.y]
+    };
+    s.project_mut().unwrap().pages[0].wires.clear();
+    let (up, down, branch) = (at(&s, (splice, 0)), at(&s, (splice, 1)), at(&s, (splice, 2)));
+    let (q, k1, k2) = (at(&s, (a, 1)), at(&s, (b, 0)), at(&s, (c, 0)));
+    for points in [json!([q, up]), json!([down, k1]), json!([branch, [k2[0], branch[1]], k2])] {
+        run(&mut s, "add_wire", json!({ "page": "1", "points": points })).unwrap();
+    }
+    let listed = |s: &mut Session| {
+        let mut v: Vec<(u64, u64, Value)> = run(s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| {
+            let ends = [&c["from"], &c["to"]].map(|e| e["symbol"].as_u64().unwrap());
+            (ends[0].min(ends[1]), ends[0].max(ends[1]), c["feedthroughs"].clone())
+        }).collect();
+        v.sort_by_key(|c| (c.0, c.1));
+        v
+    };
+    assert_eq!(listed(&mut s), [(a, splice, json!([])), (splice, b, json!([])), (splice, c, json!([]))]);
+    let nets = |s: &Session| {
+        let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+        [(a, 1), (b, 0), (c, 0)].map(|p| nl.pin_net[&p])
+    };
+    let one = nets(&s);
+    assert!(one[0] == one[1] && one[1] == one[2], "one potential");
+    let set = |s: &mut Session, pairs: &str| run(s, "set_properties", json!({ "object": format!("function:{splice}"), "values": { "function.continuous_points": pairs } })).unwrap();
+    set(&mut s, "1:2");
+    assert_eq!(listed(&mut s), [(a, b, json!(["-X7"])), (splice, c, json!([]))]);
+    let through = nets(&s);
+    assert!(through[0] == through[1] && through[1] == through[2], "the branch stays on the potential");
+    // A pair with a point the splice lacks is none.
+    set(&mut s, "1:9");
+    assert_eq!(listed(&mut s).len(), 3);
+}
