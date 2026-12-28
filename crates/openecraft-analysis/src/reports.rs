@@ -2,7 +2,7 @@
 //! entries. The derived data they read is [`openecraft_core::analysis::Analysis`], the project
 //! checks are in [`crate::checks`].
 
-use openecraft_core::cable_ends::connections_of;
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -1370,15 +1370,14 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Part number"), 1.4),
         (tr_const!("Description"), 2.0),
     ]);
+    let shown = Shown::new(prj, conns);
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
-        let ends = |f: fn(&Connection) -> PinRef| {
-            let mut v: Vec<String> = used.iter().map(|c| device_of(prj, f(c))).collect();
+        let [from, to] = shown.devices(cable, &used).map(|mut v| {
             v.sort_by(|a, b| natural_cmp(a, b));
-            v.dedup();
             v.join(", ")
-        };
+        });
         let cores: BTreeSet<&str> = used.iter().map(|c| c.core.as_str()).collect();
         let target = used.first().map(|c| (c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
         // Bus cables: all cores, ends at the ports.
@@ -1392,7 +1391,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
             let [from, to] = openecraft_core::spare_ends::devices(prj, &unplaced, &cable.tag);
             (from.join(", "), to.join(", "), 0)
         } else {
-            (ends(|c| c.a), ends(|c| c.b), cores.len())
+            (from, to, cores.len())
         };
         t.push(
             vec![
@@ -1422,6 +1421,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire no."), 0.8),
         ("Cross-section", 0.9),
     ]);
+    let shown = Shown::new(prj, conns);
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
@@ -1456,8 +1456,8 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                     vec![
                         cable.tag.clone(),
                         core.clone(),
-                        pin_designation(prj, c.a),
-                        pin_designation(prj, c.b),
+                        shown.designation(cable, c.a),
+                        shown.designation(cable, c.b),
                         c.potential.clone(),
                         c.number.clone(),
                         cs,

@@ -3,7 +3,7 @@
 
 use super::{measured, text_value, DerivedRows, Target};
 use crate::reports::{pin_place, sorted_cables};
-use openecraft_core::cable_ends::connections_of;
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::format_lang::Value;
 use openecraft_core::model::{natural_cmp, Project, StripReport};
 use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
@@ -165,6 +165,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
         of_cable.entry(&c.cable).or_default().push(c);
     }
     let mut rows = Vec::new();
+    let shown = Shown::new(prj, conns);
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, of_cable.get(cable.tag.as_str()).into_iter().flatten().copied(), &cable.tag);
@@ -198,7 +199,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
             for c in used.iter().filter(|c| c.core == core) {
                 reserve = false;
                 let leads = Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
-                push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
+                push(&shown.designation(cable, c.a), &shown.designation(cable, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
             }
             if reserve {
                 let (source, target) = spares.iter().find(|s| s.0 == core).map_or(("", ""), |(_, [a, b])| (a, b));

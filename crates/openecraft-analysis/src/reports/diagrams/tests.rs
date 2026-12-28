@@ -143,6 +143,26 @@ fn cable_reports_follow_the_rules_for_the_ends() {
     assert_eq!(rows(&t, "-W1")[0][5..7], ["-M1", "-X1"]);
 }
 
+/// F09.10: the three cable reports name the device behind the plug of a cable that asks for it.
+#[test]
+fn cable_reports_show_the_devices_behind_a_plug() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    let (strip, plug, coil) = (k.sym("term", 60.0, 40.0, "-T1", "1"), k.sym("plug_pair", 60.0, 80.0, "-XP1", "1"), k.sym("coil", 60.0, 120.0, "-K1", ""));
+    let w = k.wire_at((strip, 1), (plug, 0));
+    let wire = k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap();
+    wire.set_cable("-W1");
+    wire.core = "1".into();
+    k.wire_at((plug, 1), (coil, 0));
+    let to = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        [(ReportKind::CableOverview, 6), (ReportKind::CableDiagram, 3), (ReportKind::CableConnections, 5)].map(|(kind, column)| rows(&an.report(prj, kind).unwrap(), "-W1")[0][column].clone())
+    };
+    assert_eq!(to(&k.prj), ["-XP1", "-XP1:1", "-XP1:1"]);
+    k.prj.cables[0].connected_devices = true;
+    assert_eq!(to(&k.prj), ["-K1", "-K1:A1", "-K1:A1"]);
+}
+
 #[test]
 fn device_connections_list_every_connection_point() {
     let prj = demo_project();
