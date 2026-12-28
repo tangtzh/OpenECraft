@@ -243,6 +243,10 @@ fn the_network_and_the_rules_of_a_large_cabinet_are_shown_in_time() {
     prj.layout.enclosures[0].items.retain(|i| i.id != 9100);
     assert!(ui.drawing(&prj, &an, 0).0.len() < unselected.0.len());
     assert!(ui.kept.problems(&prj, &an).iter().any(|i| i.message().contains("is gone")));
+    // An edited harness can close a segment a rule names: told anew with the same analysis.
+    let told = ui.kept.problems(&prj, &an);
+    prj.harnesses.push(Default::default());
+    assert!(!Rc::ptr_eq(&told, &ui.kept.problems(&prj, &an)));
     let (before, id) = (ui.drawing(&prj, &an, 0), an.id);
     an.id = id + 1;
     assert!(!Rc::ptr_eq(&before, &ui.drawing(&prj, &an, 0)));
