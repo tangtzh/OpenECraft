@@ -566,6 +566,10 @@ longueur pour elle (`place_connection`).
 Dans l'autre sens, *Données d'une liaison existante* dans les propriétés d'un fil ou d'un point de définition de liaison liste les liaisons dont les données
 peuvent être reprises : d'abord celles entre les mêmes points de raccordement, puis celles qui en ont un en commun, puis les autres non placées. Le point
 de définition qui s'y trouve les reprend.
+**Plusieurs points sur une liaison** se réunissent avec *Fusionner les points de la liaison* dans les propriétés de l'un d'eux, ou dans tout le projet avec
+`merge_definition_points` (`dry_run` : les liste seulement) : le point qui compte en premier prend les valeurs que seuls les autres donnent et leurs
+descriptions, et les autres disparaissent. La liaison garde ses valeurs. Un point avec un conducteur de câble de son propre fil reste, de même que les points
+des pages validées.
 
 ## Numérotation
 

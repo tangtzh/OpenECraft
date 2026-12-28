@@ -1758,12 +1758,15 @@ impl PropertiesState<'_> {
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let ends = on_wire.map_or_else(Vec::new, |w| wire_ends(ui, self.session, w));
+        let more = on_wire.filter(|w| !conndef::merged(&self.session.prj, &self.session.analysis.open, Some(&[*w])).is_empty());
+        let merge = more.filter(|_| ui.button(tr("Merge the points of the connection")).on_hover_text(tr("The point that counts first takes the values of the others, which are deleted; the connection keeps its values")).clicked());
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
-        steps.extend(order.map(|(name, args)| Step::WiringOrder(name, args)));
+        steps.extend(order.map(|(name, args)| Step::Run(name, args)));
+        steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }

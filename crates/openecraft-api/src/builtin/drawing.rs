@@ -1147,6 +1147,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| update_connections(p, a)),
     },
     CtxSpec {
+        name: "merge_definition_points",
+        help: tr_const!("Joins the connection definition points of a connection in the one that counts first: it takes the values only the others give, so that the connection keeps its values, and the others are deleted. A point with data of its own wire (a cable core, a length on a shared net) stays, points on released pages too"),
+        params: &[
+            optional("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection (default: every connection)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the points, change nothing")),
+        ],
+        run: merge_definition_points,
+    },
+    CtxSpec {
         name: "add_unplaced_connection",
         help: tr_const!("Makes a connection between two connection points without drawing it: it is in the lists and reports, and the connection drawn between them later takes its values"),
         params: &[
@@ -3911,6 +3920,29 @@ fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<()
     locked.sort_unstable();
     locked.dedup();
     if locked.is_empty() { Ok(()) } else { Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse()) }
+}
+
+fn merge_definition_points(ctx: &mut crate::Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let wires = a.value("wires").map(|_| a.ids("wires"));
+    if let Some(lost) = wires.iter().flatten().find(|w| open.net_of_wire(**w).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", lost)));
+    }
+    let mut found = conndef::merged(prj, &open, wires.as_deref());
+    let pages = |m: &conndef::Merge| m.gone.iter().map(|g| g.0).chain([m.page]).collect::<Vec<_>>();
+    if wires.is_some() {
+        refuse_locked(prj, found.iter().flat_map(pages))?;
+    }
+    found.retain(|m| !pages(m).iter().any(|pi| prj.pages[*pi].locked));
+    let list: Vec<Value> = found.iter().map(|m| json!({ "id": m.point.id, "page": prj.pages[m.page].name, "merged": m.gone.iter().map(|g| g.1).collect::<Vec<_>>() })).collect();
+    if !a.flag("dry_run") && !found.is_empty() {
+        ctx.edit(|prj| {
+            conndef::merge(prj, &found);
+            Ok(())
+        })?;
+    }
+    Ok(json!({ "points": list }))
 }
 
 fn add_unplaced_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {

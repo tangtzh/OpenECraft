@@ -562,6 +562,9 @@ longitud (`place_connection`).
 Al revés, *Datos de una conexión existente* en las propiedades de un hilo o de un punto de definición de conexión lista las conexiones cuyos datos se
 pueden tomar: primero las que van entre los mismos puntos de conexión, luego las que tienen uno en común, luego las demás sin colocar. El punto de
 definición que hay allí los toma.
+**Varios puntos en una conexión** se unen con *Unir los puntos de la conexión* en las propiedades de uno de ellos, o en todo el proyecto con
+`merge_definition_points` (`dry_run`: solo los lista): el punto que cuenta primero toma los valores que solo dan los demás y sus descripciones, y los demás
+desaparecen. La conexión conserva sus valores. Un punto con un conductor de cable de su propio hilo se queda, igual que los puntos de páginas liberadas.
 
 ## Numeración
 

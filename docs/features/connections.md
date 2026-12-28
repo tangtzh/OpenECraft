@@ -519,6 +519,9 @@ set on the one placed. An unplaced connection is drawn then and gone from the un
 The other way round, *Data of an existing connection* in the properties of a wire or of a connection definition point lists the connections to take the
 data from: those between the same connection points first, then those with one in common, then the other unplaced ones. The definition point
 there takes it.
+**Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
+`merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
+go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
 
 ## Numbering
 
