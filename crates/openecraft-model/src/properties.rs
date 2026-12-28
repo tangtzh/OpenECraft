@@ -2663,6 +2663,62 @@ pub fn part_field(p: &Part, key: &str) -> String {
     }
 }
 
+/// The key of the property whose value [`pages_alike`] compares.
+pub const PAGES_ALIKE_BY: &str = "project.pages_alike_by";
+
+thread_local! {
+    /// Whether [`pages_alike`] reads the pages: a property that asks for them again finds none.
+    static COMPARING_PAGES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The pages with the value the page has of the property [`PAGES_ALIKE_BY`] names, in the order of the project, the
+/// page itself included; none while the project names no property or the page has no value of it.
+pub fn pages_alike(prj: &Project, page: usize) -> Vec<usize> {
+    let key = get(prj, &Object::Project, PAGES_ALIKE_BY);
+    let key = key.trim();
+    if key.is_empty() || COMPARING_PAGES.replace(true) {
+        return Vec::new();
+    }
+    let value = |i: usize| get(prj, &Object::Page(prj.pages[i].id), key);
+    let own = value(page);
+    let alike = if own.is_empty() { Vec::new() } else { (0..prj.pages.len()).filter(|&i| i == page || value(i) == own).collect() };
+    COMPARING_PAGES.set(false);
+    alike
+}
+
+/// What the property `key` of a page says about the pages of its section.
+fn section_text(prj: &Project, page_i: usize, key: &str) -> String {
+    match key {
+        "page.section_pages" => {
+            let section=crate::sections::of_page(prj,page_i);
+            prj.pages.iter().enumerate().filter(|(i,_)|crate::sections::of_page(prj,*i)==section).count().to_string()
+        }
+        "page.section_last_number" => {
+            let section=crate::sections::of_page(prj,page_i);
+            (0..prj.pages.len()).filter(|&i|crate::sections::of_page(prj,i)==section)
+                .map(|i|crate::sections::local_name(prj,i)).max_by(|a,b|crate::model::natural_cmp(a,b))
+                .unwrap_or_default().to_owned()
+        }
+        _ => {
+            let section=crate::sections::of_page(prj,page_i);
+            let same=|i:&usize|crate::sections::of_page(prj,*i)==section;
+            let other=if key=="page.previous_local_name" {(0..page_i).rev().find(same)} else {(page_i+1..prj.pages.len()).find(same)};
+            other.map(|i|crate::sections::local_name(prj,i).to_owned()).unwrap_or_default()
+        }
+    }
+}
+
+/// What the property `key` of a page says about the [`pages_alike`].
+fn alike_text(prj: &Project, page: usize, key: &str) -> String {
+    let alike = pages_alike(prj, page);
+    match key {
+        "page.alike_names" => alike.iter().map(|&i| prj.printed_page_name(i, &prj.page_full_name(&prj.pages[i]))).collect::<Vec<_>>().join(", "),
+        _ if alike.is_empty() => String::new(),
+        "page.alike_count" => alike.len().to_string(),
+        _ => alike.iter().position(|&i| i == page).map_or_else(String::new, |n| (n + 1).to_string()),
+    }
+}
+
 pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     let yes_no = |b: bool| if b { "true".to_string() } else { "false".to_string() };
     match obj {
@@ -2694,22 +2750,8 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
-                "page.section_pages" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    prj.pages.iter().enumerate().filter(|(i,_)|crate::sections::of_page(prj,*i)==section).count().to_string()
-                }
-                "page.section_last_number" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    (0..prj.pages.len()).filter(|&i|crate::sections::of_page(prj,i)==section)
-                        .map(|i|crate::sections::local_name(prj,i)).max_by(|a,b|crate::model::natural_cmp(a,b))
-                        .unwrap_or_default().to_owned()
-                }
-                "page.previous_local_name"|"page.next_local_name" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    let same=|i:&usize|crate::sections::of_page(prj,*i)==section;
-                    let other=if key=="page.previous_local_name" {(0..page_i).rev().find(same)} else {(page_i+1..prj.pages.len()).find(same)};
-                    other.map(|i|crate::sections::local_name(prj,i).to_owned()).unwrap_or_default()
-                }
+                "page.alike_count" | "page.alike_names" | "page.alike_counter" => alike_text(prj, page_i, key),
+                "page.section_pages" | "page.section_last_number" | "page.previous_local_name" | "page.next_local_name" => section_text(prj, page_i, key),
                 "page.function_designation"=>format!("={}",pg.function.trim_start_matches('=')),
                 "page.location_designation"=>format!("+{}",pg.location.trim_start_matches('+')),
                 "page.type" => pg.kind.label(),

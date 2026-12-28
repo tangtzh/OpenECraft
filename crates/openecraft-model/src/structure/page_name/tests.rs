@@ -91,3 +91,29 @@ fn page_numbers_are_printed_with_zeros_and_found_so() {
     let get = |key: &str| crate::properties::get(&prj, &crate::properties::Object::Page(prj.pages[1].id), key);
     assert_eq!((get("page.printed_name"), get("page.name"), get("page.counter")), ("3.a".into(), "3.a".into(), "2".into()));
 }
+
+#[test]
+fn pages_with_the_same_value_are_counted_and_named() {
+    use crate::properties::{get, put, Object, PAGES_ALIKE_BY};
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for (i, location) in ["CAB1", "CAB2", "CAB1", ""].iter().enumerate() {
+        let mut page = crate::model::Page::new(i as u64 + 1, &(i + 1).to_string(), "", crate::model::PageKind::Schematic);
+        page.location = location.to_string();
+        prj.pages.push(page);
+    }
+    let of = |prj: &Project, i: usize| ["page.alike_count", "page.alike_names", "page.alike_counter"].map(|key| get(prj, &Object::Page(prj.pages[i].id), key));
+    assert_eq!(of(&prj, 0), ["", "", ""], "no property is named");
+    put(&mut prj, &Object::Project, PAGES_ALIKE_BY, "page.location");
+    assert_eq!(of(&prj, 0), ["2", "+CAB1/1, +CAB1/3", "1"]);
+    assert_eq!(of(&prj, 2), ["2", "+CAB1/1, +CAB1/3", "2"]);
+    assert_eq!(of(&prj, 1), ["1", "+CAB2/2", "1"]);
+    assert_eq!(of(&prj, 3), ["", "", ""], "a page without a value is like no other");
+    // A count that would count itself, and a property there is none of, give nothing.
+    for key in ["page.alike_count", "no.such"] {
+        put(&mut prj, &Object::Project, PAGES_ALIKE_BY, key);
+        assert_eq!(of(&prj, 0), ["", "", ""], "{key}");
+    }
+    put(&mut prj, &Object::Project, PAGES_ALIKE_BY, "page.location");
+    assert_eq!(of(&prj, 0)[0], "2", "the next question is answered again");
+}

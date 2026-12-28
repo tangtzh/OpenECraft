@@ -225,6 +225,17 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.label(tr("Page numbers"));
                             numbering_ui(ui, &mut b.numbering);
                             ui.end_row();
+                            ui.label(tr("Sheet number supplement"));
+                            ui.horizontal(|ui| {
+                                let mut on = b.sheet_start.is_some();
+                                if ui.checkbox(&mut on, tr("Count from")).on_hover_text(tr("The pages of the block get this number and the next ones with every generation; without it, they keep the supplement they have")).changed() {
+                                    b.sheet_start = on.then_some(1);
+                                }
+                                if let Some(n) = &mut b.sheet_start {
+                                    ui.add(egui::DragValue::new(n));
+                                }
+                            });
+                            ui.end_row();
                             if !prj.sections.is_empty() {
                                 ui.label(tr("Section"));
                                 let first = tr("Section of its first page");

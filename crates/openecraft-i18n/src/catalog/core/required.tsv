@@ -733,6 +733,7 @@ Corner on page {} does not fit its wires: it needs one wire in each of its two d
 Correction required	Korrektur nötig	Correction nécessaire	Requiere corrección
 Corridor	Korridor	Couloir	Pasillo
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
+Counter among the pages with the same value	Zähler unter den Seiten mit gleichem Wert	Compteur parmi les pages de même valeur	Contador entre las páginas con el mismo valor
 Counter contact NC	Zählerkontakt Öffner	Contact NF de compteur	Contacto NC de contador
 Counter contact NC, cam operated	Zählerkontakt Öffner, nockenbetätigt	Contact NF de compteur, à came	Contacto NC de contador, accionado por leva
 Counter contact NO	Zählerkontakt Schließer	Contact NO de compteur	Contacto NA de contador
@@ -1876,6 +1877,7 @@ Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name d
 Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
+Names of the pages with the same value	Namen der Seiten mit gleichem Wert	Noms des pages de même valeur	Nombres de las páginas con el mismo valor
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
 Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Dateien nicht haben	Nomme la section {}, que les fichiers n'ont pas	Nombra la sección {}, que los archivos no tienen
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
@@ -2054,6 +2056,7 @@ Number of cores	Anzahl Adern	Nombre de conducteurs	Número de conductores
 Number of functions	Anzahl Funktionen	Nombre de fonctions	Número de funciones
 Number of motor poles	Polzahl des Motors	Nombre de pôles du moteur	Número de polos del motor
 Number of pages	Seitenanzahl	Nombre de pages	Número de páginas
+Number of pages with the same value	Anzahl der Seiten mit gleichem Wert	Nombre de pages de même valeur	Número de páginas con el mismo valor
 Number of parts	Anzahl Artikel	Nombre d'articles	Número de artículos
 Number of phases	Anzahl Phasen	Nombre de phases	Número de fases
 Number of poles	Polzahl	Nombre de pôles	Número de polos
@@ -2523,6 +2526,7 @@ Property arrangement {} comes from standard {}, further down the list than {}	Di
 Property arrangement {} is not used	Die Eigenschaftsanordnung {} wird nicht verwendet	La disposition de propriétés {} n'est pas utilisée	La disposición de propiedades {} no se usa
 Property arrangements	Eigenschaftsanordnungen	Dispositions des propriétés	Disposiciones de propiedades
 Property not read	Eigenschaft nicht gelesen	Propriété non lue	Propiedad no leída
+Property that counts pages with the same value	Eigenschaft, nach der Seiten mit gleichem Wert gezählt werden	Propriété qui compte les pages de même valeur	Propiedad que cuenta las páginas con el mismo valor
 Property values at levels no longer allowed	Eigenschaftswerte auf nicht mehr erlaubten Ebenen	Valeurs de propriétés à des niveaux qui ne sont plus autorisés	Valores de propiedades en niveles que ya no se permiten
 Prospective short-circuit current	Unbeeinflusster Kurzschlussstrom	Courant de court-circuit présumé	Corriente de cortocircuito prevista
 Protection against electric shock: the measures and their components	Schutz gegen elektrischen Schlag: Schutzmaßnahmen und ihre Bestandteile	Protection contre les chocs électriques : les mesures et leurs composants	Protección contra el choque eléctrico: las medidas y sus componentes

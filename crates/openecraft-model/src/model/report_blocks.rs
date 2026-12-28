@@ -344,6 +344,10 @@ pub struct ReportBlock {
     /// How its pages are numbered with every generation; none: they keep the names they have.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub numbering: Option<BlockNumbering>,
+    /// The sheet number supplement of its first page (`page.sheet_supplement`), counting up on the others with every
+    /// generation; none: the pages keep theirs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sheet_start: Option<u32>,
     /// A format of the project that says whether the block applies (`project.name = "Line 1"`); one that does
     /// not has no pages. Empty: it applies.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -374,6 +378,7 @@ impl Default for ReportBlock {
             description: String::new(),
             own_structure: false,
             numbering: None,
+            sheet_start: None,
             condition: String::new(),
             result: String::new(),
         }

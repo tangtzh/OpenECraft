@@ -1022,6 +1022,9 @@ fn take_structure(prj: &mut Project, i: usize, b: &ReportBlock, group: &Option<S
     }
 }
 
+/// The key of the sheet number supplement of a page.
+pub const SHEET_SUPPLEMENT: &str = "page.sheet_supplement";
+
 /// Numbers the pages `pages` of a block, in their order: on from the last page before them in their section (with page
 /// numbers per designation: from the highest page of their designation), past the numbers other pages have.
 fn number_pages(prj: &mut Project, pages: &[usize], n: BlockNumbering) {
@@ -1506,6 +1509,16 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
     if let Some(numbering) = b.numbering {
         let pages: Vec<usize> = want.iter().filter_map(|key| find(prj, key)).collect();
         number_pages(prj, &pages, numbering);
+    }
+    if let Some(start) = b.sheet_start {
+        for (k, key) in want.iter().enumerate() {
+            let Some(id) = find(prj, key).map(|i| crate::properties::Object::Page(prj.pages[i].id)) else { continue };
+            let number = (u64::from(start) + k as u64).to_string();
+            // Compared first: a page written to is a page changed.
+            if crate::properties::get(prj, &id, SHEET_SUPPLEMENT) != number {
+                crate::properties::put(prj, &id, SHEET_SUPPLEMENT, &number);
+            }
+        }
     }
     // Pages that went take their PDM links with them.
     prj.integration.drop_deleted_pages(&prj.pages);

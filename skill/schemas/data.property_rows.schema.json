@@ -8590,6 +8590,48 @@
           "description": "Report scheme",
           "title": "cable.report_scheme"
         },
+        "0.547": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Sheet number supplement",
+          "title": "page.sheet_supplement"
+        },
+        "0.548": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Property that counts pages with the same value",
+          "title": "project.pages_alike_by"
+        },
         "0.76": {
           "anyOf": [
             {

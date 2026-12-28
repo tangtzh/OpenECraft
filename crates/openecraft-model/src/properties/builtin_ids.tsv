@@ -544,3 +544,8 @@
 544	cable.report_scheme
 545	page.printed_name
 546	page.counter
+547	page.sheet_supplement
+548	project.pages_alike_by
+549	page.alike_count
+550	page.alike_names
+551	page.alike_counter

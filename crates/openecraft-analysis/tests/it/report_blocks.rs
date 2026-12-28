@@ -794,6 +794,21 @@ fn page_numbers_count_on_from_the_page_before_the_block() {
 }
 
 #[test]
+fn the_pages_of_a_block_count_their_sheet_number_supplement() {
+    let mut prj = with_cables(ReportBlock { sheet_start: Some(7), ..Default::default() });
+    let run = |prj: &mut Project, start| {
+        prj.report_blocks[0].sheet_start = start;
+        let an = openecraft_analysis::checked_analysis(prj);
+        generate(prj, &an, 0).unwrap();
+        block_pages_of(prj, "Cables").into_iter().map(|i| openecraft_core::properties::get(prj, &openecraft_core::properties::Object::Page(prj.pages[i].id), "page.sheet_supplement")).collect::<Vec<_>>()
+    };
+    assert_eq!(run(&mut prj, Some(7)), ["7", "8"]);
+    // Without a start number the pages keep theirs.
+    assert_eq!(run(&mut prj, None), ["7", "8"]);
+    assert_eq!(run(&mut prj, Some(20)), ["20", "21"]);
+}
+
+#[test]
 fn every_group_can_start_at_a_round_number() {
     let mut prj = demo_project();
     let numbering = Some(BlockNumbering { round: 10, every_group: true, ..Default::default() });

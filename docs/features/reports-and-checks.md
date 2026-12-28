@@ -157,6 +157,14 @@ and each project generates the one for its customer or standard; a condition tha
 stops the generation with its reason and leaves the pages as they are.
 `generate_report_blocks kind=terminal_diagram` generates all blocks of one report again.
 
+**Sheet number supplement and counts of pages.** A page can have a second number, the *Sheet number supplement*
+(`page.sheet_supplement`), typed in its properties. *Count from* in a report block gives it to the pages of the
+block with every generation, counting up from that number (`set_report_block` with `sheet_start`). Typed and
+counted numbers can repeat or leave gaps; the *Page counter* (`page.counter`) never does. The project property
+*Property that counts pages with the same value* (`project.pages_alike_by`) takes the key of a page property, for
+example `page.location`. Each page then knows how many pages have its value, their names, and its own place among
+them (`page.alike_count`, `page.alike_names`, `page.alike_counter`), always up to date.
+
 **Names, descriptions and structure of the pages of a block**: *Number the pages with every
 generation* counts the pages on from the last page before the block: *Offset* is the
 distance from it and *Next multiple of* rounds up (page 47 with 10 and 10 gives 60), for

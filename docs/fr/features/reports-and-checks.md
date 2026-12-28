@@ -153,6 +153,14 @@ ou nomenclatures, et chaque projet génère celle de son client ou de sa norme. 
 qui échoue arrête la génération avec sa raison et laisse les pages telles quelles.
 `generate_report_blocks kind=terminal_diagram` génère à nouveau tous les blocs d'un rapport.
 
+**Complément du numéro de feuille et nombre de pages.** Une page peut avoir un second numéro, le *Complément du numéro
+de feuille* (`page.sheet_supplement`), saisi dans ses propriétés. *Compter à partir de* dans un bloc de rapport le donne
+aux pages du bloc à chaque génération, en comptant depuis ce numéro (`set_report_block` avec `sheet_start`). Les
+numéros saisis et comptés peuvent se répéter ou laisser des trous ; le *Compteur de pages* (`page.counter`) jamais. La
+propriété du projet *Propriété qui compte les pages de même valeur* (`project.pages_alike_by`) prend la clé d'une
+propriété de page, par exemple `page.location`. Chaque page connaît alors le nombre de pages qui ont sa valeur, leurs
+noms et sa propre place parmi elles (`page.alike_count`, `page.alike_names`, `page.alike_counter`), toujours à jour.
+
 **Noms, descriptions et structure des pages d'un bloc** : *Numéroter les pages à chaque
 génération* continue le compte depuis la dernière page avant le bloc : *Décalage* est la
 distance à celle-ci et *Multiple suivant de* arrondit vers le haut (la page 47 avec 10 et 10

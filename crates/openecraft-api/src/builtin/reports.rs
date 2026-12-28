@@ -74,6 +74,7 @@ impl Plugin for ReportBlocks {
                 optional("description", Kind::Str, tr_const!("Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group")),
                 optional("own_structure", Kind::Bool, tr_const!("The pages of a group take the function and location of its device tag instead of those of the block")),
                 optional("numbering", Kind::Object, tr_const!("Numbers the pages with every generation: offset (from the page before the block, 1: the next number), round (the next multiple of this number), every_group (offset and rounding for every group), subpages (further pages of a group as 60.1, 60.2); on false: the pages keep their names")),
+                optional("sheet_start", Kind::Int, tr_const!("Sheet number supplement of the first page, counting up on the others with every generation; -1: the pages keep theirs")),
                 optional("condition", Kind::Str, tr_const!("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies")),
                 optional("frozen", Kind::Bool, tr_const!("The block is not generated again and its pages keep the content they show now; false: they follow the report again")),
             ],
@@ -365,6 +366,7 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "description": b.description,
         "own_structure": b.own_structure,
         "numbering": b.numbering,
+        "sheet_start": b.sheet_start,
         "condition": b.condition,
         "applies": report_blocks::applies(prj, b).ok(),
         "pages": pages,
@@ -448,6 +450,9 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         let b = &mut prj.report_blocks[index];
         if let Some(v) = a.value("numbering") {
             b.numbering = numbering(v)?;
+        }
+        if let Some(n) = a.value("sheet_start").and_then(Value::as_i64) {
+            b.sheet_start = if n == -1 { None } else { Some(u32::try_from(n).map_err(|_| tr_fmt!("{} is no start number", n))?) };
         }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {

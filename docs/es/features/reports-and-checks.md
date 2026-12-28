@@ -155,6 +155,14 @@ condición que falla detiene la generación con su motivo y deja las páginas co
 `generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
 informe.
 
+**Complemento del número de hoja y número de páginas.** Una página puede tener un segundo número, el *Complemento del
+número de hoja* (`page.sheet_supplement`), escrito en sus propiedades. *Contar desde* en un bloque de informe lo da a las
+páginas del bloque en cada generación, contando desde ese número (`set_report_block` con `sheet_start`). Los números
+escritos y contados pueden repetirse o dejar huecos; el *Contador de páginas* (`page.counter`) nunca. La propiedad del
+proyecto *Propiedad que cuenta las páginas con el mismo valor* (`project.pages_alike_by`) toma la clave de una propiedad
+de página, por ejemplo `page.location`. Cada página sabe entonces cuántas páginas tienen su valor, sus nombres y su
+propio lugar entre ellas (`page.alike_count`, `page.alike_names`, `page.alike_counter`), siempre al día.
+
 **Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
 cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
 la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 47 con 10 y

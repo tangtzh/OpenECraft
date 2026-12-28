@@ -652,4 +652,11 @@ pub(super) const ROWS: &[Row] = &[
     // The name of a page where it is printed (`Project::printed_page_name`) and its place among the pages.
     r("page.printed_name", tr_const!("Page number as printed"), Page, General, Text, "").ro(),
     r("page.counter", tr_const!("Page counter"), Page, General, Integer, "").ro(),
+    // A second number of a page, typed or given by a report block (`ReportBlock::sheet_start`).
+    r("page.sheet_supplement", tr_const!("Sheet number supplement"), Page, General, Text, ""),
+    // The pages with the same value of a property (`properties::pages_alike`).
+    r("project.pages_alike_by", tr_const!("Property that counts pages with the same value"), Project, General, Text, ""),
+    r("page.alike_count", tr_const!("Number of pages with the same value"), Page, General, Integer, "").ro(),
+    r("page.alike_names", tr_const!("Names of the pages with the same value"), Page, General, Text, "").ro(),
+    r("page.alike_counter", tr_const!("Counter among the pages with the same value"), Page, General, Integer, "").ro(),
 ];

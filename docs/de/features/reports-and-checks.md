@@ -157,6 +157,15 @@ seine Norm. Eine Bedingung, die scheitert, hält das Erzeugen mit ihrem Grund an
 die Seiten, wie sie sind. `generate_report_blocks kind=terminal_diagram` erzeugt alle Blöcke
 einer Auswertung neu.
 
+**Blattnummernzusatz und Seitenzahlen.** Eine Seite kann eine zweite Nummer haben, den *Blattnummernzusatz*
+(`page.sheet_supplement`), der in ihren Eigenschaften eingegeben wird. *Zählen ab* in einem Auswertungsblock gibt ihn
+den Seiten des Blocks bei jedem Erzeugen, ab dieser Nummer hochgezählt (`set_report_block` mit `sheet_start`).
+Eingegebene und gezählte Nummern können doppelt sein oder Lücken lassen; der *Seitenzähler* (`page.counter`) nie. Die
+Projekteigenschaft *Eigenschaft, nach der Seiten mit gleichem Wert gezählt werden* (`project.pages_alike_by`) nimmt
+den Schlüssel einer Seiteneigenschaft, zum Beispiel `page.location`. Jede Seite kennt dann die Anzahl der Seiten mit
+ihrem Wert, deren Namen und ihren eigenen Platz darunter (`page.alike_count`, `page.alike_names`,
+`page.alike_counter`), immer auf dem aktuellen Stand.
+
 **Namen, Beschreibungen und Struktur der Seiten eines Blocks**: *Seiten bei jedem Erzeugen
 nummerieren* zählt die Seiten ab der letzten Seite vor dem Block weiter: *Versatz* ist der
 Abstand zu ihr und *Nächstes Vielfaches von* rundet auf (Seite 47 mit 10 und 10 ergibt
