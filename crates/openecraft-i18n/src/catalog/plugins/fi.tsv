@@ -1779,7 +1779,6 @@ Product filter (-)	Tuotesuodatin (-)
 Production status	Tuotannon tila
 Profile id of the grid operator, e.g. de-netze-bw (empty: national rules only)	Verkkoyhtiön profiilin ID, esim. de-netze-bw (tyhjä: vain kansalliset säännöt)
 Profile name, e.g. SAP	Profiilin nimi, esim. SAP
-Program format: iso, heidenhain, punch or csv	Ohjelmamuoto: iso, heidenhain, punch tai csv
 Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset

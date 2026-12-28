@@ -487,6 +487,15 @@ Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech.
 Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
 werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
 
+Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
+Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als
+Beispiel beginnt. Die Vorlage ist ein Text: Einstellungen (`extension`, `decimals`, `trailing_zeros`,
+`whole_point`, `plus_sign`, `line_end`, `line_numbers`, `line_prefix`), dann ein Abschnitt mit Zeilen
+für jeden Schritt, etwa `[tool]`, `[drill]`, `[line]` oder `[footer]`, mit Platzhaltern wie `{x}`. Das
+Fenster zeigt die Abschnitte und ihre Platzhalter. Wofür eine Vorlage keinen Abschnitt hat, das bleibt
+der Handarbeit überlassen, und der Plan nennt es. Nichts prüft, ob die Maschine die Zeilen versteht:
+Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
+
 Für eine Maschine, die eine Zeichnung liest, legt *NC-Daten als DXF und DWG* im selben Fenster
 den Layer und die Farbe der Kontur, der Bohrungen, der Gewinde, der Schweißbolzen und der
 Ausschnitte fest. Ein Layername kann `{face}`, `{diameter}` und `{thread}` enthalten:

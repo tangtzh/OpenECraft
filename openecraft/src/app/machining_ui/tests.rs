@@ -136,7 +136,7 @@ fn only_a_saved_wire_list_counts_as_exported() {
     let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
     assert_eq!((out.error, out.record_wires), (None, true), "{:?}, analysed: {}", st.wires, session.analysis_current());
     let (name, ext, content) = out.save.expect("a list");
-    assert_eq!((name.as_str(), ext), ("harness_processing.csv", "csv"));
+    assert_eq!((name.as_str(), ext.as_str()), ("harness_processing.csv", "csv"));
     let wires = String::from_utf8(content).unwrap().lines().count() - 1;
     let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
     assert_eq!(note, format!("{wires} wires recorded as exported"));
@@ -158,7 +158,7 @@ fn the_nc_settings_are_one_step_and_the_zip_uses_them() {
     assert!(st.nc.is_none());
     let out = no_step(&mut session, |x| click(&ctx, "Save all sheets as DXF…", |ui| machining_pane(x, &plugins, &mut st, 0, ui)));
     let (name, ext, zip) = out.save.expect("a ZIP file");
-    assert_eq!((name.as_str(), ext), ("nc_zip.zip", "zip"));
+    assert_eq!((name.as_str(), ext.as_str()), ("nc_zip.zip", "zip"));
     let files = openecraft_core::zip::read_zip(&zip).unwrap();
     let plate = &files.iter().find(|f| f.0 == "_CAB1-plate.dxf").expect("the plate").1;
     assert!(String::from_utf8_lossy(plate).contains("\nDRILL\n"));
@@ -192,4 +192,19 @@ fn the_pane_counts_the_holding_tabs() {
     assert_eq!(tabs(&session), 0);
     one_step(&mut session, "machining_strategy", |s| run_named(s, &plugins, "machining_strategy", json!({ "tab_width": 2 })).unwrap());
     assert_eq!(tabs(&session), 4);
+}
+
+#[test]
+fn a_machine_with_a_template_is_stored_and_a_wrong_one_is_not() {
+    let mut machine = machines::get(&demo_project(), "drill_mill_iso").unwrap();
+    machine.dialect = machines::Dialect::Template;
+    machine.template = "extension = mpf\n[drill]\nX{x} Y{y}\n".into();
+    assert_eq!(machine_problem(&machine), None);
+    let mut session = Session::new(demo_project(), None);
+    one_step(&mut session, "set_cnc_machine", |s| run_named(s, &plugins(), "set_cnc_machine", machine_args(&machine)).unwrap());
+    assert_eq!(session.prj.layout.manufacturing.machines, [machine.clone()]);
+    let plate = sheet_rows(&session.prj, 0).into_iter().find_map(|r| r.program).unwrap();
+    assert!(plate.0.ends_with(".mpf"), "{}", plate.0);
+    machine.template = "[drill]\nX{z}\n".into();
+    assert!(machine_problem(&machine).unwrap().contains("line 2"));
 }

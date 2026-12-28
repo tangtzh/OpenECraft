@@ -457,6 +457,9 @@ pub struct Machine {
     /// Sizes made with a tool of another size.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub exceptions: Vec<Exception>,
+    /// How [`Dialect::Template`] writes a program (`crate::manufacturing::template`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub template: String,
     /// Rapid traverse, mm/min.
     pub rapid: f32,
     /// Milling feed, mm/min.
@@ -491,6 +494,8 @@ pub enum Dialect {
     Punch,
     /// Neutral operation list (CSV), also for busbar machines.
     Csv,
+    /// As the machine describes it itself ([`Machine::template`]).
+    Template,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -528,6 +533,7 @@ impl Default for Machine {
             max_thickness: 4.0,
             tools: Vec::new(),
             exceptions: Vec::new(),
+            template: String::new(),
             rapid: 20000.0,
             feed: 600.0,
             hit_time: 2.0,
@@ -691,7 +697,7 @@ impl ToolKind {
 }
 
 impl Dialect {
-    pub const ALL: [Dialect; 4] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv];
+    pub const ALL: [Dialect; 5] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv, Dialect::Template];
 
     pub fn key(self) -> &'static str {
         match self {
@@ -699,6 +705,7 @@ impl Dialect {
             Dialect::Heidenhain => "heidenhain",
             Dialect::Punch => "punch",
             Dialect::Csv => "csv",
+            Dialect::Template => "template",
         }
     }
 
@@ -706,10 +713,10 @@ impl Dialect {
         Dialect::ALL.into_iter().find(|d| d.key() == s.trim())
     }
 
-    /// File extension of the programs.
+    /// File extension of the programs; a template may name its own.
     pub fn extension(self) -> &'static str {
         match self {
-            Dialect::Iso => "nc",
+            Dialect::Iso | Dialect::Template => "nc",
             Dialect::Heidenhain => "h",
             Dialect::Punch => "pun",
             Dialect::Csv => "csv",

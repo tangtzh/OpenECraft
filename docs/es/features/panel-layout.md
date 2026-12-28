@@ -476,6 +476,15 @@ La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la
 círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
 nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
 
+Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
+formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
+La plantilla es un texto: ajustes (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`) y después una sección de líneas para cada paso,
+como `[tool]`, `[drill]`, `[line]` o `[footer]`, con marcadores como `{x}`. El panel muestra las
+secciones y sus marcadores. Aquello para lo que una plantilla no tiene sección se deja para hacer a
+mano, y el plan lo nombra. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
+
 Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un
 nombre de capa puede contener `{face}`, `{diameter}` y `{thread}`: `HOLE_D{diameter}` da una

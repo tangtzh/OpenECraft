@@ -10,7 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolKind};
 use openecraft_core::manufacturing::machines::ToolExt;
 use openecraft_core::manufacturing::strategy::NextTool;
-use openecraft_core::manufacturing::{handoff, post, strategy, Method, Strategy};
+use openecraft_core::manufacturing::{handoff, post, strategy, template, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::panel::Face;
 use openecraft_core::production::nc_dxf::{self, NcDxf, ThreadCircle};
@@ -86,7 +86,7 @@ pub struct SheetRow {
 #[derive(Default, Debug, PartialEq)]
 pub struct MachiningOut {
     /// A file to save: its name, its extension and its content.
-    pub save: Option<(String, &'static str, Vec<u8>)>,
+    pub save: Option<(String, String, Vec<u8>)>,
     /// Once the file is saved, its wires are recorded as exported ([`record_wires`]).
     pub record_wires: bool,
     /// What was done, to tell the user.
@@ -139,11 +139,11 @@ pub fn programs_zip(prj: &Project, enc: usize) -> Result<(String, Vec<u8>), Stri
 }
 
 /// The file of the exporter `name` with the arguments `args`: its name, extension and content.
-fn exported(session: &Session, plugins: &Plugins, name: &str, args: Value) -> Result<(String, &'static str, Vec<u8>), String> {
+fn exported(session: &Session, plugins: &Plugins, name: &str, args: Value) -> Result<(String, String, Vec<u8>), String> {
     let e = plugins.exporter(name).ok_or_else(|| tr_fmt!("Unknown export: {}", name))?;
     let file = (e.run)(&session.prj, &session.analysis, &Args(&args.as_object().cloned().unwrap_or_default()))?;
     let ext = ["xml", "zip"].into_iter().find(|x| *x == e.extension).unwrap_or("csv");
-    Ok((format!("{name}.{ext}"), ext, file.into_bytes()))
+    Ok((format!("{name}.{ext}"), ext.into(), file.into_bytes()))
 }
 
 /// Records the wires just saved as given to the machine, as one step.
@@ -215,6 +215,7 @@ fn dialect_title(d: Dialect) -> &'static str {
         Dialect::Heidenhain => "Heidenhain",
         Dialect::Punch => tr("Punching code"),
         Dialect::Csv => "CSV",
+        Dialect::Template => tr("Own template"),
     }
 }
 
@@ -231,7 +232,7 @@ fn tool_title(k: ToolKind) -> &'static str {
 /// The arguments of `set_cnc_machine` that store `m`.
 pub fn machine_args(m: &Machine) -> Value {
     json!({
-        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions),
+        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions), "template": m.template,
         "area_x": m.area.0, "area_y": m.area.1, "max_thickness": m.max_thickness, "rapid": m.rapid, "feed": m.feed,
         "hit_time": m.hit_time, "tool_change": m.tool_change, "time_factor": m.time_factor,
     })
@@ -248,7 +249,7 @@ pub fn machine_problem(m: &Machine) -> Option<String> {
             return Some(tr_fmt!("Tool {} has no size", t.number));
         }
     }
-    machines::check_exceptions(m).err()
+    machines::check_exceptions(m).and_then(|()| template::check(m)).err()
 }
 
 /// An id no machine has yet, made from `id`.
@@ -293,7 +294,7 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
             ui.separator();
             if icons::text_button(ui, Icon::Download, tr("Save programs…")).on_hover_text(tr("All programs of the enclosure, also those of its copper bars, in one ZIP file")).clicked() {
                 match programs_zip(prj, enc) {
-                    Ok((file, zip)) => out.save = Some((file, "zip", zip)),
+                    Ok((file, zip)) => out.save = Some((file, "zip".into(), zip)),
                     Err(e) => out.error = Some(e),
                 }
             }
@@ -373,8 +374,7 @@ fn sheets_table(ui: &mut egui::Ui, rows: &[SheetRow], all: &[Machine], out: &mut
                     Some((file, content)) => {
                         if ui.link(file).on_hover_text(tr("Save this program")).clicked() {
                             let ext = file.rsplit('.').next().unwrap_or_default();
-                            let ext = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv].iter().map(|d| d.extension()).find(|e| *e == ext).unwrap_or("nc");
-                            out.save = Some((file.clone(), ext, content.clone().into_bytes()));
+                            out.save = Some((file.clone(), ext.into(), content.clone().into_bytes()));
                         }
                     }
                     None => {
@@ -616,7 +616,7 @@ fn machine_editor(ui: &mut egui::Ui, prj: &Project, all: &[Machine], st: &mut Ma
         ui.end_row();
         ui.label(tr("Program format"));
         egui::ComboBox::from_id_salt("machining_dialect").selected_text(dialect_title(m.dialect)).show_ui(ui, |ui| {
-            for d in [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv] {
+            for d in Dialect::ALL {
                 ui.selectable_value(&mut m.dialect, d, dialect_title(d));
             }
         });
@@ -631,6 +631,22 @@ fn machine_editor(ui: &mut egui::Ui, prj: &Project, all: &[Machine], st: &mut Ma
         mm(ui, &mut m.max_thickness);
         ui.end_row();
     });
+    if m.dialect == Dialect::Template {
+        if m.template.trim().is_empty() {
+            m.template = template::EXAMPLE.into();
+        }
+        ui.add_space(4.0);
+        egui::CollapsingHeader::new(tr("Program format template")).id_salt("machining_template").show(ui, |ui| {
+            ui.weak(tr("Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too."));
+            ui.add(egui::TextEdit::multiline(&mut m.template).code_editor().desired_width(f32::INFINITY).desired_rows(12));
+            egui::CollapsingHeader::new(tr("Sections and placeholders")).id_salt("machining_sections").show(ui, |ui| {
+                for (name, own) in template::SECTIONS {
+                    let list: Vec<&str> = own.iter().chain([&template::SHEET]).flat_map(|k| k.iter().copied()).collect();
+                    ui.label(format!("[{name}]  {}", list.join(", ")));
+                }
+            });
+        });
+    }
     ui.add_space(4.0);
     tools_table(ui, &mut m);
     if m.kind != MachineKind::Busbar {

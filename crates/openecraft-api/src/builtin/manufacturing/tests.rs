@@ -476,3 +476,29 @@ fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
     }
     assert_eq!(prj, kept);
 }
+
+#[test]
+fn a_machine_writes_its_programs_by_its_template() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let program = |prj: &mut Project| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": "plate" })).unwrap();
+    let iso = program(&mut prj);
+    // Without a template of its own it starts with the ISO format.
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "dialect": "template" })).unwrap();
+    assert!(m["template"].as_str().unwrap().contains("[drill]"));
+    assert_eq!(program(&mut prj)["content"], iso["content"]);
+    let kept = prj.clone();
+    for bad in [json!({ "template": "[drill]\n{nothing}" }), json!({ "template": "decimals = 3" }), json!({ "kind": "busbar" })] {
+        let mut args = bad.clone();
+        args["id"] = "drill_mill_iso".into();
+        assert!(run(&p, &mut prj, "set_cnc_machine", args).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    // What the template has no lines for is named and left to the hand.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "template": "extension = mpf\n[drill]\nDRILL {x} {y}\n[manual]\n; {text}" })).unwrap();
+    let own = program(&mut prj);
+    assert!(own["file"].as_str().unwrap().ends_with(".mpf"));
+    assert!(own["by_kind"].get("tap").is_none() && own["by_kind"]["manual"].as_u64() > Some(0));
+    assert!(own["problems"].as_array().unwrap().iter().any(|t| t.as_str().unwrap().contains("[tap]")), "{}", own["problems"]);
+    assert!(own["content"].as_str().unwrap().contains("; MANUAL M"));
+}

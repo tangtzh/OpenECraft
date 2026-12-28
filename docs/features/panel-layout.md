@@ -425,6 +425,15 @@ Where only one or two tabs would hold a piece, each of their edges gets one more
 the tabs (`tabs`), which are removed by hand, and name a cutout that has no room for one. Nibbled
 cutouts get none.
 
+A machine whose control wants something else gets a program format of its own: *Own template* as its
+format (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an
+example. The template is a text: settings (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`), then a section of lines for each step, such
+as `[tool]`, `[drill]`, `[line]` or `[footer]`, with placeholders such as `{x}`. The pane lists the
+sections and their placeholders. What a template has no section for is left to the hand, and the plan
+names it. Nothing checks whether the machine understands the lines: try a new template without a
+workpiece first.
+
 For a machine that takes a drawing, *NC data as DXF and DWG* in the same pane sets the layer
 and the colour of the outline, the holes, the threads, the weld studs and the cutouts. A
 layer name may hold `{face}`, `{diameter}` and `{thread}`: `HOLE_D{diameter}` makes a layer

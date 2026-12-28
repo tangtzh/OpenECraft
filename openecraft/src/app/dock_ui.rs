@@ -518,7 +518,7 @@ impl App {
                     // Only a list that was saved counts as exported.
                     Some((name, ext, content)) if out.record_wires => {
                         if self.may_export(&ctx) {
-                            match self.io.save_bytes_as(&name, (tr("Wire list"), ext), &content) {
+                            match self.io.save_bytes_as(&name, (tr("Wire list"), &ext), &content) {
                                 Ok(Some(_)) => match super::machining_ui::record_wires(&mut self.session, &self.plugins) {
                                     Ok(n) => self.notify_ok(&ctx, n),
                                     Err(e) => self.notify_error(&ctx, e),
@@ -528,7 +528,7 @@ impl App {
                             }
                         }
                     }
-                    Some((name, ext, content)) => self.export_bytes(&ctx, name, (tr("Production files"), ext), &content),
+                    Some((name, ext, content)) => self.export_bytes(&ctx, name, (tr("Production files"), &ext), &content),
                     None => {}
                 }
             }

@@ -478,6 +478,15 @@ L'outil est relevé au-dessus de chaque attache, qui a donc l'épaisseur de la t
 compte comme un bord. Si une ou deux attaches seulement retenaient une chute, chacun de leurs bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan et le volet comptent les attaches (`tabs`), qui s'enlèvent à la main, et
 nomment une découpe qui n'a pas de place pour une attache. Les découpes grignotées n'en reçoivent pas.
 
+Une machine dont la commande demande autre chose reçoit son propre format de programme : *Modèle
+propre* comme format (`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO
+en exemple. Le modèle est un texte : des réglages (`extension`, `decimals`, `trailing_zeros`,
+`whole_point`, `plus_sign`, `line_end`, `line_numbers`, `line_prefix`), puis une section de lignes pour
+chaque étape, comme `[tool]`, `[drill]`, `[line]` ou `[footer]`, avec des variables comme `{x}`. Le
+volet montre les sections et leurs variables. Ce pour quoi un modèle n'a pas de section est laissé au
+travail manuel, et le plan le nomme. Rien ne vérifie si la machine comprend les lignes : essayez
+d'abord un nouveau modèle sans pièce.
+
 Pour une machine qui lit un dessin, *Données CN en DXF et DWG* dans la même fenêtre fixe le
 calque et la couleur du contour, des perçages, des filetages, des goujons soudés et des
 découpes. Un nom de calque peut contenir `{face}`, `{diameter}` et `{thread}` :

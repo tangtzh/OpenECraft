@@ -17,6 +17,7 @@ pub mod machines;
 pub mod nc_files;
 pub mod post;
 pub mod strategy;
+pub mod template;
 
 pub use bars::{BarPlace, BarRules, Bend, CopperBar};
 pub use feedback::Feedback;

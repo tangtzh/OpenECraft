@@ -11,7 +11,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::exporters::HARNESSES;
@@ -117,7 +117,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("id", Kind::Str, tr_const!("Machine id (snake_case)")),
             optional("name", Kind::Str, tr_const!("Name of the machine")),
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
-            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
+            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
+            optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
             optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
@@ -393,6 +394,7 @@ fn machine_json(m: &Machine) -> Value {
         "max_thickness": m.max_thickness,
         "tools": machines::tools_text(&m.tools),
         "exceptions": machines::exceptions_text(&m.exceptions),
+        "template": m.template,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -445,7 +447,14 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("exceptions") {
             m.exceptions = machines::parse_exceptions(v)?;
         }
+        if let Some(v) = a.str("template") {
+            m.template = v.to_string();
+        }
+        if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
+            m.template = template::EXAMPLE.into();
+        }
         machines::check_exceptions(&m)?;
+        template::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
