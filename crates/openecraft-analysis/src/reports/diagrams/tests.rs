@@ -163,6 +163,40 @@ fn cable_reports_show_the_devices_behind_a_plug() {
     assert_eq!(to(&k.prj), ["-K1", "-K1:A1", "-K1:A1"]);
 }
 
+/// F09.10: the terminal and plug reports follow the switch of the cable too; a wire that is no core keeps the plug pin.
+#[test]
+fn terminal_and_plug_reports_show_the_devices_behind_a_plug() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    for (cable, x, from, to) in [("-W1", 60.0, "term", "-K1"), ("-W2", 100.0, "plug_pair", "-K2")] {
+        k.cable(cable, "1 2", "1.5 mm²", 5.0);
+        let start = k.sym(from, x, 40.0, if from == "term" { "-T1" } else { "-XP2" }, "1");
+        let (plug, coil) = (k.sym("plug_pair", x, 80.0, if from == "term" { "-XP1" } else { "-XP3" }, "1"), k.sym("coil", x, 120.0, to, ""));
+        let w = k.wire_at((start, 1), (plug, 0));
+        k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap().set_cable(cable);
+        k.wire_at((plug, 1), (coil, 0));
+    }
+    let shown = |prj: &Project, kind, tag: &str| {
+        let an = crate::checked_analysis(prj);
+        let table = an.report(prj, kind).unwrap();
+        let cells: Vec<String> = rows(&table, tag).into_iter().flatten().flat_map(|c| c.split([',', ' '])).map(str::to_string).collect();
+        ["-XP1:1", "-K1:A1", "-XP3:1", "-K2:A1"].map(|end| cells.iter().any(|c| c == end))
+    };
+    let kinds = [
+        (ReportKind::TerminalDiagram, "-T1"),
+        (ReportKind::TerminalPoints, "-T1"),
+        (ReportKind::TerminalConnections, "-T1"),
+        (ReportKind::PlugDiagram, "-XP2"),
+    ];
+    let all = |prj: &Project| kinds.map(|(kind, tag)| shown(prj, kind, tag));
+    let (pin, far) = ([true, false, false, false], [false, false, true, false]);
+    assert_eq!(all(&k.prj), [pin, pin, pin, far]);
+    k.prj.cables.iter_mut().for_each(|c| c.connected_devices = true);
+    let (coil, second) = ([false, true, false, false], [false, false, false, true]);
+    assert_eq!(all(&k.prj), [coil, coil, coil, second]);
+    // The coil is wired to the plug without a cable: it keeps the pin.
+    assert_eq!(shown(&k.prj, ReportKind::DeviceConnections, "-K1"), pin);
+}
+
 #[test]
 fn device_connections_list_every_connection_point() {
     let prj = demo_project();

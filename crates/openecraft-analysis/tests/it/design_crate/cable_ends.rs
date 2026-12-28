@@ -27,7 +27,7 @@ fn ends(prj: &Project) -> [Vec<String>; 2] {
     let all = connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false));
     let of = connections_of(prj, &all, "-W1");
     assert!(!of.is_empty());
-    Shown::new(prj, &all).devices(prj.cable("-W1").unwrap(), &of)
+    Shown::new(prj, &all).devices("-W1", &of)
 }
 
 fn from_to(from: &str, to: &str) -> [Vec<String>; 2] {

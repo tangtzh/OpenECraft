@@ -1868,7 +1868,7 @@ fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
     Ok(prj.cables.iter().map(|c| {
         let mut out = cable_json(prj, c);
         let list = cable_ends::connections_of(prj, of.get(c.tag.as_str()).into_iter().flatten().copied(), &c.tag);
-        let [source, target] = if list.is_empty() { spare_ends::devices(prj, &unplaced, &c.tag) } else { shown.devices(c, &list) };
+        let [source, target] = if list.is_empty() { spare_ends::devices(prj, &unplaced, &c.tag) } else { shown.devices(&c.tag, &list) };
         (out["source"], out["target"]) = (json!(source), json!(target));
         out
     }).collect())

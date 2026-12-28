@@ -64,7 +64,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::DeviceList => device_list(prj, idx, &openecraft_core::tables::ViewUnits::new()),
         ReportKind::BillOfMaterials => bom(prj, idx, &an.wiring, conns),
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
-        ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
+        ReportKind::PlugDiagram => plug_diagram(prj, netlist, open, conns),
         ReportKind::ConnectionList => connection_list(prj, netlist, open, conns),
         ReportKind::RevisionOverview => revision_overview(prj),
         ReportKind::PotentialList => potential_list(prj, netlist),
@@ -266,10 +266,10 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         )),
         // The locations of the pins count the columns: a scope of its own, as for the connection list.
         ReportKind::PlugDiagram => Some((
-            vec![Pages, Rest, Netlist, Open],
+            vec![Pages, Rest, Netlist, Open, Connections],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
-                Ok(openecraft_core::frame::with_column_offsets(&prj, || plug_diagram(&prj, rd.netlist(), rd.open())))
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || plug_diagram(&prj, rd.netlist(), rd.open(), rd.connections())))
             }),
         )),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
@@ -1151,11 +1151,12 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
     ]);
     let columns = t.headers.len();
     let addresses = addresses_by_net(prj, nl);
+    let shown = Shown::new(prj, conns);
     use openecraft_core::strips::ElementKind;
     let mut phases = None;
     let listed = |strip: &String| prj.strip_listed(strip, openecraft_core::model::StripReport::TerminalDiagram);
     for strip in openecraft_core::strips::strip_tags(prj).into_iter().filter(listed) {
-        let mut rows = openecraft_core::strips::rows(prj, &strip, nl, open);
+        let mut rows = openecraft_core::strips::rows_showing(prj, &strip, nl, open, &shown);
         let strip_jumpers = openecraft_core::strips::strip_jumpers(prj, &strip);
         let phases = phases.get_or_insert_with(|| diagrams::phases_by_net(prj, nl));
         // In the order of the strip on the rail, with its end brackets and end plates.
@@ -1175,7 +1176,7 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
                         let jumper = if r.jumper > 0 { r.jumper.to_string() } else { String::new() };
                         let level = if e.levels.is_empty() { String::new() } else { r.level.to_string() };
                         let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
-                        let [kind, conductor, ext_wired, int_wired] = diagrams::terminal_extras(prj, conns, &strip, &r, &strip_jumpers, r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0))).and_then(|n| phases.get(n)).map(String::as_str));
+                        let [kind, conductor, ext_wired, int_wired] = diagrams::terminal_extras(prj, &shown, conns, &strip, &r, &strip_jumpers, r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0))).and_then(|n| phases.get(n)).map(String::as_str));
                         let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
                         let open_mark = r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened).then(|| tr("(open)"));
                         let function_text = [r.function_text.as_str(), open_mark.unwrap_or_default()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
@@ -1228,7 +1229,7 @@ fn address_at(addresses: &std::collections::HashMap<usize, String>, nl: &Netlist
     nl.pin_net.get(&(id, 0)).and_then(|n| addresses.get(n)).cloned().unwrap_or_default()
 }
 
-fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
+fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let drawn = openecraft_core::netlist::as_drawn(prj, nl);
     let nl = &*drawn;
     let mut t = Table::with_widths(&[
@@ -1241,9 +1242,10 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
         (tr_const!("Function text"), 1.6),
         (tr_const!("PLC address"), 0.8),
     ]);
+    let shown = Shown::new(prj, conns);
     let addresses = addresses_by_net(prj, nl);
     for plug in openecraft_core::plugs::plug_tags(prj) {
-        for r in openecraft_core::plugs::rows(prj, &plug, nl, open) {
+        for r in openecraft_core::plugs::rows_showing(prj, &plug, nl, open, &shown) {
             let target = r.pins.first().map(|p| (p.page, p.id));
             let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
             t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text, address], target);
@@ -1374,7 +1376,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
-        let [from, to] = shown.devices(cable, &used).map(|mut v| {
+        let [from, to] = shown.devices(&cable.tag, &used).map(|mut v| {
             v.sort_by(|a, b| natural_cmp(a, b));
             v.join(", ")
         });
@@ -1456,8 +1458,8 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                     vec![
                         cable.tag.clone(),
                         core.clone(),
-                        shown.designation(cable, c.a),
-                        shown.designation(cable, c.b),
+                        shown.designation(&c.cable, c.a),
+                        shown.designation(&c.cable, c.b),
                         c.potential.clone(),
                         c.number.clone(),
                         cs,

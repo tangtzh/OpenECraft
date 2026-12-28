@@ -563,7 +563,7 @@ bleiben also, wie sie waren; *Standardregeln* (`cable_end_rules --default true`)
 *Quelle und Ziel vertauschen* im Kontextmenü eines Kabels im Kabel-Navigator
 (`set_cable --exchange_ends true`) dreht ein einzelnes Kabel um. Die Verbindungen selbst behalten ihre Quelle.
 *Angeschlossene Betriebsmittel statt der Steckerstifte zeigen* ebendort (`set_cable --connected_devices true`)
-lässt die Kabelauswertungen die Betriebsmittel hinter den Steckern an den Enden des Kabels nennen, auch über
+lässt die Kabel-, Klemmen- und Steckerauswertungen die Betriebsmittel hinter den Steckern an den Enden des Kabels nennen, auch über
 weitere Stecker hinweg. Ein Stecker, hinter dem nichts oder nur ein anderes Kabel angeschlossen ist, bleibt
 stehen. Kabel und Verbindungen ändern sich nicht.
 

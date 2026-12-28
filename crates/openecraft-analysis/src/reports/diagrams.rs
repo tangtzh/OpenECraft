@@ -4,7 +4,8 @@ use openecraft_core::panel::PanelItemExt;
 use super::Table;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::cable_ends::Shown;
+use openecraft_core::netlist::{Connection, Netlist, PinRef};
 use openecraft_core::panel::ItemKind;
 use openecraft_i18n::{tr, tr_const};
 
@@ -60,7 +61,7 @@ pub(super) fn phases_by_net(prj: &Project, nl: &openecraft_core::netlist::Netlis
 /// `PE` …) and the device and connection point wired directly to its external and
 /// internal side with cable and core (`-F11:2 -W1 BN`, not every device of the
 /// potential). These columns are read by the graphic, the table form leaves them out.
-pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, r: &openecraft_core::strips::Row, jumpers: &[openecraft_core::strips::Jumper], phase: Option<&str>) -> [String; 4] {
+pub(super) fn terminal_extras(prj: &Project, shown: &Shown, conns: &[Connection], strip: &str, r: &openecraft_core::strips::Row, jumpers: &[openecraft_core::strips::Jumper], phase: Option<&str>) -> [String; 4] {
     let kind = match jumpers.iter().find(|j| r.jumper > 0 && j.number == r.jumper) {
         Some(j) => j.kind.code().to_string(),
         None if r.terminal.as_ref().is_some_and(|t| openecraft_core::strips::on_rail(prj, strip, &t.key)) => JumperKind::RAIL.to_string(),
@@ -76,7 +77,7 @@ pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, 
             .iter()
             .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
             .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
-            .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+            .map(|(other, c)| [shown.designation(&c.cable, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
             .collect::<Vec<_>>()
             .join(", ")
     };
@@ -109,6 +110,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
         (tr_const!("Location"), 0.8),
     ]);
     let addresses = super::addresses_by_net(prj, nl);
+    let shown = Shown::new(prj, conns);
     let mut at: std::collections::HashMap<PinRef, Vec<(PinRef, &Connection)>> = Default::default();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         at.entry(c.a).or_default().push((c.b, c));
@@ -116,7 +118,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
     }
     let listed = |strip: &String| prj.strip_listed(strip, openecraft_core::model::StripReport::TerminalDiagram);
     for strip in openecraft_core::strips::strip_tags(prj).into_iter().filter(listed) {
-        for r in openecraft_core::strips::rows(prj, &strip, nl, open) {
+        for r in openecraft_core::strips::rows_showing(prj, &strip, nl, open, &shown) {
             let mut row = vec![String::new(); t.headers.len()];
             row[0].clone_from(&strip);
             row[1].clone_from(&r.label);
@@ -132,7 +134,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
             // Designation, targets and cables with their cores of a connection point.
             let point = |pin: usize| -> [String; 3] {
                 let ends = at.get(&PinRef { page: term.page, sym: term.sym, pin }).into_iter().flatten().filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym));
-                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (pin_designation(prj, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
+                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (shown.designation(&c.cable, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
                 let name = s.pins.get(pin).filter(|d| !d.is_empty()).cloned().unwrap_or_else(|| (pin + 1).to_string());
                 [name, targets.join(", "), cables.into_iter().filter(|c| !c.is_empty()).collect::<Vec<_>>().join(", ")]
             };

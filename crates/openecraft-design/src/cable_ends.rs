@@ -10,7 +10,7 @@ use crate::netlist::{pin_designation, Connection, PinRef};
 use crate::structure::{letters_of, Dt};
 use crate::symbols::Func;
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 fn symbol(prj: &Project, at: PinRef) -> &SymbolInst {
     &prj.pages[at.page].symbols[at.sym]
@@ -87,6 +87,8 @@ pub fn connections_of<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Con
 /// cable with [`Cable::connected_devices`] what is connected behind the plugs there.
 pub struct Shown<'a> {
     prj: &'a Project,
+    /// The cables that ask for the devices.
+    cables: HashSet<&'a str>,
     /// The connections at each plug pin (page, symbol); empty where no cable asks for them.
     at: HashMap<(usize, usize), Vec<&'a Connection>>,
 }
@@ -94,20 +96,21 @@ pub struct Shown<'a> {
 impl<'a> Shown<'a> {
     pub fn new(prj: &'a Project, conns: &'a [Connection]) -> Self {
         let mut at: HashMap<(usize, usize), Vec<&Connection>> = HashMap::new();
-        if prj.cables.iter().any(|c| c.connected_devices) {
+        let cables: HashSet<&str> = prj.cables.iter().filter(|c| c.connected_devices).map(|c| c.tag.as_str()).collect();
+        if !cables.is_empty() {
             for c in conns {
                 for end in [c.a, c.b].into_iter().filter(|e| is_plug(prj, *e)) {
                     at.entry((end.page, end.sym)).or_default().push(c);
                 }
             }
         }
-        Shown { prj, at }
+        Shown { prj, cables, at }
     }
 
-    /// What stands for the end `end` of `cable`: the devices behind the plug there, through further plugs, or
+    /// What stands for the end `end` of the cable `cable`: the devices behind the plug there, through further plugs, or
     /// `end` itself where none is connected. Another cable ends the way: what it leads to is its own end.
-    pub fn end(&self, cable: &Cable, end: PinRef) -> Vec<PinRef> {
-        if !cable.connected_devices || !is_plug(self.prj, end) {
+    pub fn end(&self, cable: &str, end: PinRef) -> Vec<PinRef> {
+        if !self.cables.contains(cable) || !is_plug(self.prj, end) {
             return vec![end];
         }
         let (mut plugs, mut found) = (vec![(end.page, end.sym)], Vec::new());
@@ -129,15 +132,24 @@ impl<'a> Shown<'a> {
         if found.is_empty() { vec![end] } else { found }
     }
 
+    /// What stands for the connection point `at` in a list of the points on a net, for the symbols `own` (page,
+    /// index): [`Shown::end`] where one of the cables ends there, never `own` themselves.
+    pub fn on_net(&self, at: PinRef, own: &[(usize, usize)]) -> Vec<PinRef> {
+        let cable = self.at.get(&(at.page, at.sym)).into_iter().flatten().find(|c| (c.a == at || c.b == at) && self.cables.contains(c.cable.as_str()));
+        let mut list = cable.map_or_else(|| vec![at], |c| self.end(&c.cable, at));
+        list.retain(|p| !own.contains(&(p.page, p.sym)));
+        if list.is_empty() { vec![at] } else { list }
+    }
+
     /// The designations of [`Shown::end`].
-    pub fn designation(&self, cable: &Cable, end: PinRef) -> String {
+    pub fn designation(&self, cable: &str, end: PinRef) -> String {
         let list: Vec<String> = self.end(cable, end).into_iter().map(|at| pin_designation(self.prj, at)).collect();
         list.join(", ")
     }
 
     /// The devices at the source and at the target of `cable`, each once in the order of its
     /// connections ([`connections_of`]).
-    pub fn devices(&self, cable: &Cable, oriented: &[Connection]) -> [Vec<String>; 2] {
+    pub fn devices(&self, cable: &str, oriented: &[Connection]) -> [Vec<String>; 2] {
         let list = |end: fn(&Connection) -> PinRef| {
             let mut v: Vec<String> = Vec::new();
             for at in oriented.iter().flat_map(|c| self.end(cable, end(c))) {

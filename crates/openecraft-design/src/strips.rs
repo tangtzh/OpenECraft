@@ -4,6 +4,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::model::*;
+use crate::cable_ends::Shown;
 use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
@@ -830,9 +831,9 @@ pub struct Row {
     pub function_text: String,
 }
 
-fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize)) -> String {
+fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize), shown: &Shown) -> String {
     let Some(ni) = net else { return String::new() };
-    let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).map(|p| pin_designation(prj, *p)).collect();
+    let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).flat_map(|p| shown.on_net(*p, &[exclude])).map(|p| pin_designation(prj, p)).collect();
     v.sort_by(|a, b| natural_cmp(a, b));
     v.dedup();
     v.join(", ")
@@ -842,6 +843,11 @@ fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usi
 /// them, then the spare terminals (both without [`Row::terminal`]). `nl`: potentials,
 /// `open`: terminal sides apart.
 pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
+    rows_showing(prj, strip, nl, open, &Shown::new(prj, &[]))
+}
+
+/// [`rows`] with the ends of cables as `shown` has them, for the reports.
+pub fn rows_showing(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist, shown: &Shown) -> Vec<Row> {
     let data = prj.strips.get(strip).cloned().unwrap_or_default();
     let numbers = jumper_numbers(prj, strip);
     let mut out = Vec::new();
@@ -877,7 +883,7 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
         let side = |bottom: bool| {
             let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
             let mut all: Vec<String> = Vec::new();
-            for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym))) {
+            for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym), shown)) {
                 all.extend(v.split(", ").filter(|x| !x.is_empty() && !all.iter().any(|a| a == x)).map(str::to_string).collect::<Vec<_>>());
             }
             all.join(", ")
