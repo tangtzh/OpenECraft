@@ -1390,6 +1390,7 @@ fn func_name(f: Func) -> &'static str {
         Func::Graphic => "graphic",
         Func::Connection => "device_connection",
         Func::Splice => "splice",
+        Func::Busbar => "busbar_point",
     }
 }
 

@@ -506,6 +506,11 @@ seule liaison avec un numéro et une longueur, les listes nomment l'épissure pa
 toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
 exemple avec un point de raccordement que l'épissure n'a pas.
 
+**Les jeux de barres dans le schéma** (symboles *Raccordement de jeu de barres*, à un ou deux raccordements) se dessinent comme des points de raccordement isolés
+là où un fil rejoint la barre, sur n'importe quelle page. Tous les points portant le repère de la barre forment un seul conducteur : le potentiel et le signal de
+l'un sont aussi ceux des autres, tandis que chaque fil à la barre est une liaison à lui, avec son numéro et sa longueur. Les points n'ont pas besoin de
+désignation ; un point placé après un autre prend le repère de la barre.
+
 ## Couper une section
 
 *Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un

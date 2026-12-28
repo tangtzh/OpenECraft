@@ -529,6 +529,11 @@ sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Verteiler.
 Die Prüfung *Durchgehende Verbindungen von Verbindungsverteilern* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
 einem Anschluss, den der Verteiler nicht hat.
 
+**Sammelschienen im Schaltplan** (Symbole *Sammelschienenanschluss*, mit einem oder zwei Anschlüssen) werden als einzelne Anschlüsse gezeichnet, wo eine Leitung
+auf die Schiene trifft, auf jeder Seite. Alle Anschlüsse mit dem Kennzeichen der Schiene sind ein Leiter: Potenzial und Signal an einem von ihnen liegen auch an
+den anderen, während jede Leitung an der Schiene eine eigene Verbindung mit Nummer und Länge ist. Die Anschlüsse brauchen keine Bezeichnungen; ein nach einem
+anderen platzierter Anschluss übernimmt das Kennzeichen der Schiene.
+
 ## Einen Ausschnitt trennen
 
 *Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem

@@ -500,6 +500,11 @@ y una longitud, las listas nombran el empalme entre los que atraviesa (`feedthro
 La comprobación *Conexiones continuas de los empalmes* (`continuous_connections`) notifica un par por el que no pasa ningún conductor, por ejemplo uno con un
 punto de conexión que el empalme no tiene.
 
+**Los embarrados en el esquema** (símbolos *Conexión de embarrado*, con una o dos conexiones) se dibujan como puntos de conexión sueltos donde un hilo llega a la
+barra, en cualquier página. Todos los puntos con el identificador de la barra son un solo conductor: el potencial y la señal de uno están también en los demás,
+mientras que cada hilo en la barra es una conexión propia con su número y su longitud. Los puntos no necesitan designación; un punto colocado después de otro
+toma el identificador de la barra.
+
 ## Cortar una sección
 
 *Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
