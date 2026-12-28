@@ -729,6 +729,7 @@ impl DerivedRows {
                     measured(c.length, UnitGroup::Length, "m"),
                     text_value(signal),
                     text_value(if signal.is_empty() { "" } else { prj.potential_root(signal) }),
+                    text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

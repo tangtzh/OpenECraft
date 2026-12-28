@@ -36,7 +36,8 @@ ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos d
 DC; se aceptan allí donde se indica un color de hilo (hilos, potenciales, valor por
 defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilos y el
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
-se puede eliminar.
+se puede eliminar. Los formatos de informe leen el nombre del color como `connection.color_name` (`list_connections` también lo da): los de
+IEC 60757 los traduce el programa, los del proyecto su diccionario.
 
 **Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
 páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los

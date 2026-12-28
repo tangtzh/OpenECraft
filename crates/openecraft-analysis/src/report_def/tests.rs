@@ -2483,3 +2483,22 @@ fn a_report_of_the_parts_leaves_out_the_accessory_lists() {
     prj.parts.push(openecraft_core::parts::accessory::new_list("LIST.1".into(), "Contacts"));
     assert_eq!(run(&prj, &Analysis::build(&prj), &def).unwrap().rows, before);
 }
+
+/// F06.4: a report in another language has the names of the wire colours in it, those of the project by its dictionary.
+#[test]
+fn the_colour_of_a_connection_is_named_in_the_language_of_the_report() {
+    let mut prj = demo_project();
+    prj.wire_defaults.colors.push(openecraft_core::potentials::ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] });
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    assert!(openecraft_core::translation::missing_words(&prj, "de").iter().any(|w| w.text == "light blue" && w.places[0].object == "LBU"));
+    prj.languages.dictionary.entry("light blue".into()).or_default().insert("de".into(), "hellblau".into());
+    let mut an = Analysis::build(&prj);
+    for (i, c) in Arc::make_mut(&mut an.connections).iter_mut().enumerate() {
+        c.color = ["LBU", "BK"][i % 2].into();
+    }
+    let def = ReportDef { columns: vec![col("Colour", "color_name", 1.0)], ..connection_list() };
+    let first = |prj: &Project| run(prj, &an, &def).unwrap().rows[..2].concat();
+    assert_eq!(first(&prj), ["light blue", "black"]);
+    assert_eq!(openecraft_core::translation::with_language(&prj, "de", first), ["hellblau", "schwarz"]);
+}

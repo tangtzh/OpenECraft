@@ -34,7 +34,8 @@ beside those of IEC 60757, each with its name and the colour it is drawn in, suc
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
 accepted wherever a wire colour is (wires, potentials, the default, two colours such
 as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
-that wires or potentials use cannot be deleted.
+that wires or potentials use cannot be deleted. Report formats read the name of the colour as `connection.color_name` (`list_connections` gives it
+too): those of IEC 60757 are translated by the program, those of the project by its dictionary.
 
 **Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
 turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
