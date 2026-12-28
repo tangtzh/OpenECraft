@@ -436,6 +436,9 @@ accepted messages give no mark. *Next message* (`Shift+F4`) and *Previous messag
 messages shown, one after another, and show the object of each. Where a message is about several objects,
 such as two pages of one name, *Go to the other objects* in its context menu leads to them. The levels, the
 page and the trade chosen are kept after a restart.
+*Columns* chooses what the table shows and in which order: also the code of the message, its category and trade, the
+position of the object on its page, the two connection points a wire joins, and who generated the message (OpenECraft or
+a plugin). A click on a header sorts by it, another click turns the order round. The columns and the order are kept too.
 
 **In the web editor** the check runs in a worker beside the page, so the page keeps
 answering while it runs; *Cancel* beside *Checking the project* in the status bar stops

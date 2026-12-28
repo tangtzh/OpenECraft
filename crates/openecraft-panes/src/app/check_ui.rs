@@ -23,6 +23,10 @@ use serde_json::json;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap};
 
+pub mod columns;
+
+use columns::{Column, Facts};
+
 pub struct CheckUi {
     pub show_settings: bool,
     pub errors: bool,
@@ -39,8 +43,10 @@ pub struct CheckUi {
     pub current: Option<String>,
     /// The next (`true`) or previous message is asked for; the pane goes to it once it has the messages.
     pub step: Option<bool>,
-    /// Column sorted by and descending.
+    /// Column sorted by (0: the severity, else [`Column::number`]) and descending.
     pub sort: (usize, bool),
+    /// The columns chosen, in their order ([`columns::shown`]).
+    pub columns: Vec<Column>,
     /// The reason typed for accepting a message (its context menu).
     pub reason: String,
     pub view: MessagesView,
@@ -56,11 +62,14 @@ pub struct MessageFilter {
     pub accepted: bool,
     pub current_page: bool,
     pub trade: Option<String>,
+    /// The columns shown and the one sorted by.
+    pub columns: Vec<Column>,
+    pub sort: (usize, bool),
 }
 
 impl Default for MessageFilter {
     fn default() -> Self {
-        MessageFilter { errors: true, warnings: true, notes: true, accepted: false, current_page: false, trade: None }
+        MessageFilter { errors: true, warnings: true, notes: true, accepted: false, current_page: false, trade: None, columns: Column::DEFAULT.to_vec(), sort: (0, false) }
     }
 }
 
@@ -71,6 +80,8 @@ pub struct Limits<'a> {
     pub tags: BTreeSet<String>,
     /// The trade of each check by its name.
     pub trades: HashMap<&'a str, &'a str>,
+    /// What the columns say beyond the rows, for sorting by them.
+    pub facts: Facts,
 }
 
 impl Limits<'_> {
@@ -117,7 +128,7 @@ pub fn further_places(prj: &openecraft_core::model::Project, issue: &Issue) -> V
 
 impl Default for CheckUi {
     fn default() -> Self {
-        CheckUi { show_settings: false, errors: true, warnings: true, notes: true, accepted: false, current_page: false, filter: String::new(), selection: false, trade: None, current: None, step: None, sort: (0, false), reason: String::new(), view: MessagesView::default() }
+        CheckUi { show_settings: false, errors: true, warnings: true, notes: true, accepted: false, current_page: false, filter: String::new(), selection: false, trade: None, current: None, step: None, sort: (0, false), columns: Column::DEFAULT.to_vec(), reason: String::new(), view: MessagesView::default() }
     }
 }
 
@@ -136,18 +147,18 @@ impl CheckUi {
 
     /// The switches of the pane to keep for the next start.
     pub fn kept(&self) -> MessageFilter {
-        MessageFilter { errors: self.errors, warnings: self.warnings, notes: self.notes, accepted: self.accepted, current_page: self.current_page, trade: self.trade.clone() }
+        MessageFilter { errors: self.errors, warnings: self.warnings, notes: self.notes, accepted: self.accepted, current_page: self.current_page, trade: self.trade.clone(), columns: self.columns.clone(), sort: self.sort }
     }
 
     /// The pane with the switches of the last start.
     pub fn with_filter(f: &MessageFilter) -> CheckUi {
-        CheckUi { errors: f.errors, warnings: f.warnings, notes: f.notes, accepted: f.accepted, current_page: f.current_page, trade: f.trade.clone(), ..Default::default() }
+        CheckUi { errors: f.errors, warnings: f.warnings, notes: f.notes, accepted: f.accepted, current_page: f.current_page, trade: f.trade.clone(), columns: columns::shown(&f.columns), sort: f.sort, ..Default::default() }
     }
 
     /// [`CheckUi::shown`], limited to the selection and the trade the pane is switched to.
     pub fn limited(&mut self, page: usize, limits: &Limits) -> Vec<(&str, Vec<&IssueRow>)> {
         let (selection, trade) = (self.selection, self.trade.clone());
-        let mut groups = self.shown(page);
+        let mut groups = self.sorted(page, &limits.facts);
         for (_, rows) in &mut groups {
             rows.retain(|m| (!selection || limits.selects(m)) && trade.as_ref().is_none_or(|t| limits.of_trade(m, t)));
         }
@@ -158,6 +169,10 @@ impl CheckUi {
     /// The messages the switches of the pane keep, by category, each group sorted by the column
     /// chosen; `page`: the page shown. Marks the pane drawn.
     pub fn shown(&mut self, page: usize) -> Vec<(&str, Vec<&IssueRow>)> {
+        self.sorted(page, &Facts::default())
+    }
+
+    fn sorted(&mut self, page: usize, facts: &Facts) -> Vec<(&str, Vec<&IssueRow>)> {
         self.view.shown = true;
         let kept = |i: &&IssueRow| {
             let severity = match i.issue.severity {
@@ -169,7 +184,7 @@ impl CheckUi {
         };
         let mut groups: Vec<(&str, Vec<&IssueRow>)> = self.view.groups.iter().map(|(c, rows)| (c.as_str(), rows.iter().filter(kept).collect())).filter(|g: &(&str, Vec<&IssueRow>)| !g.1.is_empty()).collect();
         for (_, rows) in &mut groups {
-            sort_messages(rows, self.sort);
+            sort_messages(rows, self.sort, facts);
         }
         groups
     }
@@ -221,9 +236,17 @@ impl MessagesView {
     }
 }
 
-/// Sorts the messages of a group by the column `sort.0` of the pane (0: severity, 1 or 5: check,
-/// 2: message, 3: page, 4: object), descending when `sort.1`; equal ones keep their order.
-pub fn sort_messages(rows: &mut [&IssueRow], sort: (usize, bool)) {
+/// Sorts the messages of a group by the column `sort.0` of the pane (0: severity, else [`Column::number`]),
+/// descending when `sort.1`; equal ones keep their order.
+pub fn sort_messages(rows: &mut [&IssueRow], sort: (usize, bool), facts: &Facts) {
+    let column = Column::ALL.into_iter().find(|c| c.number() == sort.0);
+    if let Some(column) = column.filter(|c| c.number() > Column::Code.number()) {
+        rows.sort_by(|a, b| {
+            let o = natural_cmp(&facts.text(column, a), &facts.text(column, b));
+            if sort.1 { o.reverse() } else { o }
+        });
+        return;
+    }
     rows.sort_by(|a, b| {
         let o = match sort.0 {
             1 | 5 => a.check.cmp(&b.check).then_with(|| a.issue.code().cmp(&b.issue.code())),
@@ -583,6 +606,8 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
             .response
             .on_hover_text(tr("The check scheme the project uses: which checks run, the level and the category of their messages"))
             .on_disabled_hover_text(plugin_off());
+            let button = ui.button(tr("Columns"));
+            egui::Popup::menu(&button).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| columns::columns_menu(ui, &mut st.columns));
             settings = icons::button(ui, Icon::Settings, tr("Check settings: checks, message levels, accepted messages")).clicked();
             export = ui.add_enabled_ui(!outdated, |ui| icons::button(ui, Icon::Download, tr("Export the messages as CSV"))).inner.on_disabled_hover_text(tr("The messages are those of an earlier state: check the project again before exporting them")).clicked();
         });
@@ -616,7 +641,9 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
     }
     let prj = &session.prj;
     let tags = prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| selected.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.to_string()).collect();
-    let limits = Limits { selected, tags, trades: plugins.checks().map(|c| (c.name.as_str(), c.trade.as_str())).collect() };
+    let columns = columns::shown(&st.columns);
+    let facts = Facts::of(&columns, prj, &session.analysis, plugins, st.view.groups.iter().flat_map(|g| &g.1));
+    let limits = Limits { selected, tags, facts, trades: plugins.checks().map(|c| (c.name.as_str(), c.trade.as_str())).collect() };
     let step = if st.is_current(session) { st.step.take() } else { None };
     let mut current = st.current.clone();
     let limited = st.selection || st.trade.is_some();
@@ -637,8 +664,8 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
     let mut sort_by = None;
     let mut clicked = None;
     egui::ScrollArea::both().id_salt("messages").auto_shrink([false, false]).show(ui, |ui| {
-        egui::Grid::new("messages_table").striped(true).num_columns(5).spacing([12.0, 3.0]).show(ui, |ui| {
-            for (c, title) in [(0, ""), (1, tr("Check")), (2, tr("Message")), (3, tr("Page")), (4, tr("Object"))] {
+        egui::Grid::new("messages_table").striped(true).num_columns(columns.len() + 1).spacing([12.0, 3.0]).show(ui, |ui| {
+            for (c, title) in std::iter::once((0, "")).chain(columns.iter().map(|c| (c.number(), c.title()))) {
                 let arrow = if sort.0 == c { if sort.1 { " ⏶" } else { " ⏷" } } else { "" };
                 if ui.add(egui::Button::new(RichText::new(format!("{title}{arrow}")).strong()).frame(false)).clicked() {
                     sort_by = Some(c);
@@ -653,7 +680,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     ui.end_row();
                 }
                 for m in rows {
-                    let (issue, pg, obj, check) = (&m.issue, &m.page, &m.object, &m.check);
+                    let (issue, check) = (&m.issue, &m.check);
                     let (icon, color) = match issue.severity {
                         Severity::Error => (Icon::Error, crate::style::error()),
                         Severity::Warning => (Icon::Warning, crate::style::warning()),
@@ -668,19 +695,30 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                         }
                     }
                     icons::paint(ui.painter(), rect, if issue.accepted { Icon::Check } else { icon }, color);
-                    ui.label(check.as_str()).on_hover_text(tr_fmt!("Code: {}", issue.code()));
-                    let msg = if issue.accepted { RichText::new(issue.message()).weak() } else { RichText::new(issue.message()) };
-                    let msg = if at { msg.strong() } else { msg };
-                    let r = ui.add(egui::Label::new(msg).sense(egui::Sense::click()));
-                    ui.label(pg);
-                    ui.monospace(obj);
+                    let mut clickable: Option<egui::Response> = None;
+                    for column in &columns {
+                        let text = limits.facts.text(*column, m);
+                        let text = match column {
+                            Column::Object | Column::Code | Column::Source | Column::Target => RichText::new(text).monospace(),
+                            Column::Message if issue.accepted => RichText::new(text).weak(),
+                            _ => RichText::new(text),
+                        };
+                        let text = if at && *column == Column::Message { text.strong() } else { text };
+                        let r = ui.add(egui::Label::new(text).sense(egui::Sense::click()));
+                        clickable = Some(match clickable {
+                            Some(all) => all.union(r),
+                            None => r,
+                        });
+                    }
+                    let Some(r) = clickable else { continue };
                     ui.end_row();
                     // The full text too: the column may be narrower than the message.
                     let layout = issue.target.is_none() && issue.check == "panel_layout";
                     let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
                     let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
                     let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                    let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
+                    let code = tr_fmt!("Code: {}", issue.code());
+                    let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{code}\n{how}", issue.message()));
                     if r.clicked() {
                         clicked = Some(issue.finding_key());
                         if let Some((pg, id)) = issue.target {

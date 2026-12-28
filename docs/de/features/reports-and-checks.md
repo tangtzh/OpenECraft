@@ -508,6 +508,10 @@ der Mauszeiger darüber zeigt, wie viele es sind. Hinweise und akzeptierte Meldu
 gehen die gezeigten Meldungen nacheinander durch und zeigen das Objekt jeder. Betrifft eine Meldung mehrere
 Objekte, etwa zwei Seiten eines Namens, führt *Zu den anderen Objekten gehen* in ihrem Kontextmenü zu ihnen.
 Die gewählten Stufen, die Seite und das Gewerk bleiben nach einem Neustart erhalten.
+*Spalten* wählt, was die Tabelle zeigt und in welcher Reihenfolge: auch den Code der Meldung, ihre Kategorie und ihr
+Gewerk, die Lage des Objekts auf seiner Seite, die beiden Anschlüsse, die ein Draht verbindet, und wer die Meldung erzeugt
+hat (OpenECraft oder ein Plugin). Ein Klick auf eine Überschrift sortiert danach, ein weiterer dreht die Reihenfolge um.
+Auch die Spalten und die Sortierung bleiben erhalten.
 
 **Im Web-Editor** läuft die Prüfung in einem Worker neben der Seite, so dass die Seite
 währenddessen bedienbar bleibt; *Abbrechen* neben *Projekt wird geprüft* in der Statusleiste

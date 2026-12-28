@@ -654,6 +654,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.checks)
     }
 
+    /// The plugin a check comes from; none for a built-in one.
+    pub fn maker_of_check(&self, check: &str) -> Option<&Info> {
+        self.loaded.iter().filter(|l| l.enabled && l.origin != Origin::BuiltIn).find(|l| l.registry.checks.iter().any(|c| c.name == check)).map(|l| &l.info)
+    }
+
     /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
     pub fn explanation(&self, issue: &Issue) -> Option<String> {
         self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())

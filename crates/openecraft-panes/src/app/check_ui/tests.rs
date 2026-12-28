@@ -31,7 +31,7 @@ fn messages_are_limited_to_the_selection_and_to_a_trade() {
     let mut st = CheckUi::default();
     st.view.groups = vec![(String::new(), rows)];
     let selected = BTreeSet::from([5]);
-    let limits = Limits { selected: &selected, tags: BTreeSet::from(["-K1".to_string()]), trades: HashMap::from([("devices", "electrical"), ("pages", ""), ("fluid", "fluid")]) };
+    let limits = Limits { facts: Facts::default(), selected: &selected, tags: BTreeSet::from(["-K1".to_string()]), trades: HashMap::from([("devices", "electrical"), ("pages", ""), ("fluid", "fluid")]) };
     let shown = |st: &mut CheckUi| st.limited(0, &limits).into_iter().flat_map(|g| g.1).map(|m| m.issue.message()).collect::<Vec<_>>();
     assert_eq!(shown(&mut st).len(), 4);
     st.selection = true;
@@ -86,4 +86,15 @@ fn the_switches_are_kept_for_the_next_start() {
     let st = CheckUi { notes: false, trade: Some("fluid".into()), ..Default::default() };
     let kept: MessageFilter = serde_json::from_str(&serde_json::to_string(&st.kept()).unwrap()).unwrap();
     assert_eq!(CheckUi::with_filter(&kept).kept(), st.kept());
+}
+
+/// Roadmap F15.4: the columns chosen and the one sorted by are kept too; settings of an older version have the usual ones.
+#[test]
+fn the_columns_are_kept_for_the_next_start() {
+    let st = CheckUi { columns: vec![Column::Message, Column::X], sort: (Column::X.number(), true), ..Default::default() };
+    let kept: MessageFilter = serde_json::from_str(&serde_json::to_string(&st.kept()).unwrap()).unwrap();
+    let next = CheckUi::with_filter(&kept);
+    assert_eq!((next.columns, next.sort), (st.columns, st.sort));
+    let old: MessageFilter = serde_json::from_str(r#"{ "errors": false }"#).unwrap();
+    assert_eq!(old.columns, Column::DEFAULT);
 }
