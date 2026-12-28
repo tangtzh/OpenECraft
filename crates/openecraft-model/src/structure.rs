@@ -1096,9 +1096,10 @@ impl Structures {
         }
     }
 
-    /// File of a user template: aspects, identifiers and work areas.
+    /// The file of the structure for another project: what [`Structures::template`] holds and what renames pages and
+    /// devices where it is read (`openecraft_design::structure_file`).
     pub fn to_json(&self) -> String {
-        serde_json::to_string_pretty(&self.template()).unwrap_or_default()
+        serde_json::to_string_pretty(&self.file()).unwrap_or_default()
     }
 
     pub fn from_json(text: &str) -> Result<Structures, String> {
@@ -1107,7 +1108,8 @@ impl Structures {
 
     /// Takes the aspects, the page tree, the page numbering and a notation that passes
     /// [`notation::check`] of a template file (those it sets), adds its identifiers and codes (descriptions of defined ones
-    /// stay) and work areas. Returns the number of identifiers and codes added.
+    /// stay) and work areas. Returns the number of identifiers and codes added. What renames pages or devices stays:
+    /// `openecraft_design::structure_file` takes that too.
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
             self.aspects = other.aspects.clone();

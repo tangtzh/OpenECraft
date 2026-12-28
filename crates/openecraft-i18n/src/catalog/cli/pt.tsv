@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Adota as configurações contidas em um arquivo de esquema de configurações
 Target folder id (root for the top folder); default the folder the project was opened from	ID da pasta de destino (root para a pasta superior); padrão: a pasta da qual o projeto foi aberto
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Dados técnicos que devem corresponder, por exemplo, {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Arquivo de modelo gravado por export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Texto no número, tipo, fabricante, descrição, grupos ou catálogo; cada palavra deve ocorrer
 Text to replace	Texto a substituir
 Text to search for	Texto a pesquisar
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Grava o projeto em um arquivo compactado (.oecz: projeto, manifesto, arquivos incorporados, opcionalmente um PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Grava as definições de propriedade, definições de função e esquemas do projeto como arquivo de biblioteca
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Grava as configurações do projeto (numeração de fios, potenciais, padrões e cores de fios, marcação, padrões de mangueira, referências cruzadas, esquema de verificação) em um arquivo
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Grava o gerenciamento de estruturas (aspectos, identificadores, códigos dos aspectos de página, árvore de páginas, áreas de trabalho) como arquivo de modelo
 Writes workspaces of a workspace file to another workspace file	Grava espaços de trabalho de um arquivo de espaços de trabalho em outro arquivo de espaços de trabalho
 csv (default) or eplan_xml	csv (padrão) ou eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad ou freecad

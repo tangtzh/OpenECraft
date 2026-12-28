@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Neemt de instellingen uit een instellingenschemabestand over
 Target folder id (root for the top folder); default the folder the project was opened from	ID van de doelmap (root voor de bovenste map); standaard de map waaruit het project is geopend
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Technische gegevens die moeten overeenkomen, bijv. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Sjabloonbestand geschreven door export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Tekst in nummer, type, fabrikant, beschrijving, groepen of catalogus; elk woord moet voorkomen
 Text to replace	Te vervangen tekst
 Text to search for	Te zoeken tekst
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Schrijft het project naar een archief (.oecz: project, manifest, ingesloten bestanden, optioneel een PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Schrijft de eigenschapsdefinities, functiedefinities en schema's van het project naar een bibliotheekbestand
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Schrijft de instellingen van het project (draadnummering, potentialen, standaardwaarden en kleuren van draden, markering, standaardwaarden voor slangen, kruisverwijzingen, controleschema) naar een bestand
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Schrijft het structuurbeheer (aspecten, aanduidingen, codes van de pagina-aspecten, paginaboom, werkgebieden) als sjabloonbestand
 Writes workspaces of a workspace file to another workspace file	Schrijft werkruimten van een werkruimtebestand naar een ander werkruimtebestand
 csv (default) or eplan_xml	csv (standaard) of eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad of freecad

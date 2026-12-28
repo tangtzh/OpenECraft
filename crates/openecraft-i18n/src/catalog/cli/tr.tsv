@@ -296,7 +296,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Bir ayar şeması dosyasının içerdiği ayarları devralır
 Target folder id (root for the top folder); default the folder the project was opened from	Hedef klasör kimliği (en üst klasör için root); varsayılan, projenin açıldığı klasör
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Eşleşmesi gereken teknik veriler, ör. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	export_structure_template tarafından yazılan şablon dosyası
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Numara, tip, üretici, açıklama, gruplar veya katalogdaki metin; her sözcük geçmelidir
 Text to replace	Değiştirilecek metin
 Text to search for	Aranacak metin
@@ -347,7 +346,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Projeyi bir arşive yazar (.oecz: proje, manifesto, gömülü dosyalar, isteğe bağlı olarak bir PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Projenin özellik tanımlarını, fonksiyon tanımlarını ve şemalarını kütüphane dosyası olarak yazar
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Projenin ayarlarını (tel numaralandırma, potansiyeller, tel varsayılanları ve renkleri, etiketleme, hortum varsayılanları, çapraz referanslar, kontrol şeması) bir dosyaya yazar
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Yapı yönetimini (yönler, tanımlayıcılar, sayfa yönlerinin kodları, sayfa ağacı, çalışma alanları) şablon dosyası olarak yazar
 Writes workspaces of a workspace file to another workspace file	Bir çalışma alanı dosyasının çalışma alanlarını başka bir çalışma alanı dosyasına yazar
 csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad

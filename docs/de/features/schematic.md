@@ -188,6 +188,15 @@ die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschri
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.
 
+**Struktur für ein anderes Projekt.** *Strukturkennzeichenverwaltung › Als Vorlage speichern…* schreibt
+die Struktur als Datei: Aspekte, Vorzeichen und Trennzeichen, die Schemata der
+Betriebsmittelkennzeichen, Kennbuchstaben, Kennzeichen, Codes der Dokumentenarten und
+Arbeitsbereiche. *Vorlage laden…* übernimmt sie in einem Schritt, den Rückgängig zurücknimmt, in ein
+anderes Projekt: Die Seiten und Betriebsmittel, die sich danach richten, werden umbenannt,
+schon vorhandene Kennzeichen behalten ihre Beschreibung, und was die Datei nicht festlegt, bleibt.
+Bekämen zwei Seiten oder zwei Betriebsmittel denselben Namen, wird die Datei abgelehnt und nennt
+sie. Kommandozeile: `export_structure_template`, `apply_structure_template`.
+
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC

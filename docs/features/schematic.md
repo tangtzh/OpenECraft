@@ -164,6 +164,14 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Structure for another project.** *Structure management › Save as template…* writes the
+structure as a file: aspects, prefixes and separators, the schemes of the device tags,
+letter codes, identifiers, codes of the document kinds and work areas. *Load template…*
+takes it into another project in one undo step: the pages and devices that follow from it
+are renamed, identifiers the project has already keep their descriptions, and what the file
+does not set stays. The file is refused, naming them, when two pages or two devices would
+get one name. Command line: `export_structure_template`, `apply_structure_template`.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or

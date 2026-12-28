@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Overtager de indstillinger, som en indstillingsskemafil indeholder
 Target folder id (root for the top folder); default the folder the project was opened from	Målmappens id (root for den øverste mappe); standard er den mappe, projektet blev åbnet fra
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniske data, der skal passe, f.eks. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Skabelonfil skrevet af export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Tekst i nummer, type, producent, beskrivelse, grupper eller katalog; hvert ord skal forekomme
 Text to replace	Tekst, der skal erstattes
 Text to search for	Tekst, der skal søges efter
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Skriver projektet til et arkiv (.oecz: projekt, manifest, indlejrede filer, eventuelt en PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Skriver projektets egenskabsdefinitioner, funktionsdefinitioner og skemaer som en biblioteksfil
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Skriver projektets indstillinger (ledningsnummerering, potentialer, ledningsstandarder og -farver, mærkning, slangestandarder, krydsreferencer, kontrolskema) til en fil
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Skriver strukturstyringen (aspekter, betegnelser, koder for sideaspekterne, sidetræ, arbejdsområder) som en skabelonfil
 Writes workspaces of a workspace file to another workspace file	Skriver arbejdsområder i en fil med arbejdsområder til en anden fil med arbejdsområder
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad

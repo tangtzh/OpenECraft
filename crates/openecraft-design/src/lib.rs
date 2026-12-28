@@ -67,6 +67,7 @@ pub mod strip_accessories;
 pub mod strips;
 pub mod structure_boxes;
 pub mod structure_edit;
+pub mod structure_file;
 pub mod symbol_inputs;
 pub mod tag_form;
 pub mod terminal_join;

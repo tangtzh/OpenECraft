@@ -282,7 +282,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	采用设置方案文件中包含的设置
 Target folder id (root for the top folder); default the folder the project was opened from	目标文件夹 ID（root 表示顶层文件夹）；默认为打开项目时所在的文件夹
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	必须匹配的技术数据，例如 {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	由 export_structure_template 写入的模板文件
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	编号、类型、制造商、描述、组或目录中的文本；每个词都必须出现
 Text to replace	要替换的文本
 Text to search for	要搜索的文本
@@ -332,7 +331,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	将项目写入归档（.oecz：项目、清单、嵌入文件，可选 PDF）
 Writes the project's property definitions, function definitions and schemes as a library file	将项目的属性定义、功能定义和方案写入库文件
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	将项目的设置（导线编号、电位、导线默认值和颜色、标记、软管默认值、交叉引用、检查方案）写入文件
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	将结构标识符管理（方面、标识符、页方面的代码、页树、工作区）写入模板文件
 Writes workspaces of a workspace file to another workspace file	将工作区文件中的工作区写入另一个工作区文件
 csv (default) or eplan_xml	csv（默认）或 eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad 或 freecad

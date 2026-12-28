@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Převezme nastavení obsažená v souboru schématu nastavení
 Target folder id (root for the top folder); default the folder the project was opened from	ID cílové složky (root pro nejvyšší složku); výchozí je složka, ze které byl projekt otevřen
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Technické údaje, které se musí shodovat, např. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Soubor šablony zapsaný pomocí export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text v čísle, typu, výrobci, popisu, skupinách nebo katalogu; každé slovo se musí vyskytovat
 Text to replace	Text k nahrazení
 Text to search for	Hledaný text
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapíše projekt do archivu (.oecz: projekt, manifest, vložené soubory, volitelně PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapíše definice vlastností, definice funkcí a schémata projektu jako soubor knihovny
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapíše nastavení projektu (číslování vodičů, potenciály, výchozí hodnoty a barvy vodičů, popisování, výchozí hodnoty hadic, křížové odkazy, schéma kontroly) do souboru
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Zapíše správu struktury (aspekty, identifikátory, kódy aspektů stránek, strom stránek, pracovní oblasti) jako soubor šablony
 Writes workspaces of a workspace file to another workspace file	Zapíše pracovní prostory ze souboru pracovních prostorů do jiného souboru pracovních prostorů
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad

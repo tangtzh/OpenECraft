@@ -14,6 +14,7 @@ use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::model::structure::SubpageStyle;
 use openecraft_core::structure_edit::{self, Edit};
+use openecraft_core::structure_file;
 use openecraft_core::structure::schemes::{DeviceKind, Naming};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
@@ -306,11 +307,15 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             plugins_ui::run_named(session, plugins, "set_work_area", json!({ "name": name })).map(|_| None)
         }
         Step::MergeTemplate(file) => {
+            let mut done = structure_file::Merged::default();
             edit_copy(session, "apply_structure_template", |prj| {
-                n = prj.structures.merge(&file);
+                done = structure_file::merge(prj, &file)?;
                 Ok(())
             })?;
-            Ok(Some(tr_fmt!("{} structure identifiers added", n)))
+            if done.pages + done.devices.len() > 0 {
+                return Ok(Some(tr_fmt!("{} structure identifiers added, {} pages and {} devices renamed", done.added, done.pages, done.devices.len())));
+            }
+            Ok(Some(tr_fmt!("{} structure identifiers added", done.added)))
         }
         // Not the command delete_work_area: it deletes every work area of the name, and old files may repeat names.
         Step::DeleteWorkArea(i, name) => edit_copy(session, "delete_work_area", |prj| {
@@ -591,7 +596,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     if ui.button(tr("Load template…")).clicked() {
                         action = Some(Action::LoadTemplate);
                     }
-                    if ui.button(tr("Save as template…")).on_hover_text(tr("Aspects, identifiers and work areas as a file for other projects")).clicked() {
+                    if ui.button(tr("Save as template…")).on_hover_text(tr("Aspects, identifiers, separators, schemes of the device tags and work areas as a file for other projects. Loading it renames the pages and devices that follow from them")).clicked() {
                         action = Some(Action::SaveTemplate);
                     }
                 });

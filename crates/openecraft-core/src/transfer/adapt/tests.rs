@@ -168,3 +168,46 @@ fn copies_are_named_by_the_schemes_of_the_target() {
     copy(&from, &[0], &mut moved, &Adapt { pages: vec![structure("=A5+CAB9")], ..Default::default() }).unwrap();
     assert_eq!(tags(&moved.pages[1]), ["=A5-K1"]);
 }
+
+#[test]
+fn an_aspect_that_describes_devices_in_the_source_names_them_where_the_target_asks_for_it() {
+    use crate::structure::schemes::{DeviceKind, DeviceScheme};
+    let scheme = |describing: Vec<Aspect>, unavailable: Vec<Aspect>| BTreeMap::from([(DeviceKind::General, DeviceScheme { describing, unavailable })]);
+    let mut from = source();
+    crate::device_schemes::set(&mut from, DeviceKind::General, scheme(vec![Aspect::Location], vec![]).remove(&DeviceKind::General).unwrap()).unwrap();
+    assert_eq!(tags(&from.pages[0]), ["=A1-K1"]);
+    // Every aspect identifies in the target: the location of the place comes back.
+    let mut to = Project::new_default();
+    copy(&from, &[0, 1], &mut to, &Adapt::default()).unwrap();
+    assert_eq!((tags(&to.pages[1]), tags(&to.pages[2])), (vec!["=A1+CAB1-K1"], vec!["=A1+CAB1-K1", "=A1+CAB1-K2"]));
+    assert_eq!(to.devices["=A1+CAB1-K1"].parts[0].number, "SRC");
+    // On a page with another structure it is that of the copy.
+    let mut to = Project::new_default();
+    copy(&from, &[0], &mut to, &Adapt { pages: vec![structure("=A5+CAB9")], ..Default::default() }).unwrap();
+    assert_eq!(tags(&to.pages[1]), ["=A5+CAB9-K1"]);
+    // The scheme of the target decides, and a copy within the project keeps its own.
+    let mut to = Project::new_default();
+    to.structures.device_schemes = scheme(vec![], vec![Aspect::Function]);
+    copy(&from, &[0], &mut to, &Adapt::default()).unwrap();
+    assert_eq!((tags(&to.pages[1]), to.pages[1].function.as_str()), (vec!["+CAB1-K1"], "A1"));
+    let mut to = from.clone();
+    copy(&from, &[0], &mut to, &Adapt { pages: vec![structure("=A5+CAB9")], ..Default::default() }).unwrap();
+    assert_eq!(tags(&to.pages[3]), ["=A5-K1"]);
+}
+
+#[test]
+fn page_aspects_the_target_does_not_know_are_left_out() {
+    let mut from = source();
+    from.structures.page_aspect_mut("document");
+    from.pages[0].designation.insert("document".into(), "EFS".into());
+    assert!(Adapt::fitting(&from, &[0], &from).is_plain());
+    let mut to = Project::new_default();
+    let adapt = Adapt::fitting(&from, &[0], &to);
+    copy(&from, &[0], &mut to, &adapt).unwrap();
+    assert!(to.pages[1].designation.is_empty());
+    // One that only describes its pages stays on the copy.
+    let mut to = Project::new_default();
+    to.structures.page_aspect_mut("document");
+    to.structures.describing = vec!["document".into()];
+    assert!(Adapt::fitting(&from, &[0], &to).is_plain());
+}

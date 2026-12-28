@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Переносить параметри з файлу схеми параметрів
 Target folder id (root for the top folder); default the folder the project was opened from	Ідентифікатор цільової папки (root для верхньої папки); за замовчуванням – папка, з якої відкрито проєкт
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Технічні дані, які мають збігатися, напр. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Файл шаблону, записаний export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Текст у номері, типі, виробнику, описі, групах або каталозі; має траплятися кожне слово
 Text to replace	Текст для заміни
 Text to search for	Текст для пошуку
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Записує проєкт в архів (.oecz: проєкт, маніфест, вбудовані файли, за потреби PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Записує визначення властивостей, визначення функцій і схеми проєкту у файл бібліотеки
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Записує параметри проєкту (нумерація проводів, потенціали, параметри й кольори проводів за замовчуванням, маркування, параметри шлангів за замовчуванням, перехресні посилання, схема перевірки) у файл
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Записує керування структурою (аспекти, позначення, коди аспектів сторінки, дерево сторінок, робочі області) як файл шаблону
 Writes workspaces of a workspace file to another workspace file	Записує робочі простори з файлу робочих просторів в інший файл робочих просторів
 csv (default) or eplan_xml	csv (за замовчуванням) або eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad або freecad

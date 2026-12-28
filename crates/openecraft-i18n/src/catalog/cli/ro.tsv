@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Preia setările conținute într-un fișier de schemă de setări
 Target folder id (root for the top folder); default the folder the project was opened from	ID-ul folderului țintă (root pentru folderul de nivel superior); implicit folderul din care a fost deschis proiectul
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Date tehnice care trebuie să corespundă, de ex. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Fișier de șablon scris de export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text în număr, tip, producător, descriere, grupe sau catalog; fiecare cuvânt trebuie să apară
 Text to replace	Text de înlocuit
 Text to search for	Text de căutat
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Scrie proiectul într-o arhivă (.oecz: proiect, manifest, fișiere încorporate, opțional un PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Scrie definițiile de proprietăți, definițiile de funcție și schemele proiectului ca fișier bibliotecă
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Scrie setările proiectului (numerotarea conductoarelor, potențiale, valori implicite și culori ale conductoarelor, marcare, valori implicite ale furtunurilor, referințe încrucișate, schemă de verificare) într-un fișier
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Scrie gestionarea structurii (aspecte, identificatori, coduri ale aspectelor de pagină, arborele paginilor, zone de lucru) ca fișier de șablon
 Writes workspaces of a workspace file to another workspace file	Scrie spații de lucru dintr-un fișier de spații de lucru în alt fișier de spații de lucru
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad

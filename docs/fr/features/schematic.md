@@ -189,6 +189,15 @@ commencent la structure d'une machine, d'une installation de procédé, d'une li
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
 identifiants d'exemple.
 
+**Structure pour un autre projet.** *Gestion des identificateurs de structure › Enregistrer comme modèle…* écrit
+la structure dans un fichier : aspects, préfixes et séparateurs, schémas des repères
+des appareils, lettres de repérage, identificateurs, codes des types de document et zones de
+travail. *Charger un modèle…* la reprend dans un autre projet en une seule étape d'annulation :
+les pages et les appareils qui en dépendent sont renommés, les identificateurs déjà
+présents gardent leur description, et ce que le fichier ne fixe pas reste. Le fichier est
+refusé, en les nommant, si deux pages ou deux appareils recevaient le même nom. Ligne de
+commande : `export_structure_template`, `apply_structure_template`.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC

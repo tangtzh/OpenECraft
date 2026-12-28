@@ -12,7 +12,7 @@ use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
 use openecraft_core::structure::schemes::{DeviceKind, Naming};
-use openecraft_core::{device_schemes, letter_codes, structure_boxes, structure_edit};
+use openecraft_core::{device_schemes, letter_codes, structure_boxes, structure_edit, structure_file};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -612,15 +612,7 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let used = prj.structures.aspect_keys();
         prj.structures.describing.retain(|k| used.iter().any(|u| u == k));
-        let new: Vec<(usize, usize)> = prj.pages_named_alike().into_iter().filter(|pair| !alike.contains(pair)).collect();
-        if !new.is_empty() {
-            const SHOWN: usize = 10;
-            let mut pages: Vec<String> = new.iter().take(SHOWN).map(|&(i, j)| tr_fmt!("{} and {}", structure::page_full_name(&prj.pages[i]), structure::page_full_name(&prj.pages[j]))).collect();
-            if new.len() > SHOWN {
-                pages.push("…".into());
-            }
-            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Two pages would have the same full name: {}. Rename or renumber them first", pages.join(", "))));
-        }
+        structure_file::names_stay_apart(prj, &alike)?;
         Ok(json!({ "aspects": prj.structures.aspect_keys(), "describing": prj.structures.describing }))
     })
 }

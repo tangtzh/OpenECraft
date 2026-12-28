@@ -499,8 +499,8 @@ impl Structures {
             page_aspects: self.page_aspects.clone(),
             page_tree: self.page_tree.clone(),
             page_numbers: self.page_numbers,
-            // Changing them renames pages (`crate::sections::set_page_separator`, `crate::subpages::set_style`): no
-            // template sets them.
+            // Changing them renames pages (`crate::sections::set_page_separator`, `crate::subpages::set_style`): only
+            // the file of a structure has them ([`Structures::file`]).
             page_separator: None,
             subpages: None,
             // It renames devices (`openecraft_design::device_schemes`).
@@ -509,6 +509,12 @@ impl Structures {
             notation: notation_rows(&self.notation),
             segments: Vec::new(),
         }
+    }
+
+    /// [`Structures::template`] with what renames pages and devices where it is read: the page separator, the names of
+    /// sub-pages and the schemes of the devices.
+    pub fn file(&self) -> Stored {
+        Stored { page_separator: self.page_separator.clone(), subpages: self.subpages, device_schemes: self.device_schemes.clone(), ..self.template() }
     }
 }
 

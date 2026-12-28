@@ -48,7 +48,7 @@ impl AdaptPages {
         let rows: Vec<Row> = chosen.iter().zip(&fitting.pages).map(|(&i, fit)| {
             let page = &source.pages[i];
             let structure = fit.structure.clone().unwrap_or_else(|| Dt::of_page(page));
-            Row { structure, codes: page.designation.clone(), name: String::new(), description: page.description.clone() }
+            Row { structure, codes: fit.designation.clone().unwrap_or_else(|| page.designation.clone()), name: String::new(), description: page.description.clone() }
         }).collect();
         let used = target.structures.page_aspects();
         let aspects = Aspect::ALL.into_iter().filter(|a| used.contains(a) || rows.iter().any(|r| !r.structure.get(*a).is_empty())).collect();
@@ -60,6 +60,7 @@ impl AdaptPages {
         self.rows = self.start.clone();
         for (row, &i) in self.rows.iter_mut().zip(&self.chosen) {
             row.structure = Dt::of_page(&self.source.pages[i]);
+            row.codes = self.source.pages[i].designation.clone();
         }
         self.aspects = Aspect::ALL.into_iter().filter(|a| self.aspects.contains(a) || self.rows.iter().any(|r| !r.structure.get(*a).is_empty())).collect();
         self.tags.clear();

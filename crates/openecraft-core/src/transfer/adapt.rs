@@ -34,14 +34,16 @@ pub struct Adapt {
 
 impl Adapt {
     /// The changes that leave out what the target does not use: structure aspects its pages do
-    /// not have. The structures of the other pages stay as they are.
+    /// not have and codes of page aspects it does not know. The structures of the other pages stay as they are.
     pub fn fitting(from: &Project, chosen: &[usize], to: &Project) -> Adapt {
         let used = to.structures.page_aspects();
         let fit = |page: &Page| {
             let dt = Dt::of_page(page);
             let mut fitted = dt.clone();
             Aspect::ALL.into_iter().filter(|a| !used.contains(a)).for_each(|a| fitted.get_mut(a).clear());
-            PageAdapt { structure: (fitted != dt).then_some(fitted), ..Default::default() }
+            let mut codes = page.designation.clone();
+            codes.retain(|key, _| crate::structure::page_aspect(key).is_none_or(|k| to.structures.page_aspect(k.key).is_some() || to.pages.iter().any(|p| !k.of(p).is_empty())));
+            PageAdapt { structure: (fitted != dt).then_some(fitted), designation: (codes != page.designation).then_some(codes), ..Default::default() }
         };
         Adapt { pages: chosen.iter().filter_map(|&i| from.pages.get(i)).map(fit).collect(), ..Default::default() }
     }
@@ -218,6 +220,9 @@ impl Plan {
         let tags = tags_of(&stage.pages);
         let mut wanted: BTreeMap<String, String> = BTreeMap::new();
         let kinds = if to.structures.device_schemes.is_empty() { Default::default() } else { stage.all_device_kinds() };
+        // With the aspects that only describe a device in the source: the target can name it by them.
+        let full: BTreeMap<String, String> = tags.iter().filter(|_| !stage.structures.device_schemes.is_empty()).map(|t| (t.clone(), stage.device_structure(t).tag())).collect();
+        let full = |tag: &String| full.get(tag).unwrap_or(tag).clone();
         for n in 0..stage.pages.len() {
             let old = Dt::of_page(&stage.pages[n]);
             self.change(n, &mut stage.pages[n]);
@@ -225,14 +230,14 @@ impl Plan {
             if old != new {
                 // A device drawn on several pages follows the first of them.
                 for tag in tags_of([&stage.pages[n]]) {
-                    let moved = to.structures.identity(kinds.get(&tag), &new.complete(&old.relative(&tag)));
+                    let moved = to.structures.identity(kinds.get(&tag), &new.complete(&old.relative(&full(&tag))));
                     wanted.entry(tag).or_insert(moved);
                 }
             }
         }
         // The target names devices by its own schemes, on pages that keep their structure too.
         for tag in &tags {
-            let named = to.structures.identity(kinds.get(tag), tag);
+            let named = to.structures.identity(kinds.get(tag), &full(tag));
             if named != *tag {
                 wanted.entry(tag.clone()).or_insert(named);
             }

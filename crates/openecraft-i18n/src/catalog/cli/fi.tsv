@@ -363,7 +363,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Ottaa käyttöön asetusskeematiedoston sisältämät asetukset
 Target folder id (root for the top folder); default the folder the project was opened from	Kohdekansion ID (root ylimmälle kansiolle); oletus on kansio, josta projekti avattiin
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniset tiedot, joiden on vastattava, esim. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Mallitiedosto, jonka export_structure_template on kirjoittanut
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Teksti numerossa, tyypissä, valmistajassa, kuvauksessa, ryhmissä tai luettelossa; jokaisen sanan on esiinnyttävä
 Text to replace	Korvattava teksti
 Text to search for	Haettava teksti
@@ -439,7 +438,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Kirjoittaa projektin arkistoon (.oecz: projekti, manifesti, upotetut tiedostot, valinnaisesti PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Kirjoittaa projektin ominaisuusmäärittelyt, toimintomäärittelyt ja skeemat kirjastotiedostoksi
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Kirjoittaa projektin asetukset (johtojen numerointi, potentiaalit, johtojen oletukset ja värit, merkinnät, letkujen oletukset, ristiviittaukset, tarkistusskeema) tiedostoon
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Kirjoittaa rakennetunnusten hallinnan (aspektit, tunnukset, sivuaspektien koodit, sivupuu, työalueet) mallitiedostoksi
 Writes workspaces of a workspace file to another workspace file	Kirjoittaa työtilatiedoston työtiloja toiseen työtilatiedostoon
 csv (default) or eplan_xml	csv (oletus) tai eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad tai freecad

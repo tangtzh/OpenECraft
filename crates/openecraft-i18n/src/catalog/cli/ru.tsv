@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Принимает настройки из файла схемы настроек
 Target folder id (root for the top folder); default the folder the project was opened from	ID целевой папки (root для верхней папки); по умолчанию папка, из которой был открыт проект
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Технические данные, которые должны совпадать, например {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Файл шаблона, записанный export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Текст в номере, типе, производителе, описании, группах или каталоге; должно встречаться каждое слово
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Записывает проект в архив (.oecz: проект, манифест, внедрённые файлы, при необходимости PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Записывает определения свойств, определения функций и схемы проекта в файл библиотеки
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Записывает настройки проекта (нумерация проводов, потенциалы, параметры и цвета проводов по умолчанию, маркировка, параметры шлангов по умолчанию, перекрёстные ссылки, схема проверки) в файл
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Записывает управление структурой (аспекты, идентификаторы, коды аспектов листа, дерево листов, рабочие области) в файл шаблона
 Writes workspaces of a workspace file to another workspace file	Записывает рабочие пространства из файла рабочих пространств в другой файл рабочих пространств
 csv (default) or eplan_xml	csv (по умолчанию) или eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad или freecad

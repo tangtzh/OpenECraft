@@ -295,7 +295,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Átveszi egy beállításséma-fájl beállításait
 Target folder id (root for the top folder); default the folder the project was opened from	A célmappa azonosítója (root a legfelső mappához); alapértelmezés: az a mappa, amelyből a projektet megnyitották
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Műszaki adatok, amelyeknek egyezniük kell, pl. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Az export_structure_template által írt sablonfájl
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Szöveg a számban, típusban, gyártóban, leírásban, csoportokban vagy katalógusban; minden szónak elő kell fordulnia
 Text to replace	Cserélendő szöveg
 Text to search for	Keresendő szöveg
@@ -346,7 +345,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Archívumba írja a projektet (.oecz: projekt, manifest, beágyazott fájlok, opcionálisan egy PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	A projekt tulajdonságdefinícióit, funkciódefinícióit és sémáit könyvtárfájlba írja
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Fájlba írja a projekt beállításait (vezetékszámozás, potenciálok, vezeték-alapértékek és -színek, feliratozás, tömlő-alapértékek, kereszthivatkozások, ellenőrzési séma)
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	A struktúrakezelés adatait (aspektusok, azonosítók, oldalaspektusok kódjai, oldalfa, munkaterületek) sablonfájlba írja
 Writes workspaces of a workspace file to another workspace file	Egy munkaterület-fájl munkaterületeit egy másik munkaterület-fájlba írja
 csv (default) or eplan_xml	csv (alapértelmezett) vagy eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad vagy freecad

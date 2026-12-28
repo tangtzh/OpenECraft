@@ -282,7 +282,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	設定スキームファイルに含まれる設定を取り込みます
 Target folder id (root for the top folder); default the folder the project was opened from	ターゲットフォルダーの ID (最上位フォルダーは root)。既定はプロジェクトを開いたフォルダー
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	一致する必要がある技術データ (例: {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"})
-Template file written by export_structure_template	export_structure_template で書き出したテンプレートファイル
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	番号、型式、メーカー、説明、グループ、またはカタログ内のテキスト。すべての単語が含まれている必要があります
 Text to replace	置換するテキスト
 Text to search for	検索するテキスト
@@ -332,7 +331,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	プロジェクトをアーカイブ (.oecz: プロジェクト、マニフェスト、埋め込みファイル、オプションで PDF) に書き込みます
 Writes the project's property definitions, function definitions and schemes as a library file	プロジェクトのプロパティ定義、機能定義、スキームをライブラリファイルとして書き出します
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	プロジェクトの設定 (電線番号付け、電位、電線の既定値と色、マーキング、ホースの既定値、相互参照、チェックスキーム) をファイルに書き込みます
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	構造管理 (アスペクト、識別子、ページアスペクトのコード、ページツリー、作業領域) をテンプレートファイルとして書き出します
 Writes workspaces of a workspace file to another workspace file	ワークスペースのファイルのワークスペースを別のワークスペースのファイルに書き出します
 csv (default) or eplan_xml	csv (既定) または eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp、pdm、plm、ecad、mcad、procurement, wiring_machine, kicad または freecad

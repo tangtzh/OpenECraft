@@ -294,7 +294,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Överför de inställningar som en inställningsschemafil innehåller
 Target folder id (root for the top folder); default the folder the project was opened from	Målmappens ID (root för den översta mappen); standard är mappen som projektet öppnades från
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniska data som måste matcha, t.ex. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Mallfil skriven av export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text i nummer, typ, tillverkare, beskrivning, grupper eller katalog; varje ord måste förekomma
 Text to replace	Text som ska ersättas
 Text to search for	Text att söka efter
@@ -345,7 +344,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Skriver projektet till ett arkiv (.oecz: projekt, manifest, inbäddade filer, valfritt en PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Skriver projektets egenskapsdefinitioner, funktionsdefinitioner och scheman som en biblioteksfil
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Skriver projektets inställningar (ledningsnumrering, potentialer, standardvärden och färger för ledningar, märkning, standardvärden för slangar, korsreferenser, kontrollschema) till en fil
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Skriver strukturhanteringen (aspekter, beteckningar, koder för sidaspekterna, sidträd, arbetsområden) som en mallfil
 Writes workspaces of a workspace file to another workspace file	Skriver arbetsytor i en fil med arbetsytor till en annan fil med arbetsytor
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
