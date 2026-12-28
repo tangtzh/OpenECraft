@@ -102,8 +102,8 @@ impl InterruptionsPane {
         names
     }
 
-    /// Draws the pane; `can_sort`: the command that sorts the points is there.
-    pub fn ui(&mut self, session: &Session, can_sort: bool, ui: &mut egui::Ui) -> Asked {
+    /// Draws the pane; `can_sort`: the command that sorts the points is there; `selected`: the items selected on the page.
+    pub fn ui(&mut self, session: &Session, can_sort: bool, selected: &BTreeSet<u64>, ui: &mut egui::Ui) -> Asked {
         let mut asked = Asked::default();
         let names = self.names(session);
         let alone = |n: &Name| n.points.iter().any(|p| p.targets.is_empty());
@@ -117,6 +117,8 @@ impl InterruptionsPane {
             ui.weak(tr("No interruption point is placed yet"));
             return asked;
         }
+        // The interruption points among them, in the order of the names.
+        let chosen: Vec<u64> = names.iter().flat_map(|n| &n.points).map(|p| p.at.sym_id).filter(|id| selected.contains(id)).collect();
         let filter = self.filter.trim().to_lowercase();
         let mut lines = Vec::new();
         for (i, n) in names.iter().enumerate().filter(|(_, n)| n.name.to_lowercase().contains(&filter) && (!self.only_alone || alone(n))) {
@@ -129,15 +131,15 @@ impl InterruptionsPane {
         egui::ScrollArea::both().id_salt("interruptions").auto_shrink([false, false]).show_rows(ui, height, lines.len(), |ui, rows| {
             for line in &lines[rows] {
                 ui.horizontal(|ui| match *line {
-                    Line::Name(i) => self.name_line(ui, &names[i], can_sort, &mut asked),
-                    Line::Point(i, j) => point_line(ui, &names[i], j, can_sort, &mut asked),
+                    Line::Name(i) => self.name_line(ui, &names[i], can_sort, &chosen, &mut asked),
+                    Line::Point(i, j) => point_line(ui, &names[i], j, can_sort, &chosen, &mut asked),
                 });
             }
         });
         asked
     }
 
-    fn name_line(&mut self, ui: &mut egui::Ui, n: &Name, can_sort: bool, asked: &mut Asked) {
+    fn name_line(&mut self, ui: &mut egui::Ui, n: &Name, can_sort: bool, chosen: &[u64], asked: &mut Asked) {
         let open = self.open.contains(&n.name);
         let title = if n.name.is_empty() { tr("(no name)").to_string() } else { n.name.clone() };
         if ui.selectable_label(open, egui::RichText::new(tr_fmt!("{} ({})", title, n.points.len())).strong()).clicked() && !self.open.remove(&n.name) {
@@ -149,13 +151,17 @@ impl InterruptionsPane {
         if !n.name.is_empty() && icons::button(ui, Icon::Plus, tr("Place an interruption point of this name with the next click on the page")).clicked() {
             asked.place = Some(n.name.clone());
         }
+        let others = n.points.iter().filter(|p| chosen.contains(&p.at.sym_id)).count() < chosen.len();
+        if others && !n.name.is_empty() && icons::button(ui, Icon::Interruption, tr("Give this name to the interruption points selected on the page")).clicked() {
+            asked.steps.push(Step::InterruptionName(chosen.to_vec(), Ok(n.name.clone())));
+        }
         if n.by_hand && ui.add_enabled(can_sort, egui::Button::new(tr("Schematic order"))).clicked() {
             asked.steps.push(Step::InterruptionOrder(n.points.iter().take(1).map(|p| p.at.sym_id).collect(), true));
         }
     }
 }
 
-fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, asked: &mut Asked) {
+fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, chosen: &[u64], asked: &mut Asked) {
     let p = &n.points[j];
     ui.add_space(16.0);
     if ui.link(&p.reference).on_hover_text(tr("Show")).clicked() {
@@ -168,6 +174,10 @@ fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, asked: &mut
     }
     if p.source {
         ui.weak(tr("Source of the star"));
+    }
+    let others: Vec<u64> = chosen.iter().copied().filter(|id| *id != p.at.sym_id).collect();
+    if !others.is_empty() && icons::button(ui, Icon::Copy, tr("The interruption points selected on the page take the name, the function text and the properties of this one")).clicked() {
+        asked.steps.push(Step::InterruptionName(others, Err(p.at.sym_id)));
     }
     if !n.ordered {
         return;

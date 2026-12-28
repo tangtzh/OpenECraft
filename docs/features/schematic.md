@@ -339,6 +339,8 @@ ones. *Names* beside the name offers the names in use, those without a counterpa
 The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
 a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
 click on the page.
+With interruption points selected on the page, the arrow button beside a name gives them this name, and the copy button beside a point gives them its
+name, function text and properties, but not how it is drawn or sorted. Command: `name_interruption_points`.
 
 *Source of the star* in the same place (property `function.interruption_star`, command `set_properties`) makes one name a
 star in every mode: its source refers to all other points of the name and they refer to it, and the other names go on as

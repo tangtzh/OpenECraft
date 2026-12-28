@@ -379,6 +379,8 @@ ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que 
 El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
 puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
 punto más con él con el próximo clic en la página.
+Con puntos de interrupción seleccionados en la página, el botón de flecha junto a un nombre les da ese nombre, y el botón de copiar junto a un punto les da su
+nombre, texto de función y propiedades, pero no cómo se dibuja u ordena. Comando: `name_interruption_points`.
 
 *Origen de la estrella* en el mismo lugar (propiedad `function.interruption_star`, comando `set_properties`) convierte un nombre en
 estrella en cualquier modo: su origen remite a todos los demás puntos del nombre y estos a él; los demás nombres siguen el

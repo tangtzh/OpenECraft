@@ -877,6 +877,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_interruption_points(c.project(), a),
     },
     CtxSpec {
+        name: "name_interruption_points",
+        help: tr_const!("Gives interruption points on the pages a name, or the name and the data of another point (its function text and properties, not how it is drawn or sorted)"),
+        params: &[
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            optional("name", Kind::Str, tr_const!("The name")),
+            optional("like", Kind::Int, tr_const!("Id of the interruption point whose name and data they take, instead of a name")),
+        ],
+        run: |c, a| c.edit(|p| name_interruption_points(p, a)),
+    },
+    CtxSpec {
         name: "sort_interruption_points",
         help: tr_const!("Puts the interruption points of a name in the order given, which decides the pairs, the source of a star and the chain; points left out follow in schematic order"),
         params: &[
@@ -3402,6 +3412,25 @@ fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
         list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
     }
     Ok(Value::Array(list))
+}
+
+fn name_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    if ids.is_empty() {
+        return Err(tr("Give the interruption points to name").to_string());
+    }
+    let mut locked: Vec<u64> = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| ids.contains(&s.id))).map(|p| p.id).collect();
+    locked.dedup();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    match (a.str("name").map(str::trim).filter(|n| !n.is_empty()), a.int("like")) {
+        (Some(name), None) => openecraft_core::references::name_points(prj, &ids, name)?,
+        (None, Some(like)) => openecraft_core::references::take_over_point(prj, &ids, like as u64)?,
+        _ => return Err(tr("Give a name or the point to take the data of, not both").to_string()),
+    }
+    let name = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| ids.contains(&s.id)).map_or(String::new(), |s| s.label.clone());
+    Ok(json!({ "name": name, "named": ids.len() }))
 }
 
 fn sort_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {

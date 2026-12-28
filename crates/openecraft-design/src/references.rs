@@ -76,6 +76,42 @@ pub fn set_order(prj: &mut Project, ids: &[u64]) -> Result<(), String> {
     Ok(())
 }
 
+/// Gives the interruption points `ids` the name `name`. They come after those with an order by hand of that name; what else
+/// they have stays.
+pub fn name_points(prj: &mut Project, ids: &[u64], name: &str) -> Result<(), String> {
+    let symbols = prj.symbol_table();
+    let is_point = |s: &crate::model::SymbolInst| symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption);
+    if let Some(id) = ids.iter().find(|id| !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == **id && is_point(s))) {
+        return Err(tr_fmt!("No interruption point with id {}", id));
+    }
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| ids.contains(&s.id) && s.label != name) {
+        s.label = name.to_string();
+        s.sort_key.clear();
+    }
+    Ok(())
+}
+
+/// Gives the interruption points `ids` the name of the point `like` and the data it has: its function text and its
+/// properties but those that say how it is drawn or sorted and that it is the source of a star.
+pub fn take_over_point(prj: &mut Project, ids: &[u64], like: u64) -> Result<(), String> {
+    use crate::properties::{keys_of, put, set, Object};
+    let found = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == like).map(|s| (s.label.clone(), prj.function_of(s).function_text.clone()));
+    let (name, text) = found.ok_or_else(|| tr_fmt!("No interruption point with id {}", like))?;
+    let drawn = [STAR_PROPERTY, DIRECTION_PROPERTY, TEXT_PROPERTY, DISPLAY_PROPERTY];
+    let from = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == like);
+    let keys: Vec<String> = keys_of(prj, &Object::Function(like), false, true).into_iter().map(|k| k.0).filter(|k| !drawn.contains(&k.as_str())).collect();
+    let values: Vec<(String, String)> = keys.into_iter().filter_map(|k| Some((from?.own(prj, &k)?.into_owned(), k))).map(|(v, k)| (k, v)).collect();
+    let ids: Vec<u64> = ids.iter().copied().filter(|id| *id != like).collect();
+    name_points(prj, &[ids.as_slice(), &[like]].concat(), &name)?;
+    for id in &ids {
+        set(prj, &Object::Function(*id), "function.function_text", &text)?;
+        for (key, value) in &values {
+            put(prj, &Object::Function(*id), key, value);
+        }
+    }
+    Ok(())
+}
+
 /// Takes the order by hand of the interruption points of a name away: schematic order again.
 pub fn clear_order(prj: &mut Project, name: &str) {
     let symbols = prj.symbol_table();

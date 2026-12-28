@@ -3860,3 +3860,28 @@ fn own_symbols_are_renamed_and_deleted_while_not_placed() {
     assert!(s.project().unwrap().symbols.is_empty());
     assert!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "coil" })).is_err(), "a built-in symbol stays");
 }
+
+/// F06.11: interruption points on the page take a name, or the name and data of another point without what says how it is
+/// drawn; a symbol that is none, both and neither are refused.
+#[test]
+fn interruption_points_take_a_name_or_the_data_of_another() {
+    use openecraft_core::{properties::{get, put, Object}, references::STAR_PROPERTY};
+    let mut s = new_session();
+    let page = s.project().unwrap().pages[0].name.clone();
+    let mut place = |symbol: &str, x: f64, label: &str| run(&mut s, "place_symbol", json!({ "page": page, "symbol": symbol, "x": x, "y": 100, "label": label })).unwrap()["id"].as_u64().unwrap();
+    let (a, b, c, other) = (place("intr", 60.0, "A"), place("intr", 100.0, "B"), place("intr", 140.0, "C"), place("pot", 180.0, "L1"));
+    let prj = s.project_mut().unwrap();
+    prj.pages[0].symbols.iter_mut().find(|q| q.id == a).unwrap().function_text = "Emergency stop".into();
+    put(prj, &Object::Function(a), STAR_PROPERTY, "true");
+    put(prj, &Object::Function(a), "function.selection_text", "checked");
+    let of = |s: &Session, id: u64| { let q = s.project().unwrap().pages[0].symbols.iter().find(|q| q.id == id).unwrap(); (q.label.clone(), q.function_text.clone()) };
+    assert_eq!(run(&mut s, "name_interruption_points", json!({ "ids": [b, c], "name": "A" })).unwrap()["named"], 2);
+    assert_eq!((of(&s, b), of(&s, c)), (("A".into(), String::new()), ("A".into(), String::new())));
+    run(&mut s, "name_interruption_points", json!({ "ids": [b], "like": a })).unwrap();
+    assert_eq!(of(&s, b), ("A".into(), "Emergency stop".into()));
+    let value = |s: &Session, id: u64, key: &str| get(s.project().unwrap(), &Object::Function(id), key);
+    assert_eq!((value(&s, b, "function.selection_text"), value(&s, b, STAR_PROPERTY)), (value(&s, a, "function.selection_text"), value(&s, c, STAR_PROPERTY)));
+    for args in [json!({ "ids": [other], "name": "A" }), json!({ "ids": [b] }), json!({ "ids": [b], "name": "A", "like": a }), json!({ "ids": [b], "like": 99999 })] {
+        assert!(run(&mut s, "name_interruption_points", args.clone()).is_err(), "{args}");
+    }
+}

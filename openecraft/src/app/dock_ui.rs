@@ -471,7 +471,7 @@ impl App {
             }
             T::InterruptionPoints => {
                 let can_sort = self.plugins.command("sort_interruption_points").is_some();
-                let asked = self.interruptions.ui(&self.session, can_sort, ui);
+                let asked = self.interruptions.ui(&self.session, can_sort, &self.editor.selection, ui);
                 if let Some((page, id)) = asked.jump {
                     self.goto(page, id);
                 }
