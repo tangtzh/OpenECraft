@@ -86,6 +86,10 @@ terminaison (nue, embout, cosse), la longueur de l'embout et la longueur de dén
 fichiers des machines à fils et la nomenclature les reprennent. Une longueur de dénudage fixée à la main, en millimètres entiers, reste jusqu'à
 *Réinitialiser* ou une autre terminaison. Commandes : `set_termination`, `set_ferrule_length`, `set_stripping_length`.
 
+La flèche à côté d'un champ de **section** propose les tailles au choix : les tailles métriques, AWG et kcmil habituelles, ou la liste du projet
+(*Sections du projet* dans le volet Potentiels, `set_cross_sections`). Toute autre taille peut toujours être saisie. L'info-bulle du champ montre la
+taille dans l'autre mesure : `14 AWG` fait environ 2.08 mm², 2.5 mm² environ `14 AWG`. `list_cross_sections` donne la liste avec les deux.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

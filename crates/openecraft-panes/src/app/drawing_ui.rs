@@ -1581,7 +1581,7 @@ impl PropertiesState<'_> {
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
             });
             ui.end_row();
-            super::potentials_ui::wire_fields(ui, openecraft_core::potentials::Palette::of(&self.session.prj), &mut cd.color, &mut cd.cross_section, &auto);
+            super::potentials_ui::wire_fields(ui, &self.session.prj, &mut cd.color, &mut cd.cross_section, &auto);
             super::potentials_ui::class_field(ui, &mut cd.class, &self.session.prj.connection_classes);
             super::potentials_ui::wire_data_fields(ui, &mut cd, &data);
             super::potentials_ui::line_layer_row(ui, &mut cd.layer, &self.session.prj);

@@ -54,7 +54,7 @@ pub fn color_field(ui: &mut egui::Ui, palette: Palette, value: &mut String, auto
 
 /// Colour and cross-section fields of the wire properties: empty fields show the
 /// automatic value; ⟲ removes a manual value.
-pub fn wire_fields(ui: &mut egui::Ui, palette: Palette, color: &mut String, cross_section: &mut String, auto: &WireProps) {
+pub fn wire_fields(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, color: &mut String, cross_section: &mut String, auto: &WireProps) {
     let hint = |value: &str, source: &Source, fallback: &str| {
         let h = WireProps::hint(value, source);
         // A value without a source is a note, as that several points differ.
@@ -63,7 +63,7 @@ pub fn wire_fields(ui: &mut egui::Ui, palette: Palette, color: &mut String, cros
     ui.label(tr("Colour"));
     ui.horizontal(|ui| {
         let h = hint(&auto.color, &auto.color_source, tr("e.g. BU, BK, GNYE"));
-        color_field(ui, palette, color, &auto.color, &h, 120.0);
+        color_field(ui, Palette::of(prj), color, &auto.color, &h, 120.0);
         if ui.add_enabled_ui(!color.is_empty(), |ui| icons::button(ui, Icon::Undo, tr("Automatic (from the potential definition)"))).inner.clicked() {
             color.clear();
         }
@@ -73,10 +73,7 @@ pub fn wire_fields(ui: &mut egui::Ui, palette: Palette, color: &mut String, cros
     ui.horizontal(|ui| {
         ui.add_space(16.0);
         let h = hint(&auto.cross_section, &auto.cross_section_source, tr("e.g. 1.5 mm²"));
-        let resp = ui.add(egui::TextEdit::singleline(cross_section).hint_text(h.as_str()).desired_width(120.0));
-        if cross_section.is_empty() {
-            resp.on_hover_text(h);
-        }
+        cross_section_field(ui, prj, "wire", cross_section, &h, 100.0);
         if ui.add_enabled_ui(!cross_section.is_empty(), |ui| icons::button(ui, Icon::Undo, tr("Automatic (from the potential definition)"))).inner
             .clicked()
         {
@@ -84,6 +81,33 @@ pub fn wire_fields(ui: &mut egui::Ui, palette: Palette, color: &mut String, cros
         }
     });
     ui.end_row();
+}
+
+/// The field of a cross-section with the menu of those to choose from ([`openecraft_core::conductors::sizes_of`]); what is typed
+/// can be another one. Its hint shows the size in the other measure.
+pub fn cross_section_field(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, id: impl std::hash::Hash + std::fmt::Debug, value: &mut String, hint: &str, width: f32) {
+    use openecraft_core::conductors::{in_other_unit, sizes_of};
+    let resp = ui.add(egui::TextEdit::singleline(value).hint_text(hint).desired_width(width));
+    match in_other_unit(value) {
+        Some(other) => _ = resp.on_hover_text(tr_fmt!("about {}", other)),
+        None if value.is_empty() && !hint.is_empty() => _ = resp.on_hover_text(hint),
+        None => {}
+    }
+    ui.push_id(("cross_sections", id), |ui| {
+        ui.menu_button("⏷", |ui| {
+            egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                for size in sizes_of(prj) {
+                    let r = ui.selectable_label(*value == size, &size);
+                    if in_other_unit(&size).map_or(r.clone(), |other| r.on_hover_text(tr_fmt!("about {}", other))).clicked() {
+                        value.clone_from(&size);
+                        ui.close();
+                    }
+                }
+            });
+        })
+        .response
+        .on_hover_text(tr("Cross-sections of the project"));
+    });
 }
 
 /// Connection class field of the wire properties: a menu of the classes of the project and
@@ -181,6 +205,8 @@ pub enum Step {
     AddCode,
     /// The project defaults pass on through the potentials, or no longer.
     ThroughPotentials(bool),
+    /// The cross-sections of the project to choose from; none: the usual ones.
+    CrossSections(Vec<String>),
     /// Removes the colour code of the row and the code; refused when the row holds another code
     /// now or wires or potentials use it.
     RemoveCode(usize, String),
@@ -281,11 +307,12 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
             ui.add_space(6.0);
             open_card(ui, shut.is_none(), |ui| {
                 openecraft_ui::ui_kit::card_header(ui, tr(if prj.wire_defaults.through_potentials { "Defaults of the project" } else { "Connections without a defined potential" }));
-                default_fields(ui, palette, &mut prj.wire_defaults);
+                default_fields(ui, &session.prj, palette, &mut prj.wire_defaults);
                 if let Some(on) = through_potentials(ui, session) {
                     steps.push(Step::ThroughPotentials(on));
                 }
                 type_layers(ui, &mut prj.wire_defaults, &session.prj);
+                size_list(ui, &session.prj, &mut steps);
             });
             ui.add_space(6.0);
             open_card(ui, shut.is_none(), |ui| {
@@ -297,6 +324,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         for d in prj.potentials.iter_mut().filter(|d| !old.is_empty() && d.signal_of == old) {
             d.signal_of.clone_from(&new);
         }
+        prj.potentials.iter_mut().flat_map(|d| &mut d.counters).filter(|c| !old.is_empty() && **c == old).for_each(|c| c.clone_from(&new));
     }
     let writes = session.prj.writes();
     let mut error = open_potentials(session, prj).err();
@@ -430,7 +458,7 @@ fn definition_fields(ui: &mut egui::Ui, (i, name): (usize, &String), d: &mut Pot
     title(ui, tr("Colour"));
     ui.horizontal(|ui| color_field(ui, known.palette, &mut d.color, "", "", 60.0));
     title(ui, tr("Cross-section"));
-    ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+    ui.horizontal(|ui| cross_section_field(ui, known.prj, i, &mut d.cross_section, tr("e.g. 1.5 mm²"), 80.0));
     title(ui, tr("Wire type"));
     ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
     title(ui, tr("Part"));
@@ -491,16 +519,35 @@ fn counter_menu(ui: &mut egui::Ui, i: usize, name: &String, counters: &mut Vec<S
 }
 
 /// The values of the project defaults in one line.
-fn default_fields(ui: &mut egui::Ui, palette: Palette, defaults: &mut potentials::WireDefaults) {
+fn default_fields(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, palette: Palette, defaults: &mut potentials::WireDefaults) {
     ui.horizontal_wrapped(|ui| {
         ui.label(tr("Colour"));
         color_field(ui, palette, &mut defaults.color, "", "", 60.0);
         ui.label(tr("Cross-section"));
-        ui.add(egui::TextEdit::singleline(&mut defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+        cross_section_field(ui, prj, "default", &mut defaults.cross_section, tr("e.g. 1.5 mm²"), 80.0);
         ui.label(tr("Wire type"));
         ui.add(egui::TextEdit::singleline(&mut defaults.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
         ui.label(tr("Part"));
         ui.add(egui::TextEdit::singleline(&mut defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+    });
+}
+
+/// The cross-sections to choose from as one line of text, taken when the field is left.
+fn size_list(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, steps: &mut Vec<Step>) {
+    let key = egui::Id::unique("cross_section_list");
+    let now = prj.wire_defaults.cross_sections.join("; ");
+    let mut text = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| now.clone());
+    ui.horizontal(|ui| {
+        ui.label(tr("Cross-sections of the project"));
+        let r = ui.add(egui::TextEdit::singleline(&mut text).hint_text(tr("the usual ones; or your own, e.g. 0.75 mm²; 1.5 mm²; 14 AWG")).desired_width(ui.available_width()));
+        if r.has_focus() {
+            ui.data_mut(|d| d.insert_temp(key, text.clone()));
+        } else {
+            ui.data_mut(|d| d.remove::<String>(key));
+            if r.lost_focus() && text != now && !ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                steps.push(Step::CrossSections(text.split(';').map(|s| s.trim().to_string()).collect()));
+            }
+        }
     });
 }
 
@@ -654,6 +701,7 @@ pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> 
             }
             Step::Preset(preset) => prj.apply_preset(preset),
             Step::ThroughPotentials(on) => prj.wire_defaults.through_potentials = on,
+            Step::CrossSections(sizes) => openecraft_core::conductors::set_sizes(prj, &sizes)?,
             Step::AddCode => prj.wire_defaults.colors.push(ColorCode { rgb: NEW_CODE_RGB, ..Default::default() }),
             Step::RemoveCode(i, code) => {
                 if prj.wire_defaults.colors.get(i).is_none_or(|c| c.code != code) {

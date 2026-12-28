@@ -84,6 +84,10 @@ ferrule, crimped terminal), the length of the ferrule and the stripping length, 
 files and the bill of materials take them. A stripping length set by hand, in whole millimetres, stays until *Reset* or another termination.
 Commands: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
 
+The arrow beside a **cross-section** field offers the sizes to choose from: the usual metric, AWG and kcmil ones, or the list of the project
+(*Cross-sections of the project* in the Potentials pane, `set_cross_sections`). Any other size can still be typed. The hint of the field shows the
+size in the other measure: `14 AWG` is about 2.08 mm², 2.5 mm² about `14 AWG`. `list_cross_sections` gives the list with both.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

@@ -324,7 +324,7 @@ impl PropertiesState<'_> {
                 let (mut color, mut cs) = (color_was.clone(), cs_was.clone());
                 let several = |differs: bool| if differs { tr("(several)").to_string() } else { String::new() };
                 let auto = potentials::WireProps { color: several(color_differs), cross_section: several(cs_differs), ..Default::default() };
-                potentials_ui::wire_fields(ui, potentials::Palette::of(prj), &mut color, &mut cs, &auto);
+                potentials_ui::wire_fields(ui, prj, &mut color, &mut cs, &auto);
                 let (class_was, class_differs) = common(|c| &c.class);
                 let shown = if class_differs { tr("(several)").to_string() } else { class_was };
                 let mut class = shown.clone();
@@ -499,7 +499,7 @@ impl PropertiesState<'_> {
                     let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, first.id);
                     let data = potentials::data_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, first.id);
                     egui::Grid::new("wprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                        potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut color, &mut cs, &auto);
+                        potentials_ui::wire_fields(ui, &self.session.prj, &mut color, &mut cs, &auto);
                         ui.label(tr("Wire type"));
                         ui.add(egui::TextEdit::singleline(&mut wire_type).hint_text(potentials::WireProps::hint(&data.wire_type, &data.wire_type_source)));
                         ui.end_row();
@@ -1546,7 +1546,7 @@ impl PropertiesState<'_> {
                     });
                     ui.end_row();
                 }
-                potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut w.color, &mut w.cross_section, &auto);
+                potentials_ui::wire_fields(ui, &self.session.prj, &mut w.color, &mut w.cross_section, &auto);
                 ui.label(tr("Wire type"));
                 let data = potentials::data_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, id);
                 ui.add(egui::TextEdit::singleline(&mut w.wire_type).hint_text(potentials::WireProps::hint(&data.wire_type, &data.wire_type_source)));
