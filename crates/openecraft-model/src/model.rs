@@ -4028,6 +4028,13 @@ pub struct ConnDef {
     /// The target end of that connection.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<connection::PinKey>,
+    /// How the net it sits on is wired: its connection points in the order they are joined, instead of the order of the
+    /// drawing (roadmap F06.13). Those left out follow in the usual order; empty: this point says nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub order: Vec<connection::PinKey>,
+    /// With `order`: every other connection point is joined to the first one, not one to the next.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub star: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,

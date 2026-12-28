@@ -1607,6 +1607,9 @@ impl PropertiesState<'_> {
             let args = serde_json::json!({ "connection": connection, "page": self.session.prj.pages[page].name, "line": line, "t": t });
             out.steps.push(Step::Command { name: "place_connection", args });
         }
+        if let Some(args) = super::drawing_ui::wiring_order(ui, self.session, id) {
+            out.steps.push(Step::Command { name: "set_wiring_order", args });
+        }
         for change in super::drawing_ui::wire_ends(ui, self.session, id) {
             let (name, args) = change.as_command();
             out.steps.push(Step::Command { name, args });

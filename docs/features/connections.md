@@ -95,6 +95,13 @@ The arrow beside a **cross-section** field offers the sizes to choose from: the 
 (*Cross-sections of the project* in the Potentials pane, `set_cross_sections`). Any other size can still be typed. The hint of the field shows the
 size in the other measure: `14 AWG` is about 2.08 mm², 2.5 mm² about `14 AWG`. `list_cross_sections` gives the list with both.
 
+**Wiring order**: in the properties of a wire or of a connection definition point on a net of three or more connection points, *Wiring order* lists
+them in the order they are wired. The arrows move one, *One after the other* wires each to the next, *All from the first* wires every other to the first.
+The order is kept at a connection definition point on the net and counts in the connection list, the wire lists and the
+panel layout; *As drawn* takes it off. Drawn targets win: a net with a T-junction or on a page that uses its drawn wire targets is wired as it is drawn. Connection points that come to the net later follow at the end. It stays with its
+devices when they are renamed, moved or copied; the check of contradicting definition points reports one that names a connection point no longer on the
+net. Command: `set_wiring_order`.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

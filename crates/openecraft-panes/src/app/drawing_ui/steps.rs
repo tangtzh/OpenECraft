@@ -65,6 +65,8 @@ pub enum Step {
     InterruptionName(Vec<u64>, Result<String, u64>),
     /// The termination, the ferrule or the stripping length of a wire end, by its command.
     WireEnd(crate::panel_ui::terminations::EndChange),
+    /// How a net is wired, the arguments of `set_wiring_order` ([`super::wiring_order`]).
+    WiringOrder(serde_json::Value),
     /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
     /// `t` of the wire.
     UseConnection { connection: u64, page: usize, line: u64, t: f32 },
@@ -357,6 +359,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 Err(like) => json!({ "ids": ids, "like": like }),
             };
             run_named(session, plugins, "name_interruption_points", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::WiringOrder(args) => {
+            run_named(session, plugins, "set_wiring_order", args)?;
             Ok(Done::Nothing)
         }
         Step::UseConnection { connection, page, line, t } => {
