@@ -459,6 +459,13 @@ contour est fraisé avec l'outil le plus épais qui le suit en entier. Là où c
 quelque chose dans un angle aigu ou un endroit étroit, le plan dit combien ; une découpe dont
 aucun outil ne fait le tour est laissée au travail manuel.
 
+Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
+manuel. *Perçages sans outil de leur taille* dans la stratégie prend à la place l'outil plus
+petit ou plus grand suivant (`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour
+l'avant-trou d'un filetage ni pour les découpes. Les *Exceptions* d'une machine disent quel foret
+ou poinçon rond fait un diamètre (`set_cnc_machine exceptions="4.1 T4"`), un avant-trou aussi. Le
+plan nomme chaque perçage fait avec une autre taille (`other_size`).
+
 Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
 avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais

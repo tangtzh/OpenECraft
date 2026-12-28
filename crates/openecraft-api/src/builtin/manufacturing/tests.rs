@@ -440,3 +440,22 @@ fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
     run(&p, &mut prj, "nc_dxf_settings", json!({ "reset": true })).unwrap();
     assert_eq!(text(&prj, "nc_dxf", json!({})), before);
 }
+
+#[test]
+fn the_next_tool_and_the_exceptions_are_set_by_commands() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let s = run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "bigger", "next_limit": 0.3 })).unwrap();
+    assert_eq!((&s["next_tool"], s["next_limit"].as_f64().unwrap() as f32), (&json!("bigger"), 0.3));
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "4.1 T4" })).unwrap();
+    assert_eq!(m["exceptions"], "4.1 T4");
+    let kept = prj.clone();
+    assert!(run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "any" })).is_err());
+    // The tool of an exception goes with its exception only.
+    for bad in [json!({ "id": "drill_mill_iso", "exceptions": "4.1 T31" }), json!({ "id": "drill_mill_iso", "tools": "D5 T1" })] {
+        assert!(run(&p, &mut prj, "set_cnc_machine", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "" })).unwrap();
+    assert!(prj.layout.manufacturing.machines[0].exceptions.is_empty());
+}

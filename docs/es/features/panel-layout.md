@@ -457,6 +457,13 @@ herramienta más gruesa que lo recorre entero. Donde todas las herramientas deja
 esquina aguda o un lugar estrecho, el plan dice cuánto; un recorte que ninguna herramienta
 rodea se deja al trabajo manual.
 
+Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
+manual. *Taladros sin herramienta de su tamaño* en la estrategia toma en su lugar la herramienta
+menor o mayor siguiente (`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el
+taladro previo de una rosca ni para los recortes. Las *Excepciones* de una máquina dicen qué broca
+o punzón redondo hace un diámetro (`set_cnc_machine exceptions="4.1 T4"`), también un taladro
+previo. El plan nombra cada taladro hecho con otro tamaño (`other_size`).
+
 Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado

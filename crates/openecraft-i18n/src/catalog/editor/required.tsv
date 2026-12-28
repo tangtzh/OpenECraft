@@ -1767,6 +1767,7 @@ Everything on the surface shown goes to the other one, what is there stays	Alles
 Everything on the two surfaces changes places, cutouts and copper bars too; each item keeps its distance from the left top corner. What does not fit there is listed	Alles auf den beiden Flächen wechselt den Platz, auch Ausschnitte und Kupferschienen; jedes Element behält seinen Abstand von der linken oberen Ecke. Was dort nicht passt, wird aufgeführt	Tout ce qui est sur les deux surfaces change de place, découpes et barres de cuivre comprises ; chaque élément garde sa distance au coin supérieur gauche. Ce qui n'y tient pas est énuméré	Todo lo que hay en las dos superficies cambia de lugar, también los recortes y las barras de cobre; cada elemento conserva su distancia a la esquina superior izquierda. Lo que no cabe allí se enumera
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
+Exceptions	Ausnahmen	Exceptions	Excepciones
 Exchange	Tauschen	Échanger	Intercambiar
 Exchange device tags	Betriebsmittelkennzeichen tauschen	Échanger les repères d'appareils	Intercambiar identificadores de dispositivos
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
@@ -2196,6 +2197,7 @@ Holds the program at its next step until you resume it	Hält das Programm beim n
 Holds the time of the simulation; devices can still be operated	Hält die Zeit der Simulation an; Betriebsmittel lassen sich weiter betätigen	Arrête le temps de la simulation ; les appareils peuvent toujours être actionnés	Detiene el tiempo de la simulación; los dispositivos se pueden seguir accionando
 Hole to sheet edge	Bohrung zum Blechrand	Perçage au bord de la tôle	Taladro al borde de la chapa
 Holes and cutouts by machine	Bohrungen und Ausschnitte durch die Maschine	Trous et découpes par la machine	Taladros y recortes con la máquina
+Holes without a tool of their size	Bohrungen ohne Werkzeug ihrer Größe	Perçages sans outil de leur taille	Taladros sin herramienta de su tamaño
 Home	Start	Accueil	Inicio
 Hook distance	Hakenabstand	Distance des crochets	Distancia de ganchos
 Horizontal	Horizontal	Horizontale	Horizontal
@@ -2768,6 +2770,7 @@ Middle of the left edge	Mitte der linken Kante	Milieu du bord gauche	Centro del 
 Middle of the right edge	Mitte der rechten Kante	Milieu du bord droit	Centro del borde derecho
 Middle of the symbol	Mitte des Symbols	Milieu du symbole	Centro del símbolo
 Middle of the top edge	Mitte der oberen Kante	Milieu du bord supérieur	Centro del borde superior
+Mill, nibble or by hand	Fräsen, nibbeln oder von Hand	Fraiser, grignoter ou à la main	Fresar, mordisquear o a mano
 Millimetres of the drawing per millimetre of the page	Millimeter der Zeichnung je Millimeter der Seite	Millimètres du dessin par millimètre de la page	Milímetros del dibujo por milímetro de la página
 Min. bend radius	Min. Biegeradius	Rayon de courbure min.	Radio de curvatura mín.
 Minimize	Minimieren	Réduire	Minimizar
@@ -2912,6 +2915,7 @@ New enclosure	Neues Gehäuse	Nouvelle enveloppe	Nueva envolvente
 New enclosure in this room…	Neues Gehäuse in diesem Raum…	Nouvelle enveloppe dans cette pièce…	Nueva envolvente en esta sala…
 New enclosure like this one	Neues Gehäuse wie dieses	Nouvelle enveloppe comme celle-ci	Nueva envolvente como esta
 New enclosure…	Neues Gehäuse…	Nouvelle enveloppe…	Nueva envolvente…
+New exception	Neue Ausnahme	Nouvelle exception	Nueva excepción
 New folder	Neuer Ordner	Nouveau dossier	Nueva carpeta
 New folder in it…	Neuer Ordner darin…	Nouveau dossier dedans…	Nueva carpeta dentro…
 New folder in {}	Neuer Ordner in {}	Nouveau dossier dans {}	Nueva carpeta en {}
@@ -2985,6 +2989,7 @@ Newer in the project	Neuer im Projekt	Plus récent dans le projet	Más reciente 
 Newer in the source	Neuer in der Quelle	Plus récent dans la source	Más reciente en el origen
 Newer in the target	Neuer im Ziel	Plus récent dans la cible	Más reciente en el destino
 Newer version: {}	Neuere Version: {}	Version plus récente : {}	Versión más reciente: {}
+Next bigger tool	Nächstgrößeres Werkzeug	Outil plus grand suivant	Herramienta mayor siguiente
 Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem Betriebsmittel	Prochains numéros de contact libres sur cet appareil	Próximos números de contacto libres en este dispositivo
 Next free number: the last digits counted on; for an empty field the first free one of the wire numbering	Nächste freie Nummer: die letzten Ziffern weitergezählt; bei leerem Feld die erste freie der Leitungsnummerierung	Prochain numéro libre : les derniers chiffres comptés plus loin ; pour un champ vide, le premier libre de la numérotation des fils	Siguiente número libre: las últimas cifras contadas en adelante; con el campo vacío, el primero libre de la numeración de hilos
 Next handle of the layout item being moved or placed	Nächster Anfasspunkt des Layout-Elements, das verschoben oder platziert wird	Point d'accroche suivant de l'élément d'implantation déplacé ou placé	Siguiente punto de agarre del elemento de disposición que se mueve o coloca
@@ -2997,6 +3002,7 @@ Next page tab	Nächste Seitenregisterkarte	Onglet de page suivant	Pestaña de p�
 Next pane	Nächstes Fenster	Panneau suivant	Panel siguiente
 Next routing of the connection symbol, or next variant of the symbol or macro, to place	Nächste Verlegung des Verbindungssymbols oder nächste Variante des Symbols oder Makros, das platziert wird	Cheminement suivant du symbole de liaison ou variante suivante du symbole ou de la macro à placer	Siguiente tendido del símbolo de conexión o siguiente variante del símbolo o la macro que se va a colocar
 Next row	Nächste Zeile	Ligne suivante	Fila siguiente
+Next smaller tool	Nächstkleineres Werkzeug	Outil plus petit suivant	Herramienta menor siguiente
 Next tab	Nächste Registerkarte	Onglet suivant	Pestaña siguiente
 Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No EPLAN master data folder: symbols that macros only name stay unmapped.	Kein Ordner für EPLAN-Stammdaten: Symbole, die Makros nur nennen, bleiben unzugeordnet.	Aucun dossier de données de base EPLAN : les symboles que les macros ne font que nommer restent non associés.	Ninguna carpeta de datos maestros de EPLAN: los símbolos que las macros solo nombran quedan sin asignar.
@@ -3321,6 +3327,7 @@ Only of this page	Nur von dieser Seite	Seulement de cette page	Solo de esta pág
 Only on pages of these types (none ticked: on all)	Nur auf Seiten dieser Typen (keiner angehakt: auf allen)	Uniquement sur les pages de ces types (aucun coché : sur toutes)	Solo en páginas de estos tipos (ninguno marcado: en todas)
 Only parts whose function template provides the device's main function	Nur Artikel, deren Funktionsvorlage die Hauptfunktion des Betriebsmittels bietet	Uniquement les articles dont le modèle de fonction fournit la fonction principale de l'appareil	Solo artículos cuya plantilla de función ofrece la función principal del dispositivo
 Only placed contacts	Nur platzierte Kontakte	Seulement les contacts placés	Solo contactos colocados
+Only plain holes: a thread keeps its tap drill, a cutout its size	Nur glatte Bohrungen: Ein Gewinde behält sein Kernloch, ein Ausschnitt seine Größe	Seulement les perçages lisses : un filetage garde son avant-trou, une découpe sa taille	Solo taladros lisos: una rosca conserva su taladro previo, un recorte su tamaño
 Only rows that pass all filters are shown	Nur Zeilen, die alle Filter erfüllen, werden angezeigt	Seules les lignes qui passent tous les filtres sont affichées	Solo se muestran las filas que cumplen todos los filtros
 Only suggest changes of safety checks and rule sets	Änderungen von Sicherheitsprüfungen und Regelsätzen nur vorschlagen	Seulement proposer les modifications des vérifications de sécurité et des jeux de règles	Solo proponer cambios de comprobaciones de seguridad y conjuntos de reglas
 Only tags with a question mark (pasted to number later)	Nur Kennzeichen mit Fragezeichen (eingefügt, um später nummeriert zu werden)	Seulement les repères avec un point d'interrogation (collés pour être numérotés plus tard)	Solo identificadores con signo de interrogación (pegados para numerar después)
@@ -4047,6 +4054,7 @@ Remove the column	Spalte entfernen	Supprimer la colonne	Quitar la columna
 Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again	Die Stützpunkte und die Folge-Beziehung der gewählten Leitung, des Kabels, Schlauchs oder Rohrs entfernen: Die automatische Verlegung verlegt sie neu	Supprimer les points de passage du fil, câble, flexible ou tuyau sélectionné et ce qu'il suit : le routage automatique le pose à nouveau	Eliminar los puntos de paso del hilo, cable, manguera o tubería seleccionado y lo que sigue: el enrutado automático lo tiende de nuevo
 Remove the definition (pages and devices keep the identifier)	Definition entfernen (Seiten und Betriebsmittel behalten das Kennzeichen)	Supprimer la définition (les pages et appareils gardent l'identificateur)	Eliminar la definición (páginas y dispositivos conservan el identificador)
 Remove the device above from the tag	Übergeordnetes Betriebsmittel aus dem Kennzeichen entfernen	Retirer l'appareil supérieur du repère	Quitar el dispositivo superior del identificador
+Remove the exception	Ausnahme entfernen	Supprimer l'exception	Quitar la excepción
 Remove the floor plan; the rooms stay	Grundriss entfernen; die Räume bleiben	Supprimer le plan ; les pièces restent	Eliminar el plano; las salas se mantienen
 Remove the folder from the database	Ordner aus der Datenbank entfernen	Retirer le dossier de la base de données	Quitar la carpeta de la base de datos
 Remove the inner wall with everything on it	Innenwand mit allem, was daran ist, entfernen	Supprimer le mur intérieur avec tout ce qu'il porte	Eliminar la pared interior con todo lo que lleva
@@ -4255,6 +4263,7 @@ Rotate right	Nach rechts drehen	Tourner à droite	Girar a la derecha
 Rotate what is being moved	Das Verschobene drehen	Tourner ce qui est déplacé	Girar lo que se está moviendo
 Rotate what is being moved counter-clockwise	Das Verschobene gegen den Uhrzeigersinn drehen	Tourner ce qui est déplacé dans le sens antihoraire	Girar lo que se mueve en sentido antihorario
 Round cutouts facing each other in both side walls	Runde Ausschnitte gegenüber in beiden Seitenwänden	Découpes rondes face à face dans les deux parois latérales	Recortes redondos enfrentados en ambas paredes laterales
+Round holes and cutouts of this diameter are made with this drill or round punch, whatever its size	Runde Bohrungen und Ausschnitte dieses Durchmessers macht dieser Bohrer oder runde Stempel, gleich welcher Größe	Les perçages et découpes ronds de ce diamètre sont faits avec ce foret ou poinçon rond, quelle que soit sa taille	Los taladros y recortes redondos de este diámetro se hacen con esta broca o punzón redondo, sea cual sea su tamaño
 Round holes and cutouts up to this diameter are written as holes, larger ones as cutouts; 0: each as it is defined. A tapped hole is always a hole.	Runde Bohrungen und Ausschnitte bis zu diesem Durchmesser werden als Bohrungen geschrieben, größere als Ausschnitte; 0: jede wie festgelegt. Eine Gewindebohrung ist immer eine Bohrung.	Les perçages et découpes ronds jusqu'à ce diamètre sont écrits comme perçages, les plus grands comme découpes ; 0 : chacun comme défini. Un trou taraudé est toujours un perçage.	Los taladros y recortes redondos hasta este diámetro se escriben como taladros, los mayores como recortes; 0: cada uno como está definido. Un agujero roscado es siempre un taladro.
 Route automatically	Automatisch verlegen	Router automatiquement	Enrutar automáticamente
 Route by hand	Von Hand verlegen	Router à la main	Enrutar a mano
@@ -6137,6 +6146,7 @@ laid by hand beside {}	von Hand verlegt neben {}	posé à la main à côté de {
 laid by hand, control points: {}	von Hand verlegt, Stützpunkte: {}	posé à la main, points de passage : {}	tendido a mano, puntos de paso: {}
 low side at the rear	niedrige Seite hinten	côté bas à l'arrière	lado bajo detrás
 macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS lässt OpenECraft {} nicht ersetzen: OpenECraft unter Systemeinstellungen › Datenschutz & Sicherheit › App-Verwaltung erlauben oder die heruntergeladene Version von Hand installieren	macOS ne permet pas à OpenECraft de remplacer {} : autorisez OpenECraft dans Réglages Système › Confidentialité et sécurité › Gestion des apps, ou installez la version téléchargée à la main	macOS no permite a OpenECraft sustituir {}: permita OpenECraft en Ajustes del Sistema › Privacidad y seguridad › Gestión de apps, o instale la versión descargada a mano
+made with a tool of another size	mit einem Werkzeug anderer Größe gemacht	fait avec un outil d'une autre taille	hecho con una herramienta de otro tamaño
 manual	manuell	manuel	manual
 max. {} °C	max. {} °C	max. {} °C	máx. {} °C
 may overlap	dürfen überlappen	chevauchement admis	pueden solaparse

@@ -3484,6 +3484,7 @@ The embedded copy of the reference drawing is damaged	Die eingebettete Kopie der
 The embedded document {} is damaged	Das eingebettete Dokument {} ist beschädigt	Le document intégré {} est endommagé	El documento incrustado {} está dañado
 The emergency stop ends the run, and its release does not start the motor again	Der Not-Halt beendet den Lauf, und sein Entriegeln startet den Motor nicht wieder	L'arrêt d'urgence met fin à la marche, et son déverrouillage ne redémarre pas le moteur	La parada de emergencia termina la marcha, y su desbloqueo no vuelve a arrancar el motor
 The enclosure has this part already	Das Gehäuse hat diesen Artikel bereits	L'enveloppe a déjà cet article	La envolvente ya tiene este artículo
+The exception for Ø{} needs a drill or a round punch, T{} is none	Die Ausnahme für Ø{} braucht einen Bohrer oder runden Stempel, T{} ist keiner	L'exception pour Ø{} demande un foret ou un poinçon rond, T{} n'en est pas un	La excepción para Ø{} necesita una broca o un punzón redondo, T{} no lo es
 The export holds no schematic pages	Der Export enthält keine Stromlaufplanseiten	L'export ne contient aucune page de schéma	La exportación no contiene páginas de esquema
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das Exportprofil {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	Le profil d'exportation {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El perfil de exportación {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Die Augen eines Beobachters liegen mindestens 300 mm über dem Boden und unter der Decke bei {} mm	Les yeux d'un observateur sont à au moins 300 mm au-dessus du sol et sous le plafond à {} mm	Los ojos de un observador están al menos a 300 mm sobre el suelo y por debajo del techo a {} mm
@@ -4246,6 +4247,7 @@ Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de val
 XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Baujahr	Année de construction	Año de fabricación
 Zener diode	Z-Diode	Diode Zener	Diodo Zener
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}“ ist keine Ausnahme: ein Durchmesser und ein Werkzeug, z. B. 4.1 T4	« {} » n'est pas une exception : un diamètre et un outil, p. ex. 4.1 T4	«{}» no es una excepción: un diámetro y una herramienta, p. ej. 4.1 T4
 \"{}\" is not a file name	„{}“ ist kein Dateiname	« {} » n'est pas un nom de fichier	«{}» no es un nombre de archivo
 a part file with variants belongs in a parts folder, not in a project	eine Artikeldatei mit Varianten gehört in einen Artikelordner, nicht in ein Projekt	un fichier d'article avec variantes appartient à un dossier d'articles, pas à un projet	un archivo de artículo con variantes pertenece a una carpeta de artículos, no a un proyecto
 above	oben	en haut	arriba
@@ -5271,10 +5273,12 @@ yellow	gelb	jaune	amarillo
 {}: {} wires end there, the connection point takes {}	{}: Dort enden {} Leiter, der Anschluss nimmt {} auf	{} : {} fils y aboutissent, le point de connexion en accepte {}	{}: terminan ahí {} cables, el punto de conexión admite {}
 {}: {} › {}, by {} {}	{}: {} › {}, von {} {}	{} : {} › {}, par {} {}	{}: {} › {}, por {} {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} platziert, zugewiesene Artikel stellen {} bereit	{} : {}× {} placé, les articles affectés en fournissent {}	{}: {}× {} colocado, los artículos asignados proporcionan {}
+{}: Ø{} with {}	{}: Ø{} mit {}	{} : Ø{} avec {}	{}: Ø{} con {}
 {}; the new content is kept in {}	{}; der neue Inhalt liegt in {}	{} ; le nouveau contenu est conservé dans {}	{}; el nuevo contenido se conserva en {}
 {}{} has to be reworked: {}	{}{} muss nachgearbeitet werden: {}	{}{} doit être repris : {}	{}{} debe retrabajarse: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} weicht {} mm von seiner Position ab (Toleranz {} mm)	{}{} est décalé de {} mm de sa position (tolérance {} mm)	{}{} está desviado {} mm de su posición (tolerancia {} mm)
 ~ length assumed: no wire of the connector has a length	~ Länge angenommen: keine Ader des Steckers hat eine Länge	~ longueur supposée : aucun fil du connecteur n'a de longueur	~ longitud supuesta: ningún cable del conector tiene longitud
+Ø{} has two exceptions	Ø{} hat zwei Ausnahmen	Ø{} a deux exceptions	Ø{} tiene dos excepciones
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más

@@ -405,6 +405,13 @@ corners as `outline` (`0,0; 60,0; 60,40; 20,40`, y down). The outline is milled 
 thickest tool that gets along all of it. Where every tool leaves something in a sharp corner or
 a narrow place, the plan says how much; a cutout no tool gets round is left to the hand.
 
+A hole without a drill or punch of its size is milled or nibbled, or left to the hand.
+*Holes without a tool of their size* in the strategy takes the next smaller or the next bigger
+tool instead (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of
+a thread and not for cutouts. *Exceptions* of a machine say which drill or round punch makes a
+diameter (`set_cnc_machine exceptions="4.1 T4"`), a tap drill too. The plan names every hole made
+with another size (`other_size`).
+
 Turned cutouts and those with rounded corners are milled along their contour, with the
 thickest tool that gets into the corners; a punching machine nibbles them with a round
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the

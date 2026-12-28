@@ -170,3 +170,15 @@ fn the_nc_settings_are_one_step_and_the_zip_uses_them() {
     no_step(&mut session, |x| click(&ctx, "Apply", |ui| machining_pane(x, &plugins, &mut st, 0, ui)));
     assert!(st.nc.is_some());
 }
+
+#[test]
+fn an_exception_is_added_and_applied_with_the_machine() {
+    let mut session = Session::new(demo_project(), None);
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut st = MachiningUi { machine: "drill_mill_iso".into(), ..Default::default() };
+    no_step(&mut session, |s| click(&ctx, "New exception", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(st.draft.as_ref().unwrap().exceptions.len(), 1);
+    let out = one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.error, None);
+    assert_eq!(machines::get(&session.prj, "drill_mill_iso").unwrap().exceptions.len(), 1);
+}

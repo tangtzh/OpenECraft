@@ -7,7 +7,9 @@ use crate::session::Session;
 use egui::{DragValue, RichText};
 use openecraft_api::params::Args;
 use openecraft_api::Plugins;
-use openecraft_core::manufacturing::machines::{self, Dialect, Machine, MachineKind, Tool, ToolKind};
+use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolKind};
+use openecraft_core::manufacturing::machines::ToolExt;
+use openecraft_core::manufacturing::strategy::NextTool;
 use openecraft_core::manufacturing::{handoff, post, strategy, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::panel::Face;
@@ -72,6 +74,8 @@ pub struct SheetRow {
     pub problems: Vec<String>,
     pub assumed: Vec<String>,
     pub left_out: Vec<String>,
+    /// The holes made with a tool of another size.
+    pub other_size: Vec<String>,
     /// Name and content of the program; none for a sheet without machining.
     pub program: Option<(String, String)>,
 }
@@ -97,7 +101,7 @@ pub fn sheet_rows(prj: &Project, enc: usize) -> Vec<SheetRow> {
         .into_iter()
         .filter_map(|sheet| {
             let id = mf.machine_of(sheet.face).to_string();
-            let mut row = SheetRow { title: sheet.title(e), face: Some(sheet.face.key()).filter(|k| Face::from_key(k).is_some()), machine: id.clone(), operations: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), program: None };
+            let mut row = SheetRow { title: sheet.title(e), face: Some(sheet.face.key()).filter(|k| Face::from_key(k).is_some()), machine: id.clone(), operations: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new(), program: None };
             match machines::get(prj, &id) {
                 Ok(m) => {
                     let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
@@ -108,7 +112,7 @@ pub fn sheet_rows(prj: &Project, enc: usize) -> Vec<SheetRow> {
                         row.program = Some((post::file_name(&plan, &m), post::program(&plan, &m)));
                     }
                     (row.operations, row.time) = (plan.ops.len(), plan.time);
-                    (row.problems, row.assumed, row.left_out) = (plan.problems, plan.assumed, plan.left_out);
+                    (row.problems, row.assumed, row.left_out, row.other_size) = (plan.problems, plan.assumed, plan.left_out, plan.other_size);
                 }
                 Err(e) => row.problems.push(e),
             }
@@ -225,7 +229,7 @@ fn tool_title(k: ToolKind) -> &'static str {
 /// The arguments of `set_cnc_machine` that store `m`.
 pub fn machine_args(m: &Machine) -> Value {
     json!({
-        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools),
+        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions),
         "area_x": m.area.0, "area_y": m.area.1, "max_thickness": m.max_thickness, "rapid": m.rapid, "feed": m.feed,
         "hit_time": m.hit_time, "tool_change": m.tool_change, "time_factor": m.time_factor,
     })
@@ -242,7 +246,7 @@ pub fn machine_problem(m: &Machine) -> Option<String> {
             return Some(tr_fmt!("Tool {} has no size", t.number));
         }
     }
-    None
+    machines::check_exceptions(m).err()
 }
 
 /// An id no machine has yet, made from `id`.
@@ -390,7 +394,7 @@ fn left_out(ui: &mut egui::Ui, rows: &[SheetRow]) {
             any = true;
             ui.label(format!("{}: {p}", r.title));
         }
-        for (items, why) in [(&r.assumed, tr("no drilling data, holes or cutouts are assumed")), (&r.left_out, tr("not machined, switched off at the item"))] {
+        for (items, why) in [(&r.assumed, tr("no drilling data, holes or cutouts are assumed")), (&r.left_out, tr("not machined, switched off at the item")), (&r.other_size, tr("made with a tool of another size"))] {
             if !items.is_empty() {
                 any = true;
                 ui.label(format!("{}: {} – {why}", r.title, items.join(", ")));
@@ -429,13 +433,31 @@ fn strategy_row(ui: &mut egui::Ui, now: &Strategy, numbers: &mut Option<Strategy
         let a = mm(ui, &mut s.drill_max);
         ui.label(tr("Largest difference between hole and tool, mm"));
         let b = ui.add(DragValue::new(&mut s.tolerance).speed(0.01).range(0.0..=5.0).clamp_existing_to_range(false).max_decimals(2).suffix(" mm"));
+        ui.label(tr("Holes without a tool of their size"));
+        let title = |n: NextTool| match n {
+            NextTool::None => tr("Mill, nibble or by hand"),
+            NextTool::Smaller => tr("Next smaller tool"),
+            NextTool::Bigger => tr("Next bigger tool"),
+        };
+        egui::ComboBox::from_id_salt("machining_next_tool").selected_text(title(now.next_tool)).show_ui(ui, |ui| {
+            for n in NextTool::ALL {
+                if ui.selectable_label(n == now.next_tool, title(n)).clicked() && n != now.next_tool {
+                    commands.push(("machining_strategy", json!({ "next_tool": n.key() })));
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("Only plain holes: a thread keeps its tap drill, a cutout its size"));
+        let limit = DragValue::new(&mut s.next_limit).speed(0.01).range(0.0..=5.0).clamp_existing_to_range(false).max_decimals(2).prefix("± ").suffix(" mm");
+        let c = ui.add_enabled(now.next_tool != NextTool::None, limit).on_hover_text(tr("Largest difference of the next tool from the hole, mm"));
+        let fields = [a, b, c];
         // A number is one step when it is let go or left, not one per pixel.
-        if a.drag_stopped() || a.lost_focus() || b.drag_stopped() || b.lost_focus() {
-            if (s.drill_max, s.tolerance) != (now.drill_max, now.tolerance) {
-                commands.push(("machining_strategy", json!({ "drill_max": s.drill_max, "tolerance": s.tolerance })));
+        if fields.iter().any(|r| r.drag_stopped() || r.lost_focus()) {
+            if (s.drill_max, s.tolerance, s.next_limit) != (now.drill_max, now.tolerance, now.next_limit) {
+                commands.push(("machining_strategy", json!({ "drill_max": s.drill_max, "tolerance": s.tolerance, "next_limit": s.next_limit })));
             }
             *numbers = None;
-        } else if a.changed() || b.changed() {
+        } else if fields.iter().any(|r| r.changed()) {
             *numbers = Some(s);
         }
     });
@@ -593,9 +615,47 @@ fn machine_editor(ui: &mut egui::Ui, prj: &Project, all: &[Machine], st: &mut Ma
     });
     ui.add_space(4.0);
     tools_table(ui, &mut m);
+    if m.kind != MachineKind::Busbar {
+        ui.add_space(4.0);
+        exceptions_table(ui, &mut m);
+    }
     if m != before {
         st.draft = Some(m);
     }
+}
+
+/// The diameters the machine makes with a tool of another size.
+fn exceptions_table(ui: &mut egui::Ui, m: &mut Machine) {
+    ui.label(RichText::new(tr("Exceptions")).strong()).on_hover_text(tr("Round holes and cutouts of this diameter are made with this drill or round punch, whatever its size"));
+    let mut remove = None;
+    let tools: Vec<Tool> = m.tools.iter().filter(|t| matches!(t.kind, ToolKind::Drill | ToolKind::PunchRound)).cloned().collect();
+    let shown = |n: u32| tool_name(&tools, n);
+    egui::Grid::new("machining_exceptions").striped(true).num_columns(3).spacing([12.0, 4.0]).show(ui, |ui| {
+        for (i, x) in m.exceptions.iter_mut().enumerate() {
+            mm(ui, &mut x.diameter);
+            egui::ComboBox::from_id_salt(("machining_exception", i)).selected_text(shown(x.tool)).show_ui(ui, |ui| {
+                for t in &tools {
+                    ui.selectable_value(&mut x.tool, t.number, shown(t.number));
+                }
+            });
+            if icons::button(ui, Icon::Delete, tr("Remove the exception")).clicked() {
+                remove = Some(i);
+            }
+            ui.end_row();
+        }
+    });
+    if let Some(i) = remove {
+        m.exceptions.remove(i);
+    }
+    if let Some(t) = tools.first().filter(|_| icons::text_button(ui, Icon::Plus, tr("New exception")).clicked()) {
+        // A size that has none yet.
+        let size = (1..).map(|k| k as f32 / 10.0 + t.diameter).find(|s| m.exceptions.iter().all(|x| (x.diameter - s).abs() > 0.05)).unwrap_or(t.diameter);
+        m.exceptions.push(Exception { diameter: size, tool: t.number });
+    }
+}
+
+fn tool_name(tools: &[Tool], number: u32) -> String {
+    tools.iter().find(|t| t.number == number).map_or_else(|| format!("T{number}"), |t| format!("T{number} {}", t.name()))
 }
 
 fn tools_table(ui: &mut egui::Ui, m: &mut Machine) {

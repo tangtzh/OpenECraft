@@ -467,6 +467,14 @@ unten). Die Kontur wird mit dem dicksten Werkzeug gefräst, das ganz an ihr entl
 jedes Werkzeug in einer spitzen Ecke oder engen Stelle etwas stehen lässt, sagt der Plan, wie
 viel; ein Ausschnitt, um den kein Werkzeug herumkommt, bleibt Handarbeit.
 
+Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
+Handarbeit. *Bohrungen ohne Werkzeug ihrer Größe* in der Strategie nimmt stattdessen das
+nächstkleinere oder nächstgrößere Werkzeug (`machining_strategy next_tool=bigger
+next_limit=0.3`), aber nicht für das Kernloch eines Gewindes und nicht für Ausschnitte.
+*Ausnahmen* einer Maschine sagen, welcher Bohrer oder runde Stempel einen Durchmesser macht
+(`set_cnc_machine exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede Bohrung, die mit
+einer anderen Größe gemacht wird (`other_size`).
+
 Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius

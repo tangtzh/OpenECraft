@@ -12,7 +12,7 @@ use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
 use crate::production::{sheet_holes, sheet_openings, CutoutShape, Opening};
 use super::contour;
 use openecraft_i18n::tr_fmt;
-pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
+pub use crate::model::manufacturing::{Method, NextTool, OpKind, Operation, Strategy};
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
 #[derive(Clone, Debug, PartialEq)]
@@ -40,6 +40,8 @@ pub struct Plan {
     pub assumed: Vec<String>,
     /// The items that are not machined, by their own switch.
     pub left_out: Vec<String>,
+    /// The holes made with a tool of another size, by an exception or the rule of the next tool.
+    pub other_size: Vec<String>,
 }
 
 impl Plan {
@@ -97,6 +99,16 @@ struct Builder<'a> {
     s: &'a Strategy,
     ops: Vec<Operation>,
     problems: Vec<String>,
+    other_size: Vec<String>,
+}
+
+/// What a round opening is.
+#[derive(Clone, Copy, PartialEq)]
+enum Round {
+    Hole,
+    /// The hole of a thread.
+    Core,
+    Cutout,
 }
 
 impl Builder<'_> {
@@ -113,10 +125,36 @@ impl Builder<'_> {
         (a * (1.0 - self.s.nibble_overlap.clamp(0.0, 0.9))).max(0.5)
     }
 
+    /// The drill or round punch of another size for a hole of diameter `d`: that of an exception, or the next one
+    /// by the strategy where the hole has none of its size.
+    fn other_tool(&self, d: f32, what: Round) -> Option<Tool> {
+        let kind = if self.m.kind == MachineKind::Punching { ToolKind::PunchRound } else { ToolKind::Drill };
+        if let Some(x) = self.m.exceptions.iter().find(|x| (x.diameter - d).abs() < 0.05) {
+            return self.m.tool_by_number(x.tool).filter(|t| t.kind == kind).cloned();
+        }
+        let too_large = kind == ToolKind::Drill && d > self.s.drill_max + 1e-4;
+        if what != Round::Hole || too_large || self.m.tool(kind, d, self.s.tolerance).is_some() {
+            return None;
+        }
+        let off = |t: &&Tool| match self.s.next_tool {
+            NextTool::None => false,
+            NextTool::Smaller => (0.0..=self.s.next_limit + 1e-4).contains(&(d - t.diameter)),
+            NextTool::Bigger => (0.0..=self.s.next_limit + 1e-4).contains(&(t.diameter - d)),
+        };
+        self.m.tools.iter().filter(|t| t.kind == kind).filter(off).min_by(|a, b| (a.diameter - d).abs().total_cmp(&(b.diameter - d).abs())).cloned()
+    }
+
     /// A round hole or opening of diameter `d`.
-    fn round(&mut self, item: u64, c: P, d: f32, name: &str, opening: bool) {
+    fn round(&mut self, item: u64, c: P, d: f32, name: &str, what: Round) {
         let tol = self.s.tolerance;
-        let contour = opening && self.s.cutouts == Method::Contour;
+        let contour = what == Round::Cutout && self.s.cutouts == Method::Contour;
+        if let Some(t) = self.other_tool(d, what) {
+            if (t.diameter - d).abs() > tol + 1e-4 {
+                self.other_size.push(tr_fmt!("{}: Ø{} with {}", name, super::num(d), t.name()));
+            }
+            let kind = if t.kind == ToolKind::Drill { OpKind::Drill { diameter: t.diameter } } else { OpKind::Punch { turned: false } };
+            return self.push(item, Some(&t), c, kind);
+        }
         match self.m.kind {
             MachineKind::Punching => {
                 if let Some(t) = self.m.tool(ToolKind::PunchRound, d, tol).filter(|_| !contour).cloned() {
@@ -231,7 +269,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let title = sheet.title(e);
     let t = thickness(e, face);
     let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).unwrap_or_default();
-    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new() };
+    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new(), other_size: Vec::new() };
     if m.kind == MachineKind::Busbar {
         b.problems.push(tr_fmt!("{} is a busbar machine and makes no sheets", m.name));
     }
@@ -252,7 +290,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             b.push(h.item, None, h.pos, OpKind::Stud { thread: h.thread_size.clone() });
             continue;
         }
-        b.round(h.item, h.pos, h.diameter, &n, false);
+        b.round(h.item, h.pos, h.diameter, &n, if h.thread.is_empty() { Round::Hole } else { Round::Core });
         if !h.thread.is_empty() {
             taps.push((h.item, h.pos, h.thread.clone(), n));
         }
@@ -277,15 +315,17 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             continue;
         }
         if o.round {
-            b.round(o.item, o.center, o.w, &n, true);
+            b.round(o.item, o.center, o.w, &n, Round::Cutout);
         } else if o.angle != 0.0 || o.radius > 0.0 || !o.is_rect() {
             b.shaped(&o, &n);
         } else {
             b.rect(o.item, o.center, o.w, o.h, &n);
         }
     }
-    let Builder { ops, problems, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out) };
+    let Builder { ops, problems, mut other_size, .. } = b;
+    // Equal holes of an item are named once.
+    other_size.dedup();
+    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out), other_size };
     estimate(&mut out, m);
     out
 }
