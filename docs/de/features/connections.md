@@ -229,6 +229,13 @@ neues Kabel dieses Artikels entsteht, die gekreuzten Verbindungen erhalten die p
 werden wie oben einzeln platziert. Die Linie zeigt den Schirm, wenn das Kabel einen hat. Die Linie mit ihren Adern ist
 ein Schritt für Rückgängig.
 
+Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
+*Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
+passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
+noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
+Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
+Verbindungen.
+
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
 gezeichnete Verbindung des Kabels. Jede erhält nach den Regeln oben eine passende freie Ader; die Verbindungen

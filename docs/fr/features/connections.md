@@ -228,6 +228,12 @@ fils. Un nouveau câble de cet article est créé, les liaisons croisées reçoi
 conducteurs restants sont placés un par un comme ci-dessus. La ligne montre le blindage si le câble en a un. La ligne
 avec ses conducteurs est une seule étape d'annulation.
 
+Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
+*Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
+qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
+Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
+nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
+
 **Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
 aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
 liaison dessinée du câble. Chacune reçoit un conducteur libre qui convient selon les règles ci-dessus ; les

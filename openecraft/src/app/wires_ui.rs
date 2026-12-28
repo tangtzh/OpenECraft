@@ -44,6 +44,11 @@ impl App {
             cable_end_rules(ui, &mut s.cable_ends);
             ui.checkbox(&mut s.superior_ends, tr("Cables lead to the superior device")).on_hover_text(tr("To the box -U1 instead of its strip -U1-X1: when cables are generated or numbered by their ends, and in the reports of cables"));
         });
+        let can = self.plugins.command("standard_cable").is_some();
+        let standard = openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Standard cable"));
+            ui.add_enabled_ui(can, |ui| standard_cable(ui, &self.session.prj, &self.parts_db)).inner
+        });
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Wiring order of nets"));
             wiring_rules(ui, &mut s.wiring_rules);
@@ -56,11 +61,25 @@ impl App {
         if let Err(e) = open_wire_settings(&mut self.session, edited) {
             self.notify_error(ui.ctx(), e);
         }
+        if let Some(Err(e)) = standard.map(|part| set_standard_cable(&mut self.session, &self.parts_db, &part)) {
+            self.notify_error(ui.ctx(), e);
+        }
         openecraft_ui::ui_kit::card(ui, |ui| {
             self.setting_row(ui, openecraft_core::settings::WARN_MOVED, tr("List a warning per line instead of reconnecting moved devices"));
             ui.weak(tr("Moving a device leaves its lines where they are; the check \"Lines left by a move\" lists each one that still ends open."));
         });
     }
+}
+
+/// One undo step: `part` (empty: none) as the standard cable of the project, which it comes into.
+fn set_standard_cable(session: &mut crate::session::Session, db: &openecraft_core::parts::PartsDb, part: &str) -> Result<(), String> {
+    super::edit_step(session, "standard_cable", |prj| {
+        if !part.is_empty() {
+            openecraft_core::parts::ensure_in_project(prj, db, part);
+        }
+        prj.wire_settings.standard_cable = part.to_string();
+        Ok(())
+    })
 }
 
 #[cfg(test)]

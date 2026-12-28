@@ -212,6 +212,12 @@ A cable part chosen in the insert center starts with its definition line: draw i
 that part is made, the connections the line crosses get the cores that fit, and the cores left are placed one by one
 as above. The line shows the shield when the cable has one. The line with its cores is one undo step.
 
+A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
+Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
+fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
+is one of that cable and gives its free cores to the other connections.
+
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
 a free core that fits by the rules above; the connections the cable has stay on their cores. A connection

@@ -1087,6 +1087,8 @@ indica en `not_fitting` aquellas para las que no sirve ninguno.
 `run_on_cables` (`step`, `cables`, `dry_run`) realiza uno de ellos en varios cables en un paso de deshacer: `reassign`,
 `reassign_all`, `collect`, `spare_terminals` o `free_terminals`; `cables` responde por cada uno y `skipped` indica los
 omitidos con el motivo (`reason`).
+`standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
+conexiones cruzadas, sin su artículo ni su tipo.
 `insert_cable_part` (`page`, `points`, `part`, `cable`) crea un cable nuevo de un artículo con su línea de definición:
 `cores` lista las conexiones con su conductor, `not_fitting` las que no tienen, `free` los conductores restantes.
 `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) pone un conductor libre, el primero o el indicado, en la

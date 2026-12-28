@@ -3358,7 +3358,7 @@ impl Editor {
                 out.insert_cable = self.cable_part.clone().map(|part| InsertCable { part, points: [pts[0], pts[1]] });
             }
             Tool::CableDef => {
-                let id = cabledef::add(prj, page_i, pts[0], pts[1], &self.cable_target);
+                let id = openecraft_core::core_rules::draw(prj, page_i, [pts[0], pts[1]], &self.cable_target);
                 if let Some(c) = prj.pages[page_i].cable_defs.iter().find(|c| c.id == id) {
                     let result = cabledef::plan(prj, page_i, c.a, c.b, &c.cable);
                     out.message = Some(result.summary());

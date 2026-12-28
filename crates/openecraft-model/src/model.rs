@@ -186,7 +186,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
-/// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), which it would drop on a save. 2026.12.22 names the device or cable of a
+/// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]) and the standard cable
+/// ([`WireSettings::standard_cable`]), which it would drop on a save. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -3509,6 +3510,9 @@ pub struct WireSettings {
     /// A cable leads to the outermost device its end is nested in (`-U1` for the strip `-U1-X1`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub superior_ends: bool,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
     /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
     #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
     pub wiring_rules: wiring_rules::WiringRules,

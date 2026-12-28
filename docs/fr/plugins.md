@@ -1091,6 +1091,8 @@ ne convient.
 `run_on_cables` (`step`, `cables`, `dry_run`) effectue l'une d'elles sur plusieurs câbles en une étape d'annulation :
 `reassign`, `reassign_all`, `collect`, `spare_terminals` ou `free_terminals` ; `cables` répond pour chacun et `skipped`
 nomme ceux laissés de côté avec la raison (`reason`).
+`standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
+liaisons croisées, sans son article ni son type.
 `insert_cable_part` (`page`, `points`, `part`, `cable`) crée un nouveau câble d'un article avec sa ligne de définition :
 `cores` liste les liaisons avec leur conducteur, `not_fitting` celles sans, `free` les conducteurs restants.
 `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) met un conducteur libre, le premier ou celui nommé, sur

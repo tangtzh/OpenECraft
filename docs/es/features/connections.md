@@ -228,6 +228,12 @@ hilos. Se crea un cable nuevo de ese artículo, las conexiones cruzadas reciben 
 conductores restantes se colocan uno a uno como arriba. La línea muestra la pantalla si el cable la tiene. La línea con
 sus conductores es un solo paso de deshacer.
 
+Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
+*Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
+que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
+conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
+nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
+
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
 una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus

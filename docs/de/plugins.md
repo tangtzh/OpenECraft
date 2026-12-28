@@ -1089,6 +1089,8 @@ Mit `connected_devices` (`set_cable`) sind das dort und in den Kabel-, Klemmen- 
 `run_on_cables` (`step`, `cables`, `dry_run`) führt einen davon an mehreren Kabeln in einem Schritt für Rückgängig aus:
 `reassign`, `reassign_all`, `collect`, `spare_terminals` oder `free_terminals`; `cables` antwortet für jedes, und
 `skipped` nennt die ausgelassenen mit dem Grund (`reason`).
+`standard_cable` (`part`; leer: keines) zeigt und setzt das Kabel, dessen Adern `add_cable_definition` den gekreuzten
+Verbindungen gibt, ohne seinen Artikel und Typ.
 `insert_cable_part` (`page`, `points`, `part`, `cable`) legt ein neues Kabel eines Artikels mit seiner Definitionslinie
 an: `cores` listet die Verbindungen mit ihrer Ader, `not_fitting` die ohne, `free` die übrigen Adern.
 `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) legt eine freie Ader, die erste oder die genannte, auf

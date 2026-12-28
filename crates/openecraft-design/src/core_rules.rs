@@ -7,7 +7,7 @@ use crate::geom::P;
 use crate::model::connection::ConnectionKey;
 use crate::model::released::Refusal;
 use crate::model::*;
-use crate::netlist::Connection;
+use crate::netlist::{connections, Connection, Netlist};
 use crate::potentials::{normalize_color, Palette};
 use crate::parts::Part;
 use crate::production::cross_section_mm2;
@@ -376,11 +376,63 @@ pub fn insert(prj: &mut Project, conns: &[Connection], page: usize, [a, b]: [P; 
         shield = c.is_shielded() || c.core_list().iter().any(|n| core_kind(n) == Kind::Shield);
     }
     let id = prj.new_id();
-    let crossed: HashSet<(usize, u64)> = cabledef::crossed_wires(&prj.pages[page], a, b).into_iter().map(|w| (page, w)).collect();
+    let crossed = cabledef::crossed_wires(&prj.pages[page], a, b);
     prj.pages[page].cable_defs.push(CableDef { id, a, b, cable: cable.clone(), shield, ..Default::default() });
-    let single = |c: &&Connection| c.joint.is_empty() && c.cable.is_empty() && c.harness.is_empty() && c.wires.iter().any(|w| crossed.contains(w)) && c.wires.iter().all(|w| !prj.pages[w.0].locked);
-    let keys: Vec<ConnectionKey> = conns.iter().filter(single).map(|c| c.key).filter(|k| prj.cables.iter().all(|c| c.core_of(*k).is_none())).collect();
+    let keys = uncabled(prj, conns, page, &crossed);
     let places = plan_new(prj, conns, &cable, &keys);
     apply_new(prj, conns, &cable, &places);
     Inserted { id, cable, places }
+}
+
+/// The connections of the wires `crossed` of the page `page` that are on no cable and in no harness.
+fn uncabled(prj: &Project, conns: &[Connection], page: usize, crossed: &[u64]) -> Vec<ConnectionKey> {
+    let single = |c: &&Connection| c.joint.is_empty() && c.cable.is_empty() && c.harness.is_empty() && c.wires.iter().any(|w| w.0 == page && crossed.contains(&w.1)) && c.wires.iter().all(|w| !prj.pages[w.0].locked);
+    conns.iter().filter(single).map(|c| c.key).filter(|k| prj.cables.iter().all(|c| c.core_of(*k).is_none())).collect()
+}
+
+/// The standard cable of the project ([`WireSettings::standard_cable`]) with the cores it states.
+pub fn standard_cable(prj: &Project) -> Option<&Part> {
+    let number = Some(&prj.wire_settings.standard_cable).filter(|n| !n.is_empty())?;
+    let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == *number)?;
+    part.tech_value("Cores").is_some_and(|c| !c.trim().is_empty()).then_some(part)
+}
+
+/// Draws the cable definition line from `a` to `b` by hand and gives its id. Without a standard cable, or for a
+/// cable the project has, as [`cabledef::add`]. With one, wires of a cable make the line one of the first cable it
+/// crosses, whose free cores the other connections get; else a new cable `tag` (empty: the next free one) gets
+/// those cores of the standard cable that fit a connection ([`plan`]), but neither its part nor its type.
+pub fn draw(prj: &mut Project, page: usize, [a, b]: [P; 2], tag: &str) -> u64 {
+    let Some(part) = standard_cable(prj).filter(|_| prj.cable(tag).is_none()).cloned() else { return cabledef::add(prj, page, a, b, tag) };
+    let conns = connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false));
+    let crossed = cabledef::crossed_wires(&prj.pages[page], a, b);
+    let of_wire = |w: &u64| conns.iter().find(|c| !c.cable.is_empty() && prj.cable(&c.cable).is_some() && c.wires.contains(&(page, *w))).map(|c| c.cable.clone());
+    let found = if tag.is_empty() { crossed.iter().find_map(of_wire) } else { None };
+    let keys = uncabled(prj, &conns, page, &crossed);
+    if found.is_none() && keys.is_empty() {
+        // Hoses, wires of a harness or without two ends.
+        return cabledef::add(prj, page, a, b, tag);
+    }
+    let new = found.is_none();
+    let cable = match found {
+        Some(cable) => cable,
+        None if tag.is_empty() => ops::add_cable(prj, &structure::Dt::of_page(&prj.pages[page]).structure()),
+        None => {
+            ops::add_cable_as(prj, tag);
+            tag.to_string()
+        }
+    };
+    if let Some(c) = prj.cables.iter_mut().find(|c| new && c.tag == cable) {
+        c.cores = part.tech_value("Cores").unwrap_or_default().to_string();
+        c.cross_section = part.tech_value("Cross-section").unwrap_or_default().to_string();
+    }
+    let places = plan_new(prj, &conns, &cable, &keys);
+    let used = |core: &str| places.iter().any(|p| p.core.as_deref() == Some(core));
+    if let Some(c) = prj.cables.iter_mut().find(|c| new && c.tag == cable) {
+        c.cores = c.core_list().into_iter().filter(|n| used(n)).collect::<Vec<_>>().join(" ");
+    }
+    apply_new(prj, &conns, &cable, &places);
+    let shield = places.iter().filter_map(|p| p.core.as_deref()).any(|n| core_kind(n) == Kind::Shield);
+    let id = prj.new_id();
+    prj.pages[page].cable_defs.push(CableDef { id, a, b, cable, shield, ..Default::default() });
+    id
 }

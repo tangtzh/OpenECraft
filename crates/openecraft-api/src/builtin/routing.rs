@@ -600,6 +600,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: cable_end_rules,
     },
     CtxSpec {
+        name: "standard_cable",
+        help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
+        params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
+        run: standard_cable,
+    },
+    CtxSpec {
         name: "select_cable_parts",
         help: tr_const!("Chooses the parts of the generated cables from the preselection list (cable_selection). Names what could not be compared because data is missing, and the cables no part fits"),
         params: &[
@@ -2534,6 +2540,27 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (prj.wire_settings.cable_ends, prj.wire_settings.superior_ends) = (rules, superior);
         Ok(answer)
     })
+}
+
+fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = &ctx.project().wire_settings.standard_cable;
+    let number = a.value("part").and_then(Value::as_str).map_or(now.as_str(), str::trim).to_string();
+    let part = if number.is_empty() || number == *now { None } else { Some(cable_part_named(ctx.project(), &number)?) };
+    if part.as_ref().is_some_and(|p| part_cores(p) == 0) {
+        return Err(tr_fmt!("Part {} states no cores", number));
+    }
+    if number != *now {
+        ctx.edit(|prj| {
+            if part.is_some() {
+                cable_part(prj, &number)?;
+            }
+            prj.wire_settings.standard_cable = number.clone();
+            Ok(())
+        })?;
+    }
+    let found = core_rules::standard_cable(ctx.project());
+    let tech = |k: &str| found.and_then(|p| p.tech_value(k)).unwrap_or_default();
+    Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
 }
 
 /// The needs of a cable and the part found for it, or why there is none.
