@@ -472,6 +472,19 @@ pub fn lost_orders(prj: &Project, open: &Netlist) -> Vec<Issue> {
     }).collect()
 }
 
+/// Nets on released pages that have not the connection points any more their release wired
+/// ([`crate::model::revision::Revision::wiring`]): what is left is wired in that order, others follow.
+pub fn changed_released(prj: &Project, open: &Netlist) -> Vec<Issue> {
+    let released = crate::netlist::order::Released::new(prj);
+    open.nets.iter().filter(|n| !n.fluid).filter_map(|net| {
+        let order = released.of(prj, net)?;
+        let now: HashSet<PinKey> = crate::netlist::chained_pins(prj, net).iter().map(|p| PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+        let (gone, new) = (order.iter().filter(|k| !now.contains(k)).count(), now.iter().filter(|k| !order.contains(k)).count());
+        let at = net.wires.first().copied();
+        (gone + new > 0).then(|| crate::issue!(Severity::Warning, at, "Net {} changed since its release: {} connection points are gone, {} are new", net.name, gone, new))
+    }).collect()
+}
+
 /// Sets how the net of the wire `line` (on the page `page`) is wired ([`crate::netlist::order`]): the connection points `order`,
 /// at least three on the net, one after the other or with `star` all from the first; empty: as drawn again. `worked_out`: by the software, which may do it again. It is kept at a
 /// definition point placed by hand on the net, a new one in the middle of the wire where there is none.

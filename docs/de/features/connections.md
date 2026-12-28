@@ -117,8 +117,12 @@ Leitungen, *Alle vom ersten* oder *Wie gezeichnet*, was das Netz lässt, wie es 
 *Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*`; *Je Gehäuse* hält die Betriebsmittel eines
 Gehäuses zusammen, damit wenige Leitungen es verlassen. *Nach den Regeln* in *Verdrahtungsreihenfolge* wendet sie auf ein Netz an, `order_wiring` auf alle.
 Die Prüfung *Verdrahtungsreihenfolge von Netzen* meldet ein Netz, dessen Reihenfolge sich nicht ermitteln lässt, zum Beispiel weil ein Betriebsmittel nicht
-platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel verschoben werden, bis sie neu ermittelt wird; auf einer freigegebenen Seite
-ändert sie sich nicht.
+platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel verschoben werden, bis sie neu ermittelt wird.
+
+**Freigabe**: Eine Revision, die freigegeben wird, behält die Reihenfolge jedes Netzes, auch derer, für die niemand eine gesetzt hat. Solange die Seiten eines
+Netzes freigegeben sind, wird es in Auswertungen, Fertigungsdaten und im Schaltschrankaufbau in dieser Reihenfolge verdrahtet, auch wenn ein Betriebsmittel in
+ein anderes Gehäuse kommt; sobald eine seiner Seiten in der nächsten Revision geändert wird, gelten wieder die Regeln oben. Die Prüfung
+*Verdrahtungsreihenfolge von Netzen* nennt ein Netz, das andere Anschlüsse hat als bei seiner Freigabe.
 
 ## Verbindungsklassen
 

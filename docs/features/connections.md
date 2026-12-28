@@ -110,7 +110,11 @@ The first rule for the type and the name of its potential counts: *One after the
 leaves the net alone, for example a safety circuit whose order is part of the design. *First device* names the device it starts from, such as the bar of the
 protective earth `-XPE*`; *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
 them to one net, `order_wiring` to all. The check *Wiring order of nets* reports a net whose order cannot be worked out, for example because a device is not
-placed. An order once worked out stays when devices are moved, until it is worked out again; on a released page it does not change.
+placed. An order once worked out stays when devices are moved, until it is worked out again.
+
+**Release**: a revision that is released keeps the order of every net, also of those nobody set one for. While the pages of a net are released it is wired in
+that order in reports, production data and the panel layout, also when a device is moved to another enclosure; once one of its pages is changed in the next
+revision, the rules above apply to it again. The check *Wiring order of nets* names a net that has other connection points than at its release.
 
 ## Connection classes
 

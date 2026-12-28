@@ -118,7 +118,12 @@ destinos dibujados. Cuenta la primera regla para el tipo y el nombre de su poten
 del que parte, como la barra de la tierra de protección `-XPE*`; *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
 él. *Según las reglas* en *Orden de cableado* las aplica a una red, `order_wiring` a todas. La comprobación *Orden de cableado de las redes* notifica una red
 cuyo orden no se puede determinar, por ejemplo porque un aparato no está colocado. Un orden una vez determinado se mantiene cuando se mueven aparatos, hasta
-que se determina de nuevo; en una página liberada no cambia.
+que se determina de nuevo.
+
+**Liberación**: una revisión liberada conserva el orden de cada red, también de aquellas para las que nadie fijó uno. Mientras las páginas de una red están
+liberadas, se cablea en ese orden en los informes, los datos de fabricación y la disposición del armario, aunque un aparato pase a otro armario; en cuanto una
+de sus páginas se cambia en la revisión siguiente, vuelven a valer las reglas de arriba. La comprobación *Orden de cableado de las redes* nombra una red que
+tiene otros puntos de conexión que en su liberación.
 
 ## Clases de conexión
 

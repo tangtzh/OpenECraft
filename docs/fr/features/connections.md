@@ -118,7 +118,12 @@ premier*, ou *Tel que dessiné*, qui laisse le réseau tel quel, par exemple un 
 nomme l'appareil dont il part, comme la barre de terre de protection `-XPE*` ; *Par armoire* garde ensemble les appareils d'une armoire, pour que peu de fils
 en sortent. *Selon les règles* dans *Ordre de câblage* les applique à un réseau, `order_wiring` à tous. La vérification *Ordre de câblage des réseaux*
 signale un réseau dont l'ordre ne peut pas être déterminé, par exemple parce qu'un appareil n'est pas placé. Un ordre une fois déterminé reste quand des
-appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau ; sur une page validée il ne change pas.
+appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau.
+
+**Validation** : une révision validée garde l'ordre de chaque réseau, aussi de ceux pour lesquels personne n'en a fixé. Tant que les pages d'un réseau sont
+validées, il est câblé dans cet ordre dans les rapports, les données de fabrication et l'implantation, même si un appareil passe dans une autre armoire ; dès
+qu'une de ses pages est modifiée dans la révision suivante, les règles ci-dessus s'appliquent de nouveau. La vérification *Ordre de câblage des réseaux*
+nomme un réseau qui a d'autres points de raccordement qu'à sa validation.
 
 ## Classes de liaison
 

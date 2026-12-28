@@ -4,9 +4,11 @@
 
 use super::{chained_pins, junctions, pin_designation, sourced_pairs, Connection, Net, Netlist, PinRef};
 use crate::model::connection::{Index, PinKey};
+use crate::model::revision::State;
 use crate::model::potentials::PotentialKind;
 use crate::model::wiring_rules::WiringRule;
 use crate::model::{ConnDef, Project};
+use std::collections::HashMap;
 
 fn key(prj: &Project, p: PinRef) -> PinKey {
     PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)
@@ -32,10 +34,33 @@ pub fn drawn(prj: &Project, open: &Netlist, net: &Net) -> bool {
     traced || directed() || !junctions::Tees::of_pages(prj, &pages).on_net(prj, net).is_empty() || sourced_pairs(prj, net).is_some()
 }
 
-/// The connection points `usual` of a net in the order of `point`; those it leaves out follow as they are.
-pub fn ordered(prj: &Project, point: &ConnDef, usual: Vec<PinRef>) -> Vec<PinRef> {
-    let mut out: Vec<PinRef> = point.order.iter().filter_map(|k| usual.iter().copied().find(|p| key(prj, *p) == *k)).collect();
-    out.extend(usual.into_iter().filter(|p| !point.order.contains(&key(prj, *p))));
+/// The orders of the last release ([`crate::model::revision::Revision::wiring`]): while its pages are released a net is wired in
+/// them, so that a device moved in the panel layout does not change it.
+#[derive(Default)]
+pub struct Released<'a> {
+    by_point: HashMap<PinKey, &'a [PinKey]>,
+}
+
+impl<'a> Released<'a> {
+    pub fn new(prj: &'a Project) -> Released<'a> {
+        let last = prj.revisions.iter().rev().find(|r| r.state == State::Released && !r.wiring.is_empty());
+        let nets = last.into_iter().flat_map(|r| &r.wiring);
+        Released { by_point: nets.flat_map(|n| n.iter().map(move |k| (*k, n.as_slice()))).collect() }
+    }
+
+    /// The order `net` was released in; none while one of its pages can be changed.
+    pub fn of(&self, prj: &Project, net: &Net) -> Option<&'a [PinKey]> {
+        if self.by_point.is_empty() || net.wires.is_empty() || net.wires.iter().any(|w| !prj.pages[w.0].locked) {
+            return None;
+        }
+        net.pins.iter().find_map(|p| self.by_point.get(&key(prj, *p)).copied())
+    }
+}
+
+/// The connection points `usual` of a net in the order `order`; those it leaves out follow as they are.
+pub fn ordered(prj: &Project, order: &[PinKey], usual: Vec<PinRef>) -> Vec<PinRef> {
+    let mut out: Vec<PinRef> = order.iter().filter_map(|k| usual.iter().copied().find(|p| key(prj, *p) == *k)).collect();
+    out.extend(usual.into_iter().filter(|p| !order.contains(&key(prj, *p))));
     out
 }
 
@@ -53,7 +78,7 @@ pub fn current(prj: &Project, connections: &[Connection], net: &Net) -> (Vec<Pin
     let usual = chained_pins(prj, net);
     let index = Index::new(prj, net.wires.iter().map(|w| w.0));
     if let Some(c) = point_of(prj, &index, net) {
-        return (ordered(prj, c, usual), c.star);
+        return (ordered(prj, &c.order, usual), c.star);
     }
     let joined: Vec<[PinRef; 2]> = connections.iter().map(|c| [c.a, c.b]).filter(|[a, b]| usual.contains(a) && usual.contains(b)).collect();
     let next = |at: PinRef, from: Option<PinRef>| joined.iter().filter_map(|&[a, b]| if a == at { Some(b) } else if b == at { Some(a) } else { None }).filter(|p| Some(*p) != from).collect::<Vec<_>>();
