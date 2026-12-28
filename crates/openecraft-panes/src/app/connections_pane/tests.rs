@@ -167,7 +167,7 @@ fn the_material_of_the_connections_chosen_is_what_they_share() {
     let open = openecraft_core::netlist::Netlist::build(&prj, false);
     let two: Vec<u64> = open.nets.iter().filter(|n| !n.fluid && !n.wires.is_empty() && openecraft_core::wirenum::wires_of(&prj, n).iter().all(|w| w.cable.is_empty())).map(|n| n.wires[0].1).take(2).collect();
     for (wire, part) in two.iter().zip(["P-1", "P-2"]) {
-        let change = Change { wire_type: Some("H07V-K".into()), part: Some(part.into()), length: Some(2.5), layer: Some("Power".into()), ..Default::default() };
+        let change = Change { wire_type: Some("H07V-K".into()), part: Some(part.into()), length: Some(2.5), layer: Some("Power".into()), description: Some("Test".into()), ..Default::default() };
         assert!(set_values(&mut prj, &open, *wire, &change));
     }
     let s = session(prj);
@@ -175,7 +175,7 @@ fn the_material_of_the_connections_chosen_is_what_they_share() {
     let units: Vec<WireUnit> = two.iter().map(|&w| WireUnit { wires: vec![(page(w), w)], ..Default::default() }).collect();
     let all: Vec<&WireUnit> = units.iter().collect();
     let some = |t: &str| Some(t.to_string());
-    assert_eq!(Material::of(&s, &all), Material { wire_type: some("H07V-K"), part: None, length: some("2.5"), layer: some("Power") });
+    assert_eq!(Material::of(&s, &all), Material { wire_type: some("H07V-K"), part: None, length: some("2.5"), layer: some("Power"), description: some("Test") });
     assert_eq!(Material::of(&s, &all[..1]).part, some("P-1"));
 }
 

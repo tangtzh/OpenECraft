@@ -75,7 +75,8 @@ contacto de mando no se comprueba, y un potencial sin contrapotenciales tampoco.
 
 El tipo de conductor, el artículo, la longitud y la capa se definen para varios puntos de definición de conexión a la vez en sus propiedades, y para
 las conexiones elegidas en el panel Conexiones; *(varios)* figura donde difieren. El panel muestra el tipo de conductor y el artículo con los que se
-realiza una conexión, también los de su clase, su potencial o el proyecto.
+realiza una conexión, también los de su clase, su potencial o el proyecto. La *Descripción* allí es una observación sobre la conexión, que los
+formatos de informe pueden mostrar.
 
 Un **punto de definición de potencial** (*Insertar › Punto de definición de potencial*, símbolo `pot_def`) está sobre un hilo y nombra el
 potencial de su red, también donde no hay ningún símbolo de potencial en un extremo. Un clic coloca uno con el nombre que la red ya tiene, o uno libre

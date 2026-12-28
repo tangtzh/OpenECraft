@@ -73,7 +73,7 @@ without counter potentials. `set_potential` takes `frequency` and `counter_poten
 
 Wire type, part, length and layer are set for several connection definition points at once in their properties, and for the connections chosen in
 the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
-takes from its class, its potential or the project.
+takes from its class, its potential or the project. The *Description* there is a remark on the connection, which report formats can show.
 
 A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
 also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several

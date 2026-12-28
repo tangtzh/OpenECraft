@@ -748,6 +748,7 @@ impl DerivedRows {
                 values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
                 // A twin ferrule is counted at one of its two wires.
                 values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
+                values.push(text_value(&c.description));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

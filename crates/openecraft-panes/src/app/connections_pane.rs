@@ -75,39 +75,41 @@ struct Typed {
     wire_type: String,
     part: String,
     length: String,
+    description: String,
 }
 
-/// The wire type and the part the connections chosen are made with, and the length and the layer their definition
-/// points give: what they share (none: they differ).
+/// The wire type and the part the connections chosen are made with, and the length, the layer and the description their
+/// definition points give: what they share (none: they differ).
 #[derive(Clone, Debug, Default, PartialEq)]
 struct Material {
     wire_type: Option<String>,
     part: Option<String>,
     length: Option<String>,
     layer: Option<String>,
+    description: Option<String>,
 }
 
 impl Material {
     fn of(session: &Session, units: &[&WireUnit]) -> Material {
         let (prj, an) = (&session.prj, &session.analysis);
-        let values: Vec<[String; 4]> = units.iter().map(|u| {
-            let point = |c: &openecraft_core::model::ConnDef| (super::potentials_ui::length_text(c.length), c.layer.clone());
+        let values: Vec<[String; 5]> = units.iter().map(|u| {
+            let point = |c: &openecraft_core::model::ConnDef| [super::potentials_ui::length_text(c.length), c.layer.clone(), c.description.clone()];
             if u.plan != 0 {
                 let Some(c) = prj.pages.iter().flat_map(|p| &p.conn_defs).find(|c| c.id == u.plan) else { return Default::default() };
-                let (length, layer) = point(c);
-                return [c.wire_type.clone(), c.part.clone(), length, layer];
+                let [length, layer, description] = point(c);
+                return [c.wire_type.clone(), c.part.clone(), length, layer, description];
             }
             let Some(&(_, wire)) = u.wires.first() else { return Default::default() };
             let data = openecraft_core::potentials::data_of_wire(prj, &an.netlist, &an.open, wire);
-            let points: Vec<_> = an.open.net_of_wire(wire).map(|net| {
+            let points: Vec<[String; 3]> = an.open.net_of_wire(wire).map(|net| {
                 let index = openecraft_core::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
                 openecraft_core::wirenum::points_in(prj, &index, net).into_iter().map(point).collect()
             }).unwrap_or_default();
-            let first = |f: fn(&(String, String)) -> &String| points.iter().map(f).find(|v| !v.is_empty()).cloned().unwrap_or_default();
-            [data.wire_type, data.part, first(|p| &p.0), first(|p| &p.1)]
+            let first = |i: usize| points.iter().map(|p| &p[i]).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+            [data.wire_type, data.part, first(0), first(1), first(2)]
         }).collect();
         let common = |i: usize| values.first().map(|v| v[i].clone()).filter(|v| values.iter().all(|o| o[i] == *v));
-        Material { wire_type: common(0), part: common(1), length: common(2), layer: common(3) }
+        Material { wire_type: common(0), part: common(1), length: common(2), layer: common(3), description: common(4) }
     }
 }
 
@@ -299,7 +301,7 @@ impl ConnectionsPane {
         let stamp: BTreeSet<u64> = wires.iter().copied().collect();
         let material = self.material.take().filter(|m| m.0 == stamp && m.1 == session.analysis.id).map_or_else(|| Material::of(session, &units), |m| m.2);
         let text = |v: &Option<String>| v.clone().unwrap_or_default();
-        let was = Typed { wire_type: text(&material.wire_type), part: text(&material.part), length: text(&material.length), ..Typed::of(&units) };
+        let was = Typed { wire_type: text(&material.wire_type), part: text(&material.part), length: text(&material.length), description: text(&material.description), ..Typed::of(&units) };
         let mut typed = self.typed.take().filter(|t| t.0 == stamp && t.1 == session.analysis.id).map_or_else(|| was.clone(), |t| t.2);
         let mut change = Change::default();
         openecraft_ui::ui_kit::card(ui, |ui| {
@@ -339,6 +341,7 @@ impl ConnectionsPane {
                 let mut layer = shown.clone();
                 super::potentials_ui::line_layer_row(ui, &mut layer, &session.prj);
                 change.layer = (layer != shown).then_some(layer);
+                change.description = field(ui, tr("Description"), &mut typed.description, &was.description, several(&material.description));
             });
             if ui.add_enabled(can_define, egui::Button::new(tr("Place on a wire"))).on_hover_text(tr(PLACE_HINT)).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
                 out.place = Some(wires.clone());

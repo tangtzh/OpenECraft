@@ -787,6 +787,8 @@ pub struct Connection {
     pub part: String,
     /// Length set by hand on a definition point, in metres; 0: none.
     pub length: f32,
+    /// Remark on it, set on a definition point.
+    pub description: String,
     pub number: String,
     /// Cable tag and core, if the wires are a cable core.
     pub cable: String,
@@ -1280,6 +1282,7 @@ fn net_connections(cx: &Ctx, net: &Net, passed: &mut HashMap<usize, Option<Strin
             wire_type: data.wire_type,
             part: data.part,
             length,
+            description: given.iter().find(|c| !c.description.is_empty()).map(|c| c.description.clone()).unwrap_or_default(),
             number,
             cable,
             core,
@@ -1319,6 +1322,7 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
             wire_type: cd.wire_type.clone(),
             part: cd.part.clone(),
             length: cd.length,
+            description: cd.description.clone(),
             number: cd.number.clone(),
             cable: cd.cable.clone(),
             core: cd.core.clone(),

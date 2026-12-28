@@ -75,7 +75,8 @@ derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-
 
 Le type de conducteur, l'article, la longueur et le calque se définissent pour plusieurs points de définition de liaison à la fois dans leurs
 propriétés, et pour les liaisons choisies dans le volet Liaisons ; *(plusieurs)* figure là où ils diffèrent. Le volet montre le type de conducteur et
-l'article avec lesquels une liaison est réalisée, aussi ceux de sa classe, de son potentiel ou du projet.
+l'article avec lesquels une liaison est réalisée, aussi ceux de sa classe, de son potentiel ou du projet. La *Description* y est une remarque sur la liaison, que
+les formats de rapport peuvent montrer.
 
 Un **point de définition de potentiel** (*Insertion › Point de définition de potentiel*, symbole `pot_def`) se trouve sur un fil et nomme le
 potentiel de son réseau, aussi là où aucun symbole de potentiel n'est à une extrémité. Un clic en place un avec le nom que le réseau a déjà, ou un nom

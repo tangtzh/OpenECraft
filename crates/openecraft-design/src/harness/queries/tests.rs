@@ -64,6 +64,7 @@ fn harnesses(n: u64) -> (Project, Conns) {
         cross_section: "1.5".into(),
         wire_type: String::new(),
         length: 0.0,
+        description: String::new(),
         part: String::new(),
         planned: false,
         number: (i + 1).to_string(),

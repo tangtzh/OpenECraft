@@ -75,7 +75,8 @@ Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht
 
 Leitertyp, Artikel, Länge und Ebene lassen sich für mehrere Verbindungsdefinitionspunkte auf einmal in ihren Eigenschaften setzen, und für die
 gewählten Verbindungen im Bereich Verbindungen; *(mehrere)* steht, wo sie sich unterscheiden. Der Bereich zeigt den Leitertyp und den Artikel, mit
-denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt.
+denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt. Die *Beschreibung* dort ist eine Bemerkung zur Verbindung,
+die Auswertungsformate zeigen können.
 
 Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
 ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
