@@ -1454,6 +1454,9 @@ impl PropertiesState<'_> {
             }
         });
         ui.weak(junctions::describe(&j));
+        if !j.is_corner() && ui.checkbox(&mut j.dot, tr("Dot")).on_hover_text(tr("Drawn as a connection dot; the routing stays")).changed() {
+            self.editor.dots = Some(j.dot);
+        }
         let keys = &self.editor.shortcuts;
         ui.weak(tr_fmt!(
             "The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it",
