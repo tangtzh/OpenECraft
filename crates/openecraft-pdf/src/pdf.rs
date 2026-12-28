@@ -22,6 +22,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::model::{PageKind, Project};
 use openecraft_core::plotstyle::{OutputMode, PlotDraw};
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, TextStyle, VAnchor};
+use openecraft_core::render::device_pages;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::ttf::Font;
@@ -146,6 +147,8 @@ pub struct Options {
     /// What a viewer shows of a page a link to a place on it opens.
     pub zoom: LinkZoom,
     pub bookmarks: Bookmarks,
+    /// A page per device after the pages of the project ([`device_pages`]).
+    pub devices: bool,
 }
 
 /// The zoom of links that lead to a place on a page.
@@ -1083,6 +1086,8 @@ pub struct Part {
     /// The bookmark of each page.
     titles: Vec<String>,
     nodes: Vec<Outline>,
+    /// The page of the project each shows; none: a page of a device.
+    shows: Vec<Option<usize>>,
 }
 
 /// The pages `sel` of `prj`, which is in the language of the part, under the bookmark `title`.
@@ -1093,7 +1098,9 @@ pub fn part(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title
 fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title: String, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> Part {
     let Options { pdfa, layers, output, bookmarks, .. } = options;
     let idx = &an.index;
-    let pages: Vec<PdfDraw> = sel
+    let devices = if options.devices { device_pages::pages(prj, an, sel) } else { Vec::new() };
+    let areas = device_pages::links(prj, an, &devices);
+    let mut pages: Vec<PdfDraw> = sel
         .iter()
         .map(|&i| {
             let mut d = PdfDraw { h: openecraft_core::frame::of_page(prj, i).height(), pdfa, layers, ..Default::default() };
@@ -1106,40 +1113,66 @@ fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title:
                 over(&mut d, i);
             }
             d.leave();
+            // Below the links of the drawing, which a large symbol (a card) surrounds.
+            let drawn = std::mem::take(&mut d.links);
+            for (r, k) in areas.get(&i).into_iter().flatten() {
+                d.link(r.min, r.max, prj.pages.len() + k);
+            }
+            d.links.extend(drawn);
             d
         })
         .collect();
-    Part {
-        title,
-        pages,
-        sizes: sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).map(|f| (f.width(), f.height())).collect(),
-        titles: sel.iter().map(|&i| format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
-        nodes: match bookmarks {
-            Bookmarks::Structure => outline_nodes(prj, sel),
-            Bookmarks::PageType => outline_by_type(prj, sel),
-        },
+    for page in &devices {
+        let mut d = PdfDraw { h: device_pages::SHEET.1, pdfa, layers, ..Default::default() };
+        if PlotDraw::needed(prj, output) {
+            device_pages::draw(&mut PlotDraw::new(&mut d, prj, output), prj, page);
+        } else {
+            device_pages::draw(&mut d, prj, page);
+        }
+        d.leave();
+        pages.push(d);
     }
+    // The links to pages of the project and, numbered after them, of devices lead to places in the part.
+    let place: BTreeMap<usize, usize> = sel.iter().enumerate().rev().map(|(k, &i)| (i, k)).chain((0..devices.len()).map(|k| (prj.pages.len() + k, sel.len() + k))).collect();
+    for d in &mut pages {
+        d.links.retain_mut(|link| place.get(&link.1).map(|k| link.1 = *k).is_some());
+    }
+    let mut sizes: Vec<(f32, f32)> = sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).map(|f| (f.width(), f.height())).collect();
+    sizes.extend(devices.iter().map(|_| device_pages::SHEET));
+    let mut titles: Vec<String> = sel.iter().map(|&i| format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect();
+    titles.extend(devices.iter().map(|d| d.title()));
+    let mut nodes = match bookmarks {
+        Bookmarks::Structure => outline_nodes(prj, sel),
+        Bookmarks::PageType => outline_by_type(prj, sel),
+    };
+    if !devices.is_empty() {
+        nodes.push(Outline::Group(tr("Devices").into(), (0..devices.len()).map(|k| Outline::Page(sel.len() + k)).collect()));
+    }
+    let shows = sel.iter().map(|&i| Some(i)).chain(devices.iter().map(|_| None)).collect();
+    Part { title, pages, sizes, titles, nodes, shows }
 }
 
 fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> String {
-    document_of_parts(prj, sel, vec![part_in(prj, an, sel, options, String::new(), opts, over)], options)
+    document_of_parts(prj, vec![part_in(prj, an, sel, options, String::new(), opts, over)], options)
 }
 
-/// The ids of the pages `sel`; none when pages of the project share one or lack it (old files).
-fn page_ids(prj: &Project, sel: &[usize]) -> Vec<u64> {
+/// The ids of the pages of the project the pages show; none when pages of the project share one or lack it (old files).
+fn page_ids(prj: &Project, shows: &[Option<usize>]) -> Vec<Option<u64>> {
     let all: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
     if all.len() < prj.pages.len() || all.contains(&0) {
-        return Vec::new();
+        return vec![None; shows.len()];
     }
-    sel.iter().map(|&i| prj.pages[i].id).collect()
+    shows.iter().map(|i| i.map(|i| prj.pages[i].id)).collect()
 }
 
-/// The document of `parts`, the pages `sel` of `prj` in a language each: one after the other, the links of a part
+/// The document of `parts`, the same pages of `prj` in a language each: one after the other, the links of a part
 /// within it, several each with their bookmarks below their title. A file a page carries is in the document once.
-pub fn document_of_parts(prj: &Project, sel: &[usize], parts: Vec<Part>, options: Options) -> String {
+pub fn document_of_parts(prj: &Project, parts: Vec<Part>, options: Options) -> String {
     let several = parts.len() > 1;
-    let (mut pages, mut sizes, mut titles, mut nodes) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
-    for part in parts {
+    let (mut pages, mut sizes, mut titles, mut nodes, mut shows) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    for mut part in parts {
+        part.pages.iter_mut().flat_map(|d| &mut d.links).for_each(|link| link.1 += pages.len());
+        shows.extend(part.shows);
         let own: Vec<Outline> = part.nodes.into_iter().map(|o| o.moved(pages.len())).collect();
         if several && !own.is_empty() {
             nodes.push(Outline::Group(part.title, own));
@@ -1153,22 +1186,22 @@ pub fn document_of_parts(prj: &Project, sel: &[usize], parts: Vec<Part>, options
     let sheets = Sheets {
         name: &prj.info.name,
         sizes,
-        ids: page_ids(prj, sel),
+        ids: page_ids(prj, &shows),
         paper: options.paper,
         titles,
         nodes,
         zoom: options.zoom,
-        part: sel.len(),
-        place: &|target| sel.iter().position(|x| *x == target),
+        shows: &shows,
         // The document through `with_graphics`: an export of the whole project. Only document
         // pages carry one, so no other page loads its drawn fields for it.
         attached: &|k, put| {
-            let pg = &prj.pages[sel[k]];
+            let Some(i) = shows[k] else { return };
+            let pg = &prj.pages[i];
             if pg.kind == PageKind::Document {
                 pg.with_graphics(|g| {
                     if let Some(doc) = g.document() {
                         if let Ok(bytes) = doc.bytes() {
-                            put((&doc.name, doc.mime()), &bytes, &openecraft_core::frame::of_page(prj, sel[k]));
+                            put((&doc.name, doc.mime()), &bytes, &openecraft_core::frame::of_page(prj, i));
                         }
                     }
                 });
@@ -1201,13 +1234,12 @@ pub fn drawings(name: &str, pages: &[Drawing]) -> String {
     let sheets = Sheets {
         name,
         sizes: pages.iter().map(|p| p.size).collect(),
-        ids: Vec::new(),
+        ids: vec![None; pages.len()],
         paper: None,
         titles: pages.iter().map(|p| p.title.clone()).collect(),
         nodes: (0..pages.len()).map(Outline::Page).collect(),
         zoom: LinkZoom::Keep,
-        part: pages.len(),
-        place: &|_| None,
+        shows: &vec![None; pages.len()],
         attached: &|_, _| {},
     };
     assemble(drawn, sheets, false, false)
@@ -1222,25 +1254,23 @@ struct Sheets<'a> {
     name: &'a str,
     /// Width and height of the pages, mm.
     sizes: Vec<(f32, f32)>,
-    /// The ids of the pages of a part ([`PAGE_KEY`]); none without them.
-    ids: Vec<u64>,
+    /// The id of the page of the project each shows ([`PAGE_KEY`]).
+    ids: Vec<Option<u64>>,
     /// The paper the pages are scaled to.
     paper: Option<OnPaper>,
     /// The bookmark of each page.
     titles: Vec<String>,
     nodes: Vec<Outline>,
     zoom: LinkZoom,
-    /// The number of pages of a part: the document has the same pages once per part.
-    part: usize,
-    /// The page of a part a link to page `i` of the project leads to.
-    place: &'a dyn Fn(usize) -> Option<usize>,
-    /// Hands over the file page `k` of a part carries.
+    /// The page of the project each page shows: a file it carries is written once.
+    shows: &'a [Option<usize>],
+    /// Hands over the file page `k` carries.
     attached: &'a dyn Fn(usize, Attach),
 }
 
 /// The document of the drawn `pages`.
 fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> String {
-    let Sheets { name, sizes, ids, paper, titles, nodes, zoom, part, place, attached } = sheets;
+    let Sheets { name, sizes, ids, paper, titles, nodes, zoom, shows, attached } = sheets;
     let fits: Vec<Fit> = sizes.iter().map(|&(w, h)| paper.map_or(Fit { size: (w * K, h * K), scale: 1.0, left: 0.0, bottom: 0.0 }, |paper| paper.fit((w, h)))).collect();
     // Object numbers: 1 catalog, 2 page tree, 3 font (PDF/A: the metadata), 4 outline root, 5 info, then
     // per page: page, content, bookmark; then the link annotations.
@@ -1298,8 +1328,8 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
     w.obj(5, &format!("<< /Title {} /Producer (OpenECraft) >>", text_string(name)));
     let mut attachments = Vec::new();
     let mut files = Vec::new();
-    // The specifications of the files already written, by the page of a part.
-    let mut specs: BTreeMap<usize, usize> = BTreeMap::new();
+    // The specifications of the files already written, by the page of the project.
+    let mut specs: BTreeMap<Option<usize>, usize> = BTreeMap::new();
     // Annotations of PDF/A are printed.
     let flags = if pdfa { " /F 4" } else { "" };
     // The image objects already written, so that a logo of the title block is written once.
@@ -1309,8 +1339,8 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
         let fit = &fits[k];
         let (width, height) = fit.size;
         let mut annots = Vec::new();
-        attached(k % part, &mut |file, bytes, frame| {
-            let spec = *specs.entry(k % part).or_insert_with(|| {
+        attached(k, &mut |file, bytes, frame| {
+            let spec = *specs.entry(shows[k]).or_insert_with(|| {
                 let (name, spec) = write_file(&mut w, &mut next, file, bytes, pdfa);
                 attachments.push(format!("{name} {spec} 0 R"));
                 files.push(format!("{spec} 0 R"));
@@ -1320,7 +1350,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             annots.push(format!("{annot} 0 R"));
         });
         for (rect, target, at) in &d.links {
-            let Some(target) = place(*target).map(|t| t + k / part * part).filter(|t| *t != k) else { continue };
+            let Some(target) = Some(*target).filter(|t| *t != k && *t < n) else { continue };
             let Some(rect) = link_area(k, rect) else { continue };
             // A point of the page in the upper left corner of the window, some room around it.
             let view = match at {
@@ -1392,7 +1422,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
         };
         let (dw, dh) = (sizes[k].0 * K, sizes[k].1 * K);
         let fitted = if paper.is_some() { format!(" /{FIT_KEY} [{:.6} {:.2} {:.2} {dh:.2}]", fit.scale, fit.left, fit.bottom) } else { String::new() };
-        let shown = if ids.is_empty() { String::new() } else { format!(" /{PAGE_KEY} ({})", ids[k % part]) };
+        let shown = ids[k].map(|id| format!(" /{PAGE_KEY} ({id})")).unwrap_or_default();
         w.obj(
             po,
             &format!(
