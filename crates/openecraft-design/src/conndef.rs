@@ -479,6 +479,75 @@ pub fn adopt_plans(prj: &mut Project, pages: Option<&[u64]>) -> usize {
     n
 }
 
+/// What is set on the connection (run) `net`, not what it takes from its class or potential, as a point without a place.
+fn set_on(prj: &Project, net: &Net) -> ConnDef {
+    let mut points: Vec<ConnDef> = {
+        let index = Index::new(prj, net.wires.iter().map(|w| w.0));
+        crate::wirenum::points_in(prj, &index, net).into_iter().cloned().collect()
+    };
+    points.sort_by_key(|p| p.hidden);
+    let given = values_of(&points.iter().collect::<Vec<_>>());
+    let wires: Vec<&Wire> = crate::wirenum::wires_of(prj, net);
+    let own = |point: &Value, f: fn(&Wire) -> &String| if point.text.is_empty() { wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default() } else { point.text.clone() };
+    ConnDef {
+        number: given.number.text.clone(),
+        fixed: points.iter().any(|p| p.number == given.number.text && p.fixes_number()),
+        color: own(&given.color, |w| &w.color),
+        cross_section: own(&given.cross_section, |w| &w.cross_section),
+        class: own(&given.class, |w| &w.class),
+        wire_type: own(&given.wire_type, |w| &w.wire_type),
+        part: given.part.text.clone(),
+        layer: given.layer.text.clone(),
+        description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
+        ..Default::default()
+    }
+}
+
+/// Places the connection `id` (a wire of a drawn one, or the point of a planned one) at `pos` on the wire `line`: a new
+/// point there gives the connection of that wire what is set on the connection. A planned one is drawn then and goes. A
+/// drawn one keeps its number and its length to itself where the wire belongs to another connection. Returns the point.
+pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64, pos: P) -> Result<u64, String> {
+    let planned = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().find(|c| c.id == id && c.planned().is_some()).map(|c| (pi, c.clone())));
+    let run = |line: u64| crate::wirenum::unit_of_wire(prj, open, line);
+    let there = run(line).ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
+    let given = match &planned {
+        Some((_, c)) => c.clone(),
+        None => {
+            let from = run(id).ok_or_else(|| tr_fmt!("No connection {}", id))?;
+            let same = from.wires.iter().any(|w| there.wires.contains(w));
+            let given = set_on(prj, &from);
+            if same { given } else { ConnDef { number: String::new(), ..given } }
+        }
+    };
+    let mut cd = adopt_on(prj, open, page, line, pos);
+    for (field, value) in [
+        (&mut cd.number, &given.number),
+        (&mut cd.color, &given.color),
+        (&mut cd.cross_section, &given.cross_section),
+        (&mut cd.class, &given.class),
+        (&mut cd.wire_type, &given.wire_type),
+        (&mut cd.part, &given.part),
+        (&mut cd.layer, &given.layer),
+        (&mut cd.description, &given.description),
+    ] {
+        if !value.is_empty() {
+            field.clone_from(value);
+        }
+    }
+    if planned.is_some() {
+        cd.length = given.length;
+        cd.fixed = !cd.number.is_empty();
+    }
+    if let Some((pi, _)) = planned {
+        prj.pages[pi].conn_defs.retain(|c| c.id != id);
+    }
+    cd.id = prj.new_id();
+    let new = cd.id;
+    prj.pages[page].conn_defs.push(cd);
+    apply(prj, open, page, new);
+    Ok(new)
+}
+
 /// Takes the drawing of the connection of the wire `line` away: its wires go, and it is a planned one
 /// between its two connection points with the values it had. Returns the id of its point.
 pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {
@@ -492,31 +561,8 @@ pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {
     if !c.cable.is_empty() {
         return Err(tr_fmt!("The connection is a core of cable {}: take it off the cable first", c.cable));
     }
-    let mut points: Vec<ConnDef> = {
-        let index = Index::new(prj, net.wires.iter().map(|w| w.0));
-        crate::wirenum::points_in(prj, &index, &net).into_iter().cloned().collect()
-    };
-    points.sort_by_key(|p| p.hidden);
-    let given = values_of(&points.iter().collect::<Vec<_>>());
-    // What is set on the connection, not what it takes from its class or potential.
-    let wires: Vec<&Wire> = crate::wirenum::wires_of(prj, &net);
-    let own = |point: &Value, f: fn(&Wire) -> &String| if point.text.is_empty() { wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default() } else { point.text.clone() };
     let end = |q: crate::netlist::PinRef| PinKey(prj.pages[q.page].symbols[q.sym].id, q.pin);
-    let plan = ConnDef {
-        from: Some(end(c.a)),
-        to: Some(end(c.b)),
-        number: given.number.text.clone(),
-        fixed: points.iter().any(|p| p.number == given.number.text && p.fixes_number()),
-        color: own(&given.color, |w| &w.color),
-        cross_section: own(&given.cross_section, |w| &w.cross_section),
-        class: own(&given.class, |w| &w.class),
-        wire_type: own(&given.wire_type, |w| &w.wire_type),
-        part: given.part.text.clone(),
-        layer: given.layer.text.clone(),
-        length: c.length,
-        description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
-        ..Default::default()
-    };
+    let plan = ConnDef { from: Some(end(c.a)), to: Some(end(c.b)), length: c.length, ..set_on(prj, &net) };
     let page = c.a.page;
     for &(pi, id) in &net.wires {
         prj.pages[pi].wires.retain(|w| w.id != id);

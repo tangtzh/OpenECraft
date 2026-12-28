@@ -138,6 +138,10 @@ impl App {
         if let Some(wires) = out.select {
             self.editor.selection = wires.iter().filter(|w| w.0 == self.session.page).map(|w| w.1).collect();
         }
+        if let Some(ids) = out.place {
+            self.editor.place_connections(ids);
+            self.show_pane(Pane::Page);
+        }
         if let Some(step) = out.plan {
             self.drawing_steps(ctx, vec![Step::Unplaced(step)]);
         }

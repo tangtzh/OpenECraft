@@ -813,6 +813,8 @@ pub struct Editor {
     place_stored: Option<u64>,
     /// What the next clicks place after it, one after the other ([`Editor::place_in_sequence`]).
     place_queue: Vec<PlacePayload>,
+    /// The connections the next points of `Tool::ConnDef` place, one after the other ([`Editor::place_connections`]).
+    connection_queue: Vec<u64>,
     /// Connect facing connection points after placing or moving symbols.
     pub autoconnect: bool,
     /// Moving keeps the connections: attached wires stretch, moved wires stay on the
@@ -1101,6 +1103,7 @@ impl Default for Editor {
             text_proto: None,
             place_once: None,
             place_queue: Vec::new(),
+            connection_queue: Vec::new(),
             place_stored: None,
             place_function: None,
             keys_active: true,
@@ -1296,6 +1299,7 @@ impl Editor {
         self.text_proto = None;
         self.place_once = None;
         self.place_queue.clear();
+        self.connection_queue.clear();
         self.place_stored = None;
         self.place_function = None;
         self.place_part = None;
@@ -1385,6 +1389,7 @@ impl Editor {
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
+            Tool::ConnDef if !self.connection_queue.is_empty() => tr_fmt!("Click on the wire that takes the data of the connection, or drag across several · to place: {} · Esc or right click to finish", self.connection_queue.len()),
             Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
                 "Click where three wires meet: the T-junction names the device the wires start from and the order of their targets · {} turns it where no wires meet yet · Esc or right click to finish",
@@ -1737,6 +1742,7 @@ impl Editor {
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_queue = std::mem::take(&mut self.place_queue);
+        to.connection_queue = std::mem::take(&mut self.connection_queue);
         to.place_stored = self.place_stored.take();
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
@@ -3318,6 +3324,36 @@ impl Editor {
         self.place_queue = items;
     }
 
+    /// The next clicks on wires, or a drag across several, place the connections `ids` (a wire of each, or the point of an
+    /// unplaced one) in their order; then the tool returns to Select.
+    pub fn place_connections(&mut self, ids: Vec<u64>) {
+        if !ids.is_empty() {
+            self.set_tool(Tool::ConnDef);
+            self.connection_queue = ids;
+        }
+    }
+
+    /// Places the next connections of the queue at `at` (wire, place on it), one on each.
+    fn place_queued(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, at: &[(u64, P)], out: &mut CanvasOutput) {
+        let mut placed = BTreeSet::new();
+        for &(line, pos) in at {
+            if self.connection_queue.is_empty() {
+                break;
+            }
+            let id = self.connection_queue.remove(0);
+            let open = openecraft_core::netlist::Netlist::build(prj, false);
+            match conndef::place(prj.write(), &open, id, page_i, line, pos) {
+                Ok(id) => _ = placed.insert(id),
+                Err(e) => out.message = Some(e),
+            }
+        }
+        if self.connection_queue.is_empty() {
+            self.set_tool(Tool::Select);
+        }
+        self.selection = placed;
+        out.open_properties = true;
+    }
+
     /// How many functions the clicks after the next one place.
     pub fn queued(&self) -> usize {
         self.place_queue.len()
@@ -3526,11 +3562,35 @@ impl Editor {
         }
     }
 
+    /// Places a connection definition point, or the next connection of the queue, on the wire at `at` (as clicked, snapped).
+    fn define_at(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, at: (P, P), an: &Analysis, out: &mut CanvasOutput) {
+        match self.wire_point(&prj.pages[page_i], at.0, at.1) {
+            Some(q) if !self.connection_queue.is_empty() => {
+                let line = conndef::wire_at(&prj.pages[page_i], q).map(|w| (w.id, q));
+                self.place_queued(prj, page_i, line.as_slice(), out);
+            }
+            Some(q) => {
+                let prj = prj.write();
+                let mut cd = conndef::adopt(prj, &an.open, page_i, q);
+                cd.id = prj.new_id();
+                let id = cd.id;
+                prj.pages[page_i].conn_defs.push(cd);
+                self.selection = BTreeSet::from([id]);
+                out.open_properties = true;
+            }
+            None => out.message = Some(tr("Click on a wire to place the connection definition point").to_string()),
+        }
+    }
+
     /// Places a connection definition point on every wire the line `a`–`b` crosses and selects them.
     fn define_across(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, a: P, b: P, an: &Analysis, out: &mut CanvasOutput) {
         if conndef::crossings(&prj.pages[page_i], &an.open, a, b).is_empty() {
             out.message = Some(tr("The line crosses no wire").to_string());
             return;
+        }
+        if !self.connection_queue.is_empty() {
+            let at = conndef::crossings(&prj.pages[page_i], &an.open, a, b);
+            return self.place_queued(prj, page_i, &at, out);
         }
         let (ids, _) = conndef::place_across(prj.write(), &an.open, page_i, a, b, &conndef::Change::default());
         self.selection = ids.into_iter().collect();
@@ -3722,18 +3782,7 @@ impl Editor {
                     false => click.map(|q| (q, q)),
                 };
                 if let Some((w, sn)) = target {
-                    match self.wire_point(&prj.pages[page_i], w, sn) {
-                        Some(q) => {
-                            let prj = prj.write();
-                            let mut cd = conndef::adopt(prj, &an.open, page_i, q);
-                            cd.id = prj.new_id();
-                            let id = cd.id;
-                            prj.pages[page_i].conn_defs.push(cd);
-                            self.selection = BTreeSet::from([id]);
-                            out.open_properties = true;
-                        }
-                        None => out.message = Some(tr("Click on a wire to place the connection definition point").to_string()),
-                    }
+                    self.define_at(prj, page_i, (w, sn), an, out);
                 }
             }
             Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline => {
