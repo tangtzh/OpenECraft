@@ -704,6 +704,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Kabel und Schläuche	Câbles et tuyaux	Cables y tubos
 Cables between the same devices one after another	Kabel zwischen denselben Geräten nacheinander	Les câbles entre les mêmes appareils l'un après l'autre	Los cables entre los mismos dispositivos uno tras otro
 Cables changed: {}, nothing to do: {}, left out: {}.	Geänderte Kabel: {}, nichts zu tun: {}, ausgelassen: {}.	Câbles modifiés : {}, rien à faire : {}, laissés de côté : {}.	Cables modificados: {}, nada que hacer: {}, omitidos: {}.
+Cables lead to the superior device	Kabel führen zum übergeordneten Betriebsmittel	Les câbles mènent à l'appareil supérieur	Los cables llevan al aparato superior
 Cables made by hand before the generated ones	Von Hand angelegte Kabel vor den erzeugten	Les câbles créés à la main avant les câbles générés	Los cables creados a mano antes que los generados
 Cables, tubes and pipes are routed through it from one building to the other	Kabel, Schläuche und Rohre werden durch sie von einem Gebäude zum anderen verlegt	Les câbles, flexibles et tuyaux y sont acheminés d'un bâtiment à l'autre	Los cables, mangueras y tuberías se tienden por él de un edificio a otro
 Cables…	Kabel…	Câbles…	Cables…
@@ -5704,6 +5705,7 @@ To be corrected; describe what is wrong in the note	Zu korrigieren; in der Notiz
 To be set by hand:	Von Hand einzustellen:	À régler à la main :	Por ajustar a mano:
 To do	Offen	À faire	Pendiente
 To the bottom	Ganz nach unten	Tout en bas	Abajo del todo
+To the box -U1 instead of its strip -U1-X1: when cables are generated or numbered by their ends, and in the reports of cables	Zum Kasten -U1 statt zu seiner Leiste -U1-X1: beim Erzeugen von Kabeln, beim Nummerieren nach ihren Enden und in den Kabelauswertungen	Au coffret -U1 au lieu de son bornier -U1-X1 : à la génération des câbles, à leur numérotation selon les extrémités et dans les rapports de câbles	A la caja -U1 en lugar de su regletero -U1-X1: al generar cables, al numerarlos por sus extremos y en los informes de cables
 To the element selected first	Am zuerst gewählten Element	Sur l'élément sélectionné en premier	Respecto al primer elemento seleccionado
 To the top	Ganz nach oben	Tout en haut	Arriba del todo
 To, e.g. -X1:3	Nach, z. B. -X1:3	Vers, p. ex. -X1:3	A, p. ej. -X1:3

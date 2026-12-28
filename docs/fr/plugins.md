@@ -1084,6 +1084,7 @@ pas été comparé faute de données. Un câble avec `manual_part` (`set_cable`)
 extrémité d'un câble est sa source (`rules` : objets avec `by`, l'un de `terminal`, `structure`, `letters` et `tag`, `letters` et
 `end` ; `default`) ; `set_cable` avec `exchange_ends` retourne un câble, et `list_cables` donne les appareils à `source` et `target`.
 Avec `connected_devices` (`set_cable`), ce sont, là et dans les rapports de câbles, de borniers et de connecteurs, les appareils derrière les connecteurs à ses extrémités.
+`superior_devices` de `cable_end_rules` prend l'appareil le plus extérieur dans lequel une extrémité est imbriquée (`-U1` pour `-U1-X1`), aussi pour `generate_lines`.
 `reassign_cores` place les liaisons d'un câble sur
 des conducteurs de leur type, couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun
 ne convient.

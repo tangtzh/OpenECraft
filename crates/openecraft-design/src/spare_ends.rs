@@ -271,9 +271,9 @@ pub fn devices(prj: &Project, unplaced: &[line::Unplaced], tag: &str) -> [Vec<St
     let mut out: [Vec<String>; 2] = Default::default();
     for (u, turned) in oriented(prj, unplaced, tag, &[]) {
         for k in [0, 1] {
-            let strip = &u.tags[if turned { 1 - k } else { k }];
-            if !out[k].contains(strip) {
-                out[k].push(strip.clone());
+            let strip = cable_ends::target(prj, &u.tags[if turned { 1 - k } else { k }]);
+            if !out[k].iter().any(|t| t == strip) {
+                out[k].push(strip.to_string());
             }
         }
     }

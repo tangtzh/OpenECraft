@@ -16,6 +16,17 @@ fn symbol(prj: &Project, at: PinRef) -> &SymbolInst {
     &prj.pages[at.page].symbols[at.sym]
 }
 
+/// The device a cable leads to at an end on the device `tag`: the outermost one it is nested in where the
+/// project says so ([`WireSettings::superior_ends`]), else `tag`.
+pub fn target<'t>(prj: &Project, tag: &'t str) -> &'t str {
+    if !prj.wire_settings.superior_ends {
+        return tag;
+    }
+    // The levels of a tag start at its first `-` ([`Dt::parse`]).
+    let levels = tag.find('-').map_or(tag.len(), |i| i + 1);
+    tag[levels..].find('-').map_or(tag, |i| &tag[..levels + i])
+}
+
 /// The end of `[a, b]` the rule finds, 0 or 1.
 fn found(prj: &Project, rule: &EndRule, [a, b]: [&SymbolInst; 2]) -> Option<usize> {
     let one = |f: &dyn Fn(&SymbolInst) -> bool| match (f(a), f(b)) {
@@ -67,7 +78,7 @@ pub fn connections_of<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Con
     let mut list: Vec<Connection> = conns.into_iter().filter(|c| c.cable == tag).cloned().collect();
     let Some(first) = list.first() else { return list };
     let cable = prj.cable(tag);
-    let device = |at: PinRef| symbol(prj, at).tag.as_str();
+    let device = |at: PinRef| target(prj, &symbol(prj, at).tag);
     let [source, target] = of_connection(prj, cable, first).map(device);
     for c in &mut list {
         let (a, b) = (device(c.a), device(c.b));
@@ -153,9 +164,9 @@ impl<'a> Shown<'a> {
         let list = |end: fn(&Connection) -> PinRef| {
             let mut v: Vec<String> = Vec::new();
             for at in oriented.iter().flat_map(|c| self.end(cable, end(c))) {
-                let t = &symbol(self.prj, at).tag;
-                if !v.contains(t) {
-                    v.push(t.clone());
+                let t = target(self.prj, &symbol(self.prj, at).tag);
+                if !v.iter().any(|x| x == t) {
+                    v.push(t.to_string());
                 }
             }
             v

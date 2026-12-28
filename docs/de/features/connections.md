@@ -560,6 +560,10 @@ beiden Enden unterscheidet, entscheidet anhand der ersten Verbindung des Kabels.
 Regeln lassen sich verschieben, umkehren, hinzufügen und entfernen; entscheidet keine, zählt die
 Quelle der ersten Verbindung. Ein Projekt aus der Zeit vor diesen Regeln hat keine, seine Auswertungen
 bleiben also, wie sie waren; *Standardregeln* (`cable_end_rules --default true`) nimmt die eines neuen Projekts. Die Tabelle gehört zum Projekt und geht mit einem Einstellungsschema mit.
+*Kabel führen zum übergeordneten Betriebsmittel* unter der Tabelle (`cable_end_rules --superior_devices true`) nimmt das
+äußerste Betriebsmittel, in dem ein Ende verschachtelt ist: Zwei Verbindungen zwischen Leisten in den Kästen `-U1` und `-U2`
+ergeben ein erzeugtes Kabel von `-U1` nach `-U2` statt eines je Leistenpaar. Die Nummerierung nach Enden und die Enden in
+der Kabelübersicht folgen; die Adern behalten ihre Anschlüsse.
 *Quelle und Ziel vertauschen* im Kontextmenü eines Kabels im Kabel-Navigator
 (`set_cable --exchange_ends true`) dreht ein einzelnes Kabel um. Die Verbindungen selbst behalten ihre Quelle.
 *Angeschlossene Betriebsmittel statt der Steckerstifte zeigen* ebendort (`set_cable --connected_devices true`)

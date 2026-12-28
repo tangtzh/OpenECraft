@@ -163,6 +163,29 @@ fn cable_reports_show_the_devices_behind_a_plug() {
     assert_eq!(to(&k.prj), ["-K1", "-K1:A1", "-K1:A1"]);
 }
 
+/// F09.10: the overview names the boxes at the ends of a cable, the diagram the connection points as before.
+#[test]
+fn the_cable_overview_names_the_superior_devices() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    for (x, core, top, bottom) in [(60.0, "1", "-U1-X1", "-U2-X3"), (90.0, "2", "-U1-X2", "-U2-X4")] {
+        let (a, b) = (k.sym("term", x, 60.0, top, "1"), k.sym("term", x, 150.0, bottom, "1"));
+        let w = k.wire_at((a, 1), (b, 0));
+        let wire = k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap();
+        wire.set_cable("-W1");
+        wire.core = core.into();
+    }
+    let read = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        let row = |kind| rows(&an.report(prj, kind).unwrap(), "-W1")[0].clone();
+        (row(ReportKind::CableOverview)[5..7].to_vec(), row(ReportKind::CableDiagram)[2..4].to_vec())
+    };
+    let cells = |a: &str, b: &str| vec![a.to_string(), b.to_string()];
+    assert_eq!(read(&k.prj), (cells("-U1-X1, -U1-X2", "-U2-X3, -U2-X4"), cells("-U1-X1:1", "-U2-X3:1")));
+    k.prj.wire_settings.superior_ends = true;
+    assert_eq!(read(&k.prj), (cells("-U1", "-U2"), cells("-U1-X1:1", "-U2-X3:1")));
+}
+
 /// F09.10: the terminal and plug reports follow the switch of the cable too; a wire that is no core keeps the plug pin.
 #[test]
 fn terminal_and_plug_reports_show_the_devices_behind_a_plug() {

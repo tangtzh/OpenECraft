@@ -491,6 +491,10 @@ apart decides, looking at the first connection of the cable. A new project has t
 Rules can be moved, turned round, added and removed; without a rule that decides, the source of the
 first connection counts. A project from before these rules has none, so its reports stay as they were;
 *Default rules* (`cable_end_rules --default true`) takes those of a new project. The table belongs to the project and goes along with a settings scheme.
+*Cables lead to the superior device* below the table (`cable_end_rules --superior_devices true`) takes the outermost
+device an end is nested in: two connections between strips in the boxes `-U1` and `-U2` give one generated cable from `-U1`
+to `-U2` instead of one per pair of strips. Numbering by ends and the ends in the cable overview follow; the cores keep
+their connection points.
 *Exchange source and target* in the context menu of a cable in the cable navigator
 (`set_cable --exchange_ends true`) turns one cable round. The connections themselves keep their source.
 *Show connected devices instead of plug pins* there (`set_cable --connected_devices true`) makes the cable,

@@ -539,6 +539,10 @@ les deux extrémités décide, d'après la première liaison du câble. Un nouve
 Les règles se déplacent, s'inversent, s'ajoutent et se suppriment ; si aucune ne décide, la source de la
 première liaison compte. Un projet antérieur à ces règles n'en a pas, ses rapports restent donc tels
 quels ; *Règles par défaut* (`cable_end_rules --default true`) prend celles d'un nouveau projet. Le tableau appartient au projet et suit un schéma de paramètres.
+*Les câbles mènent à l'appareil supérieur* sous le tableau (`cable_end_rules --superior_devices true`) prend l'appareil le
+plus extérieur dans lequel une extrémité est imbriquée : deux liaisons entre des borniers des coffrets `-U1` et `-U2` donnent
+un seul câble généré de `-U1` à `-U2` au lieu d'un par paire de borniers. La numérotation selon les extrémités et les
+extrémités de la vue d'ensemble des câbles suivent ; les conducteurs gardent leurs points de raccordement.
 *Permuter source et cible* dans le menu contextuel d'un câble du navigateur des câbles
 (`set_cable --exchange_ends true`) retourne un seul câble. Les liaisons elles-mêmes gardent leur source.
 *Montrer les appareils raccordés au lieu des broches* au même endroit (`set_cable --connected_devices true`)

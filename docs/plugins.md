@@ -1038,6 +1038,7 @@ parts of the generated cables from it (`cables`, `manual`: those made by hand to
 `by`, one of `terminal`, `structure`, `letters` and `tag`, `letters` and `end`; `default`); `set_cable` with
 `exchange_ends` turns one cable round, and `list_cables` gives the devices at its `source` and `target`.
 With `connected_devices` (`set_cable`) these and the cable, terminal and plug reports show the devices behind the plugs at its ends.
+`superior_devices` of `cable_end_rules` takes the outermost device an end is nested in (`-U1` for `-U1-X1`), also for `generate_lines`.
 `reassign_cores` puts the connections of a cable on cores of their kind, colour and cross-section (`all`,
 `dry_run`) and names in `not_fitting` those no core fits.
 `run_on_cables` (`step`, `cables`, `dry_run`) does one of these on several cables in one undo step: `reassign`,

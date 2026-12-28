@@ -533,6 +533,10 @@ que distingue los dos extremos, según la primera conexión del cable. Un proyec
 Las reglas se pueden mover, invertir, añadir y quitar; si ninguna decide, cuenta el origen de la primera
 conexión. Un proyecto anterior a estas reglas no tiene ninguna, así que sus informes quedan como estaban;
 *Reglas predeterminadas* (`cable_end_rules --default true`) toma las de un proyecto nuevo. La tabla pertenece al proyecto y acompaña a un esquema de ajustes.
+*Los cables llevan al aparato superior* debajo de la tabla (`cable_end_rules --superior_devices true`) toma el aparato más
+exterior en el que está anidado un extremo: dos conexiones entre regleteros de las cajas `-U1` y `-U2` dan un solo cable
+generado de `-U1` a `-U2` en lugar de uno por par de regleteros. La numeración por extremos y los extremos del resumen de
+cables lo siguen; los conductores conservan sus puntos de conexión.
 *Intercambiar origen y destino* en el menú contextual de un cable en el navegador de cables
 (`set_cable --exchange_ends true`) da la vuelta a un solo cable. Las conexiones mismas conservan su origen.
 *Mostrar los aparatos conectados en lugar de los pines* en el mismo lugar (`set_cable --connected_devices true`)

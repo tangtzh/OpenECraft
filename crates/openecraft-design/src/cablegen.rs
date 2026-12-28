@@ -90,8 +90,9 @@ pub(crate) fn protective(prj: &Project, c: &Connection) -> bool {
     [&c.potential, &c.net].iter().any(|n| crate::potentials::is_protective(prj, n)) || colored || named(c.a) || named(c.b)
 }
 
+/// The devices a cable for `c` leads to ([`crate::cable_ends::target`]), the smaller tag first.
 fn pair(prj: &Project, c: &Connection) -> (String, String) {
-    let (a, b) = (symbol(prj, c.a).tag.clone(), symbol(prj, c.b).tag.clone());
+    let [a, b] = [c.a, c.b].map(|at| crate::cable_ends::target(prj, &symbol(prj, at).tag).to_string());
     if a < b { (a, b) } else { (b, a) }
 }
 
@@ -111,7 +112,7 @@ fn qualifies(prj: &Project, c: &Connection, scope: &Scope) -> bool {
             let on = |page: usize| prj.pages.get(page).is_some_and(|pg| ids.contains(&pg.id));
             apart() && (on(c.a.page) || on(c.b.page) || c.wires.iter().any(|w| on(w.0)))
         }
-        Scope::Devices(tags) => tags.contains(&from) || tags.contains(&to),
+        Scope::Devices(tags) => tags.contains(&from) || tags.contains(&to) || [c.a, c.b].iter().any(|at| tags.contains(&symbol(prj, *at).tag)),
     }
 }
 
@@ -232,7 +233,7 @@ fn make(prj: &mut Project, list: &[&Connection], old: Option<String>, protective
     }
     let after = lines_of(prj, &tag);
     let cable = &prj.cables[index];
-    let [from, to] = crate::cable_ends::of_connection(prj, Some(cable), list[0]).map(|at| symbol(prj, at).tag.clone());
+    let [from, to] = crate::cable_ends::of_connection(prj, Some(cable), list[0]).map(|at| crate::cable_ends::target(prj, &symbol(prj, at).tag).to_string());
     Made {
         from,
         to,
