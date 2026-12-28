@@ -51,7 +51,9 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
-        Some(DerivedKind::Connection | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        // The ends of the wires, with what is chosen at them in the layout.
+        Some(DerivedKind::Connection) => &[Area::Connections, Area::Ends, Area::Layout],
         // The PLC address behind them is that of their net.
         Some(DerivedKind::Terminal | DerivedKind::PlugPin) => &[Area::Connections, Area::Netlist],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
@@ -504,7 +506,7 @@ impl DerivedRows {
             DerivedKind::Tubing => Self::tubing(prj, rd.open()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
-            DerivedKind::Connection => Self::connections(prj, rd.connections()),
+            DerivedKind::Connection => Self::connections(prj, rd.connections(), rd.ends()),
             DerivedKind::Terminal => points::terminals(prj, rd.connections(), rd.netlist()),
             DerivedKind::PlugPin => points::plug_pins(prj, rd.connections(), rd.netlist()),
             DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
@@ -560,6 +562,9 @@ impl DerivedRows {
                     text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
+                    text_value(&def.signal_of),
+                    measured(def.frequency, UnitGroup::Frequency, "Hz"),
+                    list_value(&def.counters),
                 ];
                 (values, crate::reports::net_place(prj, net))
             })
@@ -708,12 +713,15 @@ impl DerivedRows {
     }
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
-    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness and
-    /// whether its wires are drawn from end to end.
-    fn connections(prj: &Project, conns: &[Connection]) -> Self {
+    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
+    /// whether its wires are drawn from end to end, its place among those of its net and how its ends are made.
+    fn connections(prj: &Project, conns: &[Connection], ends: &openecraft_core::production::Ends) -> Self {
+        let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
         let rows = conns
             .iter()
             .map(|c| {
+                let index = of_net.entry(&c.net).or_default();
+                *index += 1;
                 let signal = openecraft_core::potentials::signal_name(prj, &c.potential);
                 let mut values = crate::reports::connection_cells(prj, c).map(|v| text_value(&v)).to_vec();
                 values.extend([
@@ -730,7 +738,16 @@ impl DerivedRows {
                     text_value(signal),
                     text_value(if signal.is_empty() { "" } else { prj.potential_root(signal) }),
                     text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
+                    text_value(&c.net),
+                    Value::Num(*index as f64),
                 ]);
+                let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));
+                let made = [(&a, &b), (&b, &a)].map(|(at, to)| if c.joint.is_empty() { ends.end(prj, at, to, &c.cross_section) } else { None });
+                values.extend(made.map(|e| text_value(e.map_or("", |e| e.kind.title()))));
+                values.extend(made.map(|e| text_value(e.map_or("", |e| e.kind.key()))));
+                values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
+                // A twin ferrule is counted at one of its two wires.
+                values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();
