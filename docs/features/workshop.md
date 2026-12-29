@@ -44,6 +44,13 @@ another part after they were mounted are flagged by the check. Commands
 A wire or item clicked in the 2D or 3D view is scrolled into view in its checklist;
 Settings › Appearance › *Scroll to the selected wire or component* turns this off.
 
+## The 3D view of the assistants
+
+The view turns to every wire or item that becomes the current one; *Hold the view* keeps its angle,
+zoom and place instead, and *Fit* frames the current one again. The equipment is solid, see-through or
+hidden: the current item, or the devices at both ends of the current wire, always stay solid. The
+current wire is drawn in the colour of the selection along its whole way, whatever its own colour is.
+
 ## Find by a scanned code
 
 Both assistants have a field for a **scanned or typed code**. A barcode or QR scanner that works as

@@ -6,7 +6,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::model::Project;
 use openecraft_core::panel::RoutedWire;
-use crate::panel_ui::PanelUi;
+use crate::panel_ui::{Others, PanelUi};
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Check, Order, Side, State, Status, Step, Verdict};
@@ -41,6 +41,16 @@ pub fn view_3d(ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut Pane
     panel.view_3d_current(ui, &mut copy, an);
     let ops = openecraft_core::engine::diff(prj, &copy);
     (!ops.is_empty()).then_some(ops)
+}
+
+/// The settings of the 3D view both assistants have.
+pub(crate) fn view_options(ui: &mut egui::Ui, panel: &mut PanelUi) {
+    ui.checkbox(&mut panel.hold_view, tr("Hold the view")).on_hover_text(tr("The view keeps its angle, zoom and place while you go from one to the next"));
+    egui::ComboBox::from_id_salt("assistant_others").selected_text(panel.others.title()).show_ui(ui, |ui| {
+        for o in Others::ALL {
+            ui.selectable_value(&mut panel.others, o, o.title());
+        }
+    });
 }
 
 /// The edits of the 3D view as an edit still open while the user drags: one undo step at
@@ -774,6 +784,7 @@ impl WiringUi {
         ui.horizontal(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
+            view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some(w) = self.current_index(an).map(|i| an.wiring[i].clone()) {

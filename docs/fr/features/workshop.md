@@ -49,6 +49,14 @@ Un fil ou un élément cliqué dans la vue 2D ou 3D est rendu visible dans sa li
 contrôle ; Paramètres › Apparence › *Faire défiler jusqu'au fil ou composant sélectionné*
 désactive ce comportement.
 
+## La vue 3D des assistants
+
+La vue se tourne vers chaque fil ou élément qui devient l'actuel ; *Garder la vue* conserve plutôt son
+angle, son zoom et sa place, et *Ajuster* cadre de nouveau l'actuel. L'équipement est opaque,
+transparent ou masqué : l'élément actuel, ou les appareils aux deux extrémités du fil actuel, restent
+toujours opaques. Le fil actuel est dessiné dans la couleur de la sélection sur tout son chemin, quelle
+que soit sa propre couleur.
+
 ## Trouver par un code scanné
 
 Les deux assistants ont un champ pour un **code scanné ou saisi**. Un lecteur de codes-barres ou de codes
