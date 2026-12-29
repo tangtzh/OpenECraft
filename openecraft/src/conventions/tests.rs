@@ -683,7 +683,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // cable_numbering: the devices the connections of a cable join (F09.8)
     ("cable_numbering", &["cable_ends", "geom", "letter_codes", "model", "netlist", "ops", "structure"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
-    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing"]),
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
+    // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
+    ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // core_order: the order of the strips and plugs at the ends of a cable (F09.10)
     ("core_order", &["cable_ends", "model", "netlist", "plugs", "strips"]),
     // core_rules: what a connection asks of its cable core (F09.4)

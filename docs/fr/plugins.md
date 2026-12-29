@@ -1093,6 +1093,7 @@ ne convient.
 nomme ceux laissés de côté avec la raison (`reason`).
 `core_order` de `cable_end_rules` (`drawing`, `source`, `plug_pins`) définit l'ordre dans lequel les liaisons prennent les conducteurs attribués par règle.
 `in_part` de chaque conducteur et `missing` de `list_cable_cores` comparent les conducteurs à ceux de l'article (`null` : l'article n'en indique aucun).
+`voltage` de `add_cable` et `set_cable` est la tension assignée d'un câble ; `list_cable_voltages` la compare aux potentiels de ses liaisons (`status` : `pass`, `fail`, `not_verified`), comme la vérification `cable_voltage`.
 `cable_length_unit` (`unit` : `m` ou `ft`) affiche et définit l'unité des longueurs dans la fenêtre *Câbles* et les rapports de câbles ; les commandes prennent et donnent des mètres.
 `standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
 liaisons croisées, sans son article ni son type.

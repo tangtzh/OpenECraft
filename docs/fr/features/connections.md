@@ -234,6 +234,13 @@ marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
 `list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
 
+La *Tension assignée* d'un câble est celle de son article, ou celle saisie dans la fenêtre *Câbles* (`set_cable --voltage "300/500 V"`) ;
+de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qui indique une tension efface la saisie. La vérification
+*Tension assignée des câbles* et le navigateur de câbles la comparent aux tensions des potentiels que porte le câble : une tension
+supérieure est une erreur. Des données manquantes ne valent jamais accord : sans tension assignée, avec une liaison dont le potentiel
+n'en indique aucune, ou avec plusieurs phases de 230 V entre lesquelles il peut y avoir 400 V, la réponse est non vérifié.
+`list_cable_voltages` liste la comparaison.
+
 **Placer les conducteurs un par un** dans le même menu met les conducteurs libres d'un câble, l'un après
 l'autre, sur les fils que vous cliquez. Le conducteur au curseur est le suivant, la touche de la variante suivante
 passe à celui d'après. Un conducteur de protection ne va que sur une liaison de protection, un blindage sur un

@@ -1089,6 +1089,7 @@ indica en `not_fitting` aquellas para las que no sirve ninguno.
 omitidos con el motivo (`reason`).
 `core_order` de `cable_end_rules` (`drawing`, `source`, `plug_pins`) define el orden en que las conexiones toman los conductores asignados por regla.
 `in_part` de cada conductor y `missing` de `list_cable_cores` comparan los conductores con los del artículo (`null`: el artículo no indica ninguno).
+`voltage` de `add_cable` y `set_cable` es la tensión nominal de un cable; `list_cable_voltages` la compara con los potenciales de sus conexiones (`status`: `pass`, `fail`, `not_verified`), igual que la comprobación `cable_voltage`.
 `cable_length_unit` (`unit`: `m` o `ft`) muestra y establece la unidad en que la ventana *Cables* y los informes de cables muestran las longitudes; los comandos toman y dan metros.
 `standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
 conexiones cruzadas, sin su artículo ni su tipo.

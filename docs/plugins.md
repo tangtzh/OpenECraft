@@ -1046,6 +1046,7 @@ With `connected_devices` (`set_cable`) these and the cable, terminal and plug re
 left out with the `reason`.
 `core_order` of `cable_end_rules` (`drawing`, `source`, `plug_pins`) sets the order in which connections take cores given by rule.
 `in_part` of each core and `missing` of `list_cable_cores` compare the cores with those of the part (`null`: the part states none).
+`voltage` of `add_cable` and `set_cable` is the rated voltage of a cable; `list_cable_voltages` compares it with the potentials of its connections (`status`: `pass`, `fail`, `not_verified`), and so does the check `cable_voltage`.
 `cable_length_unit` (`unit`: `m` or `ft`) shows and sets the unit the window *Cables* and the reports of cables show lengths in; commands take and give metres.
 `standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
 crosses, without its part and type.

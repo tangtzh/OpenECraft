@@ -235,6 +235,13 @@ Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern
 fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
 antwortet dasselbe mit `in_part` an jeder Ader und `missing`.
 
+Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
+von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
+*Bemessungsspannung der Kabel* und der Kabelnavigator vergleichen sie mit den Spannungen der Potenziale, die das Kabel führt: eine
+höhere ist ein Fehler. Fehlende Daten gelten nie als gut: ohne Bemessungsspannung, mit einer Verbindung, deren Potenzial
+keine nennt, oder mit mehreren Phasen von 230 V, zwischen denen 400 V liegen können, lautet die Antwort nicht geprüft.
+`list_cable_voltages` listet den Vergleich.
+
 **Adern einzeln platzieren** im selben Menü legt die freien Adern eines Kabels nacheinander auf die
 Leitungen, die Sie anklicken. Am Zeiger steht die nächste Ader, die Taste für die nächste Variante geht zur
 übernächsten weiter. Eine Schutzleiterader kommt nur auf einen Schutzleiter, ein Schirm auf einen Schirm. Eine

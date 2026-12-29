@@ -16,6 +16,7 @@ use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
 use openecraft_core::core_rules::{self, AgainstPart};
+use openecraft_core::cable_voltage::{self, CableVoltage, Status};
 use openecraft_core::{ops, structure};
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
@@ -33,6 +34,8 @@ struct Drawn {
     hoses: Vec<(ConnectionKey, String)>,
     /// The cores on terminals that are on no page yet, with their ends.
     unplaced: Vec<(ConnectionKey, String)>,
+    /// The rated voltage of the cables beside what they carry.
+    volts: std::collections::HashMap<String, CableVoltage>,
     /// The terminal strips.
     strips: Vec<String>,
     /// The cores of the cables with a part beside those of the part ([`core_rules::against_part`]).
@@ -174,6 +177,7 @@ impl CablesPane {
             self.drawn.named = named_cores(prj);
             self.drawn.strips = openecraft_core::strips::strip_tags(prj);
             self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty()).map(|c| (c.tag.clone(), core_rules::against_part(prj, c))).collect();
+            self.drawn.volts = cable_voltage::cables(prj, &session.analysis.connections).into_iter().map(|v| (v.tag.clone(), v)).collect();
             self.drawn.unplaced = openecraft_core::line::unplaced(prj).into_iter().map(|u| (u.key, u.names.join(" - "))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
@@ -240,6 +244,9 @@ impl CablesPane {
                             }
                             if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
                                 ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
+                            }
+                            if let Some((v, text)) = drawn.volts.get(&c.tag).and_then(|v| Some((v, voltage_text(v)?))) {
+                                ui.colored_label(if v.status() == Status::Fail { crate::style::error() } else { crate::style::neutral() }, text);
                             }
                             ui.add_enabled_ui(cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
@@ -468,6 +475,19 @@ pub fn part_text(against: Option<&AgainstPart>) -> Option<(String, bool)> {
         Some(a) if a.missing.is_empty() => None,
         Some(a) => Some((tr_fmt!("Cores of the part the cable does not have: {}", a.missing.join(" ")), false)),
     }
+}
+
+/// What the pane says about the rated voltage of a cable; nothing of a cable without a connection.
+pub fn voltage_text(v: &CableVoltage) -> Option<String> {
+    if v.carried.connections == 0 {
+        return None;
+    }
+    Some(match (v.status(), v.rated, v.carried.stated) {
+        (Status::Pass, _, Some(stated)) => tr_fmt!("Rated voltage {}: enough for {} V", v.text, stated),
+        (Status::Fail, _, Some(stated)) => tr_fmt!("Rated voltage {}: too low for {} V", v.text, stated),
+        (_, None, _) => tr("Rated voltage not verified: neither the cable nor its part states one").to_string(),
+        _ => tr_fmt!("Rated voltage {}: not verified, the voltage of some connections or between two phases is not known", v.text),
+    })
 }
 
 /// The shield rows of `c`, each to remove, and the shields to add.

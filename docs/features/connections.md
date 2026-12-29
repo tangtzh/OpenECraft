@@ -217,6 +217,13 @@ is one the part does not have, and a line below the cores names those of the par
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
 each core and `missing`.
 
+The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
+of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
+*Rated voltage of cables* and the cable navigator compare it with the voltages of the potentials the cable carries: one
+above it is an error. Nothing is taken as good for want of data: without a rated voltage, with a connection whose potential
+states none, or with several phases of 230 V that may have 400 V between them, the answer is not verified.
+`list_cable_voltages` lists the comparison.
+
 **Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
 after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
 A protective core only goes on a protective conductor, a shield on a shield. A wire that is on a core already is

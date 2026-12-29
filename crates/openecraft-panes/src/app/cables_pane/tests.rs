@@ -279,3 +279,17 @@ fn the_pane_names_what_the_cable_lacks_of_its_part() {
     assert!(with_part > 0 && pane.drawn.parts.len() == with_part);
     assert!(pane.drawn.parts.values().flatten().all(|a| a.missing.is_empty()), "the demo has the cores of its parts");
 }
+
+/// F09.10: missing data reads as not verified, never as enough.
+#[test]
+fn the_pane_says_whether_the_rated_voltage_suffices() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let carried = cable_voltage::Carried { stated: Some(400.0), between: Some(400.0), connections: 1, ..Default::default() };
+        let of = |rated: Option<f32>, open: usize| CableVoltage { cable: 1, tag: "-W1".into(), text: "U".into(), of_part: false, rated, carried: cable_voltage::Carried { open, ..carried.clone() } };
+        assert_eq!(voltage_text(&of(Some(500.0), 0)).unwrap(), "Rated voltage U: enough for 400 V");
+        assert_eq!(voltage_text(&of(Some(300.0), 1)).unwrap(), "Rated voltage U: too low for 400 V");
+        assert!(voltage_text(&of(Some(500.0), 1)).unwrap().contains("not verified"));
+        assert!(voltage_text(&of(None, 0)).unwrap().contains("not verified"));
+        assert_eq!(voltage_text(&CableVoltage { carried: Default::default(), ..of(None, 0) }), None);
+    });
+}
