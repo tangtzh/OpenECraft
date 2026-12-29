@@ -60,4 +60,5 @@ pub(crate) mod sizing;
 mod spare_ends;
 mod strip_areas;
 pub(crate) mod strips;
+mod terminal_pieces;
 pub(crate) mod wirenum;
