@@ -172,6 +172,15 @@ fn automationml_is_imported_as_a_typed_step_that_undoes() {
     let aml = openecraft_aml::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
     let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
     assert_eq!(after.plc.stations.len(), 1);
+    // The translations of the function texts come with it and go with it.
+    let mut german = configured.clone();
+    german.languages.targets = vec!["de".into()];
+    let text = openecraft_core::plc::tags(&german, &openecraft_core::netlist::Netlist::build(&german, true)).into_iter().map(|(_, p)| p.function_text).find(|t| !t.is_empty()).unwrap();
+    let untranslated = german.clone();
+    german.languages.set(&text, "de", "Auf Deutsch");
+    let file = openecraft_aml::aml::export(&german, &openecraft_core::netlist::Netlist::build(&german, true));
+    let after = step(&p, &untranslated, "import_automationml", json!({ "text": file, "language": "en" }), true, &[]);
+    assert_eq!(after.languages.translate(&text, "de"), "Auf Deutsch");
     let mut s = with_project(prj);
     let dry = run(&mut s, "import_automationml", json!({ "text": aml, "dry_run": true })).unwrap();
     assert_eq!((dry["system"].as_str(), dry["whole"].as_bool()), (Some("automationml"), Some(true)), "{dry}");
@@ -870,4 +879,14 @@ fn terminals_numbered_with_plc_data_can_keep_their_designations() {
     let v = run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "pins", "format": "{address}", "extent": "net" }, { "group": "terminals", "format": "{byte}{bit}" }] })).unwrap();
     assert_eq!(v["schemes"][0]["groups"].as_array().unwrap().len(), 2, "{v}");
     assert!(run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "cables", "format": "{address}" }] })).is_err());
+}
+
+#[test]
+fn the_export_of_the_hardware_is_checked_before() {
+    let mut s = with_supply_and_drives();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1" })).unwrap();
+    let v = run(&mut s, "check_plc_export", json!({})).unwrap();
+    assert!(v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("-A1")), "{v}");
+    assert!(run(&mut s, "check_plc_export", json!({ "configuration": "none" })).is_err());
 }
