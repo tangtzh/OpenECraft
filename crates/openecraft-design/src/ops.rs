@@ -1644,11 +1644,13 @@ fn joined_plugs(prj: &Project, clip: &Clip, place: &Rebase) -> BTreeSet<String> 
     pins.into_iter().filter(|(tag, pins)| fits(tag, pins)).map(|(tag, _)| tag).collect()
 }
 
-/// Next free tag with the letters of `tag` (`-X10` → `-X11`), reserved for the paste.
+/// Next free tag with the letters of `tag` (`-X10` → `-X11`), or with its number before the letters counted when the
+/// project says so (`-3M1` → `-4M1`), reserved for the paste.
 fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<String>) -> String {
     let dt = crate::structure::Dt::parse(tag);
     let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
-    let n = prj.allocate_tag_reserved(&dt.structure(), &letter, reserved);
+    let by_prefix = prj.device_tags.paste_prefix.then(|| prj.allocate_prefix_reserved(&dt.structure(), &dt.name, reserved)).flatten();
+    let n = by_prefix.unwrap_or_else(|| prj.allocate_tag_reserved(&dt.structure(), &letter, reserved));
     reserved.insert(n.clone());
     n
 }
@@ -1772,6 +1774,11 @@ pub struct Pasted {
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     paste_as(prj, page_i, clip, at, PasteTags::New)
+}
+
+/// Whether the user is asked for the tags before `clip` is pasted: the project says so and the clip has devices.
+pub fn asks_for_tags(prj: &Project, clip: &Clip) -> bool {
+    prj.device_tags.paste_ask && clip.symbols.iter().any(|s| !s.tag.is_empty())
 }
 
 /// [`paste_mapped`] with the tags of the devices the target has already as `rule` says.
@@ -1902,9 +1909,7 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
                         s.set_tag(n);
                     } else {
                         // The copy keeps the letters of its tag (`-Q1` → `-Q2`).
-                        let dt = crate::structure::Dt::parse(&s.tag);
-                        let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| def.letter.to_string());
-                        let n = prj.allocate_tag_reserved(&dt.structure(), &letter,&reserved);reserved.insert(n.clone());
+                        let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
                         // Reserve the tag by temporarily recording it.
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);

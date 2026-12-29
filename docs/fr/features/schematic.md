@@ -617,11 +617,20 @@ déjà : de nouveaux repères (par défaut), garder les repères, ou des repère
 nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
 `copy_items` et `insert_macro` sans `tags` le suivent.
 
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. Les macros et *Copie multiple…* ne demandent rien. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
+
 La même boîte de dialogue désactive la numérotation automatique de groupes d'appareils : appareils généraux, appareils
 fluidiques, boîtes d'appareil, borniers, connecteurs et cartes API. Un appareil d'un tel groupe garde son repère lors
 du collage et en reçoit un à numéroter plus tard (`-K1?`) lors du placement. *Coller avec de nouveaux repères* et les
 repères choisis à côté d'une macro ou dans une commande passent avant. Commande : `device_tags` avec `not_numbered`
 (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Lorsque les repères ont un nombre devant les lettres (`-3M1`, `-1CR`), la même boîte de dialogue peut faire compter ce
+nombre aux copies avec de nouveaux repères : `-3M1` devient `-4M1` et `-3M2` à côté `-4M2`, au lieu du prochain repère
+`-M` sans lui. Les repères sans un tel nombre sont numérotés comme avant. Commande : `device_tags` avec `paste_prefix`.
 
 ## Textes
 

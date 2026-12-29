@@ -619,11 +619,21 @@ Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen 
 Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
 `paste`; `copy_items` und `insert_macro` ohne `tags` folgen der Einstellung.
 
+Mit *Bei jedem Einfügen fragen, mit dieser Auswahl zuerst* fragen *Einfügen* und `Strg+V`, welche Kennzeichen die
+Betriebsmittel bekommen, bevor etwas eingefügt wird. *In diesem Projekt immer so einfügen* übernimmt die Antwort als
+Auswahl des Projekts und beendet die Frage. Makros und *Mehrfach kopieren…* fragen nicht. Befehl: `device_tags` mit
+`paste_ask`; Befehle fragen nie.
+
 Derselbe Dialog schaltet die automatische Nummerierung für Gruppen von Betriebsmitteln ab: allgemeine Betriebsmittel,
 Fluid-Betriebsmittel, Geräteboxen, Klemmenleisten, Stecker und SPS-Karten. Ein Betriebsmittel einer solchen Gruppe
 behält beim Einfügen sein Kennzeichen und bekommt beim Platzieren eines zum späteren Nummerieren (`-K1?`). *Einfügen
 mit neuen Kennzeichen* und die neben einem Makro oder in einem Befehl gewählten Kennzeichen gehen dem vor. Befehl:
 `device_tags` mit `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Wo Kennzeichen eine Zahl vor den Kennbuchstaben haben (`-3M1`, `-1CR`), kann derselbe Dialog Kopien mit neuen
+Kennzeichen diese Zahl hochzählen lassen: Aus `-3M1` wird `-4M1` und aus `-3M2` daneben `-4M2`, statt des nächsten
+Kennzeichens `-M` ohne sie. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert. Befehl: `device_tags` mit
+`paste_prefix`.
 
 ## Texte
 
