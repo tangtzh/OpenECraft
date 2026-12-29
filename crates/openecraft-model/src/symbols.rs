@@ -70,6 +70,9 @@ pub const DEVICE_BOX: &str = "devbox";
 pub const DEVICE_POINT: &str = "devconn";
 /// Symbol of a potential definition point: it sits on a wire and names the potential of its net.
 pub const POTENTIAL_POINT: &str = "pot_def";
+/// Symbol of a bundle connection point: an interruption point whose name is a number in a bundle
+/// ([`crate::model::SymbolInst::bundle`]).
+pub const BUNDLE_POINT: &str = "bundle_point";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Func {

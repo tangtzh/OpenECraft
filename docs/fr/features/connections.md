@@ -531,6 +531,12 @@ Une copie de quelques points d'une barre y reste. Une copie de toute la barre, o
 prochain repère libre si le sien est pris, pour ne jamais rejoindre l'autre sans demande ; une macro insérée avec *Garder les repères* la rejoint. Le premier point d'une barre montre des références croisées vers les autres pages de la
 barre, et les points de ces pages renvoient au premier.
 
+**Les faisceaux** dessinent plusieurs fils comme une seule ligne : chaque fil entre dans le faisceau à un *Raccordement de faisceau* et en sort à un autre du même
+numéro. Les deux forment une seule liaison, sur une page ou sur plusieurs. Un nouveau raccordement prend le dernier faisceau placé et son numéro suivant ; le nom du
+faisceau et le numéro sont dans les propriétés. Copier les raccordements d'une extrémité donne l'autre : les copies gardent le faisceau et les numéros. Les deux
+extrémités copiées ensemble, et un faisceau d'une macro, reçoivent leur propre nom de faisceau si le leur est pris. La ligne du faisceau est dessinée comme un graphique
+et ne relie rien. La vérification *Raccordements de faisceau* (`bundle_points`) signale un raccordement hors faisceau et un numéro que plus de deux raccordements ont.
+
 ## Couper une section
 
 *Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un

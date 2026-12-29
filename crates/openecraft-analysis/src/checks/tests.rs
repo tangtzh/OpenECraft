@@ -617,6 +617,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "harnesses" => check_harnesses(prj, an),
         "moved_lines" => check_moved_lines(prj),
         "interruption_points" => classes::interruption_points(prj),
+        "bundle_points" => classes::bundle_points(prj),
         "device_boxes" => classes::device_boxes(prj),
         "stacked_symbols" => classes::stacked_symbols(prj),
         "beside_the_frame" => classes::beside_the_frame(prj),
@@ -998,7 +999,7 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 type Edit = fn(&mut Project);
 
 /// The checks that were the last to read everything, each with an edit of what it reads that changes its issues.
-const LAST_CHECKS: [(&str, Edit); 17] = [
+const LAST_CHECKS: [(&str, Edit); 18] = [
     // Two windings of the motor exchanged: it turns backwards.
     ("motor_rotation", |prj| prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1" && s.sym == "motor3").expect("the motor").pins.swap(1, 2)),
     ("harnesses", |prj| {
@@ -1015,6 +1016,11 @@ const LAST_CHECKS: [(&str, Edit); 17] = [
         let id = prj.new_id();
         let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
         prj.pages[page].junctions.push(openecraft_core::model::Junction { id, pos: openecraft_core::geom::p(4.0, 4.0), ..Default::default() });
+    }),
+    ("bundle_points", |prj| {
+        let id = prj.new_id();
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
+        prj.pages[page].symbols.push(SymbolInst { id, sym: openecraft_core::symbols::BUNDLE_POINT.into(), label: "1".into(), pins: vec![String::new()], pos: openecraft_core::geom::p(4.0, 8.0), ..Default::default() });
     }),
     // Only a splice lets a conductor through at pairs of its connection points.
     ("continuous_connections", |prj| {
