@@ -395,6 +395,8 @@ pub struct Session {
     /// After a failed fold: when it is tried again (0: at the next commit, a new transaction
     /// came) and how many failed in a row. The error is shown once per transaction.
     fold_retry: Option<(u64, u32)>,
+    /// Why the last fold that failed did, while it is to be tried again ([`Session::not_saved`]).
+    fold_reason: String,
     /// The host of the folder for the other programs on this computer that open it
     /// ([`local`]): their requests are answered by [`Session::serve_clients`].
     host: Option<openecraft_core::store::local::Host>,
@@ -972,6 +974,7 @@ impl Session {
             last_edit: 0,
             fold_times: FoldTimes::default(),
             fold_retry: None,
+            fold_reason: String::new(),
             host: None,
             to_guests: telling::Telling::default(),
             requests: Vec::new(),
@@ -1415,6 +1418,11 @@ impl Session {
         self.fs.is_some()
     }
 
+    /// Why the changes are not in the files of the folder, for as long as that lasts.
+    pub fn not_saved(&self) -> Option<&str> {
+        self.fold_retry.map(|_| self.fold_reason.as_str())
+    }
+
     /// The folder could not be written: the last fold failed, or its file system lost a change.
     pub fn folder_failed(&self) -> bool {
         self.lost || self.fold_retry.is_some()
@@ -1824,6 +1832,10 @@ impl Session {
                 let txn = if on_share { local::named(txn) } else { txn };
                 match journal.record(&txn) {
                     Ok(seq) => {
+                        // The guests read a number that is not finite from no message: they read the files again.
+                        // The content of a file is no number: it is not handled here.
+                        let odd = || openecraft_core::model::document::with_writer(Box::new(|_| Some(String::new())), || openecraft_core::finite::first_not_finite(&txn).is_some());
+                        refused |= self.host.is_some() && odd();
                         if on_share {
                             local::keep_own_line(&mut self.own_lines, seq, step, &txn);
                         }
@@ -2252,6 +2264,7 @@ impl Session {
     fn retry_fold(&mut self, error: String) {
         self.fold_error = Some(error.clone());
         let (at, failed) = self.fold_retry.unwrap_or((0, 0));
+        self.fold_reason.clone_from(&error);
         // Shown once per transaction, not at every try; once per outage where the journal takes nothing either: every
         // edit would tell the same again.
         if at == 0 && (failed == 0 || self.journal_error().is_none()) {

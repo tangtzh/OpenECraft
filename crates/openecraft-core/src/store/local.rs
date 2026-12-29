@@ -33,6 +33,7 @@
 use super::lease::{self, Held, LeaseError, SessionFile, Times};
 use super::share::{self, wire};
 use super::{journal, replay};
+use crate::engine::journal as messages;
 use crate::engine::{Object, Op, Txn, TypedOp};
 use crate::fsys::{self, FileSystem, Fs};
 use crate::uuid;
@@ -936,7 +937,7 @@ fn serve(wire: &mut wire::Sealed, mode: &Listening, from: Option<IpAddr>, tx: &S
         // The admission may have ended while the change came.
         let still = if head.changes { mode.admit.admits(&head.key, &wire.peer().key) } else { Some(admitted) };
         let Some(admitted) = still else { return };
-        let answer = match serde_json::from_slice::<Request>(&body) {
+        let answer = match messages::read_json::<Request>(&body) {
             Ok(Request::Since { after, epoch }) => since(published, after, epoch, SINCE_WAIT),
             // The host's own user on its computer answers for it, nobody else.
             Ok(Request::Joins | Request::AnswerJoin { .. }) if wire.peer().key != mode.device.public() => Answer::Denied,
@@ -981,10 +982,20 @@ fn serve(wire: &mut wire::Sealed, mode: &Listening, from: Option<IpAddr>, tx: &S
             }
             Err(e) => Answer::Refused(e.to_string()),
         };
-        let Ok(bytes) = serde_json::to_vec(&answer) else { return };
-        if wire.send(&bytes).is_err() {
+        let bytes = messages::to_json(&answer).or_else(|_| messages::to_json(&unsent(answer)));
+        let Ok(bytes) = bytes else { return };
+        if wire.send(bytes.as_bytes()).is_err() {
             return;
         }
+    }
+}
+
+/// What is answered in place of `answer`, which holds a value no message can: the guest reads the files again for its
+/// transactions, as for one without values ([`Teller::publish`]).
+fn unsent(answer: Answer) -> Answer {
+    match answer {
+        Answer::Since { epoch, txns } => Answer::Gap { epoch, floor: txns.last().map_or(0, |(seq, _)| *seq), left_out: Vec::new() },
+        _ => Answer::Refused(tr("The program that has the project open gave an answer that does not fit the request").to_string()),
     }
 }
 
@@ -1407,7 +1418,7 @@ impl Client {
             // network: every wait is bounded by what the host may take.
             Via::Share { secret, admission, .. } => (secret, admission, share_wait(&request)),
         };
-        let body = serde_json::to_vec(&request).map_err(|e| Failed::Refused(e.to_string()))?;
+        let body = messages::to_json(&request).map_err(Failed::Refused)?;
         // Every request carries the admission: the host asks its user once for each.
         let key = admission.as_deref().map(share::Admission::token).unwrap_or_default();
         let mut busy = Busy::default();
@@ -1441,11 +1452,11 @@ impl Client {
             Word::Go => {
                 // Nothing of the project goes to a host the user has to confirm first.
                 self.held_for_confirmation()?;
-                sealed.send(&body).map_err(no_answer)?;
+                sealed.send(body.as_bytes()).map_err(no_answer)?;
                 let Some(line) = sealed.receive().map_err(no_answer)? else {
                     return Err(no_answer(io::Error::from(io::ErrorKind::UnexpectedEof)));
                 };
-                serde_json::from_slice(&line).map_err(|e| no_answer(io::Error::new(io::ErrorKind::InvalidData, e)))?
+                messages::read_json(&line).map_err(|e| Failed::Unread(tr_fmt!("The answer of the program that has the project open cannot be read: {}", e)))?
             }
             Word::Commit => self.begin_request(&mut sealed, &host.key, &key, waits.as_deref()).map_err(no_answer)?,
             Word::Done(answer) => answer,
@@ -1715,12 +1726,14 @@ pub enum Failed {
     /// read (a host that came after it, at its port): nothing was sent, and the host this one
     /// joined is not there; it reads the session file again to find the one that is.
     OtherKey(String),
+    /// The host answered what this program cannot read: it is there, and may have done what was asked.
+    Unread(String),
 }
 
 impl std::fmt::Display for Failed {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Failed::Unanswered(why) | Failed::Refused(why) | Failed::NotAdmitted(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) | Failed::Denied(why) => f.write_str(why),
+            Failed::Unanswered(why) | Failed::Refused(why) | Failed::NotAdmitted(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) | Failed::Denied(why) | Failed::Unread(why) => f.write_str(why),
         }
     }
 }
