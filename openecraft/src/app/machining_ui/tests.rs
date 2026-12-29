@@ -199,12 +199,16 @@ fn a_machine_with_a_template_is_stored_and_a_wrong_one_is_not() {
     let mut machine = machines::get(&demo_project(), "drill_mill_iso").unwrap();
     machine.dialect = machines::Dialect::Template;
     machine.template = "extension = mpf\n[drill]\nX{x} Y{y}\n".into();
+    machine.program_name = "{enclosure_number}{number:3}".into();
     assert_eq!(machine_problem(&machine), None);
     let mut session = Session::new(demo_project(), None);
     one_step(&mut session, "set_cnc_machine", |s| run_named(s, &plugins(), "set_cnc_machine", machine_args(&machine)).unwrap());
     assert_eq!(session.prj.layout.manufacturing.machines, [machine.clone()]);
     let plate = sheet_rows(&session.prj, 0).into_iter().find_map(|r| r.program).unwrap();
-    assert!(plate.0.ends_with(".mpf"), "{}", plate.0);
+    assert!(plate.0.starts_with("100") && plate.0.ends_with(".mpf"), "{}", plate.0);
+    machine.program_name = "{sheet}".into();
+    assert!(machine_problem(&machine).is_some());
+    machine.program_name.clear();
     machine.template = "[drill]\nX{z}\n".into();
     assert!(machine_problem(&machine).unwrap().contains("line 2"));
 }

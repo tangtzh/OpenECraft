@@ -440,6 +440,12 @@ it is applied. If the project has another machine of the same id, it is replaced
 machine* keeps both. The commands are the export `cnc_machine` and `import_cnc_machine`, which replaces
 a machine only with `replace=true`. Settings that this version does not know are named and left out.
 
+*Names of the programs* of a machine say how its files are named, for a control that takes only short
+names or numbers (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). The placeholders are
+`{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` and `{number}`, the place of
+the sheet in its enclosure; `{number:3}` has three digits. A name has to tell enclosures and sheets
+apart. A Heidenhain program holds the same name inside, and a template has it as `{program}`.
+
 For a machine that takes a drawing, *NC data as DXF and DWG* in the same pane sets the layer
 and the colour of the outline, the holes, the threads, the weld studs and the cutouts. A
 layer name may hold `{face}`, `{diameter}` and `{thread}`: `HOLE_D{diameter}` makes a layer

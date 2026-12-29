@@ -492,6 +492,13 @@ como máquina nueva* conserva ambas. Los comandos son la exportación `cnc_machi
 `import_cnc_machine`, que solo sustituye una máquina con `replace=true`. Los ajustes que esta versión no
 conoce se nombran y se omiten.
 
+*Nombres de los programas* de una máquina dice cómo se llaman sus archivos, para un control que solo
+admite nombres cortos o números (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` y `{number}`,
+el lugar de la chapa en su armario; `{number:3}` tiene tres cifras. Un nombre debe distinguir los
+armarios y las chapas. Un programa Heidenhain lleva el mismo nombre en su texto, y una
+plantilla lo tiene como `{program}`.
+
 Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un
 nombre de capa puede contener `{face}`, `{diameter}` y `{thread}`: `HOLE_D{diameter}` da una

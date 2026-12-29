@@ -24,11 +24,15 @@ pub fn thread_pitch(thread: &str) -> f32 {
     }
 }
 
-/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
-pub fn file_name(plan: &Plan, m: &Machine) -> String {
+/// The extension of the programs of a machine.
+pub fn extension(m: &Machine) -> String {
     let own = Some(m).filter(|m| m.dialect == Dialect::Template).and_then(|m| template::Template::parse(&m.template).ok());
-    let extension = own.as_ref().map_or(m.dialect.extension(), |t| &t.extension);
-    format!("{}_{}.{extension}", super::file_stem(&plan.enclosure), plan.sheet)
+    own.map_or_else(|| m.dialect.extension().to_string(), |t| t.extension)
+}
+
+/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`, or as the machine names its programs.
+pub fn file_name(plan: &Plan, m: &Machine) -> String {
+    format!("{}.{}", plan.program, extension(m))
 }
 
 /// The program of a plan for its machine.
@@ -159,7 +163,7 @@ fn iso(plan: &Plan, m: &Machine) -> String {
 
 fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
-    let pgm = super::file_stem(&format!("{}_{}", plan.enclosure, plan.sheet)).to_uppercase();
+    let pgm = super::file_stem(&plan.program).to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));

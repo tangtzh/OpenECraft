@@ -536,3 +536,32 @@ fn a_machine_goes_to_another_project_as_a_file() {
     assert_eq!(run(&p, &mut to, "import_cnc_machine", json!({ "text": text })).unwrap()["replaced"], false);
     assert_eq!(to, kept);
 }
+
+#[test]
+fn a_machine_names_its_programs() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let set = |prj: &mut Project, id: &str, name: &str| run(&p, prj, "set_cnc_machine", json!({ "id": id, "program_name": name }));
+    let kept = prj.clone();
+    for bad in ["{enclosure}", "{enclosure}_{sheet}_{date}", "{enclosure}/{sheet}"] {
+        assert!(set(&mut prj, "drill_mill_heidenhain", bad).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    set(&mut prj, "drill_mill_heidenhain", "P{enclosure_number}{number:3}").unwrap();
+    run(&p, &mut prj, "machining_strategy", json!({ "sheet_machine": "drill_mill_heidenhain" })).unwrap();
+    let program = |prj: &mut Project, face: &str| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": face })).unwrap();
+    let plate = program(&mut prj, "plate");
+    let file = plate["file"].as_str().unwrap().to_string();
+    let stem = file.strip_suffix(".h").unwrap().to_string();
+    assert!(stem.starts_with("P100") && stem.len() == 5, "{file}");
+    // The control finds the program by the name in it.
+    assert!(plate["content"].as_str().unwrap().contains(&format!("BEGIN PGM {stem} MM")));
+    assert_ne!(program(&mut prj, "door")["file"], file);
+    // The hand-off has the same names, and tells when they change afterwards.
+    let job = run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-12-29" })).unwrap();
+    assert!(job.to_string().contains(&format!("\"{file}\"")), "{job}");
+    assert!(handoff::changed(&prj).is_empty());
+    set(&mut prj, "drill_mill_heidenhain", "").unwrap();
+    assert!(!handoff::changed(&prj).is_empty());
+    assert_eq!(program(&mut prj, "plate")["file"], "CAB1_plate.h");
+}

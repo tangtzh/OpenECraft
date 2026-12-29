@@ -494,6 +494,13 @@ identifiant, elle est remplacée, ou *Ajouter comme nouvelle machine* garde les 
 l'export `cnc_machine` et `import_cnc_machine`, qui ne remplace une machine qu'avec `replace=true`. Les
 réglages que cette version ne connaît pas sont nommés et omis.
 
+*Noms des programmes* d'une machine dit comment ses fichiers sont nommés, pour une commande qui ne
+prend que des noms courts ou des numéros (`set_cnc_machine program_name="{enclosure_number}{number:3}"`).
+Les variables sont `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` et
+`{number}`, la place de la tôle dans son armoire ; `{number:3}` a trois chiffres. Un nom doit distinguer
+les armoires et les tôles. Un programme Heidenhain porte le même nom dans son texte,
+et un modèle l'a comme `{program}`.
+
 Pour une machine qui lit un dessin, *Données CN en DXF et DWG* dans la même fenêtre fixe le
 calque et la couleur du contour, des perçages, des filetages, des goujons soudés et des
 découpes. Un nom de calque peut contenir `{face}`, `{diameter}` et `{thread}` :

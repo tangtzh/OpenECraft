@@ -11,7 +11,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::exporters::HARNESSES;
@@ -123,6 +123,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
             optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
             optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
+            optional("program_name", Kind::Str, tr_const!("How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
             optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
@@ -409,6 +410,7 @@ fn machine_json(m: &Machine) -> Value {
         "tools": machines::tools_text(&m.tools),
         "exceptions": machines::exceptions_text(&m.exceptions),
         "template": m.template,
+        "program_name": m.program_name,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -464,11 +466,15 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("template") {
             m.template = v.to_string();
         }
+        if let Some(v) = a.str("program_name") {
+            m.program_name = v.trim().to_string();
+        }
         if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
             m.template = template::EXAMPLE.into();
         }
         machines::check_exceptions(&m)?;
         template::check(&m)?;
+        program_names::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -891,11 +897,15 @@ fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());
-    if let Some(name) = enc {
-        mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
-    }
+    let stem = match enc {
+        Some(name) => {
+            let i = mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
+            program_names::name(prj, i, None, &m)
+        }
+        None => format!("{}_bars", mf::file_stem(&prj.info.name)),
+    };
     let (content, problems) = bars::program(prj, &m, enc);
-    let file = format!("{}_bars.{}", mf::file_stem(enc.unwrap_or(&prj.info.name)), m.dialect.extension());
+    let file = format!("{stem}.{}", m.dialect.extension());
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 

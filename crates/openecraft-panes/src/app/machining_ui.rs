@@ -10,7 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolKind};
 use openecraft_core::manufacturing::machines::ToolExt;
 use openecraft_core::manufacturing::strategy::NextTool;
-use openecraft_core::manufacturing::{handoff, machine_file, post, strategy, template, Method, Strategy};
+use openecraft_core::manufacturing::{handoff, machine_file, post, program_names, strategy, template, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::panel::Face;
 use openecraft_core::production::nc_dxf::{self, NcDxf, ThreadCircle};
@@ -236,7 +236,7 @@ fn tool_title(k: ToolKind) -> &'static str {
 /// The arguments of `set_cnc_machine` that store `m`.
 pub fn machine_args(m: &Machine) -> Value {
     json!({
-        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions), "template": m.template,
+        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions), "template": m.template, "program_name": m.program_name,
         "area_x": m.area.0, "area_y": m.area.1, "max_thickness": m.max_thickness, "rapid": m.rapid, "feed": m.feed,
         "hit_time": m.hit_time, "tool_change": m.tool_change, "time_factor": m.time_factor,
     })
@@ -659,6 +659,9 @@ fn machine_editor(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, all: 
         ui.end_row();
         ui.label(tr("Thickest sheet or bar, mm"));
         mm(ui, &mut m.max_thickness);
+        ui.label(tr("Names of the programs"));
+        let list = program_names::PLACEHOLDERS.map(|k| format!("{{{k}}}")).join(", ");
+        ui.add(egui::TextEdit::singleline(&mut m.program_name).hint_text(program_names::DEFAULT)).on_hover_text(tr_fmt!("Placeholders: {}", list));
         ui.end_row();
     });
     if m.dialect == Dialect::Template {

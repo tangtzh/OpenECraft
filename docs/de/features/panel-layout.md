@@ -503,6 +503,13 @@ derselben ID, wird diese ersetzt, oder *Als neue Maschine hinzufügen* behält b
 Export `cnc_machine` und `import_cnc_machine`, der eine Maschine nur mit `replace=true` ersetzt.
 Einstellungen, die diese Version nicht kennt, werden genannt und ausgelassen.
 
+*Namen der Programme* einer Maschine legen fest, wie ihre Dateien heißen, für eine Steuerung, die nur
+kurze Namen oder Nummern annimmt (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Die
+Platzhalter sind `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` und
+`{number}`, der Platz des Blechs in seinem Schrank; `{number:3}` hat drei Stellen. Ein Name muss
+Schränke und Bleche unterscheiden. Ein Heidenhain-Programm trägt denselben Namen im Text,
+und eine Vorlage hat ihn als `{program}`.
+
 Für eine Maschine, die eine Zeichnung liest, legt *NC-Daten als DXF und DWG* im selben Fenster
 den Layer und die Farbe der Kontur, der Bohrungen, der Gewinde, der Schweißbolzen und der
 Ausschnitte fest. Ein Layername kann `{face}`, `{diameter}` und `{thread}` enthalten:

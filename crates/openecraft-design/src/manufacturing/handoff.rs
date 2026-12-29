@@ -34,7 +34,7 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
         let (content, problems) = bars::program(prj, &m, Some(&e.name));
         let operations = content.lines().count().saturating_sub(1);
         let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::file_stem(&e.name), m.dialect.extension());
+        let name = format!("{}.{}", super::program_names::name(prj, enc, None, &m), m.dialect.extension());
         v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, content });
     }
     Ok(v)

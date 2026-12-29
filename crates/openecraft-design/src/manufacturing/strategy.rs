@@ -25,6 +25,8 @@ pub struct Plan {
     pub leaf: Option<usize>,
     /// Key of the sheet in file names and programs ([`Sheet::key`]).
     pub sheet: String,
+    /// The name of the program ([`super::program_names`]), without its extension.
+    pub program: String,
     pub machine: String,
     pub width: f32,
     pub height: f32,
@@ -383,7 +385,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let Builder { ops, problems, mut other_size, .. } = b;
     // Equal holes of an item are named once.
     other_size.dedup();
-    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out), other_size };
+    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), program: super::program_names::name(prj, enc, Some(sheet), m), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out), other_size };
     estimate(&mut out, m);
     out
 }
