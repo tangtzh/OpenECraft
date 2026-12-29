@@ -172,6 +172,15 @@ fn automationml_is_imported_as_a_typed_step_that_undoes() {
     let aml = openecraft_aml::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
     let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
     assert_eq!(after.plc.stations.len(), 1);
+    // The translations of the function texts come with it and go with it.
+    let mut german = configured.clone();
+    german.languages.targets = vec!["de".into()];
+    let text = openecraft_core::plc::tags(&german, &openecraft_core::netlist::Netlist::build(&german, true)).into_iter().map(|(_, p)| p.function_text).find(|t| !t.is_empty()).unwrap();
+    let untranslated = german.clone();
+    german.languages.set(&text, "de", "Auf Deutsch");
+    let file = openecraft_aml::aml::export(&german, &openecraft_core::netlist::Netlist::build(&german, true));
+    let after = step(&p, &untranslated, "import_automationml", json!({ "text": file, "language": "en" }), true, &[]);
+    assert_eq!(after.languages.translate(&text, "de"), "Auf Deutsch");
     let mut s = with_project(prj);
     let dry = run(&mut s, "import_automationml", json!({ "text": aml, "dry_run": true })).unwrap();
     assert_eq!((dry["system"].as_str(), dry["whole"].as_bool()), (Some("automationml"), Some(true)), "{dry}");
@@ -844,6 +853,19 @@ fn a_scheme_numbers_what_is_connected_to_the_plc_points() {
     assert_eq!(s.project().unwrap().pages[0].symbols[1].label, "1", "a dry run changes nothing");
     let after = step(&plugins, &prj, "number_with_plc_data", json!({ "scheme": "GOST" }), true, &[]);
     assert_eq!((after.pages[0].symbols[1].label.as_str(), after.pages[0].symbols[2].tag.as_str()), ("I10.4", "-S10.4"));
+    // A point moved leaves the names made of its address outdated (F10.5).
+    let mut moving = after.clone();
+    moving.pages[0].symbols[0].pins = vec!["4".into()];
+    let moving = step(&plugins, &moving, "set_plc_card_point", json!({ "card": "-A1", "designation": "5", "address": "I10.5" }), true, &[]);
+    let moved = step(&plugins, &moving, "move_plc_points", json!({ "from": "-A1:4", "to": "-A1:5" }), true, &[]);
+    assert_eq!((moved.pages[0].symbols[0].label.as_str(), moved.pages[0].symbols[0].pins[0].as_str()), ("I10.5", "5"));
+    let mut m = with_project(moving);
+    let before = m.project().unwrap().clone();
+    let v = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": true })).unwrap();
+    assert_eq!((v["moved"][0]["to_address"].as_str(), &v["outdated"]), (Some("I10.5"), &json!(["-S10.4", "-X1:I10.4"])), "{v}");
+    assert!(*m.project().unwrap() == before, "a dry run changes nothing");
+    let v = run(&mut m, "list_plc_places", json!({ "card": "-A1", "free": true })).unwrap();
+    assert_eq!((v.as_array().map(Vec::len), v[0]["point"].as_str()), (Some(1), Some("-A1:5")), "{v}");
     let v = run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "remove": true })).unwrap();
     assert_eq!(v["schemes"], json!([]));
     assert!(run(&mut s, "number_with_plc_data", json!({})).is_err(), "without a scheme");
@@ -870,4 +892,14 @@ fn terminals_numbered_with_plc_data_can_keep_their_designations() {
     let v = run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "pins", "format": "{address}", "extent": "net" }, { "group": "terminals", "format": "{byte}{bit}" }] })).unwrap();
     assert_eq!(v["schemes"][0]["groups"].as_array().unwrap().len(), 2, "{v}");
     assert!(run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "cables", "format": "{address}" }] })).is_err());
+}
+
+#[test]
+fn the_export_of_the_hardware_is_checked_before() {
+    let mut s = with_supply_and_drives();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1" })).unwrap();
+    let v = run(&mut s, "check_plc_export", json!({})).unwrap();
+    assert!(v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("-A1")), "{v}");
+    assert!(run(&mut s, "check_plc_export", json!({ "configuration": "none" })).is_err());
 }

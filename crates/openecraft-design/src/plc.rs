@@ -1016,3 +1016,4 @@ pub mod addressing;
 pub mod bus;
 pub mod channels;
 pub mod lists;
+pub mod moving;
