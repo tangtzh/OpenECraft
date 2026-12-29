@@ -84,6 +84,7 @@ the potential: signal, type, voltage, frequency, counter potentials, colour, cro
 ferrule, crimped terminal), the length of the ferrule and the stripping length, as the panel layout does; the wiring list, the wire machine
 files and the bill of materials take them. A stripping length set by hand, in whole millimetres, stays until *Reset* or another termination.
 Commands: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Without one, a bare end is stripped as far as the part of its device says for the connection point ([parts](parts.md)), before any default below.
 
 Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
 potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends

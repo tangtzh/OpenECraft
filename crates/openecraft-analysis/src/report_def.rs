@@ -754,6 +754,7 @@ impl DerivedRows {
                 values.push(text_value(&c.description));
                 values.push(list_value(&c.feedthroughs));
                 values.push(text_value(prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core))));
+                values.extend([&a, &b].map(|at| text_value(&if c.joint.is_empty() { ends.clamp(at).torque_text() } else { String::new() })));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

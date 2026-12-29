@@ -88,6 +88,7 @@ capa, para todo el potencial.
 terminación (desnudo, puntera, terminal), la longitud de la puntera y la longitud de pelado, como la disposición del armario; la lista de
 cableado, los archivos de las máquinas de hilos y la lista de materiales las toman. Una longitud de pelado fijada a mano, en milímetros enteros,
 queda hasta *Restablecer* u otra terminación. Comandos: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Sin ella, un extremo desnudo se pela lo que dice el artículo de su aparato para el punto de conexión ([artículos](parts.md)), antes que cualquier valor predeterminado de abajo.
 
 Donde no se ha elegido nada en un extremo, su punto de conexión ni su aparato, cuentan los **valores predeterminados**: *Extremos del cable* de la clase
 de conexión, luego del potencial (una señal toma los de su potencial), luego del proyecto, con una terminación y una longitud de pelado. Un nivel que

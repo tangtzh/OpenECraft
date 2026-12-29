@@ -2522,14 +2522,14 @@ fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
     let change = openecraft_core::conndef::Change { description: Some("Twist with W2".into()), ..Default::default() };
     assert!(openecraft_core::conndef::set_values(&mut prj, &an.open, c.wires[0].1, &change));
     let an = Analysis::build(&prj);
-    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part", "description"];
+    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part", "description", "from_torque"];
     let def = ReportDef { columns: columns.map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
     let rows = run(&prj, &an, &def).unwrap().rows;
     assert_eq!(rows[i][..5], ["Ring terminal", "ring", "ferrule", "9 mm", an.connections[i].net.as_str()]);
     let before = an.connections[..=i].iter().filter(|c| c.net == an.connections[i].net).count();
     assert_eq!(rows[i][5], before.to_string());
     assert!(!rows[i][6].is_empty());
-    assert_eq!(rows[i][7], "Twist with W2");
+    assert_eq!(rows[i][7..], ["Twist with W2", ""], "no part tells the torque");
 }
 
 /// F06.12: a net gives the frequency and the counter potentials of its potential.

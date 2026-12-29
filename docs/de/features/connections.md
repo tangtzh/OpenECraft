@@ -88,6 +88,7 @@ das ganze Potenzial.
 Endenbehandlung (blank, Aderendhülse, Kabelschuh), die Länge der Aderendhülse und die Abisolierlänge, wie der Schaltschrankaufbau; die
 Verdrahtungsliste, die Dateien der Konfektioniermaschinen und die Stückliste übernehmen sie. Eine von Hand gesetzte Abisolierlänge, in ganzen Millimetern,
 bleibt bis *Zurücksetzen* oder bis zu einer anderen Endenbehandlung. Befehle: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Ohne sie wird ein blankes Ende so weit abisoliert, wie es der Artikel seines Geräts für den Anschluss sagt ([Artikel](parts.md)), vor allen Vorgaben unten.
 
 Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
 Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
