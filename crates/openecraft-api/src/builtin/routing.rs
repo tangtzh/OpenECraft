@@ -16,7 +16,7 @@ use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
-use openecraft_core::model::{Cable, ConnectionEnd, CoreOrder, Project};
+use openecraft_core::model::{Cable, CableLengthUnit, ConnectionEnd, CoreOrder, Project};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::parts::Part;
 use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
@@ -605,6 +605,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
         params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
         run: standard_cable,
+    },
+    CtxSpec {
+        name: "cable_length_unit",
+        help: tr_const!("Shows the unit the lengths of cables are entered and reported in, or sets it. The lengths stay stored in metres, and the commands take and give metres"),
+        params: &[optional("unit", Kind::Str, tr_const!("m (metres) or ft (feet)"))],
+        run: cable_length_unit,
     },
     CtxSpec {
         name: "select_cable_parts",
@@ -2567,6 +2573,21 @@ fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let found = core_rules::standard_cable(ctx.project());
     let tech = |k: &str| found.and_then(|p| p.tech_value(k)).unwrap_or_default();
     Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
+}
+
+fn cable_length_unit(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.cable_length_unit;
+    let unit = match a.str("unit") {
+        Some(k) => CableLengthUnit::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown unit of cable lengths: {} (m or ft)", k)))?,
+        None => now,
+    };
+    if unit != now {
+        ctx.edit(|prj| {
+            prj.wire_settings.cable_length_unit = unit;
+            Ok(())
+        })?;
+    }
+    Ok(json!({ "unit": unit.key() }))
 }
 
 /// The needs of a cable and the part found for it, or why there is none.

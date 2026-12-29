@@ -253,6 +253,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": 500 }, "GEN.CBL-NYY-12X2.5"], "spares": 1 }));
     c.step("cable_end_rules", json!({ "rules": [{ "by": "letters", "letters": "M", "end": "source" }] }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
+    c.step("cable_length_unit", json!({ "unit": "ft" }));
     c.step("select_cable_parts", json!({ "manual": true }));
     c.prj = a_wire_beside_the_cable();
     c.step("insert_cable_part", json!({ "page": "1", "points": [[90, 100], [110, 100]], "part": "GEN.CBL-5G2.5" }));
@@ -1893,6 +1894,18 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     let cable = s.project().unwrap().cable(done["cable"].as_str().unwrap()).unwrap().clone();
     assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
+}
+
+/// F09.10: the unit is one of how lengths are shown: the cables keep their metres.
+#[test]
+fn the_unit_of_cable_lengths_changes_no_cable() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    assert_eq!(run(&mut s, "cable_length_unit", json!({})).unwrap()["unit"], "m");
+    let cables = s.project().unwrap().cables.clone();
+    assert_eq!(run(&mut s, "cable_length_unit", json!({ "unit": "ft" })).unwrap()["unit"], "ft");
+    assert_eq!(run(&mut s, "cable_length_unit", json!({})).unwrap()["unit"], "ft");
+    assert!(run(&mut s, "cable_length_unit", json!({ "unit": "yd" })).unwrap_err().contains("yd"));
+    assert_eq!(s.project().unwrap().cables, cables);
 }
 
 /// F09.10: the order of the cores is a setting of the project beside the ends of its cables.

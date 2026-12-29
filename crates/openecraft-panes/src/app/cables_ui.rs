@@ -99,7 +99,11 @@ fn cable_fields(ui: &mut egui::Ui, i: usize, c: &mut Cable, sections: &[Arc<Read
         steps.push(Step::Cores(i, c.id, text));
     }
     ui.add_sized([70.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cross_section));
-    ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
+    let unit = choices.prj.wire_settings.cable_length_unit;
+    let mut length = unit.from_metres(c.length);
+    if super::forms_ui::drag(ui, &mut length, |d| d.speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(format!(" {}", unit.key()))).changed() {
+        c.length = unit.to_metres(length);
+    }
     if let Some(why) = kept(sections, |l| l.cable_part(&c.tag)) {
         ui.label(&c.part).on_hover_text(why);
     } else {
@@ -169,7 +173,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                         }
                     });
                     if let Some(why) = row {
-                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, &format!("{} m", c.length), &c.part, &c.description] {
+                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, &format!("{} {}", choices.prj.wire_settings.cable_length_unit.from_metres(c.length), choices.prj.wire_settings.cable_length_unit.key()), &c.part, &c.description] {
                             ui.label(text).on_hover_text(why);
                         }
                     } else {

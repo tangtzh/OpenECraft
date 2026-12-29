@@ -224,6 +224,12 @@ Kabeln. *Nach der Quelle* geht Gerät für Gerät vor, die Klemmen einer Leiste 
 Reihenfolge; die letzte Wahl geht nach den Pins des Steckers, wenn nur das Ziel des Kabels einer ist.
 Kabeldefinitionslinien ohne Standardkabel nummerieren die Adern entlang der Linie.
 
+*Einheit der Kabellängen* in *Verbindungen › Leitungskreuzungen…* (`cable_length_unit --unit ft`) gibt die Längen im
+Fenster *Kabel*, in der Kabelübersicht, im Kabelanschlussplan, in den Kabelsummen mit ihren Trommeln und in der
+Kabeldimensionierung in Fuß statt in Metern an. Die Kabel behalten ihre Längen, gespeichert in Metern; ein
+Auswertungsformular findet die Längenspalte in beiden Einheiten. Die Stückliste, die Tabellen, eigene
+Auswertungsdefinitionen und die Befehle bleiben bei Metern.
+
 **Adern einzeln platzieren** im selben Menü legt die freien Adern eines Kabels nacheinander auf die
 Leitungen, die Sie anklicken. Am Zeiger steht die nächste Ader, die Taste für die nächste Variante geht zur
 übernächsten weiter. Eine Schutzleiterader kommt nur auf einen Schutzleiter, ein Schirm auf einen Schirm. Eine

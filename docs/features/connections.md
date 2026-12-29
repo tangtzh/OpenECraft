@@ -207,6 +207,11 @@ order connections take the cores wherever they are given by rule, also on genera
 device, the terminals of a strip and the pins of a plug in their own order; the last choice goes by the pins of the plug
 where only the target of the cable is one. Cable definition lines without a standard cable number the cores along the line.
 
+*Unit of cable lengths* in *Connections › Wire crossings…* (`cable_length_unit --unit ft`) gives the lengths in the window
+*Cables*, the cable overview, the cable connection diagram, the cable totals with their drums and the cable sizing in feet
+instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
+unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
+
 **Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
 after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
 A protective core only goes on a protective conductor, a shield on a shield. A wire that is on a core already is

@@ -223,6 +223,12 @@ origen* va aparato por aparato, los bornes de un regletero y los pines de un con
 sigue los pines del conector si solo el destino del cable lo es. Las líneas de definición de cable sin cable estándar
 numeran los conductores a lo largo de la línea.
 
+*Unidad de las longitudes de cables* en *Conexiones › Cruces de cables…* (`cable_length_unit --unit ft`) da las longitudes de
+la ventana *Cables*, del resumen de cables, del esquema de conexión de cables, de los totales de cables con sus
+bobinas y del dimensionado de cables en pies en lugar de metros. Los cables conservan sus longitudes, guardadas en metros;
+un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
+definiciones de informe propias y los comandos siguen en metros.
+
 **Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
 otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
 siguiente pasa al que viene después. Un conductor de protección solo va en una conexión de protección, una pantalla en

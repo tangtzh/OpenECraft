@@ -223,6 +223,12 @@ dans quel ordre les liaisons prennent les conducteurs là où ils sont attribué
 ordre ; le dernier choix suit les broches du connecteur si seule la cible du câble en est un. Les lignes de définition de
 câble sans câble standard numérotent les conducteurs le long de la ligne.
 
+*Unité des longueurs de câbles* dans *Liaisons › Croisements de fils…* (`cable_length_unit --unit ft`) donne les longueurs
+de la fenêtre *Câbles*, de la vue d'ensemble des câbles, du plan de raccordement des câbles, des totaux de câbles avec leurs
+tourets et du dimensionnement des câbles en pieds au lieu de mètres. Les câbles gardent leurs longueurs, enregistrées en
+mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La nomenclature, les tableaux,
+vos propres définitions de rapport et les commandes restent en mètres.
+
 **Placer les conducteurs un par un** dans le même menu met les conducteurs libres d'un câble, l'un après
 l'autre, sur les fils que vous cliquez. Le conducteur au curseur est le suivant, la touche de la variante suivante
 passe à celui d'après. Un conducteur de protection ne va que sur une liaison de protection, un blindage sur un

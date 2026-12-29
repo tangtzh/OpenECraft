@@ -1090,6 +1090,7 @@ Mit `connected_devices` (`set_cable`) sind das dort und in den Kabel-, Klemmen- 
 `reassign`, `reassign_all`, `collect`, `spare_terminals` oder `free_terminals`; `cables` antwortet für jedes, und
 `skipped` nennt die ausgelassenen mit dem Grund (`reason`).
 `core_order` von `cable_end_rules` (`drawing`, `source`, `plug_pins`) setzt die Reihenfolge, in der Verbindungen nach Regel vergebene Adern erhalten.
+`cable_length_unit` (`unit`: `m` oder `ft`) zeigt und setzt die Einheit, in der das Fenster *Kabel* und die Kabelauswertungen Längen zeigen; die Befehle nehmen und liefern Meter.
 `standard_cable` (`part`; leer: keines) zeigt und setzt das Kabel, dessen Adern `add_cable_definition` den gekreuzten
 Verbindungen gibt, ohne seinen Artikel und Typ.
 `insert_cable_part` (`page`, `points`, `part`, `cable`) legt ein neues Kabel eines Artikels mit seiner Definitionslinie
