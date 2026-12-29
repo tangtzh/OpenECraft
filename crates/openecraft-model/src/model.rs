@@ -223,6 +223,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// builds before would drop on a save.
 /// A terminal can have its sides swapped ([`SymbolInst::sides_swapped`], roadmap F08.3), which the builds before would
 /// drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
 /// A definition point can set the wire type, the part and the length of its connection ([`ConnDef`], roadmap F06.6),
 /// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
 /// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
@@ -2097,6 +2099,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2356,6 +2362,7 @@ impl Default for SymbolInst {
             area_start: false,
             area_part: String::new(),
             sides_swapped: false,
+            piece: false,
             template: 0,
             props: Vec::new(),
             scheme: String::new(),
@@ -5095,6 +5102,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

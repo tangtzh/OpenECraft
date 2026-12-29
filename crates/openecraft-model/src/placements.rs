@@ -28,6 +28,17 @@ impl SymbolInst {
         self.function != 0
     }
 
+    /// Whether the symbol is a piece of a distributed terminal (roadmap F08.9): a further placement whose connection
+    /// points are wired and joined to those of its terminal. All else counts it as a placement.
+    pub fn is_piece(&self) -> bool {
+        self.piece && self.is_placement()
+    }
+
+    /// Whether nothing on a page is connected to the symbol: a graphic, an overview or a further placement but a piece.
+    pub fn unwired(&self, def: &SymbolDef) -> bool {
+        !self.is_piece() && matches!(self.func(def), Func::Overview | Func::Graphic)
+    }
+
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).
@@ -357,7 +368,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         }
         let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
             if let Some(s) = symbol_mut(prj, placement) {
-                s.function = 0;
+                (s.function, s.piece) = (0, false);
             }
             return Ok(());
         };
@@ -367,6 +378,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         if let Some(s) = symbol_mut(prj, placement) {
             take_data(s, &from);
             s.function = 0;
+            s.piece = false;
         }
         return Ok(());
     }
@@ -542,6 +554,7 @@ impl Follow {
                 take_data(s, from);
                 s.auxiliary |= led.contains(&s.tag);
                 s.function = 0;
+                s.piece = false;
             } else {
                 s.function = heir;
             }
@@ -650,7 +663,7 @@ pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: f
                 s.values.insert_missing(key, text);
             }
         }
-        s.function = 0;
+        (s.function, s.piece) = (0, false);
     }
 }
 
