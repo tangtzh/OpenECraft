@@ -384,7 +384,7 @@ pub const TYPED: &[&str] = &[
     "set_harness_end", "set_harness_part", "set_harness_line",
     "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template", "copy_page_template", "edit_cover_layout",
-    "set_plc_channel", "configure_plc_hardware", "set_station", "list_address_schemes", "set_address_scheme", "list_plc_numbering", "set_plc_numbering", "number_with_plc_data", "remove_station", "set_plc_card", "set_plc_subdevice", "set_plc_point", "set_plc_card_point", "set_drive", "move_plc_card", "number_rack", "address_station", "set_configuration_project", "set_rack", "remove_rack", "set_bus_system", "set_bus_port", "remove_bus_port", "connect_ports", "create_bus_cables", "connect_drawn_ports",
+    "set_plc_channel", "configure_plc_hardware", "set_station", "list_address_schemes", "set_address_scheme", "list_plc_numbering", "set_plc_numbering", "number_with_plc_data", "remove_station", "set_plc_card", "set_plc_subdevice", "set_plc_point", "set_plc_card_point", "set_drive", "move_plc_card", "number_rack", "address_station", "list_plc_places", "move_plc_points", "set_configuration_project", "set_rack", "remove_rack", "set_bus_system", "set_bus_port", "remove_bus_port", "connect_ports", "create_bus_cables", "connect_drawn_ports",
     "disconnect_port", "import_automationml", "check_plc_export",
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",

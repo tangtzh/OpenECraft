@@ -13,6 +13,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 mod lists;
+mod moving;
 mod numbering;
 
 pub struct Plc;
@@ -313,6 +314,27 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: address_station,
     },
     CtxSpec {
+        name: "list_plc_places",
+        help: tr_const!("Lists the points of the PLC cards inputs and outputs can be moved from and to (move_plc_points): the drawn ones, those the cards keep without a symbol and those the function templates of their parts offer"),
+        params: &[
+            optional("card", Kind::Str, tr_const!("Card tag, e.g. -A1 (default: all)")),
+            optional("free", Kind::Bool, tr_const!("Only the points nothing is assigned to")),
+        ],
+        run: |c, a| moving::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "move_plc_points",
+        help: tr_const!("Moves PLC inputs and outputs to other points of their card or of another one: the drawn point keeps its place, its wires, its symbolic address and its function text and takes the designation, the address and the channel data of the target. The point it leaves stays free on its card. Names given with PLC data are not changed; those that no longer fit are listed"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The points to move, separated by commas: card and designation, e.g. -A1:3, or an address only one point has")),
+            param("to", Kind::Str, tr_const!("As many targets in the same order, points of the same kind")),
+            optional("channels", Kind::Bool, tr_const!("The other points of the channel move too (default true); false: only the points named")),
+            optional("swap", Kind::Bool, tr_const!("A target in use is exchanged with the point moved to it; without it that is refused")),
+            optional("dry_run", Kind::Bool, tr_const!("Only lists the old and new addresses, changes nothing")),
+        ],
+        run: moving::run,
+    },
+    CtxSpec {
         name: "set_configuration_project",
         help: tr_const!("Creates, renames or removes a configuration project, which groups PLC stations for an exchange"),
         params: &[
@@ -407,7 +429,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "import_automationml",
         help: tr_const!("Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments"),
-        params: &[param("text", Kind::Str, tr_const!("AutomationML content")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
+        params: &[
+            param("text", Kind::Str, tr_const!("AutomationML content")),
+            optional("dry_run", Kind::Bool, tr_const!("Only shows what would change")),
+            optional("language", Kind::Str, tr_const!("Language of the project the function texts are in where the file does not say it (default: the source language)")).no_file(),
+            optional("mark_missing", Kind::Bool, tr_const!("Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted")),
+        ],
         run: import_automationml,
     },
     CtxSpec {
@@ -1325,14 +1352,15 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// With `dry_run` the rows of what the import would change (`interchange::Proposal`,
 /// applied as a whole), otherwise the import with the hardware after it.
 fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let options = openecraft_aml::aml::ImportOptions { language: a.str("language").unwrap_or_default(), mark_missing: a.flag("mark_missing") };
     if a.flag("dry_run") {
-        let p = openecraft_aml::aml::propose(ctx.project(), a.req("text"))?;
+        let p = openecraft_aml::aml::propose_with(ctx.project(), a.req("text"), options)?;
         return serde_json::to_value(p).map_err(|e| e.to_string());
     }
     ctx.edit(|prj| {
-        let r = openecraft_aml::aml::import(prj, a.req("text"))?;
+        let r = openecraft_aml::aml::import_with(prj, a.req("text"), options)?;
         let mut v = hardware_json(prj);
-        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized });
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized, "parts_not_found": r.missing_parts, "not_in_file": r.not_in_file, "translations": r.translations, "translations_not_taken": r.translations_kept, "languages_not_in_project": r.other_languages, "marked_for_deletion": r.marked, "marks_taken_away": r.unmarked });
         Ok(v)
     })
 }

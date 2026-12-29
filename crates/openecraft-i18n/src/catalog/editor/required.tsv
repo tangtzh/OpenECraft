@@ -1846,6 +1846,7 @@ Exchange source and target	Quelle und Ziel vertauschen	Permuter source et cible	
 Exchange tags	Kennzeichen tauschen	Échanger les repères	Intercambiar identificadores
 Exchange the part of {}	Artikel von {} tauschen	Échanger l'article de {}	Intercambiar el artículo de {}
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Austausch mit ERP, PDM, PLM, ECAD, MCAD, Einkauf und Drahtkonfektionierautomaten	Échange avec ERP, PDM, PLM, ECAD, CAO mécanique, achats et machines de câblage	Intercambio con ERP, PDM, PLM, ECAD, MCAD, compras y máquinas de cableado
+Exchange with a point in use	Mit einem belegten Anschluss tauschen	Échanger avec un point utilisé	Intercambiar con un punto en uso
 Exchange…	Tauschen…	Échanger…	Intercambiar…
 Explain the selected items and how they are connected.	Erkläre die ausgewählten Objekte und wie sie verbunden sind.	Explique les éléments sélectionnés et comment ils sont connectés.	Explica los elementos seleccionados y cómo están conectados.
 Explain this message of the project check and how to fix it: {}	Erkläre diese Meldung der Projektprüfung und wie sie sich beheben lässt: {}	Explique ce message du contrôle du projet et comment le corriger : {}	Explica este mensaje de la comprobación del proyecto y cómo corregirlo: {}
@@ -2927,6 +2928,7 @@ Move buildings	Gebäude verschieben	Déplacer les bâtiments	Mover edificios
 Move down	Nach unten	Descendre	Bajar
 Move down in the 3D view (held)	In der 3D-Ansicht nach unten bewegen (gedrückt halten)	Descendre dans la vue 3D (maintenir)	Bajar en la vista 3D (mantener pulsado)
 Move faster with the keys of the 3D view	Mit den Tasten der 3D-Ansicht schneller bewegen	Se déplacer plus vite avec les touches de la vue 3D	Moverse más rápido con las teclas de la vista 3D
+Move inputs and outputs	Ein- und Ausgänge verschieben	Déplacer des entrées et sorties	Mover entradas y salidas
 Move left	Nach links	Déplacer à gauche	Mover a la izquierda
 Move left in the 3D view (held)	In der 3D-Ansicht nach links bewegen (gedrückt halten)	Aller à gauche dans la vue 3D (maintenir)	Moverse a la izquierda en la vista 3D (mantener pulsado)
 Move over	Hinüberbringen	Déplacer là-bas	Pasar al otro lado
@@ -3374,6 +3376,7 @@ Number the slots	Steckplätze nummerieren	Numéroter les emplacements	Numerar la
 Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
 Number with this scheme	Mit diesem Schema nummerieren	Numéroter avec ce schéma	Numerar con este esquema
 Number within the section if the target is in the same section	Nummer im Abschnitt, wenn das Ziel im selben Abschnitt liegt	Numéro dans la section si la cible est dans la même section	Número dentro de la sección si el destino está en la misma sección
+Numbered with the data of these points, now outdated: {}	Mit den Daten dieser Anschlüsse nummeriert, jetzt veraltet: {}	Numérotés avec les données de ces points, maintenant périmés : {}	Numerados con los datos de estos puntos, ahora obsoletos: {}
 Numbering	Nummerierung	Numérotation	Numeración
 Numbers for	Nummern für	Numéros pour	Números para
 Numbers removed from {} connections	Nummern von {} Verbindungen entfernt	Numéros retirés de {} liaisons	Números eliminados de {} conexiones
@@ -5327,6 +5330,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The drawing of the headings of this level; {heading} is their text. The first click adds it	Die Zeichnung der Überschriften dieser Ebene; {heading} ist ihr Text. Der erste Klick legt sie an	Le dessin des titres de ce niveau ; {heading} est leur texte. Le premier clic l'ajoute	El dibujo de los encabezados de este nivel; {heading} es su texto. El primer clic lo añade
 The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Die Zeichnung der Zwischensummen dieser Ebene; die erste ist auch die der Gesamtsumme und des Übertrags. Der erste Klick legt sie an	Le dessin des sous-totaux de ce niveau ; le premier est aussi celui du total et des sommes reportées. Le premier clic l'ajoute	El dibujo de los subtotales de este nivel; el primero es también el del total y de las sumas arrastradas. El primer clic lo añade
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Die Zeichnung dieser Seite kann nicht gelesen werden und wird nicht gespeichert, bis die Datei repariert ist: {}	Le dessin de cette page ne peut pas être lu et n'est pas enregistré tant que le fichier n'est pas réparé : {}	El dibujo de esta página no se puede leer y no se guarda hasta que se repare el archivo: {}
+The drawn point keeps its place, its wires, its symbolic address and its text; it takes the designation and the address of the target.	Der gezeichnete Anschluss behält seinen Platz, seine Drähte, seine symbolische Adresse und seinen Text; er bekommt Bezeichnung und Adresse des Ziels.	Le point dessiné garde sa place, ses fils, son adresse symbolique et son texte ; il prend la désignation et l'adresse de la cible.	El punto dibujado conserva su lugar, sus hilos, su dirección simbólica y su texto; toma la designación y la dirección del destino.
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Das Element wird nur gezeichnet, wenn dieser Text mit seinen Platzhaltern nicht leer ist, z. B. die Zeilen einer Revisionstabelle	L'élément n'est dessiné que si ce texte avec ses variables n'est pas vide, p. ex. les lignes d'un tableau des révisions	El elemento solo se dibuja si este texto con sus marcadores no está vacío, p. ej. las filas de una tabla de revisiones
 The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always	Das Element ist da, solange dies für die Eingaben des Symbols gilt, z. B. usb oder outlets >= 2; leer: immer	L'élément est présent tant que ceci est vrai pour les entrées du symbole, p. ex. usb ou outlets >= 2 ; vide : toujours	El elemento está presente mientras esto se cumple para las entradas del símbolo, p. ej. usb u outlets >= 2; vacío: siempre
 The enclosure is gone	Das Gehäuse gibt es nicht mehr	L'enveloppe n'existe plus	La envolvente ya no existe
@@ -5493,6 +5497,7 @@ The other branch deleted it, this one changed it	Der andere Zweig hat es gelösc
 The other branch: {}	Der andere Zweig: {}	L'autre branche : {}	La otra rama: {}
 The other computer shows the same code. Comparing it is optional.	Der andere Computer zeigt denselben Code. Ihn zu vergleichen ist freiwillig.	L'autre ordinateur affiche le même code. Le comparer est facultatif.	El otro equipo muestra el mismo código. Compararlo es opcional.
 The other paste commands and the choice beside a macro go before this setting.	Die anderen Befehle zum Einfügen und die Auswahl neben einem Makro gehen dieser Einstellung vor.	Les autres commandes de collage et le choix à côté d'une macro passent avant ce réglage.	Los demás comandos de pegar y la elección junto a una macro tienen prioridad sobre este ajuste.
+The other points with the same channel designation move too	Die anderen Anschlüsse mit derselben Kanalbezeichnung gehen mit	Les autres points avec la même désignation de canal se déplacent aussi	Los otros puntos con la misma designación de canal también se mueven
 The other way round than the rules for cables say; the reports of the cable follow	Andersherum, als die Regeln für Kabel es sagen; die Auswertungen des Kabels folgen	À l'inverse de ce que disent les règles des câbles ; les rapports du câble suivent	Al revés de lo que dicen las reglas de los cables; los informes del cable lo siguen
 The page belongs to a switched-off option – read only	Die Seite gehört zu einer ausgeschalteten Option – nur lesen	La page appartient à une option désactivée – lecture seule	La página pertenece a una opción desactivada: solo lectura
 The page has changed	Die Seite hat sich geändert	La page a changé	La página ha cambiado
@@ -6130,6 +6135,7 @@ Who deleted an object is shown once the changes are saved	Wer ein Objekt gelösc
 Whole accessory list: {}	Ganze Zubehörliste: {}	Liste d'accessoires entière : {}	Lista de accesorios completa: {}
 Whole assembly: {}	Ganze Baugruppe: {}	Ensemble entier : {}	Conjunto entero: {}
 Whole building	Ganzes Gebäude	Bâtiment entier	Edificio completo
+Whole channel	Ganzer Kanal	Canal entier	Canal completo
 Whole line-up	Ganze Anreihung	Juxtaposition entière	Fila completa
 Whole page	Ganze Seite	Page entière	Página entera
 Whole page: {}	Ganze Seite: {}	Page entière : {}	Página entera: {}
@@ -6642,6 +6648,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} imported into the parts database and placed as {}	{} in die Artikeldatenbank übernommen und als {} platziert	{} importé dans la base d'articles et placé comme {}	{} importado a la base de datos de artículos y colocado como {}
 {} in emergency operation	{} im Notbetrieb	{} en fonctionnement de secours	{} en funcionamiento de emergencia
 {} in {}	{} in {}	{} dans {}	{} en {}
+{} inputs and outputs moved	{} Ein- und Ausgänge verschoben	{} entrées et sorties déplacées	{} entradas y salidas movidas
 {} installation plan pages added	{} Installationsplanseiten hinzugefügt	{} pages de plan d'installation ajoutées	{} páginas de plano de instalación añadidas
 {} instead of {}	{} statt {}	{} au lieu de {}	{} en lugar de {}
 {} is being opened in another window already.	{} wird bereits in einem anderen Fenster geöffnet.	{} est déjà en cours d'ouverture dans une autre fenêtre.	{} ya se está abriendo en otra ventana.
