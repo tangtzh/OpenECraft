@@ -229,6 +229,11 @@ bobinas y del dimensionado de cables en pies en lugar de metros. Los cables cons
 un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
 definiciones de informe propias y los comandos siguen en metros.
 
+En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
+marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
+que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
+`list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
 **Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
 otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
 siguiente pasa al que viene después. Un conductor de protección solo va en una conexión de protección, una pantalla en

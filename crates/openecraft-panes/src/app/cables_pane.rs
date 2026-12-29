@@ -15,6 +15,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
+use openecraft_core::core_rules::{self, AgainstPart};
 use openecraft_core::{ops, structure};
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
@@ -34,6 +35,8 @@ struct Drawn {
     unplaced: Vec<(ConnectionKey, String)>,
     /// The terminal strips.
     strips: Vec<String>,
+    /// The cores of the cables with a part beside those of the part ([`core_rules::against_part`]).
+    parts: std::collections::HashMap<String, Option<AgainstPart>>,
 }
 
 /// The Cables pane: the cables of the view.
@@ -170,6 +173,7 @@ impl CablesPane {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
             self.drawn.strips = openecraft_core::strips::strip_tags(prj);
+            self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty()).map(|c| (c.tag.clone(), core_rules::against_part(prj, c))).collect();
             self.drawn.unplaced = openecraft_core::line::unplaced(prj).into_iter().map(|u| (u.key, u.names.join(" - "))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
@@ -206,6 +210,7 @@ impl CablesPane {
                             // The cores in their order, which the next wires take; each with its wires.
                             let list = c.core_list();
                             let rows = core_wires(&list, &used);
+                            let against = drawn.parts.get(&c.tag);
                             for (i, core) in list.iter().enumerate() {
                                 ui.horizontal_wrapped(|ui| {
                                     if ui.add_enabled_ui(row.is_none() && ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
@@ -224,11 +229,17 @@ impl CablesPane {
                                         ui.weak(core.as_str());
                                     }
                                     rows[i].iter().for_each(|w| link(ui, w));
+                                    if against.and_then(Option::as_ref).is_some_and(|a| a.in_part.get(i) == Some(&false)) {
+                                        ui.colored_label(crate::style::warning(), tr("not in the part")).on_hover_text(tr_fmt!("Part {} has no core of this designation", c.part));
+                                    }
                                     // A repeated designation shares the row of its first core.
                                     if !list[..i].contains(core) {
                                         ui.add_enabled_ui(cores, |ui| core_row(ui, session, drawn, c, core, choices, &mut out.command));
                                     }
                                 });
+                            }
+                            if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
+                                ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
                             }
                             ui.add_enabled_ui(cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
@@ -447,6 +458,16 @@ fn core_row(
             }
         }
     });
+}
+
+/// What the pane says below the cores about the part of the cable, and whether it only says that nothing could be
+/// compared. Nothing when the cable has every core of the part.
+pub fn part_text(against: Option<&AgainstPart>) -> Option<(String, bool)> {
+    match against {
+        None => Some((tr("Cores against the part: not verified, the part is unknown or states none").to_string(), true)),
+        Some(a) if a.missing.is_empty() => None,
+        Some(a) => Some((tr_fmt!("Cores of the part the cable does not have: {}", a.missing.join(" ")), false)),
+    }
 }
 
 /// The shield rows of `c`, each to remove, and the shields to add.

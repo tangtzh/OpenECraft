@@ -229,6 +229,11 @@ tourets et du dimensionnement des câbles en pieds au lieu de mètres. Les câbl
 mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La nomenclature, les tableaux,
 vos propres définitions de rapport et les commandes restent en mètres.
 
+Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
+marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
+manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
+`list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
+
 **Placer les conducteurs un par un** dans le même menu met les conducteurs libres d'un câble, l'un après
 l'autre, sur les fils que vous cliquez. Le conducteur au curseur est le suivant, la touche de la variante suivante
 passe à celui d'après. Un conducteur de protection ne va que sur une liaison de protection, un blindage sur un

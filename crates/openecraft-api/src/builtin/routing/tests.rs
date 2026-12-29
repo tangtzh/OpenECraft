@@ -1896,6 +1896,23 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
 
+/// F09.10: which cores the part has, and those of the part the cable lacks; `null` where the part says nothing.
+#[test]
+fn the_cores_of_a_cable_are_listed_beside_those_of_its_part() {
+    let mut s = demo();
+    let list = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    let listed = list(&mut s);
+    assert!(listed["cores"].as_array().unwrap().iter().all(|c| c["in_part"] == true) && listed["missing"] == json!([]), "{listed}");
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "cores": "BN BK GY VT" })).unwrap();
+    let listed = list(&mut s);
+    let vt = listed["cores"].as_array().unwrap().iter().find(|c| c["core"] == "VT").unwrap();
+    assert_eq!((&vt["in_part"], &listed["missing"]), (&json!(false), &json!(["GNYE"])));
+    let mut prj = s.project().unwrap().clone();
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().part.clear();
+    let listed = list(&mut crate::builtin::testing::with_project(prj));
+    assert!(listed["missing"].is_null() && listed["cores"][0]["in_part"].is_null(), "{listed}");
+}
+
 /// F09.10: the unit is one of how lengths are shown: the cables keep their metres.
 #[test]
 fn the_unit_of_cable_lengths_changes_no_cable() {
