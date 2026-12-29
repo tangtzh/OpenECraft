@@ -202,6 +202,11 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+*Order of the cores of cables* in *Connections › Wire crossings…* (`cable_end_rules --core_order plug_pins`) says in which
+order connections take the cores wherever they are given by rule, also on generated cables. *By the source* goes device by
+device, the terminals of a strip and the pins of a plug in their own order; the last choice goes by the pins of the plug
+where only the target of the cable is one. Cable definition lines without a standard cable number the cores along the line.
+
 **Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
 after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
 A protective core only goes on a protective conductor, a shield on a shield. A wire that is on a core already is

@@ -1044,6 +1044,7 @@ With `connected_devices` (`set_cable`) these and the cable, terminal and plug re
 `run_on_cables` (`step`, `cables`, `dry_run`) does one of these on several cables in one undo step: `reassign`,
 `reassign_all`, `collect`, `spare_terminals` or `free_terminals`; `cables` answers for each and `skipped` names those
 left out with the `reason`.
+`core_order` of `cable_end_rules` (`drawing`, `source`, `plug_pins`) sets the order in which connections take cores given by rule.
 `standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
 crosses, without its part and type.
 `insert_cable_part` (`page`, `points`, `part`, `cable`) makes a new cable of a part with its definition line: `cores`

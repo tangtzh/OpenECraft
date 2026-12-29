@@ -217,6 +217,12 @@ conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos lo
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
 
+*Orden de los conductores de los cables* en *Conexiones › Cruces de cables…* (`cable_end_rules --core_order plug_pins`) dice
+en qué orden toman las conexiones los conductores donde se asignan por regla, también en los cables generados. *Según el
+origen* va aparato por aparato, los bornes de un regletero y los pines de un conector en su propio orden; la última opción
+sigue los pines del conector si solo el destino del cable lo es. Las líneas de definición de cable sin cable estándar
+numeran los conductores a lo largo de la línea.
+
 **Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
 otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
 siguiente pasa al que viene después. Un conductor de protección solo va en una conexión de protección, una pantalla en

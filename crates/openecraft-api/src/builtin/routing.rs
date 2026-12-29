@@ -16,7 +16,7 @@ use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
-use openecraft_core::model::{Cable, ConnectionEnd, Project};
+use openecraft_core::model::{Cable, ConnectionEnd, CoreOrder, Project};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::parts::Part;
 use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
@@ -472,7 +472,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
-            optional("all", Kind::Bool, tr_const!("Reassign all in the order of the drawing; otherwise a connection on a core that fits stays there unless another one needs it")),
+            optional("all", Kind::Bool, tr_const!("Reassign all in the order set in the project (core_order of cable_end_rules); otherwise a connection on a core that fits stays there unless another one needs it")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the cores, change nothing")),
         ],
         run: reassign_cores,
@@ -596,6 +596,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("rules", Kind::List, tr_const!("The rules in their order: objects with by (terminal: the end at a terminal or plug; structure: the end whose structure identifiers come first; letters: the end whose device has one of the letters; tag: the end whose device tag comes first), letters (identifying letters separated by blanks) and end (source or target: what that end is)")),
             optional("default", Kind::Bool, tr_const!("Takes the rules of a new project")),
             optional("superior_devices", Kind::Bool, tr_const!("Cables lead to the outermost device their ends are nested in: to the box -U1 instead of its strip -U1-X1. Holds for generated cables, their numbering by ends and the reports of cables")),
+            optional("core_order", Kind::Str, tr_const!("The order in which connections take the cores of a cable where they are given by rule: drawing, source (device by device at the source, a strip or plug in its own order) or plug_pins (as source, but by the pins of the plug where only the target is one)")),
         ],
         run: cable_end_rules,
     },
@@ -2511,6 +2512,10 @@ fn selection_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let settings = &ctx.project().wire_settings;
     let (now, superior) = (&settings.cable_ends, a.value("superior_devices").and_then(Value::as_bool).unwrap_or(settings.superior_ends));
+    let order = match a.str("core_order") {
+        Some(k) => CoreOrder::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown order of the cores: {} (drawing, source or plug_pins)", k)))?,
+        None => settings.core_order,
+    };
     let mut rules = if a.flag("default") { EndRules::standard() } else { now.clone() };
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
@@ -2532,12 +2537,13 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         out
     });
-    let answer = json!({ "rules": list.collect::<Vec<_>>(), "superior_devices": superior });
-    if rules == *now && superior == settings.superior_ends {
+    let answer = json!({ "rules": list.collect::<Vec<_>>(), "superior_devices": superior, "core_order": order.key() });
+    if rules == *now && superior == settings.superior_ends && order == settings.core_order {
         return Ok(answer);
     }
     ctx.edit(|prj| {
-        (prj.wire_settings.cable_ends, prj.wire_settings.superior_ends) = (rules, superior);
+        let set = &mut prj.wire_settings;
+        (set.cable_ends, set.superior_ends, set.core_order) = (rules, superior, order);
         Ok(answer)
     })
 }

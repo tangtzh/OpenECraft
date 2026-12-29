@@ -218,6 +218,12 @@ die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nim
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
 
+*Reihenfolge der Adern von Kabeln* unter *Verbindungen › Leitungskreuzungen…* (`cable_end_rules --core_order plug_pins`)
+sagt, in welcher Reihenfolge Verbindungen die Adern erhalten, wo diese nach Regel vergeben werden, auch bei generierten
+Kabeln. *Nach der Quelle* geht Gerät für Gerät vor, die Klemmen einer Leiste und die Pins eines Steckers in ihrer eigenen
+Reihenfolge; die letzte Wahl geht nach den Pins des Steckers, wenn nur das Ziel des Kabels einer ist.
+Kabeldefinitionslinien ohne Standardkabel nummerieren die Adern entlang der Linie.
+
 **Adern einzeln platzieren** im selben Menü legt die freien Adern eines Kabels nacheinander auf die
 Leitungen, die Sie anklicken. Am Zeiger steht die nächste Ader, die Taste für die nächste Variante geht zur
 übernächsten weiter. Eine Schutzleiterader kommt nur auf einen Schutzleiter, ein Schirm auf einen Schirm. Eine

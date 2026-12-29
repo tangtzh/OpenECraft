@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CoreOrder, JumpStyle, JumpWire, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -43,6 +43,13 @@ impl App {
             openecraft_ui::ui_kit::card_header(ui, tr("Source and target of cables"));
             cable_end_rules(ui, &mut s.cable_ends);
             ui.checkbox(&mut s.superior_ends, tr("Cables lead to the superior device")).on_hover_text(tr("To the box -U1 instead of its strip -U1-X1: when cables are generated or numbered by their ends, and in the reports of cables"));
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Order of the cores of cables"));
+            for v in CoreOrder::ALL {
+                ui.radio_value(&mut s.core_order, *v, core_order_title(*v));
+            }
+            ui.weak(tr("Counts where cores are given by rule: generated cables, Reassign all cores, Collect connections and inserted cable parts. Connections that have a core keep it."));
         });
         let can = self.plugins.command("standard_cable").is_some();
         let standard = openecraft_ui::ui_kit::card(ui, |ui| {

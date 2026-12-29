@@ -1894,3 +1894,14 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
+
+/// F09.10: the order of the cores is a setting of the project beside the ends of its cables.
+#[test]
+fn the_order_of_the_cores_is_set_with_the_ends_of_cables() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    assert_eq!(run(&mut s, "cable_end_rules", json!({})).unwrap()["core_order"], "drawing");
+    assert!(run(&mut s, "cable_end_rules", json!({ "core_order": "colour" })).unwrap_err().contains("colour"));
+    let set = run(&mut s, "cable_end_rules", json!({ "core_order": "plug_pins" })).unwrap();
+    assert_eq!((&set["core_order"], s.project().unwrap().wire_settings.core_order.key()), (&json!("plug_pins"), "plug_pins"));
+    assert_eq!(run(&mut s, "cable_end_rules", json!({ "superior_devices": true })).unwrap()["core_order"], "plug_pins");
+}
