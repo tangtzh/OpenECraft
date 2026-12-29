@@ -634,3 +634,18 @@ fn a_stripping_length_is_set_by_hand() {
     }
     assert_eq!(strip(&run("set_stripping_length", json!({ "at": at, "to": to, "length": 0 })).unwrap()), auto);
 }
+
+#[test]
+fn a_code_finds_its_wires_and_items() {
+    let mut s = demo();
+    let list = run(&mut s, "wiring_list", json!({})).unwrap();
+    let wire = list["wires"].as_array().unwrap().iter().find(|w| w["number"] != "").unwrap().clone();
+    let found = run(&mut s, "find_by_code", json!({ "code": wire["number"] })).unwrap();
+    let found = found["wires"].as_array().unwrap();
+    assert!(found.iter().any(|w| w["from"] == wire["from"] && w["to"] == wire["to"] && w["status"] == "open"));
+    assert!(found.iter().all(|w| w["number"] == wire["number"]));
+    let item = run(&mut s, "find_by_code", json!({ "code": "-S1" })).unwrap()["items"][0].clone();
+    run(&mut s, "mark_mounted", json!({ "item": item["item"], "state": "mounted" })).unwrap();
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "-s1" })).unwrap()["items"][0]["state"], "mounted");
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "no such code" })).unwrap(), json!({ "wires": [], "items": [] }));
+}

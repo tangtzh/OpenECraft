@@ -48,3 +48,13 @@ comprobación con estado como CSV.
 Un hilo o elemento pulsado en la vista 2D o 3D se hace visible en su lista de
 comprobación; Ajustes › Apariencia › *Desplazarse hasta el hilo o componente seleccionado*
 lo desactiva.
+
+## Encontrar por un código escaneado
+
+Ambos asistentes tienen un campo para un **código escaneado o escrito**. Un lector de códigos de barras o
+QR que funciona como un teclado escribe el código y envía Intro, y el campo queda listo para el
+siguiente. En el asistente de cableado, un código es el identificador de un hilo en las listas para
+máquinas de hilos, un número de hilo, un punto de conexión (`-K1:A1`) o un dispositivo (`-K1`); en el
+asistente de montaje, una designación de dispositivo o un número de artículo. Una designación se
+encuentra también sin su estructura. De varios resultados viene primero el primero que aún requiere
+trabajo, e Intro o el mismo código otra vez pasa al siguiente. El comando es `find_by_code`.

@@ -50,3 +50,13 @@ Checkliste mit Status als CSV.
 Ein in der 2D- oder 3D-Ansicht angeklickter Draht oder ein Element wird in seiner
 Checkliste ins Bild geblättert; Einstellungen › Erscheinungsbild › *Zum ausgewählten Draht oder
 Betriebsmittel blättern* schaltet dies ab.
+
+## Über einen gescannten Code finden
+
+Beide Assistenten haben ein Feld für einen **gescannten oder eingegebenen Code**. Ein Barcode- oder
+QR-Scanner, der wie eine Tastatur arbeitet, gibt den Code ein und sendet Enter, und das Feld ist für den
+nächsten bereit. Im Verdrahtungsassistenten ist ein Code die ID eines Drahts in den Listen für
+Drahtmaschinen, eine Leitungsnummer, ein Anschluss (`-K1:A1`) oder ein Betriebsmittel (`-K1`); im
+Montageassistenten ein Betriebsmittelkennzeichen oder eine Artikelnummer. Ein Kennzeichen wird auch ohne
+seine Struktur gefunden. Bei mehreren Treffern kommt zuerst der erste, an dem noch etwas zu tun ist, und
+Enter oder derselbe Code noch einmal geht zum nächsten. Der Befehl ist `find_by_code`.

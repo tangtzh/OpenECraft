@@ -10,7 +10,9 @@ use crate::panel_ui::PanelUi;
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Check, Order, Side, State, Status, Step, Verdict};
+use crate::code_field::CodeField;
 use crate::session::Session;
+use openecraft_harness_formats::workshop_code;
 use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
 use egui::{vec2, Color32, RichText, Stroke};
@@ -134,6 +136,7 @@ pub struct WiringUi {
     /// The checklist scrolls to the current wire when it is drawn next.
     scroll: bool,
     note: String,
+    code: CodeField,
     /// Export of the checklist as CSV requested.
     pub export: bool,
 }
@@ -335,6 +338,24 @@ impl WiringUi {
         panel.focus_wire(prj, w);
     }
 
+    /// Makes the wire the current one that `code` stands for; of several the first that needs work, and the next one
+    /// each time the code comes again.
+    pub fn find(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, code: &str) {
+        let hits = workshop_code::wires(prj, an, code);
+        let mut found: Vec<Step> = self.steps(prj, an).into_iter().filter(|s| hits.contains(&s.wire)).collect();
+        if found.is_empty() && !hits.is_empty() {
+            // Its wires are in another enclosure.
+            self.enclosure = None;
+            found = self.steps(prj, an).into_iter().filter(|s| hits.contains(&s.wire)).collect();
+        }
+        let todo = |s: &Step| if self.checking { wiring::check(prj, &an.wiring[s.wire]) == Check::ToCheck } else { s.status != Status::Done };
+        let open: Vec<bool> = found.iter().map(todo).collect();
+        if let Some(i) = self.code.pick(code, &open) {
+            self.select(prj, panel, &an.wiring[found[i].wire]);
+            self.scroll = true;
+        }
+    }
+
     /// Goes on with the next wire that needs work after `wire` (an index of `an.wiring`).
     fn advance(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, wire: usize) {
         let steps = self.steps(prj, an);
@@ -443,6 +464,9 @@ impl WiringUi {
                 ui.label(tr_fmt!("{} connected at one end · {} locked", prog.one_end, prog.locked));
             }
             openecraft_ui::ui_kit::hairline(ui);
+            if let Some(code) = self.code.ui(ui, tr("Selects the wire with this number, connection point or device, or this ID of the lists for wire machines")) {
+                self.find(prj, an, panel, &code);
+            }
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("wiring_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {

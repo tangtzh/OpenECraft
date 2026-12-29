@@ -43,3 +43,12 @@ another part after they were mounted are flagged by the check. Commands
 
 A wire or item clicked in the 2D or 3D view is scrolled into view in its checklist;
 Settings › Appearance › *Scroll to the selected wire or component* turns this off.
+
+## Find by a scanned code
+
+Both assistants have a field for a **scanned or typed code**. A barcode or QR scanner that works as
+a keyboard types the code and sends Enter, and the field is ready for the next one. In the wiring
+assistant a code is the ID of a wire in the lists for wire machines, a wire number, a connection
+point (`-K1:A1`) or a device (`-K1`); in the mounting assistant a device tag or a part number. A tag
+is also found without its structure. Of several matches the first that still needs work comes first,
+and Enter or the same code again goes on with the next one. The command is `find_by_code`.

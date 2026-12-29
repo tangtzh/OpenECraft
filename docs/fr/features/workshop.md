@@ -48,3 +48,13 @@ dotés d'un autre article après leur montage sont signalés par le contrôle. C
 Un fil ou un élément cliqué dans la vue 2D ou 3D est rendu visible dans sa liste de
 contrôle ; Paramètres › Apparence › *Faire défiler jusqu'au fil ou composant sélectionné*
 désactive ce comportement.
+
+## Trouver par un code scanné
+
+Les deux assistants ont un champ pour un **code scanné ou saisi**. Un lecteur de codes-barres ou de codes
+QR qui fonctionne comme un clavier saisit le code et envoie Entrée, et le champ est prêt pour le suivant.
+Dans l'assistant de câblage, un code est l'identifiant d'un fil dans les listes pour machines à fils, un
+numéro de fil, un point de raccordement (`-K1:A1`) ou un appareil (`-K1`) ; dans l'assistant de montage, un repère
+d'appareil ou un numéro d'article. Un repère est trouvé aussi sans sa structure. Parmi plusieurs
+résultats vient d'abord le premier qui demande encore du travail, et Entrée ou le même code encore une
+fois passe au suivant. La commande est `find_by_code`.
