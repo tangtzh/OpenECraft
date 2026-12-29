@@ -562,3 +562,8 @@
 562	project.junctions_as_dots
 563	project.plc_reuse_addresses
 564	project.plc_manual_addresses
+565	cable.alternative_cross_section
+566	cable.size
+567	cable.type_size
+568	cable.size_length
+569	cable.type_size_length

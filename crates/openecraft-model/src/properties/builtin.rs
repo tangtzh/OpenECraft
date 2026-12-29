@@ -680,4 +680,10 @@ pub(super) const ROWS: &[Row] = &[
     // New PLC points and cards take addresses freed between the others (F10.5, `plc_hw::space`).
     r("project.plc_reuse_addresses", tr_const!("New PLC points and cards take free addresses between the others"), Project, Plc, Bool, ""),
     r("project.plc_manual_addresses", tr_const!("PLC points are placed without an address"), Project, Plc, Bool, ""),
+    // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
+    r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
+    r("cable.size", tr_const!("Cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
+    r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
 ];
