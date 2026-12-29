@@ -229,6 +229,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The bus systems have further kinds ([`devdesc::BusKind`], roadmap F10.3), which the builds before cannot read, and a
 /// station and a bus port network data ([`plc_hw::PortNet`]), which they would drop on a save.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
+/// builds before cannot read, and exceptions, the strategy a next tool and holding tabs, a cutout a shape
+/// ([`panel::CutoutForm`]), which they would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

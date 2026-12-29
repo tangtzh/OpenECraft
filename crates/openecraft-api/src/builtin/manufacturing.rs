@@ -11,7 +11,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::exporters::HARNESSES;
@@ -71,6 +71,10 @@ impl Plugin for PanelManufacturing {
             })
             .exporter_with("copper_bar_dxf_zip", tr_const!("All copper bars, flat patterns (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, ENCLOSURE)], |prj, _, a| {
                 Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
+            })
+            .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
+                let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
+                Ok(Export::Text(machine_file::write(&machines::get(prj, id)?)?))
             })
             .exporter_with("nc_dxf", tr_const!("NC data of a sheet (DXF)"), "dxf", false, vec![ONE_ENCLOSURE, NC_SHEET], |prj, _, a| {
                 let (enc, sheet) = nc_sheet(prj, a)?;
@@ -132,6 +136,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("remove", Kind::Bool, tr_const!("Removes the machine from the project")),
         ],
         run: set_machine,
+    },
+    CtxSpec {
+        name: "import_cnc_machine",
+        help: tr_const!("Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown"),
+        params: &[
+            param("text", Kind::Str, tr_const!("The content of the file (JSON)")).no_file(),
+            optional("id", Kind::Str, tr_const!("Another machine id (snake_case) than the one of the file, to have both")).no_file(),
+            optional("replace", Kind::Bool, tr_const!("Replaces the machine of the same id, which is refused otherwise")),
+        ],
+        run: import_machine,
     },
     CtxSpec {
         name: "machining_strategy",
@@ -476,6 +490,35 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         Ok(machine_json(&m))
     })
+}
+
+fn import_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let machine_file::Read { mut machine, unknown } = machine_file::read(a.req("text"))?;
+    if let Some(id) = a.str("id").map(str::trim).filter(|s| !s.is_empty()) {
+        machine.id = id.to_string();
+    }
+    if !crate::is_snake_case(&machine.id) {
+        return Err(tr_fmt!("Machine id {} is not snake_case", machine.id));
+    }
+    let there = machines::find(ctx.project(), &machine.id);
+    let replaced = there.as_ref().is_some_and(|m| *m != machine);
+    if replaced && !a.flag("replace") {
+        return Err(tr_fmt!("There is another machine {} already: replace it, or give the new one another id", machine.id));
+    }
+    if there.is_none() || replaced {
+        ctx.edit(|prj| {
+            let own = &mut prj.layout.manufacturing.machines;
+            match own.iter_mut().find(|m| m.id == machine.id) {
+                Some(m) => *m = machine.clone(),
+                None => own.push(machine.clone()),
+            }
+            Ok(())
+        })?;
+    }
+    let mut v = machine_json(&machine);
+    v["replaced"] = replaced.into();
+    v["unknown"] = unknown.into();
+    Ok(v)
 }
 
 fn strategy_json(prj: &Project) -> Value {

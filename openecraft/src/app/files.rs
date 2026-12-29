@@ -1607,6 +1607,7 @@ impl App {
                 },
                 Err(e) => self.notify_error(ctx, e),
             },
+            Purpose::CncMachine => self.machine_loaded(ctx, &loaded.text()),
             Purpose::Document => self.load_document(ctx, &loaded),
             Purpose::Image => self.load_image(ctx, &loaded),
             Purpose::InsertDrawing => self.load_drawing(ctx, &loaded),

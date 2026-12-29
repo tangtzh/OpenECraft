@@ -109,6 +109,7 @@ A name expected at the end of the program	Am Ende des Programms wird ein Name er
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
 A new row needs a value in the column {}	Eine neue Zeile braucht einen Wert in der Spalte {}	Une nouvelle ligne a besoin d'une valeur dans la colonne {}	Una fila nueva necesita un valor en la columna {}
 A number for every level	Eine Nummer für jede Etage	Un numéro pour chaque étage	Un número para cada nivel
+A number of the machine is negative or too large	Eine Zahl der Maschine ist negativ oder zu groß	Un nombre de la machine est négatif ou trop grand	Un número de la máquina es negativo o demasiado grande
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
 A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at	Eine Seite für jedes Betriebsmittel der exportierten Seiten, hinter ihnen: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist	Une page pour chaque appareil des pages exportées, à leur suite : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné	Una página por cada dispositivo de las páginas exportadas, tras ellas: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado
 A page is completed with a description or a reason for the change	Eine Seite wird mit einer Beschreibung oder einem Grund der Änderung abgeschlossen	Une page est terminée avec une description ou un motif de la modification	Una página se completa con una descripción o un motivo del cambio
@@ -3643,6 +3644,8 @@ The lock {} was left by a program that stopped and was taken over	Die Sperre {} 
 The loop does not end within a cycle	Die Schleife endet nicht innerhalb eines Zyklus	La boucle ne se termine pas en un cycle	El bucle no termina dentro de un ciclo
 The lower limit {} is above the upper limit {}	Die untere Grenze {} liegt über der oberen Grenze {}	La limite inférieure {} dépasse la limite supérieure {}	El límite inferior {} es mayor que el límite superior {}
 The luminaire can hang 0 to {} mm below the ceiling	Die Leuchte kann 0 bis {} mm unter der Decke hängen	Le luminaire peut être suspendu de 0 à {} mm sous le plafond	La luminaria puede colgar de 0 a {} mm por debajo del techo
+The machine cannot be read: {}	Die Maschine kann nicht gelesen werden: {}	La machine ne peut pas être lue : {}	No se puede leer la máquina: {}
+The machine of the file has no id	Die Maschine der Datei hat keine ID	La machine du fichier n'a pas d'identifiant	La máquina del archivo no tiene id
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The macro contains itself: {}	Das Makro enthält sich selbst: {}	La macro se contient elle-même : {}	La macro se contiene a sí misma: {}
 The macro is empty	Das Makro ist leer	La macro est vide	La macro está vacía
@@ -3964,6 +3967,7 @@ This function runs only inside the evaluator	Diese Funktion läuft nur innerhalb
 This git does not note what a merge left in the files, so changes in them could get lost: finish the merge with git, or install git 2.33 or newer	Dieses git merkt sich nicht, was ein Merge in den Dateien hinterließ, und Änderungen darin könnten verloren gehen: Schließen Sie den Merge mit git ab, oder installieren Sie git 2.33 oder neuer	Ce git ne note pas ce qu'une fusion a laissé dans les fichiers, et des modifications pourraient s'y perdre : terminez la fusion avec git ou installez git 2.33 ou plus récent	Este git no anota lo que una fusión dejó en los archivos y podrían perderse cambios en ellos: termine la fusión con git o instale git 2.33 o posterior
 This host is not the computer you connected with before as {}.	Dieser Host ist nicht der Computer, mit dem Sie sich zuvor als {} verbunden haben.	Cet hôte n'est pas l'ordinateur auquel vous vous êtes connecté auparavant en tant que {}.	Este anfitrión no es el equipo con el que se conectó antes como {}.
 This host was met before as {} and shows another name now.	Dieser Host war zuvor als {} bekannt und zeigt jetzt einen anderen Namen.	Cet hôte était connu auparavant sous le nom {} et montre maintenant un autre nom.	Este anfitrión se conocía antes como {} y ahora muestra otro nombre.
+This is no file of a CNC machine	Das ist keine Datei einer CNC-Maschine	Ce n'est pas le fichier d'une machine CNC	Este no es un archivo de una máquina CNC
 This is not the computer you connected with before as {}. Double-check the code before approving.	Das ist nicht der Computer, mit dem Sie vorher als {} verbunden waren. Prüfen Sie den Code genau, bevor Sie zustimmen.	Ce n'est pas l'ordinateur auquel vous étiez connecté auparavant sous le nom {}. Vérifiez bien le code avant d'approuver.	Este no es el equipo con el que se conectó antes como {}. Compruebe bien el código antes de aprobar.
 This is subproject {} of {}	Dies ist Teilprojekt {} von {}	Ceci est le sous-projet {} de {}	Este es el subproyecto {} de {}
 This project is not a subproject	Dieses Projekt ist kein Teilprojekt	Ce projet n'est pas un sous-projet	Este proyecto no es un subproyecto
@@ -4008,6 +4012,8 @@ To the left	Nach links	Vers la gauche	Hacia la izquierda
 To the right	Nach rechts	Vers la droite	Hacia la derecha
 Tonne	Tonne	Tonne	Tonelada
 Too warm: {}	Zu warm: {}	Trop chaud : {}	Demasiado caliente: {}
+Tool number {} is used twice	Werkzeugnummer {} ist doppelt vergeben	Le numéro d'outil {} est utilisé deux fois	El número de herramienta {} se usa dos veces
+Tool {} has no size	Werkzeug {} hat keine Größe	L'outil {} n'a pas de dimension	La herramienta {} no tiene tamaño
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total of {} devices	Summe von {} Geräten	Total de {} appareils	Total de {} dispositivos

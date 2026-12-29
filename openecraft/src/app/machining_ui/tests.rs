@@ -1,7 +1,7 @@
 use super::*;
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::manufacturing::handoff;
+use openecraft_core::manufacturing::{handoff, machine_file};
 use openecraft_core::manufacturing::machines::{self, Tool, ToolKind};
 use openecraft_core::sample::demo_project;
 use openecraft_panes::app::plugins_ui::run_named;
@@ -207,4 +207,48 @@ fn a_machine_with_a_template_is_stored_and_a_wrong_one_is_not() {
     assert!(plate.0.ends_with(".mpf"), "{}", plate.0);
     machine.template = "[drill]\nX{z}\n".into();
     assert!(machine_problem(&machine).unwrap().contains("line 2"));
+}
+
+#[test]
+fn a_machine_of_a_file_is_a_draft_until_it_is_applied() {
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut session = Session::new(demo_project(), None);
+    let mut machine = machines::get(&session.prj, "drill_mill_iso").unwrap();
+    let same = machine_file::write(&machine).unwrap();
+    machine.feed = 450.0;
+    let text = machine_file::write(&machine).unwrap();
+    let mut st = MachiningUi::default();
+    // What is there already as in the file is only told.
+    assert!(load_machine(&mut st, &session.prj, &same).unwrap().is_some());
+    assert_eq!(st.draft, None);
+    assert!(load_machine(&mut st, &session.prj, "{}").is_err());
+
+    // A changed one of the same id replaces it, or is added beside it.
+    assert_eq!(load_machine(&mut st, &session.prj, &text), Ok(None));
+    assert!(load_machine(&mut st, &session.prj, &text).is_err(), "a draft is not lost");
+    let draw = |st: &mut MachiningUi, s: &mut Session| texts(&ctx, |ui| assert_eq!(machining_pane(s, &plugins, st, 0, ui), MachiningOut::default()));
+    let shown = no_step(&mut session, |s| {
+        draw(&mut st, s);
+        draw(&mut st, s)
+    });
+    assert!(shown.iter().any(|t| t.starts_with("Replaces ")), "{shown:?}");
+    no_step(&mut session, |s| click(&ctx, "Add as a new machine", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(st.draft.as_ref().unwrap().id, "drill_mill_iso_2");
+    let shown = draw(&mut st, &mut session);
+    assert!(!shown.iter().any(|t| t.starts_with("Replaces ")), "{shown:?}");
+    one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(session.prj.layout.manufacturing.machines, [machines::Machine { id: "drill_mill_iso_2".into(), ..machine }]);
+}
+
+#[test]
+fn the_machine_shown_is_saved_as_a_file() {
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut session = Session::new(demo_project(), None);
+    let mut st = MachiningUi { machine: "punch_turret".into(), ..Default::default() };
+    let mut draw = |label: &str| no_step(&mut session, |s| click(&ctx, label, |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let (name, ext, content) = draw("Save machine…").save.unwrap();
+    assert_eq!((name.as_str(), ext.as_str()), ("punch_turret.json", "json"));
+    let read = machine_file::read(&String::from_utf8(content).unwrap()).unwrap();
+    assert_eq!(read.machine, machines::get(&demo_project(), "punch_turret").unwrap());
+    assert!(draw("Load machine…").load_machine);
 }

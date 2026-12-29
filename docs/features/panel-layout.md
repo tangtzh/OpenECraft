@@ -434,6 +434,12 @@ sections and their placeholders. What a template has no section for is left to t
 names it. Nothing checks whether the machine understands the lines: try a new template without a
 workpiece first.
 
+*Save machine…* writes a machine with its tools, exceptions and program format as a file, and *Load
+machine…* takes it into another project. The loaded machine is shown first and is in the project once
+it is applied. If the project has another machine of the same id, it is replaced, or *Add as a new
+machine* keeps both. The commands are the export `cnc_machine` and `import_cnc_machine`, which replaces
+a machine only with `replace=true`. Settings that this version does not know are named and left out.
+
 For a machine that takes a drawing, *NC data as DXF and DWG* in the same pane sets the layer
 and the colour of the outline, the holes, the threads, the weld studs and the cutouts. A
 layer name may hold `{face}`, `{diameter}` and `{thread}`: `HOLE_D{diameter}` makes a layer

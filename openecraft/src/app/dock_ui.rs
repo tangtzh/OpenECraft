@@ -514,6 +514,9 @@ impl App {
                 if let Some(n) = out.note {
                     self.notify_ok(&ctx, n);
                 }
+                if out.load_machine {
+                    self.io.open(&ctx, crate::io::Purpose::CncMachine);
+                }
                 match out.save {
                     // Only a list that was saved counts as exported.
                     Some((name, ext, content)) if out.record_wires => {

@@ -496,6 +496,13 @@ Fenster zeigt die Abschnitte und ihre Platzhalter. Wofür eine Vorlage keinen Ab
 der Handarbeit überlassen, und der Plan nennt es. Nichts prüft, ob die Maschine die Zeilen versteht:
 Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
 
+*Maschine speichern…* schreibt eine Maschine mit ihren Werkzeugen, Ausnahmen und ihrem Programmformat
+in eine Datei, und *Maschine laden…* übernimmt sie in ein anderes Projekt. Die geladene Maschine wird
+zuerst gezeigt und ist im Projekt, sobald sie übernommen wird. Hat das Projekt eine andere Maschine
+derselben ID, wird diese ersetzt, oder *Als neue Maschine hinzufügen* behält beide. Die Befehle sind der
+Export `cnc_machine` und `import_cnc_machine`, der eine Maschine nur mit `replace=true` ersetzt.
+Einstellungen, die diese Version nicht kennt, werden genannt und ausgelassen.
+
 Für eine Maschine, die eine Zeichnung liest, legt *NC-Daten als DXF und DWG* im selben Fenster
 den Layer und die Farbe der Kontur, der Bohrungen, der Gewinde, der Schweißbolzen und der
 Ausschnitte fest. Ein Layername kann `{face}`, `{diameter}` und `{thread}` enthalten:

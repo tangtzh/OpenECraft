@@ -487,6 +487,13 @@ volet montre les sections et leurs variables. Ce pour quoi un modèle n'a pas de
 travail manuel, et le plan le nomme. Rien ne vérifie si la machine comprend les lignes : essayez
 d'abord un nouveau modèle sans pièce.
 
+*Enregistrer la machine…* écrit une machine avec ses outils, ses exceptions et son format de programme
+dans un fichier, et *Charger une machine…* la reprend dans un autre projet. La machine chargée est
+d'abord montrée ; elle est dans le projet une fois appliquée. Si le projet a une autre machine du même
+identifiant, elle est remplacée, ou *Ajouter comme nouvelle machine* garde les deux. Les commandes sont
+l'export `cnc_machine` et `import_cnc_machine`, qui ne remplace une machine qu'avec `replace=true`. Les
+réglages que cette version ne connaît pas sont nommés et omis.
+
 Pour une machine qui lit un dessin, *Données CN en DXF et DWG* dans la même fenêtre fixe le
 calque et la couleur du contour, des perçages, des filetages, des goujons soudés et des
 découpes. Un nom de calque peut contenir `{face}`, `{diameter}` et `{thread}` :

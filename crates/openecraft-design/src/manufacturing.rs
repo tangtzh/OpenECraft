@@ -13,6 +13,7 @@ pub mod configurator;
 pub mod contour;
 pub mod feedback;
 pub mod handoff;
+pub mod machine_file;
 pub mod machines;
 pub mod nc_files;
 pub mod post;

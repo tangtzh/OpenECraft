@@ -485,6 +485,13 @@ secciones y sus marcadores. Aquello para lo que una plantilla no tiene sección 
 mano, y el plan lo nombra. Nada comprueba si la máquina entiende las líneas: pruebe primero una
 plantilla nueva sin pieza.
 
+*Guardar máquina…* escribe una máquina con sus herramientas, excepciones y formato de programa en un
+archivo, y *Cargar máquina…* la toma en otro proyecto. La máquina cargada se muestra primero y está en
+el proyecto cuando se aplica. Si el proyecto tiene otra máquina del mismo id, se sustituye, o *Añadir
+como máquina nueva* conserva ambas. Los comandos son la exportación `cnc_machine` e
+`import_cnc_machine`, que solo sustituye una máquina con `replace=true`. Los ajustes que esta versión no
+conoce se nombran y se omiten.
+
 Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un
 nombre de capa puede contener `{face}`, `{diameter}` y `{thread}`: `HOLE_D{diameter}` da una
