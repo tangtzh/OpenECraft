@@ -772,7 +772,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("wire_machines", &["analysis", "charset", "harness_export", "model", "wire_record", "xml"]),
     // wire_record: which wires of the processing list the machines got (F26.8)
     ("wire_record", &["analysis", "harness", "harness_export", "model"]),
-    ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
+    ("aml", &["devdesc", "interchange", "issue", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),

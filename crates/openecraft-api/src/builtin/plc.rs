@@ -411,6 +411,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: import_automationml,
     },
     CtxSpec {
+        name: "check_plc_export",
+        help: tr_const!("Lists what another program may miss in the AutomationML file of the PLC hardware: stations and cards without a type designation, card names used twice on a rack, points without a symbolic address or with one used twice"),
+        params: &[optional("configuration", Kind::Str, tr_const!("Only the stations of this configuration project, with what is on their bus systems (default: all)"))],
+        run: check_plc_export,
+    },
+    CtxSpec {
         name: "disconnect_port",
         help: tr_const!("Removes the bus connection of a port"),
         params: &[param("port", Kind::Str, tr_const!("Port as station:port or device:port"))],
@@ -1326,9 +1332,16 @@ fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let r = openecraft_aml::aml::import(prj, a.req("text"))?;
         let mut v = hardware_json(prj);
-        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized });
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized, "parts_not_found": r.missing_parts, "not_in_file": r.not_in_file });
         Ok(v)
     })
+}
+
+fn check_plc_export(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let options = openecraft_aml::aml::Options { configuration: a.str("configuration").unwrap_or_default().trim().to_string(), ..Default::default() };
+    let prj = ctx.project();
+    let issues = openecraft_aml::aml::problems(prj, &openecraft_core::netlist::Netlist::build(prj, true), &options).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+    Ok(json!({ "problems": issues.iter().map(|i| i.message()).collect::<Vec<_>>() }))
 }
 
 fn list_device_descriptions(prj: &Project, a: &Args) -> Result<Value, String> {

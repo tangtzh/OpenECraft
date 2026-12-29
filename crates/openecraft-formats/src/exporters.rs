@@ -30,6 +30,9 @@ const TEXT_FROM: Param = optional("text_from", Kind::Str, tr_const!("Text the ma
 const TEXT_TO: Param = optional("text_to", Kind::Str, tr_const!("Text the machine prints at the end of every wire (as text_from)"));
 const TEXT_MIDDLE: Param = optional("text_middle", Kind::Str, tr_const!("Text the machine prints between the ends of every wire (as text_from)"));
 const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
+const CONFIGURATION: Param = optional("configuration", Kind::Str, tr_const!("Only the stations of this configuration project, with what is on their bus systems (default: all)"));
+const APC_VERSION: Param = optional_values("version", tr_const!("Version of the application recommendation AR APC the file names: 1.0.0, 1.1.0, 1.2.0 (default) or 1.3.0"), &openecraft_aml::aml::VERSIONS);
+const PORT_LINKS: Param = optional("port_links", Kind::Bool, tr_const!("The connections from port to port (default true); false: only which devices are on a bus system"));
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
@@ -213,10 +216,21 @@ const PLACES: &[(&str, &str)] = &[
     ("freecad", "kicad_symbols"),
 ];
 
+/// What the export `aml` holds by its arguments.
+fn aml_options(a: &Args) -> openecraft_aml::aml::Options {
+    use openecraft_aml::aml::{Options, VERSIONS};
+    let default = Options::default();
+    Options {
+        configuration: a.str("configuration").unwrap_or_default().trim().to_string(),
+        version: a.str("version").and_then(|v| VERSIONS.into_iter().find(|x| *x == v.trim())).unwrap_or(default.version),
+        port_links: a.value("port_links").is_none() || a.flag("port_links"),
+    }
+}
+
 fn entries() -> Vec<Exporter> {
     let mut reg = Registry::default();
     reg
-    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![], text(|prj, an, _| Ok(openecraft_aml::aml::export(prj, &an.netlist))))
+    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![CONFIGURATION, APC_VERSION, PORT_LINKS], text(|prj, an, a| openecraft_aml::aml::export_with(prj, &an.netlist, &aml_options(a))))
     .exporter_with("kbl", tr_const!("Harness (KBL, VDA 4964)"), "kbl", false, vec![HARNESS_OPT], text(|prj, an, a| openecraft_harness_formats::kbl::export(prj, an, a.str("harness"))))
     .exporter_with("kbl_zip", tr_const!("All harnesses as KBL files (ZIP)"), "zip", true, vec![], |prj, an, _| {
         with_harnesses(prj)?;

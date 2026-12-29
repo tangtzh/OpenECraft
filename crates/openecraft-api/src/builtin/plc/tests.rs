@@ -871,3 +871,13 @@ fn terminals_numbered_with_plc_data_can_keep_their_designations() {
     assert_eq!(v["schemes"][0]["groups"].as_array().unwrap().len(), 2, "{v}");
     assert!(run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "cables", "format": "{address}" }] })).is_err());
 }
+
+#[test]
+fn the_export_of_the_hardware_is_checked_before() {
+    let mut s = with_supply_and_drives();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1" })).unwrap();
+    let v = run(&mut s, "check_plc_export", json!({})).unwrap();
+    assert!(v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("-A1")), "{v}");
+    assert!(run(&mut s, "check_plc_export", json!({ "configuration": "none" })).is_err());
+}

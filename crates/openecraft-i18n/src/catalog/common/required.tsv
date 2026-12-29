@@ -613,6 +613,7 @@ No building named {}	Kein Gebäude namens {}	Aucun bâtiment nommé {}	Ningún e
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
+No configuration project {}	Kein Konfigurationsprojekt {}	Aucun projet de configuration {}	Ningún proyecto de configuración {}
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No copper bar {}	Keine Kupferschiene {}	Pas de barre de cuivre {}	No hay pletina de cobre {}
@@ -731,6 +732,7 @@ Only rows containing this text, or rows whose property satisfies a comparison su
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Nur die Gruppen, die diesen Mustern entsprechen, z. B. -X* (durch Kommas getrennt); leer: alle	Seulement les groupes correspondant à ces motifs, p. ex. -X* (séparés par des virgules) ; vide : tous	Solo los grupos que coinciden con estos patrones, p. ej. -X* (separados por comas); vacío: todos
 Only the points of this PLC station and its remote stations (default: all)	Nur die Anschlüsse dieser SPS-Station und ihrer dezentralen Stationen (Standard: alle)	Seulement les points de cette station d'automate et de ses stations décentralisées (par défaut : toutes)	Solo los puntos de esta estación de PLC y de sus estaciones remotas (predeterminado: todas)
 Only the rows that lead to an item of this page	Nur die Zeilen, die zu einem Objekt dieser Seite führen	Seulement les lignes qui mènent à un élément de cette page	Solo las filas que llevan a un elemento de esta página
+Only the stations of this configuration project, with what is on their bus systems (default: all)	Nur die Stationen dieses Konfigurationsprojekts, mit allem an ihren Bussystemen (Vorgabe: alle)	Seulement les stations de ce projet de configuration, avec ce qui est sur leurs systèmes de bus (par défaut : toutes)	Solo las estaciones de este proyecto de configuración, con lo que hay en sus sistemas de bus (por defecto: todas)
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Open	Offen	Ouvert	Pendiente
 Open link	Link öffnen	Ouvrir le lien	Abrir enlace

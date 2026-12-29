@@ -985,6 +985,10 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
         Action::ExportAml => {
             session.analysis_now(plugins);
             let text = aml::export(&session.prj, &session.analysis.netlist);
+            let found = aml::problems(&session.prj, &session.analysis.netlist, &aml::Options::default()).unwrap_or_default();
+            if let Some(first) = found.first() {
+                out.told.push(Err(tr_fmt!("{} points to check in the exported file, the first: {}", found.len(), first.message())));
+            }
             out.export = Some((format!("{}.aml", session.prj.info.name), ("AutomationML", "aml"), text));
         }
         Action::ImportAml => out.open = Some(Purpose::Aml),
