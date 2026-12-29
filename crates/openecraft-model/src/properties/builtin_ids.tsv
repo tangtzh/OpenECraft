@@ -540,3 +540,5 @@
 540	project.part_currency
 541	part.erp_number
 542	part.pdm_number
+543	device.motors_together
+544	project.motors_together

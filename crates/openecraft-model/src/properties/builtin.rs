@@ -646,4 +646,7 @@ pub(super) const ROWS: &[Row] = &[
     r("project.part_currency", tr_const!("Currency of the part prices"), Project, Commercial, Text, "").setting(),
     r("part.erp_number", tr_const!("ERP number"), Part, Commercial, Text, "").ro(),
     r("part.pdm_number", tr_const!("PDM number"), Part, Commercial, Text, "").ro(),
+    // Read by the sizing after the NFPA (`sizing::together`): the netlist does not tell whether motors are interlocked.
+    r("device.motors_together", tr_const!("The motors behind it run together"), Device, Protection, Bool, ""),
+    r("project.motors_together", tr_const!("The motors behind a protective device run together"), Project, Electrical, Bool, ""),
 ];

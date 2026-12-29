@@ -195,6 +195,11 @@ impl<'a> Sources<'a> {
         out
     }
 
+    /// The transformers, converters and soft starters that feed a net at their output.
+    pub fn ends(&self, net: usize) -> impl Iterator<Item = &'a str> + '_ {
+        self.of.get(&net).into_iter().flatten().filter_map(|&i| if let Feeder::End(tag, _) = self.all[i] { Some(tag) } else { None })
+    }
+
     /// The points are fed apart: each behind a protective device the other is not behind (`behind`: those of each net; a
     /// main breaker is in front of both), or by different sources.
     pub fn fed_apart(&self, points: &[PinRef], behind: &HashMap<usize, BTreeSet<u64>>) -> bool {

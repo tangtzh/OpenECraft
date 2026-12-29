@@ -14,6 +14,7 @@ use std::cell::{Cell, OnceCell, RefCell};
 #[derive(Clone, Debug)]
 pub(super) struct Draw<'a> {
     pub tag: &'a str,
+    pub kind: FnKind,
     /// A.
     pub current: f32,
     pub voltage: Option<f32>,
@@ -132,18 +133,30 @@ impl<'a> Found<'a> {
         let cores: BTreeSet<Core> = self.draws.iter().flat_map(|d| d.cores.iter().copied()).collect();
         let mut out = (Vec::new(), 0.0);
         for core in cores {
-            let on = |outlet: bool| self.draws.iter().filter(move |d| d.outlet == outlet && d.cores.contains(&core));
-            let mut counted: Vec<(&Draw, f32)> = on(false).map(|d| (d, d.current)).collect();
-            let fixed: f32 = counted.iter().map(|x| x.1).sum();
-            let left = self.ahead.get(&core).map(|rated| (rated - fixed).max(0.0));
-            let limited = |d: &Draw| left.map_or(d.current, |left| d.current.min(left));
-            counted.extend(on(true).map(|d| (d, limited(d))).filter(|x| x.1 > 0.0).reduce(|a, b| if value(b.0, b.1) > value(a.0, a.1) { b } else { a }));
+            let counted = self.counted(core, &value);
             let sum: f32 = counted.iter().map(|(d, i)| value(d, *i)).sum();
             if out.0.is_empty() || sum > out.1 {
                 out = (counted, sum);
             }
         }
         out
+    }
+
+    /// What counts on one core.
+    fn counted(&self, core: Core<'a>, value: impl Fn(&Draw<'a>, f32) -> f32) -> Vec<(&Draw<'a>, f32)> {
+        let on = |outlet: bool| self.draws.iter().filter(move |d| d.outlet == outlet && d.cores.contains(&core));
+        let mut counted: Vec<(&Draw, f32)> = on(false).map(|d| (d, d.current)).collect();
+        let fixed: f32 = counted.iter().map(|x| x.1).sum();
+        let left = self.ahead.get(&core).map(|rated| (rated - fixed).max(0.0));
+        let limited = |d: &Draw| left.map_or(d.current, |left| d.current.min(left));
+        counted.extend(on(true).map(|d| (d, limited(d))).filter(|x| x.1 > 0.0).reduce(|a, b| if value(b.0, b.1) > value(a.0, a.1) { b } else { a }));
+        counted
+    }
+
+    /// The highest value of the draws of one core together.
+    pub fn most(&self, of: impl Fn(&[(&Draw<'a>, f32)]) -> f32) -> f32 {
+        let cores: BTreeSet<Core> = self.draws.iter().flat_map(|d| d.cores.iter().copied()).collect();
+        cores.into_iter().map(|core| of(&self.counted(core, |_, i| i))).fold(0.0, f32::max)
     }
 
     /// The devices at a voltage above their rated one: name, rated and connected voltage.
@@ -275,6 +288,8 @@ pub(super) struct Search<'a> {
     defined: HashMap<&'a str, &'a Cable>,
     joined: &'a Joined<'a>,
     turned: &'a FeedSides,
+    /// The tables of the NFPA the motors take their current from.
+    us: Option<&'static Tables>,
     nl: &'a Netlist,
     /// The connections as they are drawn, without bridges.
     open: &'a Netlist,
@@ -365,7 +380,7 @@ fn is_box(s: &SymbolInst) -> bool {
 type Cut = HashSet<(PinRef, PinRef)>;
 
 impl<'a> Search<'a> {
-    pub fn new(prj: &'a Project, conns: &'a [Connection], joined: &'a Joined<'a>, turned: &'a FeedSides, nl: &'a Netlist, open: &'a Netlist) -> Search<'a> {
+    pub fn new(prj: &'a Project, conns: &'a [Connection], joined: &'a Joined<'a>, turned: &'a FeedSides, nl: &'a Netlist, open: &'a Netlist, us: Option<&'static Tables>) -> Search<'a> {
         let mut cables: HashMap<&'a str, OfCable<'a>> = HashMap::new();
         conns.iter().for_each(|c| cables.entry(&c.cable).or_default().conns.push(c));
         let symbol = |p: PinRef| &prj.pages[p.page].symbols[p.sym];
@@ -380,7 +395,7 @@ impl<'a> Search<'a> {
         prj.cables.iter().for_each(|c| _ = defined.entry(&c.tag).or_insert(c));
         let of_supplies = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).flat_map(|s| (0..s.pins.len()).filter(|&i| supply_minus(prj, s, i)).map(|i| (s.id, i)));
         let minus = of_supplies.filter_map(|at| nl.pin_net.get(&at).copied()).collect();
-        let mut out = Search { prj, cables, boxes, defined, joined, turned, nl, open, supplied: HashSet::new(), minus, mains: OnceCell::new(), by_page: OnceCell::new(), again: OnceCell::new(), apart: OnceCell::new(), aside: Cell::new(false), sources: OnceCell::new(), places: OnceCell::new(), within: RefCell::default() };
+        let mut out = Search { prj, cables, boxes, defined, joined, turned, us, nl, open, supplied: HashSet::new(), minus, mains: OnceCell::new(), by_page: OnceCell::new(), again: OnceCell::new(), apart: OnceCell::new(), aside: Cell::new(false), sources: OnceCell::new(), places: OnceCell::new(), within: RefCell::default() };
         out.supplied = open.nets.iter().enumerate().filter(|(_, n)| n.pins.iter().any(|p| out.feeds(*p))).map(|x| x.0).collect();
         out
     }
@@ -830,7 +845,8 @@ impl<'a> Search<'a> {
 
     /// The known loads behind a soft starter entered at `p`: their current flows through it, its rating is only a limit.
     fn behind_starter(&self, s: &'a SymbolInst, p: PinRef, from: &Start<'a, '_>) -> Option<Found<'a>> {
-        if kind_of(self.prj, s) != Some(FnKind::SoftStarter) || self.within.borrow().contains(&s.tag.as_str()) {
+        // After the NFPA its conductors are not checked yet: it stays the load ([`nfpa::unchecked`]).
+        if self.us.is_some() || kind_of(self.prj, s) != Some(FnKind::SoftStarter) || self.within.borrow().contains(&s.tag.as_str()) {
             return None;
         }
         let pin = through_partner(self.prj, s, p.pin)?;
@@ -1093,7 +1109,7 @@ impl<'a> Search<'a> {
     }
 
     fn draw(&self, s: &'a SymbolInst, by: &'a str, from: &Start<'a, '_>, current: f32, bound: bool) -> Draw<'a> {
-        Draw { tag: &s.tag, current, voltage: None, above: None, outlet: false, bound, source: false, by, cores: BTreeSet::from([from.core]) }
+        Draw { tag: &s.tag, kind: kind_of(self.prj, s).unwrap_or(FnKind::Generic), current, voltage: None, above: None, outlet: false, bound, source: false, by, cores: BTreeSet::from([from.core]) }
     }
 
     /// What the device of the symbol `s` draws: as its data state it, else what it can carry at most.
@@ -1138,7 +1154,8 @@ impl<'a> Search<'a> {
         let consumption = |u: Option<f32>| if mains { None } else { crate::ratings::draws_at(prj, &s.tag, kind, u).or_else(|| crate::ratings::consumption_at(prj, &s.tag, u)) };
         let drawn = consumption(None).or_else(|| at(&|u| consumption(Some(u))));
         let outlet = kind == FnKind::SocketOutlet;
-        let (current, bound) = match (highest, drawn.or(input)) {
+        let of_table = self.us.filter(|_| matches!(kind, FnKind::Motor3 | FnKind::Motor1)).and_then(|t| nfpa::Motor::of(prj, t, &s.tag, kind).conductor);
+        let (current, bound) = match (highest, of_table.or(drawn).or(input)) {
             (_, Some(i)) => (i, false),
             // A power is stated, but not the voltage it is at.
             (highest, None) if volts.is_err() && (consumption(Some(1.0)).is_some() || (highest.is_none() && by_power && chosen.iter().any(|p| crate::ratings::current_of(p, kind, 1.0, three).is_some()))) => {
@@ -1150,7 +1167,14 @@ impl<'a> Search<'a> {
         // The rated current of a power supply is at its output, that at its input follows its voltage there.
         let above = volts.err().filter(|why| matches!(why, Open::Above { .. } | Open::Supply { .. }));
         let voltage = volts.ok().map(|v| v.at);
-        End::Load(Draw { voltage, above, outlet, bound, source, ..self.draw(s, by, from, current, bound) })
+        End::Load(Draw { kind, voltage, above, outlet, bound, source, ..self.draw(s, by, from, current, bound) })
+    }
+
+    /// The converter or soft starter that feeds the cable with the connections `on`.
+    pub fn drive(&self, on: &[&'a Connection]) -> Option<(&'a str, FnKind)> {
+        let nets = on.iter().flat_map(|c| [c.a, c.b]).filter_map(|p| self.nl.pin_net.get(&(self.symbol(p).id, p.pin)));
+        let kinds = [FnKind::FrequencyConverter, FnKind::SoftStarter];
+        nets.flat_map(|&n| self.sources().ends(n)).find_map(|tag| Some((tag, kinds.into_iter().find(|k| crate::ratings::drawn_as(self.prj, tag, *k))?)))
     }
 
     /// Where the nets get their voltage from.

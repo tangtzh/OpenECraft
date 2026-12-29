@@ -12,7 +12,7 @@ pub const SET_TOO_HIGH: f32 = 1.2;
 
 /// The rated current, A, of the motor `tag`: the one set for the device, else that of its parts. One that
 /// would only be computed from a power set for the device is not known here: a relay is set to the nameplate.
-fn motor_current(prj: &Project, tag: &str, kind: FnKind) -> Option<f32> {
+pub(super) fn motor_current(prj: &Project, tag: &str, kind: FnKind) -> Option<f32> {
     let own = OwnRatings::of(prj, tag, kind);
     let of_parts = || device_parts(prj, tag).iter().filter_map(|p| crate::ratings::stated_current(p)).reduce(f32::max);
     own.current.or_else(|| of_parts().filter(|_| own.power.is_none()))
