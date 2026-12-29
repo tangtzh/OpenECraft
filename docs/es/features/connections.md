@@ -507,7 +507,10 @@ punto de conexión que el empalme no tiene.
 **Los embarrados en el esquema** (símbolos *Conexión de embarrado*, con una o dos conexiones) se dibujan como puntos de conexión sueltos donde un hilo llega a la
 barra, en cualquier página. Todos los puntos con el identificador de la barra son un solo conductor: el potencial y la señal de uno están también en los demás,
 mientras que cada hilo en la barra es una conexión propia con su número y su longitud. Los puntos no necesitan designación; un punto colocado después de otro
-toma el identificador de la barra. El primer punto de una barra muestra referencias cruzadas a las demás páginas de la barra, y los puntos de esas páginas remiten al
+toma el identificador de la barra.
+Una copia de algunos puntos de una barra sigue en ella. Una copia de toda la barra, o una barra de una macro o de otro proyecto, es una barra propia con el
+siguiente identificador libre si el suyo está ocupado, para que nunca se una a la otra sin pedirlo; una macro insertada con *Conservar los identificadores* la une.
+El primer punto de una barra muestra referencias cruzadas a las demás páginas de la barra, y los puntos de esas páginas remiten al
 primero.
 
 ## Cortar una sección
